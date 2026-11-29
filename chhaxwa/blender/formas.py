@@ -1099,3 +1099,5 @@ FORMAS = {f.__name__.split("_")[1]: f for f in (forma_1A, forma_1B, forma_1C, fo
                                                   forma_3B, forma_3C, forma_4A, forma_4B, forma_4C, forma_5A, forma_5B,
                                                   forma_5C, forma_E1, forma_E2P, forma_E2C, forma_E3, forma_E4,
                                                   forma_E5, forma_E6)}
+
+import segunda                                              # noqa: E402,F401  (la segunda generación: se suma sola, F1 a F4)

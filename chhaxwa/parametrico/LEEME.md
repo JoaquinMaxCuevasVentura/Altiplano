@@ -1,4 +1,4 @@
-# Exploración paramétrica: el piloto en las seis
+# Exploración paramétrica: el piloto en las seis y en la segunda generación
 
 El autor pidió explorar las seis exploraciones de forma paramétrica y generativa mientras se dibujan los detalles, y empezar por E5, la casa de la bóveda. Aquí la bóveda se vuelve una función de sus reglas de construcción: el guion genera cientos de variantes, revisa cuáles se pueden construir en la casa de la novela y elige las mejores. El 28 de noviembre, con E5 resuelta, el piloto pasó a las otras cinco (más abajo). El resultado y lo que queda por decidir están en `../exploraciones.md` y en el documento (páginas de la serie P).
 
@@ -33,6 +33,17 @@ Cada exploración tiene su guion, con sus parámetros, sus reglas y su corte, y 
 
 El 28 de noviembre se aplicaron los resultados: E1 pasó a la variante elegida, E2 lleva correas, la cúpula de E3 vuela de 8 a 12 cm y la cámara de E4, 4 cm. En cada guion, `ACTUAL` es la variante de ahora y `ANTES`, la de antes del piloto.
 
+## La segunda generación: f3 y f4
+
+El 29 de noviembre el piloto pasó a dos de las cuatro exploraciones de la segunda generación (`../segunda_generacion.md`), las que se prestan a una cuenta. Sus reglas no dependen de cuánto vuela una pieza, así que no tienen escenarios.
+
+| Exploración | Guion | Qué cambia | Las reglas |
+|---|---|---|---|
+| f3. La trinchera | `trinchera_f3.py` | Las parcelas, el alto del forro de callapos y el grosor de la queñua, de 6 o de 10 cm: 390 variantes | **Q**, ninguna pieza de queñua trabaja a más de la mitad de lo que aguanta, con el empuje de la cuña de Coulomb (proyecto); **F**, el forro no pasa del lomo; **C**, la boca de la celda queda en el tramo forrado, a 1,1 m o más (proyecto) |
+| f4. La palanca | `palanca_f4.py` | El relleno sacado de los tramos que corta el círculo y la cola de la palanca, con el techo de 90 o de 120 kg/m²: 330 | **E**, el momento del contrapeso sobre el fulcro es por lo menos el del techo; **S**, no pasa de 1,25 veces el del techo (proyecto) |
+
+Los supuestos son la piedra suelta de 40°, 16 kN/m³ y 1600 kg/m³, la queñua de 10 GPa y 30 MPa y el techo de 90 kg/m². f3 queda como estaba, y la variante que gasta menos queñua queda como propuesta. f4 pasó a la elegida, con una cola de 2,9 m, y su palanca se armó con dos cordones, porque un palo de 14 cm no aguantaba el momento sobre la pila.
+
 En los campos, el gris mide lo que cada exploración gasta o da: la piedra del cono, la queñua del techo, el área de pie, el volumen de la cámara o lo que se guarda. En blanco quedan las variantes que fallan una regla, con su letra, y con una V las que cumplen la forma pero piden que la pieza vuele más de un tercio de su largo.
 
 Algunas medidas son supuestos que una prueba va a medir: los 0,44 m³ de piedra por parcela y el talud de 40° de la prueba 1, la pendiente de 45° de la prueba 4 y lo que vuela cada pieza en la prueba 3. Cuando las pruebas den sus números, basta cambiar la constante en el guion y volver a correrlo.
@@ -53,10 +64,14 @@ Algunas medidas son supuestos que una prueba va a medir: los 0,44 m³ de piedra 
 | `e5_nodos.jpg` | P5: render de los cuatro objetos. Es un render de Blender, no una foto |
 | `piloto.py` | Las piezas comunes de las otras cinco: la tabla, el campo y la lámina-matriz |
 | `montana_e1.py`, `corral_e2.py`, `cupula_e3.py`, `chullpa_e4.py`, `pirwa_e6.py` | Los guiones de E1, E2, E3, E4 y E6 |
-| `todas.py` | Corre los cinco guiones, uno tras otro |
+| `trinchera_f3.py`, `palanca_f4.py` | Los guiones de f3 y f4, de la segunda generación |
+| `todas.py` | Corre los siete guiones, uno tras otro |
 | `e1_variantes.csv` … `e6_variantes.csv` | Las variantes de cada una, con sus medidas y las reglas que cumplen |
 | `e1_campo.png` … `e6_campo.png` | P6, P8, P10, P12 y P14: el campo de cada una |
 | `e1_matriz.dxf` … `e6_matriz.dxf`, y sus `.png` | P7, P9, P11, P13 y P15: la matriz de cortes de cada una, a 1:100 (E2, a 1:200) |
+| `f3_variantes.csv`, `f4_variantes.csv` | Las variantes de f3 y f4 |
+| `f3_campo.png`, `f4_campo.png` | P16 y P18: el campo de cada una |
+| `f3_matriz.dxf`, `f4_matriz.dxf`, y sus `.png` | P17, a 1:50, y P19, a 1:100: la matriz de cortes |
 
 ## Cómo se rehace
 
@@ -65,7 +80,7 @@ Desde la raíz del repositorio:
 ```bash
 python3 chhaxwa/parametrico/boveda_e5.py                      # pip install ezdxf shapely matplotlib
 venv_bpy/bin/python chhaxwa/parametrico/boveda_e5_nodos.py    # pip install bpy==5.0.1, Python 3.11
-python3 chhaxwa/parametrico/todas.py                          # E1, E2, E3, E4 y E6; o cada guion por separado
+python3 chhaxwa/parametrico/todas.py                          # E1, E2, E3, E4, E6, f3 y f4; o cada guion por separado
 ```
 
 Las láminas usan las capas y los grosores de `../detalles/dibujar_detalles.py`, y un DXF que no cambia no se reescribe. El número de hiladas sale de la misma cuenta que en `../blender/formas.py`. En el empate, cuando la cuenta da justo media hilada, se toma el entero de abajo, como con los 12,5 de E5.

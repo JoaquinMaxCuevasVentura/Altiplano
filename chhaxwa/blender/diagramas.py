@@ -497,6 +497,11 @@ def serie():
 DIAGRAMAS = {"x1": x1, "x2": x2, "x3": x3, "x4": x4, "x5": x5, "x6": x6, "serie": serie}
 VISTAS = {"serie": dict(acimut=0, elevacion=0, ancho=2400, alto=560, aire=1.03, suelo=-0.005)}
 
+import diagramas_segunda as _DS                              # noqa: E402  (la segunda generación: f1 a f4)
+_DS.G = sys.modules[__name__]
+DIAGRAMAS.update(_DS.DIAGRAMAS_F)
+VISTAS.update(_DS.VISTAS_F)
+
 
 
 

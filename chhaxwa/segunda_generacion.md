@@ -1,6 +1,6 @@
 # La segunda generación: cuatro propuestas, analizadas
 
-29 de noviembre de 2026. El autor propuso una segunda generación de exploraciones, «más arriesgadas, poéticas y fieles tanto a *Cosecha de piedras* como a Radić», y pidió revisar primero si son coherentes con el proyecto y mejorar cada una donde se pudiera. Este documento hace las dos cosas. Nada está modelado todavía: las cuatro son propuestas, y E1 a E6 siguen como están.
+29 de noviembre de 2026. El autor propuso una segunda generación de exploraciones, «más arriesgadas, poéticas y fieles tanto a *Cosecha de piedras* como a Radić», y pidió revisar primero si son coherentes con el proyecto y mejorar cada una donde se pudiera. Este documento hace las dos cosas. Cuando se escribió, nada estaba modelado. El mismo día el autor aceptó las versiones mejoradas y se modelaron; lo que cambió al hacerlo está al final, en «Lo que se modeló». E1 a E6 siguen como están.
 
 Las propuestas se llaman f1 a f4, como las nombró el autor. Las páginas de la novela son de Botelho Gosálvez (1982 [1945]).
 
@@ -152,7 +152,80 @@ Hay además un dato a favor del lastre. El artículo dice que la pirca se cae si
 
 ## Lo que decide el autor
 
-- Si acepta las versiones mejoradas, o qué cambia de cada una.
-- Si f1 y f4 se diferencian o se unen.
-- Si en f3 quedan los callapos o las placas, y en f2, el forro o el enrejado translúcido.
-- Las páginas de *Meeting Point* y de *Habitación*, de dónde sale la rampa de Vilches, cuál es la miniatura 15 y las fuentes de *Pedra Tosca*, *La Trufa*, el *Quincho* y la obra de Al Borde.
+- Si acepta las versiones mejoradas, o qué cambia de cada una. *Las aceptó todas el 29 de noviembre.*
+- Si f1 y f4 se diferencian o se unen. *Se diferencian: f1 cuelga y f4 equilibra.*
+- Si en f3 quedan los callapos o las placas, y en f2, el forro o el enrejado translúcido. *Callapos y forro de* p'ira.
+- Las páginas de *Meeting Point* y de *Habitación*, de dónde sale la rampa de Vilches, cuál es la miniatura 15 y las fuentes de *Pedra Tosca*, *La Trufa*, el *Quincho* y la obra de Al Borde. *Sigue pendiente.*
+
+## Lo que se modeló
+
+29 de noviembre de 2026. El autor aceptó todo lo que se recomienda arriba, y las cuatro se modelaron en `blender/segunda.py`, con sus diagramas en `blender/diagramas_segunda.py`. Los renders son de Blender y no son fotos. f3 y f4 tienen su piloto paramétrico, en `parametrico/trinchera_f3.py` y `parametrico/palanca_f4.py`. Las medidas que no tienen fuente son decisiones del proyecto.
+
+### Lo que cambió al modelar
+
+- **La celda de f3.** Se iba a moldear con atados de ichu que después se sacaban, como la caja de 1C. En piedra suelta, ese molde no sale sin que la piedra de arriba se venga abajo. La celda se vuela hilada a hilada, como el paso de la prueba 3, y el ichu queda adentro como forro.
+- **La queñua larga.** Las patas del puente de f1 miden unos 6,8 m, su viga 9,4 m y los cordones de f4 6,7 m. Las fuentes del proyecto no dicen qué largo dan los palos de queñua, así que esas piezas se hacen de trozos cortos empalmados y atados. Es un riesgo: ninguna prueba mide un empalme atado.
+- **La palanca de f4.** El análisis decía que la palanca funcionaba. El piloto la midió y encontró dos problemas. Con la cola de 2,3 m, todo el relleno del círculo daba el 84 % del momento del techo. Además, sobre la pila, un palo de 14 cm trabajaría al 138 % de lo que aguanta. f4 pasó a una cola de 2,9 m, con redes de 0,40 m de radio, y cada palanca se armó con dos cordones de 10 cm, a 50 cm, con montantes y diagonales cortos. Se probó antes un mástil con tirantes, pero el tirante a la punta atravesaba el techo.
+
+### f1. El corral desfondado
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Pirca | 6,0 m de diámetro afuera; 0,7 m de ancho, 1,4 m de alto, caras de 0,2 m | E2 (proyecto) |
+| Tramo vaciado | 50° al noreste, unos 2,3 m del eje del muro; cerca de 1 m³ de *ch'äta* | Proyecto; la boca al pie es la de la prueba 2 |
+| Lo que queda del tramo | La cara de afuera, hasta 0,75 m; la de adentro, ladeada, hasta 1,0 m | Proyecto |
+| Techo | El cono de E2: alero de 6,8 m, 3,4 m de alto, pares, correas y *p'ira* | E2 y prueba 4 |
+| Puente | Dos tijeras a 4,4 m del centro, de 6,7 m de alto; viga armada de 9,4 m, con cordones a 0,45 m | Proyecto; *Corral* (Radić, 2017: 204) |
+| *Chhaxwa* | Cuatro, hincadas en lo alto de la pirca, con sogas al alero | Bertonio (2011 [1612]: 330) |
+| Lastre | Tres redes de 0,26 m de radio, 0,22 m³; el resto queda en el montón caído | Proyecto |
+
+**El riesgo que dejó el modelo.** Con los 90 kg/m² que se suponen para la *p'ira*, el cono, de unos 53 m², pesa unas 4,8 t y cuelga del medio de la viga, que tiene 8,8 m de luz. El momento llega a unos 104 kN·m, y sus cordones, a 0,45 m, trabajarían con unos 230 kN. El de abajo tira y pasa por empalmes atados. Antes que la prueba 2, hay que resolver eso. Una salida es colgar el cono de cuatro palos que se juntan sobre su punta, que trabajan a compresión y no necesitan viga, pero se pierde el puente-grúa de *Corral*. Lo decide el autor.
+
+### f2. La *chujlla*-estuche y la rampa del intruso
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Cuarto | 3,6 × 2,0 m, con muros de 0,5 m | Proyecto |
+| Pirca | 1,0 m de doble cara | Proyecto |
+| Armazón | Tijeras a 45°, cada 0,6 m, hasta 2,0 m; cuatro correas por lado y fajas de *p'ira* | La novela (p. 30); prueba 4 |
+| *Chhaxwa* | Una al pie de cada par, hincada en lo alto de la pirca | Bertonio (2011 [1612]: 330) |
+| Puerta | Jambas de 0,6 m y tres hiladas de 12 cm que vuelan 10 cm hasta cerrar a 0,96 m bajo una laja | Prueba 3 |
+| Rampa | 9,6 m desde el este, de 1,6 m al suelo, 1:6 | Proyecto |
+| *T'uju* | Al noreste, apuntado al sol del 21 de junio a las 10 | Prueba 5 |
+
+Se modeló como se propuso. La opción de alinear la rampa con el acimut del sol, 44°, queda para el autor.
+
+### f3. La trinchera en el montón
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Montón | 160 parcelas de 0,44 m³; 7,0 m de largo con medio cono en cada punta; 2,43 m de alto, 40° | Prueba 1 |
+| Trinchera | 0,6 m de ancho, cruza el montón | Prueba 3 |
+| Forro | Callapos y postes de 10 cm hasta 1,8 m; postes cada 1,0 m; codales de 8 cm a 0,6, 1,2 y 1,7 m | Proyecto; la novela (p. 145) |
+| Arriba | La pared se tiende a 40° y la trinchera se abre 2,1 m | Prueba 1 |
+| Celda | Volada, con una boca de 1,0 m bajo un dintel de queñua y forro de ichu; el arado y el yugo cuelgan adentro | Proyecto; la novela (pp. 31, 105 y 156) |
+
+**El piloto.** Cambian las parcelas, de 20 a 160, el alto del forro, de 0 a 2,4 m, y el grosor de la queñua, y salen 390 variantes. El empuje se calcula con la cuña de Coulomb, que da lo mismo que Rankine cuando el lomo es plano. La piedra es de 40° y 16 kN/m³ y la queñua de 10 GPa y 30 MPa, tres supuestos. Las reglas son tres: Q, ninguna pieza trabaja a más de la mitad de lo que aguanta; F, el forro no pasa del lomo, y C, la boca de la celda queda en el tramo forrado. Con los palos de 10 cm del modelo, la queñua trabaja al 12 % como mucho. Con ramas de 4 cm no cumple ninguna variante, porque los postes se doblan entre los codales, y en la actual trabajarían al 183 %. El análisis pensaba que el peligro estaba en el pandeo de los codales, pero con una trinchera de 60 cm los codales son cortos.
+
+**La propuesta.** La actual cumple y queda como está. La que gasta menos queñua tiene un forro de 1,2 m con palos de 6 cm: 0,53 m³ de madera en lugar de 1,15, pero la V se abre 3,5 m en lugar de 2,1, salen 6,0 m³ de piedra en lugar de 4,4 y la madera trabaja al 45 %, cerca del límite. Lo decide el autor.
+
+### f4. El corral vaciado y la palanca
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Corral | 8,0 × 6,0 m de pirca de doble cara, 0,7 × 1,4 m, caras de 0,2 m | Proyecto; la novela (p. 92) |
+| Círculo | 3,2 m de radio, con centro en (5,0; 4,0), una línea blanca en el suelo | Proyecto; la novela (p. 96) |
+| Lo que corta | 3,1 m del eje de los muros norte y este; 1,30 m³ de *ch'äta* | Cálculo |
+| Palancas | Cinco vigas armadas de 6,7 m, con cordones de 10 cm a 0,5 m; cola de 2,9 m | Proyecto; `palanca_f4.py` |
+| Fulcro | Pilas de piedra de 0,7 m, a 0,6 m del muro norte, hasta 1,8 m | Proyecto |
+| Techo | Un agua a 45°, 7,0 × 2,5 m, 24,7 m², de *p'ira* sobre correas | Prueba 4 |
+| Lastre | Cinco redes de 0,40 m de radio, 420 kg cada una | Cálculo, con 1600 kg/m³ |
+
+**El piloto.** Cambian el relleno sacado de los tramos del círculo, de 0 a 100 %, y la cola, de 1,5 a 4,3 m, con el techo de 90 o de 120 kg/m², y salen 330 variantes. Las reglas son dos: E, el contrapeso da por lo menos el momento del techo, y S, no pasa de 1,25 veces, porque lo que sobra lo tiene que tomar una soga. Con 90 kg/m², la cola más corta que equilibra el techo mide 2,9 m, y solo con el tramo vacío del todo; antes, la punta tiene que apoyarse en un puntal al suelo. Con 120 kg/m² harían falta 3,7 m. La prueba 2 dirá cuánto relleno puede salir antes de que la pirca caiga, y la prueba 4, cuánto pesa la faja.
+
+### Lo que sigue abierto
+
+- El puente de f1, que es lo más arriesgado de las cuatro.
+- La forma de f3 que gasta menos queñua.
+- El largo de los palos de queñua y la resistencia de un empalme atado.
+- Las referencias sin comprobar de la tabla del principio.

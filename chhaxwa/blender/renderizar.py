@@ -4,7 +4,8 @@ Necesita Blender como módulo de Python (bpy 5.0.1, para Python 3.11):
     python3 -m venv venv_bpy && venv_bpy/bin/pip install bpy==5.0.1
 Se corre desde la raíz del repositorio:
     venv_bpy/bin/python chhaxwa/blender/renderizar.py 1A 2B        # algunas
-    venv_bpy/bin/python chhaxwa/blender/renderizar.py todas         # las quince
+    venv_bpy/bin/python chhaxwa/blender/renderizar.py todas         # todas, con las seis y F1 a F4
+    venv_bpy/bin/python chhaxwa/blender/renderizar.py F1 F2 F3 F4   # la segunda generación
     ... --rapido                                                   # 480 px y pocas muestras, para probar
     ... --medio                                                    # 640 px, para las hojas de contacto
     ... --salida CARPETA                                           # por omisión, chhaxwa/renders/

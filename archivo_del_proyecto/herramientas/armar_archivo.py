@@ -123,6 +123,8 @@ GENERADORES = [   # (patrón de la ruta, generador)
     (r"^chhaxwa/parametrico/e3_", "chhaxwa/parametrico/cupula_e3.py o todas.py (ezdxf, shapely y matplotlib)"),
     (r"^chhaxwa/parametrico/e4_", "chhaxwa/parametrico/chullpa_e4.py o todas.py (ezdxf, shapely y matplotlib)"),
     (r"^chhaxwa/parametrico/e6_", "chhaxwa/parametrico/pirwa_e6.py o todas.py (ezdxf, shapely y matplotlib)"),
+    (r"^chhaxwa/parametrico/f3_", "chhaxwa/parametrico/trinchera_f3.py o todas.py (ezdxf, shapely y matplotlib)"),
+    (r"^chhaxwa/parametrico/f4_", "chhaxwa/parametrico/palanca_f4.py o todas.py (ezdxf, shapely y matplotlib)"),
     (r"^chhaxwa/documento/chhaxwa\.pdf$", "chhaxwa/documento/compilar.py (Typst), desde chhaxwa.typ"),
 ]
 
@@ -503,8 +505,11 @@ def descripcion(ruta, datos):
             (r"^proyectos/la-tierra-que-queda/comprobaciones/", "Comprobación de la geometría de la chujlla de La tierra que queda"),
             (r"^registros_de_arquitectura/hoja_", "Hoja de contacto de los registros de arquitectura"),
             (r"^chhaxwa/renders/render_forma_E(\d)\w*\.jpg$", "Render de la exploración E{0} de Chhaxwa (no es una foto)"),
+            (r"^chhaxwa/renders/render_forma_F(\d)\.jpg$", "Render de la exploración f{0} de la segunda generación de Chhaxwa (no es una foto)"),
             (r"^chhaxwa/renders/render_forma_(\w+)\.jpg$", "Render de la maqueta de forma {0} de Chhaxwa (no es una foto)"),
             (r"^chhaxwa/renders/diagramas/diagrama_x(\d)\.png$", "Corte en diagrama de la exploración E{0} de Chhaxwa"),
+            (r"^chhaxwa/renders/diagramas/diagrama_f1\.png$", "La exploración f1 de Chhaxwa en cuatro tiempos, en diagrama"),
+            (r"^chhaxwa/renders/diagramas/diagrama_f(\d)\.png$", "Corte en diagrama de la exploración f{0} de la segunda generación de Chhaxwa"),
             (r"^chhaxwa/renders/diagramas/diagrama_serie\.png$", "Las seis exploraciones de Chhaxwa a la misma escala, en diagrama"),
             (r"^chhaxwa/detalles/detalle_E(\d)\.dxf$", "Lámina de detalle de la exploración E{0} de Chhaxwa, en DXF"),
             (r"^chhaxwa/detalles/detalle_E(\d)\.png$", "Vista en grises de la lámina de detalle de la exploración E{0} de Chhaxwa"),
@@ -532,6 +537,12 @@ def descripcion(ruta, datos):
             (r"^chhaxwa/parametrico/e6_variantes\.csv$", "Las 100 variantes de la pirwa de E6, con sus medidas y reglas"),
             (r"^chhaxwa/parametrico/e6_campo\.png$", "El campo de las variantes de la pirwa de E6 (piloto paramétrico, P14)"),
             (r"^chhaxwa/parametrico/e6_matriz\.(dxf|png)$", "Doce variantes de la pirwa de E6 a 1:100 (piloto paramétrico, P15)"),
+            (r"^chhaxwa/parametrico/f3_variantes\.csv$", "Las 390 variantes de la trinchera de f3, con sus medidas y reglas"),
+            (r"^chhaxwa/parametrico/f3_campo\.png$", "El campo de las variantes de la trinchera de f3 (piloto paramétrico, P16)"),
+            (r"^chhaxwa/parametrico/f3_matriz\.(dxf|png)$", "Doce variantes de la trinchera de f3 a 1:50 (piloto paramétrico, P17)"),
+            (r"^chhaxwa/parametrico/f4_variantes\.csv$", "Las 330 variantes de la palanca de f4, con sus medidas y reglas"),
+            (r"^chhaxwa/parametrico/f4_campo\.png$", "El campo de las variantes de la palanca de f4 (piloto paramétrico, P18)"),
+            (r"^chhaxwa/parametrico/f4_matriz\.(dxf|png)$", "Doce variantes de la palanca de f4 a 1:100 (piloto paramétrico, P19)"),
             (r"^chhaxwa/renders/render_prototipo_", "Render de prueba de Chhaxwa: una pirca en el altiplano (no es una foto)"),
         ]
         for patron, texto in reglas:

@@ -385,3 +385,19 @@ El autor propuso cuatro exploraciones nuevas, f1 a f4, «más arriesgadas, poét
 **Lo que decide el autor.** Si acepta las versiones mejoradas y si f1 y f4 se diferencian o se unen. También tiene que dar las páginas o las fuentes de las referencias sin comprobar. Se recomienda empezar por f3.
 
 **Uso de IA.** Claude (Anthropic) cotejó las propuestas con el artículo, las pruebas y el extracto de *Obra gruesa*, hizo las cuentas y redactó el análisis.
+
+## 22. Más tarde, el mismo día: la segunda generación, modelada
+
+El autor aceptó todo lo que propone el §21: «Aplica las mejores que sugieres, estoy de acuerdo con todo lo que dijiste». Las cuatro se modelaron, con sus diagramas, y f3 y f4 tienen su piloto. Lo que se modeló, con sus medidas y su origen, está al final de `chhaxwa/segunda_generacion.md`, en «Lo que se modeló».
+
+- **Los modelos.** `blender/segunda.py` arma F1 a F4 y los suma a la lista de `formas.py`; `blender/diagramas_segunda.py` arma los diagramas f1 a f4 y los suma a `diagramas.py`. El diagrama de f1 muestra el corral en cuatro tiempos, en fila.
+- **Lo que cambió al modelar.** La celda de f3 no puede moldearse con ichu y sacarlo después, porque la piedra suelta se viene abajo, así que se vuela y el ichu queda como forro. Las piezas largas de queñua se hacen de trozos cortos empalmados y atados, porque ninguna fuente del proyecto da su largo.
+- **Los pilotos.** `parametrico/trinchera_f3.py` barre 390 variantes de f3 con la cuña de Coulomb: con los palos de 10 cm la queñua trabaja al 12 % como mucho, y con ramas de 4 cm ninguna variante cumple, porque se doblan los postes. `parametrico/palanca_f4.py` barre 330 variantes de f4 y encontró que la palanca dibujada, con 2,3 m de cola, no se equilibraba con todo el relleno del círculo (daba el 84 %) y que su viga de 14 cm trabajaría al 138 % sobre la pila. `todas.py` corre los dos con los otros cinco.
+- **Lo que se decidió.** Para que f4 cumpla lo que el autor aceptó, su cola pasó a 2,9 m, las redes a 0,40 m de radio, y cada palanca se armó con dos cordones de 10 cm a 50 cm. Primero se probó un mástil con tirantes, que no sirvió porque el tirante a la punta atravesaba el techo.
+- **El documento.** Suma la sección «La segunda generación»: una página de presentación con un cuadro, el diagrama de f1 en cuatro tiempos (figura 30), las cuatro exploraciones (figuras 31 a 37) y los pilotos de f3 y f4 (P16 a P19). Va antes de las fuentes, para no cambiar la numeración de las figuras de las pruebas, y llega a 58 páginas.
+
+**Lo que dejó el modelo.** El puente de f1 es lo más arriesgado de las cuatro. Con 90 kg/m² supuestos, el cono pesa unas 4,8 t y cuelga del medio de una viga de 8,8 m de luz, cuyos cordones trabajarían con unos 230 kN, y el de abajo tira a través de empalmes atados.
+
+**Lo que decide el autor.** Si el cono de f1 sigue colgado del puente o pasa a colgar de cuatro palos que se juntan sobre su punta, sin viga. Si f3 pasa a la variante que gasta menos queñua, con un forro de 1,2 m y palos de 6 cm. Si la rampa de f2 se alinea con el sol. Las referencias del §21 siguen sin comprobar.
+
+**Uso de IA.** Claude (Anthropic) modeló las cuatro exploraciones, escribió los pilotos y tomó la decisión de f4, que hacía falta para que la palanca funcionara. También redactó estos textos.

@@ -155,8 +155,10 @@
      #rotulo[Las pruebas que junta]
      #v(1mm)
      #lista-pruebas(pruebas)
-     #v(3mm)
-     #diagrama(nd, diag, pie-diag)])
+     #if diag != none [
+       #v(3mm)
+       #diagrama(nd, diag, pie-diag)
+     ]])
   place(bottom + left, block(width: 100%, ficha(filas)))
   pagebreak()
   grid(columns: (150mm, 1fr), column-gutter: 5mm,
@@ -562,6 +564,109 @@
      [20 de marzo], [6:40, 90,6°], [33,3° · 79,4°], [47,3° · 72,1°], [12:41, 73,9° N],
      [21 de diciembre], [6:01, 114,5°], [40,3° · 107,0°], [54,1° · 107,3°], [12:30, 83,1° S])],
   voz[Las fórmulas son las de la NOAA y están en #raw("blender/comun.py"). En Blender, el giro del sol del cielo físico coincide con el acimut de esta tabla si el eje y apunta al norte; se comprobó con un render de prueba. El _t'uju_ de E5 apunta a la columna de las 10 del 21 de junio.])
+
+// --- la segunda generación: f1 a f4 --------------------------------------------------------------------------------
+#pagebreak(to: "even", weak: true)
+#grid(columns: (17mm, 1fr), column-gutter: 5mm,
+  titulo-vertical("La segunda generación", "f1 a f4"),
+  [#grid(columns: (1fr, 1fr), column-gutter: 7mm,
+     [*Cuatro propuestas del autor.* Después del piloto, el autor propuso una segunda generación de exploraciones, «más arriesgadas, poéticas y fieles tanto a _Cosecha de piedras_ como a Radić», y pidió revisar antes si eran coherentes con el proyecto. La revisión, en #raw("segunda_generacion.md"), mejoró las cuatro, y el autor la aceptó entera. f1 y f4 vaciaban una pirca bajo un techo que no se apoya en ella. Para que no se repitan, f1 cuelga el techo y trata del tiempo, y f4 lo equilibra y trata del papel firmado.
+
+      *La _chhaxwa_ y el lastre.* En las cuatro, la _chhaxwa_ es lo que dice Bertonio, una piedra «hincada en la pared para atar en ella los palos del techo» (Bertonio, 2011 [1612]: 330). Lo que cuelga de un techo se llama lastre. Es la _ch'äta_ que sale del relleno de la pirca, de modo que el relleno que la memoria olvida queda a la vista.],
+     [*Lo que cambió al modelar.* La celda de f3 iba a moldearse con atados de ichu que después se sacaban, pero en piedra suelta ese molde no sale sin que la piedra se venga abajo. La celda se vuela hilada a hilada, como el paso de la prueba 3, y el ichu queda adentro como forro. Las piezas largas de queñua, las patas del puente de f1 y los cordones de f4, se hacen de trozos cortos empalmados y atados, porque las fuentes del proyecto no dicen qué largo dan los palos de queñua.
+
+      *Lo que falta comprobar.* Las obras que el autor nombró y que el proyecto no tiene con su página, como _Meeting Point_ y _Habitación_ de Radić, la rampa de Vilches, la miniatura 15, _Pedra Tosca_, _La Trufa_, el _Quincho_ de Iglesia y la obra de Al Borde, sirvieron para pensar las formas, pero no se citan.])])
+#v(8mm)
+#{
+  set text(size: 7.4pt)
+  table(columns: (7mm, 38mm, 1fr, 1fr, 1fr), inset: (x: 1.2mm, y: 1.7mm),
+    stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + gris) },
+    [], [*Exploración*], [*Lo que hace*], [*Las pruebas*], [*Lo que cambió al modelarla*],
+    [*f1*], [El corral desfondado], [Vacía un tramo de la pirca bajo un techo que cuelga de un puente], [2, el relleno; 4, la _p'ira_], [El riesgo se movió al puente, que queda para el autor],
+    [*f2*], [La _chujlla_-estuche], [Une la pirca y el armazón con la _chhaxwa_, y baja una rampa hasta un paso volado], [3, el dintel; 4, la _p'ira_; 5, el _t'uju_], [Se modeló como se propuso],
+    [*f3*], [La trinchera en el montón], [Parte la piedra de la cosecha con una galería forrada de callapos], [1, la cosecha; 3, el paso], [La celda se vuela y el ichu queda como forro],
+    [*f4*], [El corral vaciado y la palanca], [Equilibra un techo con el relleno que el círculo saca del muro], [2, el relleno; 4, la _p'ira_], [La cola pasó de 2,3 a 2,9 m y la palanca se armó],
+  )
+}
+#pagebreak()
+#v(1fr)
+#diagrama(30, "../renders/diagramas/diagrama_f1.png", [*f1 en cuatro tiempos.* El corral entero, con la boca abierta al pie, con el tramo vaciado y con la cara de afuera caída sobre un montón. El techo sigue en su lugar, colgado del puente, y las redes de lastre crecen con lo que sale del muro.])
+
+#exploracion("f1", "El corral desfondado",
+  [*El techo cuelga y el muro se vacía.* La pirca de doble cara de E2, de 6,0 m de diámetro, 0,7 m de ancho y 1,4 m de alto, tiene un tramo al noreste al que se le sacó el relleno por una boca al pie, como en la prueba 2. Arriba, la cara de afuera se cayó y la de adentro se ladea. El techo es el de E2, un cono de _p'ira_ e ichu sobre pares y correas, pero no toca la pirca. Cuelga por su anillo de arriba de un puente de queñua, hecho de dos tijeras de palos empalmados y una viga armada entre ellas, como la tienda que cuelga del puente-grúa de _Corral_ (Radić, 2017: 204).
+
+   Abajo, el techo se amarra con sogas a cuatro _chhaxwa_ hincadas en lo alto de la pirca, que no lo cargan y lo sujetan contra el viento. La _ch'äta_ que salió del tramo, cerca de un metro cúbico, cuelga en parte en tres redes del alero, y el resto quedó en el montón caído.
+
+   *El riesgo.* Cuánto relleno puede salir antes de que el muro caiga lo mide la prueba 2. Antes hay que resolver el puente. Con los 90 kg/m² que se suponen para la _p'ira_, el cono pesa unas 4,8 t y cuelga del medio de una viga de 8,8 m de luz, cuyos cordones trabajarían con unos 230 kN; el de abajo tira y pasa por empalmes atados que ninguna prueba mide. Colgar el cono de cuatro palos que se juntan sobre su punta le quitaría la viga, y queda para el autor.],
+  [«Las pircas se derrumbaban igual que murallas milenarias» (p. 72). Al volver, «las chujllas fueron reparadas del estrago, las pircas de piedra que separan las parcelas fueron compuestas» (p. 156).],
+  (("●", "2. El relleno", [el tramo vaciado y la boca]), ("●", [4\. La _p'ira_], [el cono sobre pares y correas]), ("○", "1. La cosecha", [la piedra de la pirca])),
+  (([exploración], [f1]), ([escala], [1:20]), ([pirca], [6,0 m; 0,7 × 1,4 m, como E2]), ([tramo vaciado], [50° al noreste, proyecto]), ([techo], [el cono de E2, colgado]), ([puente], [6,7 m de alto y 8,8 de luz, proyecto])),
+  none, none, none,
+  31, "../renders/render_forma_F1.jpg", [*El corral desfondado.* Maqueta 1:20.]
+)
+
+#exploracion("f2", [La _chujlla_-estuche],
+  [*Un estuche de piedra y paja, y una rampa.* Es la _chujlla_ de los Huanca como la lee el artículo, un muro que pesa con un armazón atado encima. Una pirca de doble cara de un metro encierra un cuarto de 3,6 × 2,0 m. Sobre ella, tijeras de palos cortos a 45°, cada 60 cm, suben hasta los dos metros de la novela, con correas atadas y un forro de fajas de _p'ira_. El pie de cada par se ata a una _chhaxwa_ hincada en lo alto de la pirca, y así la piedra hincada hace de junta entre el muro y el armazón. De los nudos cuelgan las hoces, el arado y el yugo.
+
+   Desde el este llega una rampa recta de piedra de la cosecha, de 9,6 m. Empieza a 1,6 m del suelo, a la altura de los ojos de alguien de pie, y baja con una pendiente de 1:6 hasta la puerta. La puerta es el paso de la prueba 3, con jambas de 60 cm y tres hiladas que vuelan 10 cm hasta cerrarse a 96 cm bajo una laja, de modo que se entra de rodillas, como los que vuelven.
+
+   Adentro, la única luz entra por el _t'uju_, al noreste, apuntado al sol del 21 de junio a las 10 (prueba 5). El eje recto de la rampa termina en el fogón, donde se está en cuclillas.],
+  [«Rectangulares y chatas, apenas se alzan dos metros del suelo» (p. 30). Los que vuelven, «en el dintel de Jatun-Kolla se detenían para ponerse de rodillas y besar el suelo que habían abandonado en el terror de la mala época» (p. 155).],
+  (("●", "3. El dintel", [la puerta de 96 cm]), ("●", [4\. La _p'ira_], [el forro y la _chhaxwa_]), ("○", "2 y 5", [la pirca, el fogón y el _t'uju_])),
+  (([exploración], [f2]), ([escala], [1:20]), ([cuarto], [3,6 × 2,0 m, proyecto]), ([alto], [1,0 m de pirca; 2,0 m, la novela (p. 30)]), ([rampa], [9,6 m, de 1,6 m al suelo, proyecto]), ([puerta], [cierra a 96 cm, prueba 3])),
+  32, "../renders/diagramas/diagrama_f2.png", [*Corte por el eje de la rampa.* La rampa baja hasta el paso volado; adentro, el armazón atado, las herramientas colgadas, el fogón y el rayo del _t'uju_.],
+  33, "../renders/render_forma_F2.jpg", [*La _chujlla_-estuche y la rampa del intruso.* Maqueta 1:20.]
+)
+
+#exploracion("f3", "La trinchera en el montón",
+  [*La galería de la mina, puesta afuera.* La piedra de 160 parcelas despedregadas, a 0,44 m³ cada una (prueba 1), hace un montón alargado de 7 m con medio cono en cada punta, que sube a 2,43 m con el talud de 40°. Una trinchera de 60 cm, el ancho del paso de la prueba 3, lo cruza. Abajo, hasta 1,8 m, se forra con callapos de queñua de 10 cm, sostenidos por postes cada metro y codales a 0,6, 1,2 y 1,7 m, como el revestimiento del plano 450 de la mina. Arriba la piedra se tiende sola a 40°, y la trinchera se abre en V.
+
+   En la pared del este hay una celda volada, con una boca de un metro bajo un dintel de queñua. Adentro, forrados de ichu, cuelgan el arado y el yugo, sin bueyes.
+
+   *El riesgo.* El empuje de la piedra no amenaza los codales, que son cortos. Lo que se dobla son los postes, y el piloto dice desde qué grosor: con ramas de 4 cm no cumple ninguna variante.],
+  [«Recién ponían el revestimiento de callapos» en el 450, que «se derrumbaba en algunos pasos» (p. 145). Al volver, sin yuntas, «los mismos hombres eran quienes tiraban el arado» (p. 156).],
+  (("●", "1. La cosecha", [toda la piedra del montón]), ("●", "3. El dintel", [el ancho del paso y la celda]), ("○", [4\. La _p'ira_], [el ichu del forro])),
+  (([exploración], [f3]), ([escala], [1:25]), ([montón], [7,0 m; 2,43 m de alto, 40°, prueba 1]), ([trinchera], [0,6 m, prueba 3]), ([forro], [1,8 m de callapos de 10 cm, proyecto]), ([celda], [boca de 1,0 m, proyecto])),
+  34, "../renders/diagramas/diagrama_f3.png", [*Corte por el eje del montón.* La trinchera forrada abajo y abierta en V arriba, y la celda volada con su forro de ichu.],
+  35, "../renders/render_forma_F3.jpg", [*La trinchera en el montón.* Maqueta 1:25.]
+)
+
+#exploracion("f4", "El corral vaciado y la palanca",
+  [*El papel decide qué cae.* Un corral recto de pirca de doble cara, de 8,0 × 6,0 m, 0,7 m de ancho y 1,4 m de alto, como el que la chola Encarnación les cede a los Villca. En el suelo, una línea blanca traza un círculo de 3,2 m de radio, el radio urbano. Corta la esquina noreste, y en los tramos que quedan adentro se sacó el relleno: 3,1 m de muro, 1,3 m³ de _ch'äta_.
+
+   Esa piedra cuelga en redes de la cola de cinco palancas de queñua. Las palancas pivotan sobre pilas de piedra propias, 0,6 m afuera del muro norte, y del otro lado cargan un techo de un agua a 45°, de fajas de _p'ira_ sobre correas, que cubre 24,7 m² sin tocar la pirca.
+
+   *El equilibrio.* Con el techo de 90 kg/m², la cola tiene que medir 2,9 m para que la piedra del círculo lo equilibre, y lo equilibra recién cuando el tramo está vacío del todo. Mientras tanto, la punta tiene que apoyarse en un puntal al suelo. Sobre la pila, un palo de 14 cm no aguanta el momento del techo, así que cada palanca es una viga armada de dos cordones, a 50 cm.],
+  [«Tu familia puede acomodarse en el pesebre» (p. 92). «Todos los animales de carneo que existen dentro del radio urbano serán requisados [...] (Fdo.) Dr. Margarito Mendoza» (p. 96).],
+  (("●", "2. El relleno", [los tramos vaciados y el lastre]), ("●", [4\. La _p'ira_], [el techo de un agua]), ("○", "1. La cosecha", [la piedra del corral])),
+  (([exploración], [f4]), ([escala], [1:25]), ([corral], [8,0 × 6,0 m; 0,7 × 1,4 m, proyecto]), ([círculo], [3,2 m de radio, proyecto]), ([palancas], [cinco, de 6,7 m; cola de 2,9 m]), ([techo], [24,7 m² a 45°, prueba 4])),
+  36, "../renders/diagramas/diagrama_f4.png", [*Corte por la palanca del medio.* El círculo, el muro vaciado donde lo cruza, la pila, la viga armada, el techo y la red de lastre.],
+  37, "../renders/render_forma_F4.jpg", [*El corral vaciado y la palanca.* Maqueta 1:25.]
+)
+
+#piloto("f3. La trinchera",
+  [*Las reglas.* Cambian las parcelas, que dan el alto del montón, el alto del forro y el grosor de la queñua, y salen 390 variantes. El empuje se calcula con la cuña de Coulomb, la piedra de 40° y 16 kN/m³ y la queñua de 10 GPa y 30 MPa, tres valores supuestos. Ninguna pieza trabaja a más de la mitad de lo que aguanta. El forro no pasa del lomo del montón, y sube al menos 1,1 m para que la boca de la celda quede en el tramo forrado.
+
+   *Lo que encontró.* Con los callapos y postes de 10 cm la queñua trabaja al 12 % como mucho, y el montón no la amenaza. Con ramas de 4 cm no cumple ninguna variante, porque los postes se doblan entre los codales: en la actual trabajarían al 183 %. Con palos de 6 cm cumplen 42. Cuanto más bajo es el forro, menos queñua lleva, pero la V se abre más y sale más piedra.
+
+   *Lo que decide el autor.* La actual cumple. La que gasta menos queñua tiene un forro de 1,2 m y palos de 6 cm: lleva 0,53 m³ en lugar de 1,15, pero arriba se abre 3,5 m en lugar de 2,1, saca 6,0 m³ de piedra en lugar de 4,4 y trabaja al 45 %, cerca del límite. Queda como propuesta.],
+  16, "../parametrico/f3_campo.png", [*El campo de f3.* Las parcelas contra el alto del forro, con palos de 6 cm y con los callapos y postes de 10 cm del modelo. El gris dice cuánta queñua lleva la trinchera. En blanco quedan las que doblan la queñua (Q), las que pasan del lomo (F) y las que dejan la boca de la celda sin forro (C).], [Datos en #raw("parametrico/f3_variantes.csv"); el guion es #raw("parametrico/trinchera_f3.py").],
+  17, "../parametrico/f3_matriz.png", [*Doce variantes de la trinchera, a 1:50.* Tres montones por cuatro forros, con los callapos y postes de 10 cm. Se ven los 2 m del montón a cada lado de la trinchera.], "f3_matriz.dxf",
+  [Con 60 parcelas el montón sube a 1,57 m y los forros de 1,8 y 2,4 m quedan por encima del lomo. Con 160, el forro de 0,6 m deja la celda sin forro, y la V se abre 5 m arriba.
+
+   La piedra que sale es la de la trinchera y la V en todo el ancho del montón, y la queñua suma los callapos, los postes y los codales.])
+
+#piloto("f4. La palanca",
+  [*Las reglas.* Cambian cuánto relleno se sacó de los tramos que corta el círculo y lo que mide la cola, y salen 330 variantes, con el techo de 90 o de 120 kg/m². La _ch'äta_ suelta pesa 1600 kg/m³. El momento del contrapeso sobre el fulcro tiene que ser por lo menos el del techo, y no pasar de 1,25 veces el del techo, porque lo que sobra lo tiene que tomar una soga.
+
+   *Lo que encontró.* La palanca que estaba dibujada, con 2,3 m de cola, no se equilibraba ni con todo el relleno del círculo: daba el 84 % del momento del techo. Con 90 kg/m², la cola más corta que lo equilibra mide 2,9 m, y solo con el tramo vacío del todo. Si la faja pesa 120 kg/m², hacen falta 3,7 m. El piloto mostró además que la viga de 14 cm trabajaría al 138 % sobre la pila.
+
+   *Lo que se decidió.* Para que la palanca funcione, f4 pasó a la cola de 2,9 m y a redes de 0,40 m de radio, que guardan la _ch'äta_ del círculo, y cada palanca se armó con dos cordones de 10 cm, a 50 cm, que trabajan al 12 %. Cuánto relleno puede salir antes de que la pirca caiga lo dirá la prueba 2, y cuánto pesa la faja, la prueba 4.],
+  18, "../parametrico/f4_campo.png", [*El campo de f4.* El relleno sacado contra la cola, con el techo de 90 y de 120 kg/m². El gris dice cuánto mide la viga. En blanco quedan las que no equilibran el techo (E) y las que lo levantan con más de un cuarto de sobra (S).], [Datos en #raw("parametrico/f4_variantes.csv"); el guion es #raw("parametrico/palanca_f4.py").],
+  19, "../parametrico/f4_matriz.png", [*Doce variantes de la palanca, a 1:100.* Tres colas por cuatro vaciados, con el techo de 90 kg/m², cortadas por la palanca del este, la que pasa sobre el tramo vaciado.], "f4_matriz.dxf",
+  [La fila de arriba es la palanca de antes, que no se equilibra en ningún vaciado. Con 3,5 m de cola, el techo se equilibra con el 80 % del relleno, y con todo el relleno sobra más de un cuarto.
+
+   Las redes crecen con lo que sale del muro: con todo el relleno, cada una guarda 420 kg.])
 
 // --- fuentes y colofón ---------------------------------------------------------------------------------------------------
 #pagebreak()
