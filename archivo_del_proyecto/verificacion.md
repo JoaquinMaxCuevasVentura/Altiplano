@@ -1,22 +1,22 @@
 # Verificación del archivo
 
-Hecha el 29.11.2026 con `herramientas/verificar_archivo.py`, sobre el commit `0558844` de la rama del artículo. Se rehace con la misma orden, desde la raíz del repositorio.
+Hecha el 29.11.2026 con `herramientas/verificar_archivo.py`, sobre el commit `18ab3b7` de la rama del artículo. Se rehace con la misma orden, desde la raíz del repositorio.
 
 **Resultado: todas las comprobaciones pasan.**
 
 | Qué se comprobó | Cuántos | Resultado |
 |---|---|---|
-| Los identificadores del inventario no se repiten | 1712 | bien |
-| Cada estado es uno de los siete previstos, o está vacío | 1712 | bien |
-| Cada archivo copiado existe y su SHA-256, su tamaño y su identificador de git son los del inventario | 1071 | bien |
-| Cada registro sacado de git coincide con el contenido de su ruta en su commit | 1186 | bien |
-| Cada archivo vigente de la rama (commit 0558844) tiene su registro y está en su lugar sin cambios | 370 | bien |
-| Cada contenido que tuvo cada ruta en la historia de la rama está en el inventario | 1026 | bien |
+| Los identificadores del inventario no se repiten | 1739 | bien |
+| Cada estado es uno de los siete previstos, o está vacío | 1739 | bien |
+| Cada archivo copiado existe y su SHA-256, su tamaño y su identificador de git son los del inventario | 1098 | bien |
+| Cada registro sacado de git coincide con el contenido de su ruta en su commit | 1213 | bien |
+| Cada archivo vigente de la rama (commit 18ab3b7) tiene su registro y está en su lugar sin cambios | 370 | bien |
+| Cada contenido que tuvo cada ruta en la historia de la rama está en el inventario | 1053 | bien |
 | Cada duplicado que no se copia apunta a un archivo con el mismo contenido | 29 | bien |
-| Cada archivo de versiones/ está en el inventario, o es una ficha o un índice | 1330 | bien |
-| Cada carpeta de versión tiene su ficha | 246 | bien |
-| Cada versión que nombra el inventario tiene su carpeta | 87 | bien |
-| Los enlaces de la guía, los índices y las fichas llevan a un archivo que existe | 3440 | bien |
+| Cada archivo de versiones/ está en el inventario, o es una ficha o un índice | 1360 | bien |
+| Cada carpeta de versión tiene su ficha | 249 | bien |
+| Cada versión que nombra el inventario tiene su carpeta | 88 | bien |
+| Los enlaces de la guía, los índices y las fichas llevan a un archivo que existe | 3488 | bien |
 | Las imágenes que piden las páginas archivadas están a su lado (6 rutas ya no existían en su commit: pendientes.md) | 325 | bien |
 | Fuera de archivo_del_proyecto/, la carpeta de trabajo no tiene cambios respecto de la rama | 1 | bien |
 | Ningún texto del archivo trae el enlace de la carpeta privada del autor ni un correo suyo que no esté ya en el artículo | 1 | bien |
@@ -26,7 +26,7 @@ Hecha el 29.11.2026 con `herramientas/verificar_archivo.py`, sobre el commit `05
 | Prefijo | Registros | Copiados | Peso copiado |
 |---|---|---|---|
 | `V-` | 370 | 0 | 0,0 MB |
-| `H-` | 656 | 641 | 289,9 MB |
+| `H-` | 683 | 668 | 294,5 MB |
 | `D-` | 319 | 319 | 82,4 MB |
 | `C-` | 123 | 111 | 32,2 MB |
 | `R-` | 211 | 0 | 0,0 MB |

@@ -7,17 +7,19 @@
 | Línea | [El índice y las reglas del repositorio](../README.md) |
 | Origen | commit `0558844` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-29 05:18 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`README.md y AGENTS.md`](../../../../) |
 | La versión anterior | [2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1](../2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1/ficha.md) |
+| La versión siguiente | [2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales](../2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **2 que siguen vigentes en su lugar,** sin cambios desde este commit: [`AGENTS.md`](../../../../AGENTS.md), [`README.md`](../../../../README.md).
+- **1 archivo de esta versión que ya no es el vigente,** con su ruta original: [`README.md`](README.md).
+- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`AGENTS.md`](../../../../AGENTS.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 2 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0558844`. Para tenerla entera: `git worktree add ../altiplano_0558844 0558844`.
+En este commit, la línea tenía 2 archivos: 1 están en esta carpeta, 0 en carpetas de otras versiones y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0558844`. Para tenerla entera: `git worktree add ../altiplano_0558844 0558844`.
 
 ## Qué cambió respecto de la anterior
 

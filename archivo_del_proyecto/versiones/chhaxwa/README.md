@@ -17,7 +17,8 @@ Lo vigente está en su lugar: [`chhaxwa/`](../../../chhaxwa/). Cada carpeta guar
 | 2026-11-28 01:52 | `badd9c7` | [Rehace sin figuras humanas los renders, las piezas y los diagramas de Chhaxwa](2026-11-28_0152_badd9c7_rehace-sin-figuras-humanas-los/ficha.md) | versión anterior | 9 |
 | 2026-11-28 02:38 | `d3f840d` | [Arma el piloto paramétrico de E5 y compara las hiladas voladas con la bóveda verdadera](2026-11-28_0238_d3f840d_arma-el-piloto-parametrico-de-e5/ficha.md) | versión anterior | 6 |
 | 2026-11-28 03:00 | `216bcd0` | [Anota que E5 sigue volando hiladas y descarta la bóveda de dovelas](2026-11-28_0300_216bcd0_anota-que-e5-sigue-volando/ficha.md) | versión anterior | 4 |
-| 2026-11-28 14:15 | `a0af7fe` | [Lleva el piloto paramétrico a E1, E2, E3, E4 y E6](2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1/ficha.md) | versión anterior | 25 |
-| 2026-11-28 14:48 | `0d3f5e8` | [Aplica lo que se decidió con el piloto en E1, E2, E3 y E4](2026-11-28_1448_0d3f5e8_aplica-lo-que-se-decidio-con-el/ficha.md) | versión anterior | 6 |
+| 2026-11-28 14:15 | `a0af7fe` | [Lleva el piloto paramétrico a E1, E2, E3, E4 y E6](2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1/ficha.md) | versión anterior | 26 |
+| 2026-11-28 14:48 | `0d3f5e8` | [Aplica lo que se decidió con el piloto en E1, E2, E3 y E4](2026-11-28_1448_0d3f5e8_aplica-lo-que-se-decidio-con-el/ficha.md) | versión anterior | 18 |
 | 2026-11-29 04:26 | `253a265` | [Analiza la segunda generación de exploraciones y propone mejoras](2026-11-29_0426_253a265_analiza-la-segunda-generacion-de/ficha.md) | versión anterior | 2 |
-| 2026-11-29 05:18 | `0558844` | [Modela la segunda generación de Chhaxwa, f1 a f4, con dos pilotos](2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) | versión vigente | 0 |
+| 2026-11-29 05:18 | `0558844` | [Modela la segunda generación de Chhaxwa, f1 a f4, con dos pilotos](2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) | versión anterior | 12 |
+| 2026-11-29 16:06 | `18ab3b7` | [Modela las exploraciones finales de Chhaxwa: E1, E3, E4 y f3](2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) | versión vigente | 0 |
