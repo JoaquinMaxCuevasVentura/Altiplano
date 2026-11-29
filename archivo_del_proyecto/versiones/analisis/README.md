@@ -72,4 +72,5 @@ Lo vigente está en su lugar: [`analisis/`](../../../analisis/). Cada carpeta gu
 | 2026-11-29 04:26 | `253a265` | [Analiza la segunda generación de exploraciones y propone mejoras](2026-11-29_0426_253a265_analiza-la-segunda-generacion-de/ficha.md) | versión anterior | 1 |
 | 2026-11-29 05:18 | `0558844` | [Modela la segunda generación de Chhaxwa, f1 a f4, con dos pilotos](2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) | versión anterior | 1 |
 | 2026-11-29 16:06 | `18ab3b7` | [Modela las exploraciones finales de Chhaxwa: E1, E3, E4 y f3](2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) | versión anterior | 1 |
-| 2026-11-29 16:15 | `90ddebc` | [Modela f5 y f6, dos exploraciones más de Chhaxwa para contemplar](2026-11-29_1615_90ddebc_modela-f5-y-f6-dos-exploraciones/ficha.md) | versión vigente | 0 |
+| 2026-11-29 16:15 | `90ddebc` | [Modela f5 y f6, dos exploraciones más de Chhaxwa para contemplar](2026-11-29_1615_90ddebc_modela-f5-y-f6-dos-exploraciones/ficha.md) | versión anterior | 1 |
+| 2026-11-29 23:44 | `0a71f4b` | [Modela las cinco exploraciones de Chhaxwa con los bocetos del autor](2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones/ficha.md) | versión vigente | 0 |

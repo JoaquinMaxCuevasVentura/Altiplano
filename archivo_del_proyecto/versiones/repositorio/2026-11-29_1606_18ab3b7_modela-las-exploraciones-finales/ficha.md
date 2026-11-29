@@ -7,17 +7,18 @@
 | Línea | [El índice y las reglas del repositorio](../README.md) |
 | Origen | commit `18ab3b7` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-29 16:06 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`README.md y AGENTS.md`](../../../../) |
 | La versión anterior | [2026-11-29_0518_0558844_modela-la-segunda-generacion-de](../2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) |
+| La versión siguiente | [2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones](../2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`README.md`](../../../../README.md).
+- **1 archivo de esta versión que ya no es el vigente,** con su ruta original: [`README.md`](README.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 2 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `18ab3b7`. Para tenerla entera: `git worktree add ../altiplano_18ab3b7 18ab3b7`.
+En este commit, la línea tenía 2 archivos: 1 están en esta carpeta, 0 en carpetas de otras versiones y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `18ab3b7`. Para tenerla entera: `git worktree add ../altiplano_18ab3b7 18ab3b7`.
 
 ## Qué cambió respecto de la anterior
 

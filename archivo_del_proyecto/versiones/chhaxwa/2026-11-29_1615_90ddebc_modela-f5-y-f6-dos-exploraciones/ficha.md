@@ -7,17 +7,19 @@
 | Línea | [Chhaxwa. Cinco pruebas de construcción](../README.md) |
 | Origen | commit `90ddebc` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-29 16:15 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`chhaxwa/`](../../../../chhaxwa/) |
 | La versión anterior | [2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales](../2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) |
+| La versión siguiente | [2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones](../2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **4 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/LEEME.md`](../../../../chhaxwa/LEEME.md), [`chhaxwa/blender/diagramas_segunda.py`](../../../../chhaxwa/blender/diagramas_segunda.py), [`chhaxwa/blender/segunda.py`](../../../../chhaxwa/blender/segunda.py), [`chhaxwa/segunda_generacion.md`](../../../../chhaxwa/segunda_generacion.md).
+- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`chhaxwa/LEEME.md`](chhaxwa/LEEME.md), [`chhaxwa/segunda_generacion.md`](chhaxwa/segunda_generacion.md).
+- **2 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/blender/diagramas_segunda.py`](../../../../chhaxwa/blender/diagramas_segunda.py), [`chhaxwa/blender/segunda.py`](../../../../chhaxwa/blender/segunda.py).
 
 ## La versión completa
 
-En este commit, la línea tenía 159 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 159 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `90ddebc`. Para tenerla entera: `git worktree add ../altiplano_90ddebc 90ddebc`.
+En este commit, la línea tenía 159 archivos: 2 están en esta carpeta, 4 en carpetas de otras versiones y 153 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `90ddebc`. Para tenerla entera: `git worktree add ../altiplano_90ddebc 90ddebc`.
 
 ## Qué cambió respecto de la anterior
 

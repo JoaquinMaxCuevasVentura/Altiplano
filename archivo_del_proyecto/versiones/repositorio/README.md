@@ -63,4 +63,5 @@ Lo vigente está en su lugar: [`la raíz del repositorio`](../../../). Cada carp
 | 2026-11-28 02:38 | `d3f840d` | [Arma el piloto paramétrico de E5 y compara las hiladas voladas con la bóveda verdadera](2026-11-28_0238_d3f840d_arma-el-piloto-parametrico-de-e5/ficha.md) | versión anterior | 2 |
 | 2026-11-28 14:15 | `a0af7fe` | [Lleva el piloto paramétrico a E1, E2, E3, E4 y E6](2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1/ficha.md) | versión anterior | 2 |
 | 2026-11-29 05:18 | `0558844` | [Modela la segunda generación de Chhaxwa, f1 a f4, con dos pilotos](2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) | versión anterior | 1 |
-| 2026-11-29 16:06 | `18ab3b7` | [Modela las exploraciones finales de Chhaxwa: E1, E3, E4 y f3](2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) | versión vigente | 0 |
+| 2026-11-29 16:06 | `18ab3b7` | [Modela las exploraciones finales de Chhaxwa: E1, E3, E4 y f3](2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) | versión anterior | 1 |
+| 2026-11-29 23:44 | `0a71f4b` | [Modela las cinco exploraciones de Chhaxwa con los bocetos del autor](2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones/ficha.md) | versión vigente | 0 |
