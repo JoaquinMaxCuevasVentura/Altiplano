@@ -44,6 +44,8 @@ El 29 de noviembre el piloto pasó a dos de las cuatro exploraciones de la segun
 
 Los supuestos son la piedra suelta de 40°, 16 kN/m³ y 1600 kg/m³, la queñua de 10 GPa y 30 MPa, el acero corten de 355 MPa y 210 GPa y el techo de 90 kg/m². En f3, la placa de 10 mm del dibujo del autor se doblaba 16 cm, y el modelo pasó a la elegida, de 22 mm. El piloto de E3 se puso al día con la pirámide de adobitos que la envuelve desde el 29 de noviembre, y el de E4 mide la cámara de la pirámide que E4 ya no tiene: queda como registro. f4 pasó a la elegida, con una cola de 2,9 m, y su palanca se armó con dos cordones, porque un palo de 14 cm no aguantaba el momento sobre la pila.
 
+Desde el final del 29 de noviembre el proyecto tiene cinco exploraciones, E1 a E5 (`../exploraciones.md`, «Las cinco exploraciones»). El piloto de E4 vuelve a medir la chullpa del modelo. El de E3 todavía mide la cúpula de champa y se rehace para la cúpula de adobe cuando el autor confirme las cinco; el de E1 tiene que rehacerse para la ladera redondeada. Los de E6, f3 y f4 quedan como registro.
+
 En los campos, el gris mide lo que cada exploración gasta o da: la piedra del cono, la queñua del techo, el área de pie, el volumen de la cámara o lo que se guarda. En blanco quedan las variantes que fallan una regla, con su letra, y con una V las que cumplen la forma pero piden que la pieza vuele más de un tercio de su largo.
 
 Algunas medidas son supuestos que una prueba va a medir: los 0,44 m³ de piedra por parcela y el talud de 40° de la prueba 1, la pendiente de 45° de la prueba 4 y lo que vuela cada pieza en la prueba 3. Cuando las pruebas den sus números, basta cambiar la constante en el guion y volver a correrlo.

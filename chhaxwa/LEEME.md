@@ -62,6 +62,8 @@ Se necesita Blender como módulo de Python, instalado con `pip install bpy==5.0.
 
 **Las exploraciones finales.** El 29 de noviembre el autor eligió seis: E1, E2, E3, E4, E5 y f3, con cambios en E1, E3, E4 y f3 (`exploraciones.md`, «Las exploraciones finales»). Los modelos ya los tienen. Los renders, los diagramas de `renders/` y el documento se rehacen cuando las exploraciones estén decididas, como pidió el autor; hasta entonces muestran las versiones anteriores, y las láminas L1, L3 y L4 son un borrador. El autor sumó después dos exploraciones para contemplar, f5 y f6, modeladas en `blender/segunda.py` (`segunda_generacion.md`).
 
+**Las cinco exploraciones.** Al final del 29 de noviembre el autor decidió que el proyecto tendrá cinco: E1, E2, E3, E4 y E5, con un boceto anotado de cada una. E6 y la segunda generación quedan como registro. E1 y E3 cambiaron, E4 volvió a la pirámide de adobitos, y E2 y E5 quedaron como estaban (`exploraciones.md`, «Las cinco exploraciones»). Los modelos ya tienen los cambios; los renders, los diagramas de `renders/`, las láminas y el documento se rehacen cuando el autor las confirme.
+
 **Los renders son predicciones, no fotos.** Cada archivo se llama `render_…`, y su pie tiene que decirlo. Cuando se construya una maqueta, su foto se pone junto al render, tomada desde el mismo punto de vista. La regla 3 todavía dice que el modelo en el computador solo mide y planifica. `investigacion_blender.md` (§1) propone reescribirla, y lo decide el autor.
 
 ## El documento

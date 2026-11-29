@@ -425,3 +425,19 @@ El autor trajo dos exploraciones más y pidió desarrollarlas «para contemplarl
 **Lo que decide el autor.** Los nombres, el techo plano de f6, si la trinchera de f5 lleva techo y si las dos entran entre las finales.
 
 **Uso de IA.** Claude (Anthropic) modeló f5 y f6 a partir de las imágenes del autor, hizo las cuentas y redactó estos textos.
+
+## 25. Al final del día: las cinco exploraciones, de los bocetos del autor
+
+El autor decidió que el proyecto tendrá cinco exploraciones, E1 a E5, y mandó un boceto anotado de cada una. Mientras se modelaban mandó una foto de una cúpula de adobe sobre una base de piedra, dos imágenes de cómo esperaba E3 y varias correcciones. E6 y la segunda generación, f1 a f6, quedan fuera, como registro. Las referencias no se suben al repositorio. Se hicieron modelos y renders de prueba, sin renders finales, láminas ni documento, como había pedido.
+
+- **E1.** El cono pasa a ser una montaña de mampostería de piedras de todos los tamaños, juntas y asentadas en barro, con piedra chica en las juntas, y un poco redondeada. La bóveda de adobe usa adobes enteros de 40 × 20 × 10 cm y asoma 60 cm del pie, la medida que dio el autor después de ver una versión muy metida.
+- **E2.** Del boceto salió una versión cuadrada, con esquinas de pirca doble y centro de tierra, palos con travesaños y techo de paja en pirámide. El autor prefirió quedarse con el corral redondo y su techo de cono.
+- **E3.** La pirca redonda vuelve a 0,6 m. Encima va una cúpula de adobe por aproximación de hiladas, redondeada por fuera como media esfera con barro, con un labio alrededor del óculo y un sombrero de ichu chico sobre tres palos. La pirámide de adobitos sale de E3.
+- **E4.** Vuelve la chullpa con la pirámide de adobitos de antes del techo de 2B, sin la cornisa de ichu.
+- **E5.** Del boceto salió una versión con los muros largos en talud fuerte y una cubierta de lajas. El autor prefirió la de antes.
+
+Las medidas, la respuesta a sus preguntas sobre el tamaño del adobe y el eucalipto y lo que queda abierto están en `chhaxwa/exploraciones.md`, «Las cinco exploraciones». Los diagramas en código de E1, E3 y E4 y la serie de las cinco están al día; sus imágenes en `renders/` no se rehicieron.
+
+**Lo que decide el autor.** Si confirma las cinco tal como están en los renders de prueba, para pasar a los renders finales, los diagramas, las láminas L1, L3 y L4, los pilotos y el documento. Si E2 lleva queñua o eucalipto.
+
+**Uso de IA.** Claude (Anthropic) interpretó los bocetos, modeló las versiones de prueba y las correcciones y redactó estos textos.

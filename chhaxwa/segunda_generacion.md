@@ -266,3 +266,7 @@ El autor trajo dos exploraciones más, con imágenes suyas que no se suben porqu
 **Las cuentas.** Con los supuestos del piloto de f3, las placas aguantan con holgura, porque la piedra es baja. En f6 el anillo empuja como un muro de 1 m con la piedra plana detrás, unos 1,7 kN por metro, y una placa de 10 mm trabaja al 6 % de su fluencia y se dobla menos de 1 mm.
 
 **Lo que decide el autor.** Los nombres. El techo plano de f6, que choca con los 45° de la prueba 4, como el de f3. En f5, si la trinchera lleva techo. Y si f5 y f6 entran entre las finales.
+
+## Fuera del proyecto (29 de noviembre, al final del día)
+
+El autor decidió que *Chhaxwa* tendrá cinco exploraciones, E1 a E5 (`exploraciones.md`, «Las cinco exploraciones»). La segunda generación, f1 a f6, queda fuera. Sus modelos (`blender/segunda.py`), sus diagramas (`blender/diagramas_segunda.py`) y los pilotos de f3 y f4 se conservan como registro del camino.
