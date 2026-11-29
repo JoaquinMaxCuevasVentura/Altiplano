@@ -229,3 +229,13 @@ Se modeló como se propuso. La opción de alinear la rampa con el acimut del sol
 - La forma de f3 que gasta menos queñua.
 - El largo de los palos de queñua y la resistencia de un empalme atado.
 - Las referencias sin comprobar de la tabla del principio.
+
+## Lo que quedó (29 de noviembre, más tarde)
+
+El autor eligió las exploraciones finales: E1, E2, E3, E4, E5 y f3 (`exploraciones.md`). De la segunda generación queda solo f3. f1, f2 y f4 quedan como registro. Para f1 el autor alcanzó a dibujar otra versión, que se modeló antes de descartarla: el corral de E2 con los palos hincados en el relleno de *ch'äta* y sogas del alero a redes de lastre en el suelo. Con eso se iba también el riesgo del puente.
+
+**f3, rehecha como la dibujó el autor.** Es una montaña de piedra de la cosecha, un cono de 4 m de radio a 40°, que sube a 3,36 m, partida al medio por una trinchera de 1,35 m. Las placas de acero corten se abren 6° hacia arriba y pasan por encima de la piedra, de 2,4 m al frente a 3,6 m atrás. Un piso de placa las une abajo. Troncos de queñua de 12 cm, cada 1,5 m, a la altura de la piedra, impiden que su peso las cierre, y vigas de queñua en lo alto de las placas cargan un techo de ichu de un agua. Del tronco del medio cuelgan el arado y el yugo. Quedan 38,7 m³ de piedra, unas 88 parcelas. El autor eligió las placas de corten en lugar de los callapos de la novela (p. 145), y así f3 deja de citar el revestimiento del plano 450 y suma un material que no está en ninguna prueba. Las medidas son del proyecto.
+
+**El piloto de f3, rehecho.** `parametrico/trinchera_f3.py` barre 198 variantes: el radio de la montaña, de 3 a 5 m, el grueso de la placa, de 4 a 24 mm, y troncos cada 1,5 m o cada 3,0 m. El empuje se calcula con la cuña de Coulomb, con la piedra que baja a 40° desde la placa. Los supuestos son tres: la piedra suelta de 40° y 16 kN/m³, el acero de 355 MPa y 210 GPa de un acero patinable común y la queñua de 10 GPa y 30 MPa. Con la montaña de 4 m, la piedra llega a 2,79 m junto a la placa y empuja 10 kN por metro. Una placa de 10 mm trabajaría al 61 % de su fluencia y se doblaría 16 cm. La más delgada que cumple, con el límite de 1/150 de la luz, es de 22 mm, con 11 t de acero. El modelo pasó a 22 mm. Con troncos cada 3,0 m el larguero de queñua pasa de la mitad de lo que aguanta en las montañas grandes.
+
+**El riesgo que queda.** El techo de un agua, como en la imagen del autor, tiene unos 12° de pendiente, y la prueba 4 da unos 45° para la *p'ira* y el ichu. Con tan poca pendiente el ichu deja pasar el agua. Lo decide el autor.

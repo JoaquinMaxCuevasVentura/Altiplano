@@ -288,3 +288,15 @@ Con nueve hiladas voladas, la cámara de E4 queda alta y angosta, más cerca del
 - Si acepta lo que se decidió en E1, E3 y E4 con el piloto, en la tabla de arriba. Cada guion guarda las variantes de antes.
 - Si las seis van en un mismo sitio. Por ahora se muestran juntas solo a la misma escala.
 - El autor de R8 y de R16, antes de mostrarlas junto a estas maquetas.
+
+## Las exploraciones finales (29 de noviembre)
+
+El autor eligió seis: E1, E2, E3, E4 y E5, y f3 de la segunda generación (`segunda_generacion.md`). E6, f1, f2 y f4 quedan como registro del camino. Pidió además cambios en E1, E3 y E4, con dibujos e imágenes suyas, y que no se rehagan los renders finales, las láminas ni el documento hasta que las exploraciones estén decididas. Por eso los modelos de `blender/` ya tienen los cambios, pero los renders y los diagramas de `renders/` y el documento siguen siendo los de antes. Las láminas L1, L3 y L4 se alcanzaron a rehacer y quedan como borrador.
+
+| | Lo que cambió | Medidas (proyecto, salvo que se diga) |
+|---|---|---|
+| E1 | La caja de queñua de la entrada pasa a ser una bóveda de cañón de adobe, de medio punto, como en la imagen del autor | 80 cm de luz; arranca a 0,50 m y cierra a 0,90 m; dovelas de canto de 20 cm en anillos de 20 cm; corre 3,8 m, de 1 m afuera del pie hasta la cámara |
+| E3 | La cúpula de champa ya no se cubre con fajas: sobre un disco de lajas la envuelve la pirámide de adobitos de pie de E4, cuadrada y truncada, con la boca de E4 al este. Queda el sombrero de ichu | La pirámide arranca con 5,08 m de lado, para dejar adentro la cúpula y su cola de 40 cm, y sube 22 hiladas de 21 cm que se retiran 7 cm, la mitad del fondo del adobito (la regla R de E4), hasta un remate de 2,14 m a 5,98 m. La pirca se ensancha a 1,64 m al pie para que las esquinas caigan sobre el disco |
+| E4 | La pirámide de adobitos pasa a E3. Sobre las cuatro pilas y la cama de lajas va la forma 2B entera: cuatro columnas de mitad y mitad y su techo | Columnas de 0,80 m y 2,40 m, en capas de 22 cm de tierra apisonada y de piedra; pirámide de ichu a 45° que vuela 50 cm. Alto total, 5,6 m |
+
+**Lo que dejan abierto.** La bóveda de E1 es una bóveda verdadera, que el proyecto no había usado: empuja hacia los lados y pide una cimbra mientras se levanta. En el pie del cono la carga la piedra, y en el metro que asoma, sus propias jambas. Con 80 cm de luz la cimbra es chica. E4 deja de ser una tumba cerrada: es un cuarto abierto sobre la cama de lajas, bajo el techo de ichu. El piloto de E4 (`parametrico/chullpa_e4.py`) mide la cámara que tenía la pirámide y queda como registro. El de E3 se puso al día con la pirámide: con la cúpula de ahora cumple en los tres escenarios de la prueba 3, la pirámide sube a 5,92 m y lleva 35,8 m³ de tierra.

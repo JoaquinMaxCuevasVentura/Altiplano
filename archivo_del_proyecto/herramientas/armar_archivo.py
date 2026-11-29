@@ -537,7 +537,7 @@ def descripcion(ruta, datos):
             (r"^chhaxwa/parametrico/e6_variantes\.csv$", "Las 100 variantes de la pirwa de E6, con sus medidas y reglas"),
             (r"^chhaxwa/parametrico/e6_campo\.png$", "El campo de las variantes de la pirwa de E6 (piloto paramétrico, P14)"),
             (r"^chhaxwa/parametrico/e6_matriz\.(dxf|png)$", "Doce variantes de la pirwa de E6 a 1:100 (piloto paramétrico, P15)"),
-            (r"^chhaxwa/parametrico/f3_variantes\.csv$", "Las 390 variantes de la trinchera de f3, con sus medidas y reglas"),
+            (r"^chhaxwa/parametrico/f3_variantes\.csv$", "Las 198 variantes de la trinchera de f3, con placas de corten, con sus medidas y reglas"),
             (r"^chhaxwa/parametrico/f3_campo\.png$", "El campo de las variantes de la trinchera de f3 (piloto paramétrico, P16)"),
             (r"^chhaxwa/parametrico/f3_matriz\.(dxf|png)$", "Doce variantes de la trinchera de f3 a 1:50 (piloto paramétrico, P17)"),
             (r"^chhaxwa/parametrico/f4_variantes\.csv$", "Las 330 variantes de la palanca de f4, con sus medidas y reglas"),

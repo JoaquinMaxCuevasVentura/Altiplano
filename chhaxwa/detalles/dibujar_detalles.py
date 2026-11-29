@@ -270,37 +270,40 @@ def detalle_E1():
     for i in range(14):                                   # el cono, hilada por hilada; arriba, el collar del óculo
         z0, z1 = i * hz, (i + 1) * hz
         for s in (1, -1):
-            zb = z0 if s == 1 else max(z0, 1.08)          # al sur, el paso de la boca hasta 1,08 m
+            zb = z0 if s == 1 else max(z0, 1.1)           # al sur, la bóveda de la entrada hasta 1,10 m
             if zb >= z1:
                 continue
             pts = [(ri(i), zb), (u(zb), zb), (u(z1), z1)] + ([(ri(i), z1)] if u(z1) - ri(i) > 1e-6 else [])
             if s == 1:
                 pts = list(Polygon(pts).intersection(box(-1, -1, norte, 9)).exterior.coords)[:-1]
             L.cortado([(s * x, z) for (x, z) in pts], "PIEDRA")
-    L.cortado(rect(-3.25, 1.0, -1.265, 1.08), "LAJA")
-    L.cortado(rect(-4.75, 1.0, -3.25, 1.07), "MADERA")
-    L.linea(rect(-4.75, 0.0, -3.25, 1.0), "VISTA", True)              # la pared del fondo de la caja
-    L.linea([(-math.sqrt(u(0) ** 2 - 0.48 ** 2), 0.0), (-math.sqrt(u(1.0) ** 2 - 0.48 ** 2), 1.0)], "VISTA")   # el cono, al fondo
+    # la bóveda de cañón de adobe: cortada por su eje, se ve la clave; al fondo, la jamba y el arranque
+    L.cortado(rect(-5.2, 0.9, -1.4, 1.1), "ADOBE")
+    L.linea([(-5.2, 0.0), (-5.2, 1.1)], "VISTA")
+    L.linea([(-5.2, 0.5), (-1.4, 0.5)], "VISTA")
+    for yq in [-5.2 + 0.2 * q for q in range(1, 19)]:                   # los anillos de 20 cm
+        L.linea([(yq, 0.9), (yq, 1.1)], "JUNTAS")
     for i in range(1, 14):                                             # las hiladas del fondo de la cámara
         L.linea([(-ri(i), i * hz), (ri(i), i * hz)], "VISTA")
     L.rotura((norte, -0.15), (norte, (R0 - norte) * H / (R0 - Rt) + 0.15))
-    L.terreno(-5.5, norte + 0.9)
-    L.rumbos("Sur", "Norte", -5.5, norte + 0.9)
+    L.terreno(-5.6, norte + 0.9)
+    L.rumbos("Sur", "Norte", -5.6, norte + 0.9)
     L.cota((-4.2, 0), (0, 0), (0, -0.8))
-    L.cota((-4.75, 0), (-3.25, 0), (0, -0.45))
-    L.cota((-3.25, 0), (-1.4, 0), (0, -0.45))
+    L.cota((-5.2, 0), (-4.2, 0), (0, -0.45))
+    L.cota((-4.2, 0), (-1.4, 0), (0, -0.45))
     L.cota((-1.4, 0), (1.4, 0), (0, -0.45))
     L.cota((-0.72, 2.8), (-0.32, 2.8), (0, 3.1))
     L.cota((-0.32, 2.8), (0.32, 2.8), (0, 3.1))
     L.cota((-4.2, 0), (-0.72, 2.8), (-5.2, 0), 90)
     L.cota((1.4, 0), (1.4, 1.0), (1.15, 0), 90)
-    L.cota((-4.5, 0), (-4.5, 1.0), (-4.5, 0), 90)
+    L.cota((-4.7, 0), (-4.7, 0.5), (-4.7, 0), 90)
+    L.cota((-4.7, 0.5), (-4.7, 0.9), (-4.7, 0), 90)
     L.rotulo((0.85, 1.9), 300, 262, "Cámara de 2,80 m: vertical hasta 1 m; después,\nnueve hiladas de 20 cm que vuelan 12 cm cada\nuna hasta el óculo (piloto paramétrico).")
     L.rotulo((2.2, 0.5), 300, 238, "Cono de la piedra de la cosecha, unos 52 m³, con\nun talud de 39°. No se trae otra piedra (prueba 1).")
     L.rotulo((0.52, 2.72), 300, 216, "Collar de piedra de 40 cm alrededor del óculo:\ncarga la cola de la última hilada (piloto).")
     L.rotulo((-0.25, 2.78), 150, 262, "Óculo de 64 cm, abierto.", "izq")
-    L.rotulo((-2.2, 1.04), 150, 240, "Dintel de lajas sobre el paso (proyecto).", "izq")
-    L.rotulo((-4.0, 1.035), 150, 218, "Caja de queñua que atraviesa el pie del cono y asoma:\nla boca, de 0,90 × 1,00 m. Se entra en cuclillas.", "izq")
+    L.rotulo((-4.6, 1.0), 150, 236, "Bóveda de cañón de adobe, de medio punto: 80 cm\nde luz, arranca a 0,50 m y cierra a 0,90 m, con\ndovelas de canto de 20 cm en anillos de 20 cm.", "izq")
+    L.rotulo((-3.0, 1.0), 150, 214, "Corre del frente, que asoma 1 m del pie, hasta\nla cámara. Se entra en cuclillas (proyecto).", "izq")
     L.marco("1", "E1. La montaña habitada", "Corte por la boca, que mira al sur", [
         "Pasaje: «quizá un día la montaña de piedras sobrepase la altura del cerro» (Botelho Gosálvez, 1982 [1945]: 9).",
         "Las medidas son decisiones del proyecto. La prueba 1 dirá cuánta piedra da una parcela y cuántas hacen falta."])
@@ -391,107 +394,108 @@ def cupula_perfil(Ri=2.0, hh=0.12, v0=0.08, v1=0.13, r_oculo=0.3):
 
 
 def detalle_E3():
-    L = Lamina(20, (185, 74))
-    Ri, e, Hb, hh, tal = 2.0, 0.6, 1.2, 0.12, math.tan(math.radians(5))
-    R = Ri + e
+    from shapely.geometry import Polygon, box
+    L = Lamina(40, (112, 52))                            # a 1:40: la casa pasa de 6,5 m de alto y 7,9 m de ancho
+    Ri, Hb, hh, tal = 2.0, 1.2, 0.12, math.tan(math.radians(5))
+    ha, mj, pr, ret, disco, cima = 0.19, 0.02, 0.14, 0.07, 0.1, 2.0   # la pirámide de E4, retirada 7 cm (proyecto)
+    lados = []
+    lado = 2 * (Ri + 0.40 + pr)
+    while lado > cima + 1e-9:
+        lados.append(lado)
+        lado -= 2 * ret
+    R_top = lados[0] / math.sqrt(2) - disco + 0.04       # las esquinas de la pirámide caen sobre el disco
+    R = R_top + tal * Hb
     paso_y, Xe = 0.72, R + 0.6
-    radios = cupula_perfil(Ri, hh, v0=0.08, v1=0.12)         # de 8 a 12 cm (piloto, 28 de noviembre)
+    radios = cupula_perfil(Ri, hh, v0=0.08, v1=0.12)
     z_c = Hb + len(radios) * hh
-    Hd, r_ocu = z_c - Hb + 0.1, radios[-1] + 0.15
-    A = R - tal * Hb + 0.02 - r_ocu
-    z_t = Hb - 0.02 + Hd
-
-    def elipse(t):
-        return (r_ocu + A * math.cos(t), Hb - 0.02 + Hd * math.sin(t))
-
-    def normal(t):
-        v = (Hd * math.cos(t), A * math.sin(t))
-        n_ = math.hypot(*v)
-        return (v[0] / n_, v[1] / n_)
-    # el oeste: la pirca de doble cara, en hiladas, con su talud por fuera
+    z0p = Hb + disco
+    z_piel = z0p + len(lados) * (mj + ha)
+    r_ocu = radios[-1] + 0.15
+    # el oeste: la pirca de doble cara, en hiladas, con su talud por fuera y el relleno de piedra menuda
     for i in range(6):
         z0, z1 = i * 0.2, (i + 1) * 0.2
         L.cortado([(-(R - 0.2), z0), (-(R - tal * z0), z0), (-(R - tal * z1), z1), (-(R - 0.2), z1)], "PIEDRA")
         L.cortado(rect(-(Ri + 0.2), z0, -Ri, z1), "PIEDRA")
     L.cortado(rect(-(R - 0.2), 0, -(Ri + 0.2), Hb - 0.03), "PIEDRA_MENUDA")
-    # el este: el paso, cortado por su eje; abajo queda el hueco y arriba las hiladas que lo cierran
+    # el este: el paso, cortado por su eje
     for j in range(7, 10):
         L.cortado(rect(Ri - 0.05, j * 0.12, Xe, (j + 1) * 0.12), "PIEDRA")
     L.cortado(rect(R - 0.1, Hb, Xe + 0.05, Hb + 0.08), "LAJA")
-    L.linea(rect(Ri - 0.05, 0, Xe, 0.84), "VISTA", True)              # la jamba del norte, al fondo del paso
+    L.linea(rect(Ri - 0.05, 0, Xe, 0.84), "VISTA", True)
     for z in (0.12, 0.24, 0.36, 0.48, 0.6, 0.72):
         L.linea([(Ri - 0.05, z), (Xe, z)], "VISTA")
-    # la cúpula de champa, volada, a los dos lados
+    # el disco de lajas sobre la pirca
+    for sg in (1, -1):
+        a_, b_ = sorted((sg * (Ri + 0.42), sg * (R_top + disco)))
+        if sg == 1:
+            L.cortado(rect(a_, Hb + 0.08, b_, Hb + disco), "LAJA")
+        else:
+            L.cortado(rect(a_, Hb, b_, Hb + disco), "LAJA")
+    # la cúpula de champa, volada, a los dos lados; al este la corta la boca
+    zb0, zb1 = z0p, z0p + 2 * (mj + ha)
     for i, r in enumerate(radios):
-        for s in (1, -1):
-            L.cortado([(s * x, z) for (x, z) in rect(r, Hb + i * hh, r + 0.4, Hb + (i + 1) * hh)], "CHAMPA")
+        for sg in (1, -1):
+            z0, z1 = Hb + i * hh, Hb + (i + 1) * hh
+            if sg == 1 and zb0 - 0.01 < z0 < zb1:
+                continue
+            L.cortado([(sg * x, z) for (x, z) in rect(r, z0, r + 0.4, z1)], "CHAMPA")
         if i:
             L.linea([(-r, Hb + i * hh), (r, Hb + i * hh)], "VISTA")
-    # el relleno de tierra sobre las colas
-    borde = []
-    for i in range(len(radios) - 1, -1, -1):
-        borde += [(radios[i] + 0.4, Hb + (i + 1) * hh), (radios[i] + 0.4, Hb + i * hh)]
-    perfil = [elipse(math.pi / 2 * q / 40) for q in range(41)] + [(radios[-1], z_t), (radios[-1], z_c)] + borde
-    for s in (1, -1):
-        L.cortado([(s * x, z) for (x, z) in perfil], "TIERRA")
-    # las fajas de p'ira, traslapadas como tejuelas
-    ts = [math.pi / 2 * q / 400 for q in range(401)]
-    arco = [0.0]
-    for t0, t1 in zip(ts, ts[1:]):
-        p0, p1 = elipse(t0), elipse(t1)
-        arco.append(arco[-1] + math.hypot(p1[0] - p0[0], p1[1] - p0[1]))
-
-    def en(sv):
-        for q in range(1, len(arco)):
-            if arco[q] >= sv:
-                return ts[q - 1] + (sv - arco[q - 1]) / (arco[q] - arco[q - 1]) * (ts[q] - ts[q - 1])
-        return ts[-1]
-    s0, primera = 0.0, True
-    while s0 < arco[-1] - 0.05:
-        s1 = min(s0 + 0.7, arco[-1])
-        fuera, dentro = [], []
-        for q in range(13):
-            sv = s0 + (s1 - s0) * q / 12
-            t = en(sv)
-            (x, z), (nx, nz) = elipse(t), normal(t)
-            alza = 0.0 if primera else max(0.0, min(1.0, (s0 + 0.25 - sv) / 0.1)) * 0.045
-            fuera.append((x + nx * (alza + 0.045), z + nz * (alza + 0.045)))
-            dentro.append((x + nx * alza, z + nz * alza))
-        for s in (1, -1):
-            L.cortado([(s * x, z) for (x, z) in fuera + dentro[::-1]], "PIRA")
-        s0 += 0.55
-        primera = False
-    # el sombrero de ichu
-    for s in (1, -1):
-        L.cortado([(s * x, z) for (x, z) in [(0.5, z_t + 0.3), (0.62, z_t + 0.3), (0.04, z_t + 0.7), (0.02, z_t + 0.7)]],
-                  "PAJA", angulo=-math.degrees(math.atan(0.4 / 0.58)) * s)
+    # la pirámide de adobitos de pie, cortada por las caras del este y del oeste, y el relleno de tierra adentro
+    for sg in (1, -1):
+        hueco = [(0, Hb)] + [pt for i, r in enumerate(radios) for pt in ((r + 0.4, Hb + i * hh), (r + 0.4, Hb + (i + 1) * hh))]
+        hueco += [(r_ocu, z_c), (r_ocu, z_piel + 1), (0, z_piel + 1)]
+        afuera = [(0, z0p)]
+        for q, ld in enumerate(lados):
+            zq = z0p + q * (mj + ha)
+            afuera += [(ld / 2 - pr, zq), (ld / 2 - pr, zq + mj + ha)]
+        afuera += [(0, z_piel)]
+        tierra = Polygon(afuera).buffer(0).difference(Polygon(hueco).buffer(0))
+        if sg == 1:
+            tierra = tierra.difference(box(0, zb0, 9, zb1))
+        for g in getattr(tierra, "geoms", [tierra]):
+            if g.area > 1e-4:
+                L.cortado([(sg * x, z) for (x, z) in list(g.exterior.coords)[:-1]], "TIERRA")
+        for q, ld in enumerate(lados):
+            zq = z0p + q * (mj + ha)
+            if sg == 1 and q < 2:
+                continue                                 # la boca
+            mat = "LAJA" if (sg == 1 and q == 2) else "ADOBE"
+            L.cortado([(sg * x, z) for (x, z) in rect(ld / 2 - pr, zq, ld / 2, zq + mj + ha)], mat)
+    L.cortado(rect(r_ocu, z_piel, lados[-1] / 2, z_piel + 0.06), "TIERRA")
+    L.cortado(rect(-lados[-1] / 2, z_piel, -r_ocu, z_piel + 0.06), "TIERRA")
+    z_t = z_piel + 0.06
+    for sg in (1, -1):                                   # el sombrero de ichu
+        L.cortado([(sg * x, z) for (x, z) in [(0.5, z_t + 0.3), (0.62, z_t + 0.3), (0.04, z_t + 0.7), (0.02, z_t + 0.7)]],
+                  "PAJA", angulo=-math.degrees(math.atan(0.4 / 0.58)) * sg)
     L.linea([(-0.62, z_t + 0.3), (0.62, z_t + 0.3)], "VISTA")
     L.linea(rect(-0.3, 0, 0.3, 0.16), "VISTA", True)                   # el fogón
     L.circulo((Ri * math.cos(math.radians(45)), 0.65), 0.075, "VISTA")  # el t'uju, en el muro del noreste
-    L.terreno(-3.05, 3.6)
-    L.rumbos("Oeste", "Este", -3.05, 3.6)
-    L.cota((-R, 0), (-Ri, 0), (0, -0.42))
-    L.cota((-Ri, 0), (Ri, 0), (0, -0.42))
-    L.cota((Ri, 0), (R, 0), (0, -0.42))
-    L.cota((R, 0), (Xe, 0), (0, -0.42))
-    L.cota((-R, 0), (-(R - tal * Hb), Hb), (-2.9, 0), 90)
-    L.nivel(-radios[-1], z_t, "+" + f"{z_t:.2f}".replace(".", ","))
-    L.cota((Xe, 0), (Xe, 0.84), (3.45, 0), 90)
-    L.cota((Xe, 0.84), (Xe, Hb + 0.08), (3.45, 0), 90)
-    L.cota((-radios[-1], z_c - 0.3), (radios[-1], z_c - 0.3), (0, z_c - 0.3))
-    L.rotulo((-0.35, z_t + 0.48), 108, 272, "Sombrero de ichu sobre tres palos atados\na piedras hincadas, la chhaxwa (Bertonio,\n2011 [1612]: 330). Óculo de 60 cm.", "izq")
-    pa = elipse(en(1.6))
-    L.rotulo((-pa[0] - 0.02, pa[1] + 0.06), 108, 252, "Fajas de p'ira de 0,70 m traslapadas 15 cm,\ncomo tejuelas (Šolc, 2011 [1975]: 105, el ancho).", "izq")
-    L.rotulo((-1.9, 1.75), 108, 233, "Relleno de tierra: carga las colas\nde las hiladas.", "izq")
-    L.rotulo((1.25, 2.4), 290, 272, f"Cúpula de champa: {len(radios)} hiladas de 12 cm\nque vuelan de 8 a 12 cm (piloto paramétrico).")
-    L.rotulo((2.9, 1.24), 350, 200, "Laja sobre el paso.")
-    L.rotulo((2.9, 0.5), 290, 234, "Paso al este: jambas de 60 cm y tres hiladas que\nvuelan 10 cm hasta cerrarse a 96 cm (prueba 3).\nAl centro quedan 84 cm libres: se entra de rodillas.")
-    L.rotulo((-2.3, 0.7), 100, 128, "Pirca de doble cara con relleno de piedra\nmenuda (prueba 2) y un talud de 5° por fuera.")
-    L.rotulo((Ri * 0.707 - 0.05, 0.62), 238, 118, "T'uju de 15 cm, al noreste (Yampara Blanco, 2019: 13).", "izq")
-    L.rotulo((0.0, 0.1), 238, 104, "Fogón al centro.", "izq")
+    L.terreno(-R - 0.3, Xe + 0.3)
+    L.rumbos("Oeste", "Este", -R - 0.3, Xe + 0.3)
+    L.cota((-R, 0), (-Ri, 0), (0, -0.5))
+    L.cota((-Ri, 0), (Ri, 0), (0, -0.5))
+    L.cota((Ri, 0), (R, 0), (0, -0.5))
+    L.cota((R, Hb + 0.08), (Xe, Hb + 0.08), (0, Hb + 0.4))
+    L.cota((-lados[0] / 2, z0p), (lados[0] / 2, z0p), (0, z0p - 0.25))
+    L.cota((-lados[-1] / 2, z_t), (lados[-1] / 2, z_t), (0, z_t + 0.9))
+    L.nivel(-R - 0.1, Hb + disco, "+" + f"{Hb + disco:.2f}".replace(".", ","))
+    L.nivel(-lados[-1] / 2 - 0.2, z_t, "+" + f"{z_t:.2f}".replace(".", ","))
+    L.cota((lados[0] / 2 + 0.1, zb0), (lados[0] / 2 + 0.1, zb1), (lados[0] / 2 + 0.45, 0), 90)
+    L.rotulo((0.35, z_t + 0.5), 300, 272, "Sombrero de ichu sobre tres palos atados a piedras\nhincadas, la chhaxwa (Bertonio, 2011 [1612]: 330).\nÓculo de 60 cm.")
+    L.rotulo((lados[6] / 2 - 0.07, z0p + 6.5 * (mj + ha)), 300, 250,
+             f"Pirámide de adobitos de pie de E4, de 19 × 14 × 6 cm,\nen aparejo de librero: {len(lados)} hiladas de 21 cm que\nse retiran 7 cm, la mitad del fondo del adobito\n(la regla R de E4), hasta un remate de {lados[-1]:.2f} m.".replace(".", ",", 1).replace("2.", "2,"))
+    L.rotulo((1.2, 3.4), 300, 222, "Relleno de tierra: carga las colas de la champa\ny llena la pirámide.")
+    L.rotulo((1.25, 2.4), 300, 204, f"Cúpula de champa: {len(radios)} hiladas de 12 cm que vuelan\nde 8 a 12 cm (piloto paramétrico).")
+    L.rotulo((lados[0] / 2 - 0.07, zb0 + 0.25), 300, 184, "Boca de 48 cm al este, bajo un dintel de laja,\ncomo la de E4; da al cuarto sobre la cúpula.")
+    L.rotulo((R_top - 0.3, Hb + 0.05), 300, 166, "Disco de lajas de 10 cm sobre la pirca: las esquinas\nde la pirámide caen sobre él.")
+    L.rotulo((Xe - 0.2, 0.5), 300, 146, "Paso al este: jambas de 60 cm y tres hiladas que vuelan\n10 cm hasta cerrarse a 96 cm (prueba 3). Se entra de rodillas.")
+    L.rotulo((-(R - 0.6), 0.7), 300, 128, f"Pirca de doble cara de {R - Ri:.2f} m de ancho al pie, con relleno\nde piedra menuda (prueba 2): tan ancha como pide la pirámide.".replace(".", ",", 1))
+    L.rotulo((Ri * 0.707 - 0.05, 0.62), 300, 112, "T'uju de 15 cm, al noreste (Yampara Blanco, 2019: 13).")
     L.marco("3", "E3. La casa redonda", "Corte por el paso de entrada, de oeste a este", [
         "Pasajes: «Desde el portal de su chujlla el Paulo Huanca [...] miró irse a los desterrados» (p. 34) y el «dintel de Jatun-Kolla» (p. 155).",
-        "La casa redonda es el muruqu uta de Yampara Blanco (2019: 13). Las medidas sin fuente son decisiones del proyecto."])
+        "La casa redonda es el muruqu uta de Yampara Blanco (2019: 13). Desde el 29 de noviembre la cubre la pirámide de E4. Las medidas",
+        "sin fuente son decisiones del proyecto."])
     return L.guardar("detalle_E3")
 
 
@@ -500,119 +504,53 @@ def detalle_E3():
 # ------------------------------------------------------------------------------------------------------------------
 
 def detalle_E4():
-    L = Lamina(25, (118, 74))                           # a 1:25 desde el piloto: la cámara llega a 4 m
+    L = Lamina(25, (150, 44))                            # 2B sobre la chullpa llega a 5,6 m
     c, Pp = 1.05, 1.2
     for sx in (-1, 1):                                  # las pilas, al fondo del paso de este a oeste
         for i in range(6):
             v = 0.1 * max(0, i - 3)
             xs = sorted((sx * (c - Pp / 2 - v), sx * (c + Pp / 2)))
             L.linea(rect(xs[0], i * 0.2, xs[1], (i + 1) * 0.2), "VISTA", True)
-    L.cortado(rect(-1.65, 1.2, 1.65, 1.3), "LAJA")
-    L.cortado(rect(-1.55, 1.3, -1.25, 1.48), "PIEDRA")
-    L.cortado(rect(1.25, 1.3, 1.55, 1.48), "PIEDRA")
-    L.cortado(rect(-1.25, 1.3, 1.25, 1.48), "PIEDRA_MENUDA")
-    z, ha, mj, pr, ret = 1.48, 0.19, 0.02, 0.14, 0.062
-    vc, cierre = 0.04, 0.15                             # la cámara vuela 4 cm; una laja cierra el hueco de 28 cm
-
-    def camara(i):
-        return 0.5 if i < 3 else 0.5 - vc * (i - 2)
-    ultima = next(i for i in range(3, 20) if camara(i) <= cierre + 1e-9)
-    for i in range(ultima + 2):                         # la pirámide de adobitos, con la cámara y la boca al este
-        s = 3.0 - 2 * i * ret
-        zz = z + mj
-        if i > ultima:                                  # la hilada que cierra: la laja sobre el forro y tierra encima
-            c_ = camara(ultima)
-            L.cortado(rect(-c_ - 0.06, z, c_ + 0.06, z + 0.08), "LAJA")
-            L.cortado(rect(-c_ - 0.06, z + 0.08, c_ + 0.06, zz + ha), "TIERRA")
-            for sg in (-1, 1):
-                out = sg * s / 2
-                a_, b_ = sorted((sg * (c_ + 0.06), out))
-                L.cortado(rect(a_, z, b_, zz), "TIERRA")
-                L.cortado(tramo(out - sg * pr, out, zz, zz + ha), "ADOBE")
-                a_, b_ = sorted((sg * (c_ + 0.06), out - sg * pr))
-                L.cortado(rect(a_, zz, b_, zz + ha), "TIERRA")
-            z += mj + ha
-            continue
-        cam = camara(i)
-        for sg in (-1, 1):
-            if sg == 1 and i < 2:                        # la boca atraviesa la cara del este
-                continue
-            out = sg * s / 2
-            lo, hi = sorted((sg * cam, out))
-            L.cortado(rect(lo, z, hi, z + mj), "TIERRA")
-            if sg == 1 and i == 2:                       # el dintel de laja, de la cámara a la cara
-                L.cortado(rect(cam, zz, s / 2, zz + ha), "LAJA")
-                continue
-            L.cortado(tramo(out - sg * pr, out, zz, zz + ha), "ADOBE")
-            dentro = sg * (cam + pr)                     # el forro de la cámara
-            L.cortado(tramo(sg * cam, dentro, zz, zz + ha), "ADOBE")
-            a_, b_ = sorted((dentro, out - sg * pr))
-            if b_ - a_ > 0.01:
-                L.cortado(rect(a_, zz, b_, zz + ha), "TIERRA")
-        z += mj + ha
-    z_cam = 1.48 + (ultima + 1) * (mj + ha)
-    L.rotura((-1.5, z + 0.03), (1.5, z + 0.03))
-    L.terreno(-2.1, 2.1)
-    L.rumbos("Oeste", "Este", -2.1, 2.1)
-    L.cota((-1.65, 0), (1.65, 0), (0, -0.62))
+    S = 2 * c + Pp
+    L.cortado(rect(-S / 2, 1.2, S / 2, 1.3), "LAJA")
+    # las columnas de 2B, al fondo: capas de 22 cm de tierra apisonada y de piedra
+    Pc, alto, capa, z0 = 0.8, 2.4, 0.22, 1.3
+    cc = S / 2 - Pc / 2
+    for sx in (-1, 1):
+        z, q = z0, 0
+        while z < z0 + alto - 0.01:
+            z1 = min(z + capa, z0 + alto)
+            L.alzado(rect(sx * cc - Pc / 2, z, sx * cc + Pc / 2, z1), "TIERRA" if q % 2 == 0 else "PIEDRA")
+            z, q = z1, q + 1
+    # el techo de 2B, cortado por el medio: pares, fajas de p'ira e ichu, a 45°, que vuela 50 cm
+    zt, base, cima = z0 + alto, S / 2 + 0.5, 0.25
+    for sg in (1, -1):
+        def m(pts):
+            return [(sg * x, z) for (x, z) in pts]
+        L.cortado(m([(base, zt - 0.06), (cima, zt + base - cima - 0.06), (cima, zt + base - cima), (base, zt)]), "MADERA")
+        L.cortado(m([(base + 0.02, zt + 0.02), (cima, zt + base - cima + 0.02), (cima, zt + base - cima + 0.08),
+                     (base + 0.02, zt + 0.08)]), "PIRA")
+        L.cortado(m([(base + 0.08, zt + 0.02), (cima, zt + base - cima + 0.08), (cima, zt + base - cima + 0.3),
+                     (base + 0.08, zt + 0.24)]), "PAJA", angulo=-45 * sg)
+    L.terreno(-base - 0.4, base + 0.4)
+    L.rumbos("Oeste", "Este", -base - 0.4, base + 0.4)
     L.cota((-1.65, 0), (-0.45, 0), (0, -0.38))
     L.cota((-0.45, 0), (0.45, 0), (0, -0.38))
     L.cota((0.45, 0), (1.65, 0), (0, -0.38))
-    L.cota((-0.25, 1.0), (0.25, 1.0), (0, 1.08))
-    L.cota((-1.65, 0), (-1.65, 1.2), (-2.0, 0), 90)
-    L.cota((-1.65, 1.2), (-1.65, 1.48), (-2.0, 0), 90)
-    L.cota((-0.5, 1.6), (0.5, 1.6), (0, 1.6))
-    L.cota((0.0, 1.48), (0.0, z_cam), (0.0, 0), 90)
-    L.cota((-camara(ultima), z_cam - 0.3), (camara(ultima), z_cam - 0.3), (0, z_cam - 0.3))
-    L.cota((1.55, 1.48), (1.55, 1.9), (1.85, 0), 90)
-    L.nivel(-1.3, z_cam, "+" + f"{z_cam:.2f}".replace(".", ","))
-    L.rotulo((0.25, 3.3), 205, 262, f"Cámara de 1,0 × 1,0 m: tres hiladas verticales y\n{ultima - 2} que vuelan 4 cm cada una, hasta que una laja\ncierra el hueco de 28 cm (piloto paramétrico).")
-    L.rotulo((1.15, 1.72), 205, 241, "Boca de 48 × 42 cm al este, al nivel de la cama\n(Squier, 1877: 244).")
-    L.rotulo((0.9, 2.02), 205, 222, "Dintel de laja, de la cámara a la cara.")
-    L.rotulo((1.05, 2.75), 205, 205, "Adobitos de pie, de 19 × 14 × 6 cm, en aparejo de\nlibrero; cada hilada se retira 6,2 cm.")
-    L.rotulo((1.4, 1.39), 205, 186, "Hilada de piedra de 18 cm que separa el adobe del suelo.")
-    L.rotulo((1.6, 1.25), 205, 172, "Cama de lajas de 10 cm que cruza los pasos.")
-    L.rotulo((0.4, 0.9), 205, 148, "Pilas de pirca de 1,2 m, al fondo; las dos últimas\nhiladas vuelan 10 cm cada una hacia el paso.")
-    L.rotulo((0.2, 0.4), 205, 124, "Paso de 0,90 m al pie y 0,50 m arriba:\nse pasa agachado.")
-    # el aparejo de librero, en alzado
-    ox, oz = L.h(308, 212)
-    L.titulo(308, 262, "El aparejo de librero, en alzado")
-    for fila in range(3):
-        z0 = oz + fila * (ha + mj)
-        L.linea([(ox, z0), (ox + 1.5, z0)], "VISTA")
-        L.linea([(ox, z0 + mj), (ox + 1.5, z0 + mj)], "VISTA")
-        x = ox + (0.0375 if fila % 2 else 0.0)
-        while x + 0.06 <= ox + 1.5 + 1e-9:
-            L.alzado(rect(x, z0 + mj, x + 0.06, z0 + mj + ha), "ADOBE")
-            x += 0.075
-    zt = oz + 3 * (ha + mj)
-    L.cota((ox + 0.15, zt), (ox + 0.21, zt), (ox, zt + 0.12), texto="0,06")
-    L.cota((ox + 0.21, zt), (ox + 0.225, zt), (ox, zt + 0.25), texto="0,015")
-    L.cota((ox + 1.5, oz + mj), (ox + 1.5, oz + mj + ha), (ox + 1.62, 0), 90)
-    L.texto(308, 205, "Los adobitos van de pie, como libros en un estante, a 1,5 cm", 2.3)
-    L.texto(308, 200.5, "uno de otro, con mortero solo arriba y abajo (Agüero Benites", 2.3)
-    L.texto(308, 196, "et al., 2015: 3 y 6). El mortero, 2 cm; la hilada, 21 cm.", 2.3)
-    # la cornisa de ichu prensado, en corte
-    ox, oz = L.h(325, 118)
-    L.titulo(308, 182, "La cornisa de ichu prensado, en corte")
-    for k, (dx, z0) in enumerate(((0.062, 0.0), (0.0, ha + mj))):
-        L.cortado(rect(ox - 0.5, oz + z0, ox + dx - pr, oz + z0 + mj), "TIERRA")
-        L.cortado(rect(ox + dx - pr, oz + z0, ox + dx, oz + z0 + mj + ha), "ADOBE")
-        L.cortado(rect(ox - 0.5, oz + z0 + mj, ox + dx - pr, oz + z0 + mj + ha), "TIERRA")
-    zc_ = oz + 2 * (ha + mj)
-    L.cortado(rect(ox - 0.5, zc_, ox + 0.1, zc_ + 0.15), "PAJA")
-    L.cortado(rect(ox - 0.5, zc_ + 0.15, ox - 0.062 - pr, zc_ + 0.15 + mj + ha), "TIERRA")
-    L.cortado(rect(ox - 0.062 - pr, zc_ + 0.15, ox - 0.062, zc_ + 0.15 + mj + ha), "ADOBE")
-    L.rotura((ox - 0.5, oz - 0.03), (ox - 0.5, zc_ + 0.15 + mj + ha + 0.03))
-    L.cota((ox + 0.1, zc_), (ox + 0.1, zc_ + 0.15), (ox + 0.32, 0), 90)
-    L.cota((ox, zc_ + 0.15), (ox + 0.1, zc_ + 0.15), (0, zc_ + 0.5))
-    L.texto(352, 150, "Ichu prensado, de 15 cm de alto,", 2.3)
-    L.texto(352, 145.5, "que vuela 10 cm: «a cornice or", 2.3)
-    L.texto(352, 141, "projection of four inches» (Squier,", 2.3)
-    L.texto(352, 136.5, "1877: 243), sobre la hilada 13.", 2.3)
-    L.marco("4", "E4. La chullpa", "La base, la cámara y la boca; el aparejo y la cornisa", [
-        "Corte de este a oeste por la boca. Pasajes: «amontonó piedras sobre el cadáver» (p. 35) y «un informe montón de rocas, lodo",
-        "y maderos astillados» (p. 154). Alto total, 4,9 m, el de la chullpa de Palca (Squier, 1877: 243); lo demás sin fuente es del proyecto."])
+    L.cota((-1.65, 0), (-1.65, 1.2), (-2.1, 0), 90)
+    L.cota((-1.65, 1.3), (-1.65, zt), (-2.1, 0), 90)
+    L.cota((-base, zt), (base, zt), (0, zt - 0.35))
+    L.cota((-0.85, z0), (0.85, z0), (0, z0 + 0.25))
+    L.nivel(0.3, zt + base - cima + 0.3, "+" + f"{zt + base - cima + 0.3:.2f}".replace(".", ","))
+    L.rotulo((1.2, zt + 1.0), 290, 262, "Pirámide de ichu a 45° sobre pares de queñua y\nfajas de p'ira, como el techo de E2 (prueba 4).\nVuela 50 cm; arriba queda un respiradero de 50 cm.")
+    L.rotulo((cc + 0.3, z0 + 1.5), 290, 226, "Columnas de 0,80 m, de mitad y mitad: capas de\n22 cm de tierra apisonada y de piedra (forma 2B).")
+    L.rotulo((cc - 0.6, z0 + 0.6), 290, 196, "Entre las columnas, el cuarto abierto bajo\nel techo, sobre la cama de lajas (proyecto).")
+    L.rotulo((1.5, 1.25), 290, 170, "Cama de lajas de 10 cm que cruza los pasos.")
+    L.rotulo((1.4, 0.9), 290, 150, "Pilas de pirca de 1,2 m, al fondo; las dos últimas\nhiladas vuelan 10 cm cada una hacia el paso.")
+    L.rotulo((0.2, 0.4), 290, 124, "Paso de 0,90 m al pie y 0,50 m arriba:\nse pasa agachado.")
+    L.marco("4", "E4. La chullpa", "Corte por el medio: pilas, columnas y techo de 2B", [
+        "Pasajes: «amontonó piedras sobre el cadáver» (p. 35) y «un informe montón de rocas, lodo y maderos astillados» (p. 154).",
+        "Desde el 29 de noviembre la pirámide de adobitos pasó a E3 y sobre las pilas va la forma 2B. Las medidas sin fuente son del proyecto."])
     return L.guardar("detalle_E4")
 
 

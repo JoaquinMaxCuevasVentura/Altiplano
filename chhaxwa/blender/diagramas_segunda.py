@@ -32,85 +32,69 @@ def _soga(a, b, r=0.012):
 # f1. El corral desfondado, en cuatro tiempos: entero, con la boca abierta, vaciado y caído
 # ----------------------------------------------------------------------------------------------------------------
 
-def _f1(estado):
+def _f1(estado, entero=False):
+    """f1 en uno de sus cuatro tiempos: el relleno al 100, 66, 33 y 0 %. La mitad del este, cortada por el eje, o entero."""
     p = S.F1
     R, base, alto, cara = p["R"], p["base"], p["alto"], p["cara"]
-    e1 = math.radians(-45)                               # la entrada, al sur, queda en la mitad que se quita
-    v0, v1 = (math.radians(g) for g in p["vaciado"])
-    for (a0, a1, vaciado) in ((e1, v0, False), (v0, v1, True), (v1, math.pi / 2, False)):
-        if not vaciado or estado == 1:
-            G.sector(R, R, R - cara, R - cara, 0, alto, a0, a1, D["piedra"])
-            G.sector(R - base + cara, R - base + cara, R - base, R - base, 0, alto, a0, a1, D["piedra"])
-            G.sector(R - cara, R - cara, R - base + cara, R - base + cara, 0, alto * 0.98, a0, a1, D["menuda"])
-        elif estado == 2:                                # la boca abierta: el relleno baja
-            G.sector(R, R, R - cara, R - cara, 0.3, alto - 0.3, a0, a1, D["piedra"])
-            G.sector(R, R, R - cara, R - cara, 0, 0.3, a0, (a0 + a1) / 2 - 0.05, D["piedra"])
-            G.sector(R, R, R - cara, R - cara, 0, 0.3, (a0 + a1) / 2 + 0.05, a1, D["piedra"])
-            G.sector(R - base + cara, R - base + cara, R - base, R - base, 0, alto, a0, a1, D["piedra"])
-            G.sector(R - cara, R - cara, R - base + cara, R - base + cara, 0, alto * 0.55, a0, a1, D["menuda"])
-        elif estado == 3:                                # vaciado: arriba se cayó la cara de afuera
-            G.sector(R, R, R - cara, R - cara, 0, 0.75, a0, a1, D["piedra"])
-            G.sector(R - base + cara, R - base + cara + 0.06, R - base, R - base + 0.06, 0, 1.0, a0, a1, D["piedra"])
-            G.sector(R + 1.2, R + 0.3, R + 0.2, R + 0.2, 0, 0.3, a0 + 0.08, a1 - 0.08, D["piedra"])
-        else:                                            # caído: el tramo es un montón
-            G.sector(R + 0.9, R - base * 0.5, R - base - 0.3, R - base * 0.5, 0, 0.5, a0, a1, D["piedra"])
-    # el techo, colgado: p'ira, ichu, pares, correas y los dos anillos; ningún palo sobre la pirca
+    relleno = {1: 1.0, 2: 0.66, 3: 0.33, 4: 0.0}[estado]
+    a0, a1 = math.radians(-80), math.pi / 2                # la entrada, al sur, queda fuera del corte
+    if entero:
+        a0, a1 = math.radians(p["entrada"][1] - 360), math.radians(p["entrada"][0])
+    boca = math.radians(p["boca"])
+    caido = (math.radians(20), math.radians(70)) if estado == 4 else None
+    tramos = [(a0, caido[0]), caido, (caido[1], a1)] if caido else [(a0, a1)]
+    for (t0, t1) in tramos:
+        cae = caido is not None and (t0, t1) == caido
+        afuera = G.sector(R, R, R - cara, R - cara, 0, 0.75 if cae else alto, t0, t1, D["piedra"])
+        if relleno < 1 and t0 <= boca <= t1:              # la boca al pie, por donde sale el relleno (prueba 2)
+            P.restar(afuera, G.caja(*sorted((R * math.cos(boca) - 0.3, R * math.cos(boca) + 0.3)),
+                                    *sorted((R * math.sin(boca) - 0.3, R * math.sin(boca) + 0.3)), -0.1, 0.3, D["piedra"]))
+        G.sector(R - base + cara, R - base + cara, R - base, R - base, 0, alto, t0, t1, D["piedra"])
+        if relleno > 0:
+            G.sector(R - cara, R - cara, R - base + cara, R - base + cara, 0, relleno * alto, t0, t1, D["chata"])
+    if caido:                                            # lo que cayó de la cara de afuera, al pie
+        G.sector(R + 1.0, R + 0.2, R + 0.05, R + 0.05, 0, 0.3, caido[0] + 0.08, caido[1] - 0.08, D["piedra"])
+    # el techo de E2: los postes hincados en el relleno hasta el suelo, el anillo, los pares, las correas, la p'ira y el ichu
     Rb, Ra, Hc, za = p["Rb"], p["Ra"], p["Hc"], p["z_alero"]
     nz = 1 / math.hypot(Hc / (Rb - Ra), 1)
-    a0, a1 = -math.pi / 2, math.pi / 2
 
     def zc(r):
         return za + (Rb - r) / (Rb - Ra) * Hc
+    rp = R - base / 2
+    z_anillo = zc(rp) - 0.20 / nz - 0.05
+    for g in p["postes"]:
+        a = math.radians(g)
+        if not entero and not (a0 <= ((a + math.pi) % (2 * math.pi)) - math.pi <= a1):
+            continue
+        C.palo((rp * math.cos(a), rp * math.sin(a), 0), (rp * math.cos(a), rp * math.sin(a), z_anillo - 0.05), 0.06, D["madera"])
+    h0, h1 = (0, 2 * math.pi) if entero else (-math.pi / 2, math.pi / 2)
     for i in range(16):
         a = 2 * math.pi * i / 16 + 0.1
-        if math.cos(a) < -1e-6:
+        if not entero and math.cos(a) < -1e-6:
             continue
         C.palo(((Rb - 0.08) * math.cos(a), (Rb - 0.08) * math.sin(a), zc(Rb - 0.08) - 0.155 / nz),
                ((Ra + 0.1) * math.cos(a), (Ra + 0.1) * math.sin(a), zc(Ra + 0.1) - 0.155 / nz), 0.045, D["madera"])
     for r in G.correas_e2(Rb, Ra, Hc):
-        G.sector(r + 0.025, r + 0.025, r - 0.025, r - 0.025, zc(r) - 0.085 / nz - 0.025, 0.05, a0, a1, D["madera"])
-    rp = R - base / 2
-    G.sector(rp + 0.05, rp + 0.05, rp - 0.05, rp - 0.05, zc(rp) - 0.20 / nz - 0.1, 0.1, a0, a1, D["madera"])
-    G.sector(Ra + 0.17, Ra + 0.17, Ra + 0.07, Ra + 0.07, zc(Ra + 0.12) - 0.2, 0.08, a0, a1, D["madera"])
-    G.sector(Rb, Ra, Rb - 0.08, Ra - 0.06, za, Hc, a0, a1, D["pira"])
-    G.sector(Rb + 0.3, Ra + 0.2, Rb, Ra, za - 0.05, Hc + 0.05, a0, a1, D["paja"])
-    # el puente: una tijera a cada lado y la viga armada, en el plano del corte
-    Y, Z = p["puente_y"], p["puente_z"]
-    for s in (-1, 1):
-        C.palo((1.3, s * Y, 0), (0, s * Y, Z), 0.07, D["madera"])
-        C.palo((-1.3, s * Y, 0), (0, s * Y, Z), 0.07, D["madera"])
-    for zz in (Z, Z - 0.45):
-        C.palo((0, -Y - 0.3, zz), (0, Y + 0.3, zz), 0.06, D["madera"])
-    for i in range(9):
-        y = -Y + 2 * Y * i / 8
-        C.palo((0, y, Z - 0.45), (0, y, Z), 0.045, D["madera"])
-        if i < 8:
-            C.palo((0, y, Z - 0.45), (0, -Y + 2 * Y * (i + 1) / 8, Z), 0.04, D["madera"])
-    for y in (-0.3, 0.3):
-        _soga((0, y, Z - 0.45), (0.25, y, zc(Ra + 0.12) - 0.2))
-    # las chhaxwa y sus amarres, y las redes de lastre, que crecen a medida que sale la ch'äta
-    for g in p["chhaxwa"]:
+        G.sector(r + 0.025, r + 0.025, r - 0.025, r - 0.025, zc(r) - 0.085 / nz - 0.025, 0.05, h0, h1, D["madera"])
+    G.sector(rp + 0.05, rp + 0.05, rp - 0.05, rp - 0.05, z_anillo - 0.05, 0.1, h0, h1, D["madera"])
+    G.sector(Rb, Ra, Rb - 0.08, Ra - 0.06, za, Hc, h0, h1, D["pira"])
+    G.sector(Rb + 0.3, Ra + 0.2, Rb, Ra, za - 0.05, Hc + 0.05, h0, h1, D["paja"])
+    # las sogas del alero a las redes de lastre, que crecen con la ch'äta que sale del muro
+    radio = S.radio_de_la_red(relleno)
+    for g in p["lastres"]:
         a = math.radians(g)
-        if math.cos(a) < 0:
+        if not entero and math.cos(a) < -1e-6:
             continue
-        C.caja((rp * math.cos(a), rp * math.sin(a), alto + 0.15), (0.15, 0.3, 0.3), D["piedra"], "chhaxwa",
-               rot=(0, 0, a))
-        _soga((rp * math.cos(a), rp * math.sin(a), alto + 0.3),
-              ((Rb - 0.15) * math.cos(a), (Rb - 0.15) * math.sin(a), zc(Rb - 0.15) - 0.155 / nz))
-    radio = {1: 0.0, 2: 0.13, 3: 0.22, 4: 0.28}[estado]
-    for g in p["redes"]:
-        a = math.radians(g)
-        borde = Vector(((Rb - 0.05) * math.cos(a), (Rb - 0.05) * math.sin(a), zc(Rb - 0.05) - 0.155 / nz))
-        c = Vector((borde.x * 1.04, borde.y * 1.04, 1.55 + (0.28 - radio)))
-        _soga(borde, c + Vector((0, 0, max(radio, 0.04))))
-        if radio:
-            _esfera(c, radio, D["menuda"])
-        else:
-            C.caja(c, (0.08, 0.08, 0.08), D["paja"], "red_vacia")
+        i = min(range(16), key=lambda q: abs(((2 * math.pi * q / 16 + 0.1 - a) + math.pi) % (2 * math.pi) - math.pi))
+        b = 2 * math.pi * i / 16 + 0.1
+        alero = Vector(((Rb - 0.08) * math.cos(b), (Rb - 0.08) * math.sin(b), zc(Rb - 0.08) - 0.155 / nz))
+        c = Vector((p["r_lastre"] * math.cos(a), p["r_lastre"] * math.sin(a), radio * 0.95))
+        _soga(alero, c + Vector((0, 0, radio * 0.95)), r=0.02)
+        _esfera(c, radio, D["chata"])
 
 
 def f1():
-    """Los cuatro tiempos, uno al lado del otro, a 11 m de distancia, mirados desde el oeste, del lado del corte."""
+    """Los cuatro tiempos del relleno, uno al lado del otro, a 11 m de distancia, mirados desde el oeste."""
     for i in range(4):
         antes = set(bpy.data.objects)
         _f1(i + 1)
@@ -167,68 +151,62 @@ def f2():
 # f3. La trinchera en el montón: corte por el eje del montón, a través de la trinchera y de la celda
 # ----------------------------------------------------------------------------------------------------------------
 
-def f3():
+def _cuadro(pts, mat, nombre):
+    """Un sólido de seis caras a partir de sus ocho vértices: los cuatro de abajo y los cuatro de arriba, en orden."""
+    bm = bmesh.new()
+    v = [bm.verts.new(q) for q in pts]
+    for cara in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+        bm.faces.new([v[i] for i in cara])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    return C.objeto(nombre, C.malla_de_bm(bm, nombre, mat, suave=False))
+
+
+def f3(entero=False):
+    """La montaña partida, cortada de través por el medio de la trinchera: las dos mitades de piedra, las placas de
+    corten, los troncos, las vigas y el techo de un agua. Entera, para la serie."""
     p = S.F3
+    me = S.f3_medidas(p)
+    Rm, w, Lm, H = p["radio"], p["ancho"] / 2, me["largo"] / 2, me["H"]
+    abre, e = math.tan(math.radians(p["abre"])), 0.03
     tg = math.tan(math.radians(p["talud"]))
-    h = S.alto_del_monton(p["parcelas"], p["largo"], p["talud"])
-    Lm, w, hv = p["largo"] / 2, p["trinchera"] / 2, p["forro"]
-    b0 = h / tg
-    xv = w + (h - hv) / tg
-    cortador = C.caja((0, 0, h), (40, 20, 20), D["piedra"], "cortador", rot=(math.radians(-p["talud"]), 0, 0))
-    cortador.location = Vector((0, 0, h)) + Vector((0, math.sin(math.radians(p["talud"])), math.cos(math.radians(p["talud"])))) * 10
-    piezas = []
-    for s in (-1, 1):
-        perfil = [(s * Lm, 0), (s * w, 0), (s * w, hv), (s * xv, h), (s * Lm, h)]
-        ob = G.extruir(perfil if s > 0 else list(reversed(perfil)), "y", 0, b0, D["piedra"], "monton")
-        P.restar(ob, cortador)
-        piezas.append(ob)
-    for s, (a0, a1) in ((1, (0, math.pi / 2)), (-1, (math.pi / 2, math.pi))):
-        ob = G.revolucion([(0.0, 0.0), (b0, 0.0), (0.0, h)], a0, a1, D["piedra"], nombre="punta")
-        ob.location.x = s * Lm
-    cortador.hide_render = True
-    # la celda volada, al este de la trinchera, forrada de ichu por dentro
-    rc, zc0, hz = p["celda"], 0.0, 0.15
-    xc = w + 0.2 + rc
-    pasos = []
-    r = rc
-    zz = 0.0
-    while r > 0.12:
-        pasos.append((r, zz))
-        zz += hz
-        r = rc - 0.1 * max(0, (zz - 0.75) / hz + 1) if zz > 0.75 else rc
-    perfil = [(0.0, 0.0)]
-    for (r_, z_) in pasos:
-        perfil += [(r_, z_), (r_, z_ + hz)]
-    perfil += [(0.0, pasos[-1][1] + hz)]
-    hueco = G.revolucion(perfil, 0, 2 * math.pi, D["vacio"], nombre="celda")
-    hueco.location.x = xc
-    P.restar(piezas[1], hueco)
-    forro = G.revolucion([(r_ - 0.0, z_) for (r_, z_) in perfil[1:-1]] + [(r_ - 0.08, z_) for (r_, z_) in reversed(perfil[1:-1])],
-                         0, math.pi / 2 * 2, D["paja"], nombre="ichu")
-    forro.location.x = xc
-    boca = C.caja(((w + xc - rc) / 2 + 0.05, 0, 0.5), (xc - rc - w + 0.3, 0.6, 1.0), D["vacio"], "boca")
-    P.restar(piezas[1], boca)
-    C.palo((xc - 0.5, 0.05, 1.3), (xc + 0.4, 0.05, 1.05), 0.03, D["madera"])
-    C.palo((xc - 0.4, 0.3, 1.2), (xc + 0.4, 0.3, 1.2), 0.035, D["madera"])
-    _soga((xc - 0.4, 0.05, 1.27), (xc - 0.4, 0.05, 1.7))
-    _soga((xc, 0.3, 1.22), (xc, 0.3, 1.75))
-    # el forro de callapos, los postes y los codales
-    zz = 0.05
-    while zz < hv:
-        for s in (-1, 1):
-            y0 = (p["celda"] / 2 + 0.05) if (s == 1 and zz < 1.0) else 0.0
-            yb = max(0.0, (h - zz) / tg)
-            if yb > y0 + 0.1:
-                C.palo((s * (w + 0.05), y0, zz), (s * (w + 0.05), yb, zz), 0.05, D["madera"])
-        zz += 0.1
-    for y in (1.0, 2.0):
-        top = min(hv, h - y * tg) - 0.05
-        for s in (-1, 1):
-            C.palo((s * (w - 0.05), y, 0), (s * (w - 0.05), y, top), 0.05, D["madera"])
-        for z_ in p["codales"]:
-            if z_ < top:
-                C.palo((-(w - 0.1), y, z_), (w - 0.1, y, z_), 0.04, D["madera"])
-    C.palo((w + 0.05, 0, 1.05), (w + 0.05, p["celda"] / 2 + 0.1, 1.05), 0.06, D["madera"])
+    y0 = -Lm if entero else 0.0
+
+    def alto(y):
+        return p["frente"] + (p["fondo"] - p["frente"]) * (y + Lm) / (2 * Lm)
+    monte = G.revolucion([(0, 0), (Rm, 0), (0.001, H)], 0 if not entero else 0, math.pi if not entero else 2 * math.pi,
+                         D["piedra"], nombre="montaña")
+    P.restar(monte, G.caja(-w - e - abre * 4, w + e + abre * 4, -Rm - 1, Rm + 1, -0.1, 0.0001, D["piedra"]))
+    corte = _cuadro([(-w - e, -Rm - 1, -0.1), (w + e, -Rm - 1, -0.1), (w + e, Rm + 1, -0.1), (-w - e, Rm + 1, -0.1),
+                     (-w - e - abre * 5, -Rm - 1, 5), (w + e + abre * 5, -Rm - 1, 5), (w + e + abre * 5, Rm + 1, 5),
+                     (-w - e - abre * 5, Rm + 1, 5)], D["piedra"], "corte")
+    P.restar(monte, corte)
+    for s_ in (-1, 1):                                    # las placas, que se abren hacia arriba
+        pts = []
+        for zz_fn in (lambda y: 0.0, lambda y: alto(y)):
+            for (y, d) in ((y0, 0), (Lm, 0), (Lm, e), (y0, e)):
+                zz = zz_fn(y)
+                pts.append((s_ * (w + abre * zz + d), y, zz))
+        _cuadro(pts[:4] + pts[4:], D["corten"], "placa")
+    G.caja(-w - e, w + e, y0, Lm, 0, e, D["corten"], "piso")
+    ny = int(round(2 * Lm / p["paso"]))
+    for i in range(1, ny):                                # los troncos
+        y = -Lm + i * 2 * Lm / ny
+        if y < y0:
+            continue
+        zt = min(alto(y) - 0.2, max(2.0, (Rm - math.hypot(w, y)) * tg))
+        xs = w + abre * zt
+        C.palo((-(xs - 0.02), y, zt), (xs - 0.02, y, zt), p["tronco"] / 2, D["madera"])
+    zt = min(alto(0) - 0.2, max(2.0, (Rm - w) * tg))
+    C.palo((-0.35, 0.05, zt - 0.35), (0.25, 0.15, zt - 0.65), 0.03, D["madera"])
+    C.palo((-0.45, 0.4, zt - 0.4), (0.45, 0.4, zt - 0.4), 0.035, D["madera"])
+    for s_ in (-1, 1):                                    # las vigas, sobre las placas
+        C.palo((s_ * (w + abre * alto(y0) + 0.05), y0, alto(y0) + 0.07),
+               (s_ * (w + abre * alto(Lm) + 0.05), Lm + p["vuelo"], alto(Lm + p["vuelo"]) + 0.07), 0.07, D["madera"])
+    xa = w + abre * p["fondo"] + p["vuelo"]
+    ya, yb = (y0 - (p["vuelo"] if entero else 0)), Lm + p["vuelo"]
+    for (z0, z1, mat, nombre) in ((0.14, 0.2, D["pira"], "pira"), (0.2, 0.42, D["paja"], "ichu")):
+        _cuadro([(-xa, ya, alto(ya) + z0), (xa, ya, alto(ya) + z0), (xa, yb, alto(yb) + z0), (-xa, yb, alto(yb) + z0),
+                 (-xa, ya, alto(ya) + z1), (xa, ya, alto(ya) + z1), (xa, yb, alto(yb) + z1), (-xa, yb, alto(yb) + z1)], mat, nombre)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -299,4 +277,4 @@ def f4():
 DIAGRAMAS_F = {"f1": f1, "f2": f2, "f3": f3, "f4": f4}
 VISTAS_F = {"f1": dict(acimut=-62, elevacion=20, ancho=2400, alto=700, suelo=-0.01),
             "f2": dict(acimut=40, elevacion=28, ancho=2000, alto=1100, suelo=-0.01),
-            "f3": dict(acimut=-25, elevacion=24, suelo=-0.01), "f4": dict(acimut=-70, elevacion=28, suelo=-0.01)}
+            "f3": dict(acimut=-28, elevacion=22, suelo=-0.01), "f4": dict(acimut=-70, elevacion=28, suelo=-0.01)}

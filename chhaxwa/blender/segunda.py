@@ -47,7 +47,7 @@ def _palo_empalmado(ctx, a, b, r, k, piezas):
             _atadura(ctx, a.lerp(b, i / piezas), k, r * 1.5)
 
 
-def _red(ctx, centro, radio, k, colgar_de=None):
+def _red(ctx, centro, radio, k, colgar_de=None, r_soga=0.012):
     """Una red de soga de paja llena de ch'äta, la piedra menuda que salió del muro: el lastre."""
     fina = ctx.pedrera("fina")
     cx, cy, cz = centro
@@ -68,7 +68,7 @@ def _red(ctx, centro, radio, k, colgar_de=None):
         for p, q in zip(pts, pts[1:]):
             _soga(ctx, p, q, k, 0.008)
     if colgar_de:
-        _soga(ctx, colgar_de, (cx, cy, cz + radio * 0.95), k)
+        _soga(ctx, colgar_de, (cx, cy, cz + radio * 0.95), k, r_soga)
 
 
 def _prisma(ctx, perfil, eje, d0, d1, mat, k, nombre="prisma"):
@@ -107,123 +107,110 @@ def _losa(ctx, p0, p1, ancho, grueso, mat, k, nombre="losa"):
 # f1. El corral desfondado: el corral de E2 con un tramo de pirca vaciado y el techo colgado de un puente propio
 # ----------------------------------------------------------------------------------------------------------------
 
-F1 = dict(R=3.0, base=0.7, alto=1.4, cara=0.2, entrada=(225, 315), vaciado=(20, 70), Rb=3.4, Ra=0.3, Hc=3.4,
-          z_alero=2.3, chhaxwa=(45, 135, 190, 330), redes=(25, 45, 65), puente_y=4.4, puente_z=6.7)
+F1 = dict(R=3.0, base=0.7, alto=1.4, cara=0.2, entrada=(260, 280), boca=45, relleno=1.0, z_alero=2.3, Rb=3.4, Ra=0.3,
+          Hc=3.4, postes=tuple(range(0, 360, 36)), lastres=(0, 45, 90, 135, 180, 225, 315), r_lastre=4.4, red0=0.25)
+
+
+def radio_de_la_red(relleno, p=F1):
+    """El radio de cada red de lastre: la piedra con que empieza y la ch'äta que sale del relleno, repartida."""
+    R, base, alto, cara = p["R"], p["base"], p["alto"], p["cara"]
+    rp = R - base / 2
+    nucleo = (base - 2 * cara) * alto * 2 * math.pi * rp * (1 - (p["entrada"][1] - p["entrada"][0]) / 360)
+    v = 4 / 3 * math.pi * p["red0"] ** 3 + (1 - relleno) * nucleo / len(p["lastres"])
+    return (3 * v / (4 * math.pi)) ** (1 / 3)
+
+
+def techo_de_e2(ctx, k, rp, angulos, z_pie, alto, nombre_pie="poste"):
+    """El cono de E2: palos hasta un anillo atado, dieciséis pares, correas, fajas de p'ira e ichu. Devuelve el alero."""
+    p = F1
+    Rb, Ra, Hc, z_alero = p["Rb"], p["Ra"], p["Hc"], p["z_alero"]
+
+    def z_cono(r):
+        return z_alero + (Rb - r) / (Rb - Ra) * Hc
+    nz = 1 / math.hypot(Hc / (Rb - Ra), 1)
+    z_anillo = z_cono(rp) - 0.20 / nz - 0.05
+    for g in angulos:
+        a = math.radians(g)
+        _palo(ctx, (rp * math.cos(a), rp * math.sin(a), z_pie), (rp * math.cos(a), rp * math.sin(a), z_anillo - 0.05), 0.06,
+              k, nombre_pie)
+    for g0, g1 in zip(angulos, list(angulos[1:]) + [angulos[0] + 360]):
+        a0, a1 = math.radians(g0), math.radians(g1)
+        _palo(ctx, (rp * math.cos(a0), rp * math.sin(a0), z_anillo), (rp * math.cos(a1), rp * math.sin(a1), z_anillo), 0.055,
+              k, "anillo")
+    aleros = []
+    for i in range(16):
+        a = 2 * math.pi * i / 16 + 0.1
+        r0, r1 = Rb - 0.08, Ra + 0.1
+        _palo(ctx, (r0 * math.cos(a), r0 * math.sin(a), z_cono(r0) - 0.155 / nz),
+              (r1 * math.cos(a), r1 * math.sin(a), z_cono(r1) - 0.155 / nz), 0.045, k, "par")
+        aleros.append((a, (r0 * math.cos(a), r0 * math.sin(a), z_cono(r0) - 0.155 / nz)))
+    faldon = math.hypot(Rb - Ra, Hc)
+    nc = math.ceil((faldon - 0.10) / 0.70 - 1e-9)
+    for q in range(nc + 1):
+        rc = Rb - (0.05 + q * (faldon - 0.10) / nc) * (Rb - Ra) / faldon
+        zc = z_cono(rc) - 0.085 / nz
+        for i in range(16):
+            a0_, a1_ = 2 * math.pi * i / 16 + 0.1, 2 * math.pi * (i + 1) / 16 + 0.1
+            _palo(ctx, (rc * math.cos(a0_), rc * math.sin(a0_), zc), (rc * math.cos(a1_), rc * math.sin(a1_), zc), 0.025, k,
+                  "correa")
+    t = C.tronco(sobre(ctx, 0, 0, z_alero * k), Rb * k, Ra * k, Hc * k, ctx.m.barro, lados=40, abierto_arriba=True,
+                 nombre="pira")
+    md = t.modifiers.new("espesor", 'SOLIDIFY'); md.thickness = 0.06 * k; md.offset = -1
+    C.paja_sobre(t, ctx.m.paja, densidad=900000, largo=(0.022, 0.034), ancho=0.0007, semilla=17, capa=0.2 * k)
+    return aleros
 
 
 def forma_F1(ctx):
-    """El corral desfondado. La pirca de doble cara de E2, con un tramo al noreste al que se le sacó el relleno por una
-    boca al pie (la prueba 2): la cara de afuera se cayó arriba y la de adentro se ladea. El techo de E2, un cono de
-    p'ira e ichu sobre pares y correas, no toca la pirca: cuelga por su anillo de arriba de un puente de dos tijeras de
-    queñua empalmada, como la tienda del Corral de Radić (2017: 204), y se amarra a cuatro chhaxwa hincadas en la pirca.
-    La ch'äta que salió del tramo cuelga en redes del borde del techo, como lastre."""
+    """El corral desfondado, alternativa a E2, como lo dibujó el autor el 29 de noviembre. La pirca y el cono son los de
+    E2, con su franja de cielo de 90 cm, pero los palos no se paran sobre la pirca: se hincan en el relleno de ch'äta
+    hasta el suelo, y el relleno es lo que los tiene derechos. Del alero bajan sogas a redes de lastre en el suelo. A
+    medida que el relleno sale por una boca al pie (la prueba 2), los palos se sueltan, las sogas toman el techo y la
+    ch'äta pasa a las redes. Se dibuja con el relleno entero, como el corte del autor."""
     p = F1
     k = 1 / 20
     ped, fina = ctx.pedrera(), ctx.pedrera("fina")
     ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
     R, base, alto, cara = p["R"], p["base"], p["alto"], p["cara"]
-    entrada = tuple(math.radians(g) for g in p["entrada"])
-    vacio = tuple(math.radians(g) for g in p["vaciado"])
-    boca = math.radians(sum(p["vaciado"]) / 2)
-    z, capa = 0.0, 0
+    e0, e1 = (math.radians(g) for g in p["entrada"])
+    boca = math.radians(p["boca"])
+    nivel = p["relleno"] * alto
+    z = 0.0
     while z < alto - 0.05:
         hz = ctx.r.uniform(0.18, 0.26)
         for radio, lado in ((R - cara / 2, "fuera"), (R - base + cara / 2, "dentro")):
             n = int(2 * math.pi * radio / 0.36)
             for j in range(n):
-                a = 2 * math.pi * j / n + (0.5 / n if capa % 2 else 0)
-                if _en(a, entrada):
+                a = 2 * math.pi * j / n + (0.5 / n if int(z * 10) % 2 else 0)
+                if e0 < a < e1:
                     continue
-                inclina, dz = 0.0, 0.0
-                if _en(a, vacio):
-                    if lado == "fuera" and abs(a - boca) * radio < 0.2 and z < 0.3:
-                        continue                         # la boca por donde se sacó el relleno
-                    if lado == "fuera" and z > 0.75:
-                        continue                         # arriba, la cara de afuera ya cayó
-                    if lado == "dentro" and z > 1.0:
-                        continue
-                    inclina = (0.08 if lado == "dentro" else -0.05) * z / alto
-                    dz = -0.03 * z
-                rr = radio - inclina * z * 2
-                ped.poner(sobre(ctx, rr * math.cos(a) * k, rr * math.sin(a) * k, (z + dz + hz / 2) * k), 0.36 * k,
-                          rot=(inclina * 3, 0, a + math.pi / 2), aplanar=hz / 0.3)
-        for _ in range(120):                             # el relleno de ch'äta, salvo en el tramo vaciado
-            a = ctx.r.uniform(0, 2 * math.pi)
-            if _en(a, entrada) or _en(a, vacio):
-                continue
-            rr = ctx.r.uniform(R - base + cara, R - cara)
-            fina.poner(sobre(ctx, rr * math.cos(a) * k, rr * math.sin(a) * k, (z + ctx.r.uniform(0, hz)) * k), 0.07 * k)
+                if lado == "fuera" and p["relleno"] < 1 and abs(a - boca) * radio < 0.22 and z < 0.3:
+                    continue                             # la boca por donde sale el relleno (prueba 2)
+                ped.poner(sobre(ctx, radio * math.cos(a) * k, radio * math.sin(a) * k, (z + hz / 2) * k), 0.36 * k,
+                          rot=(0, 0, a + math.pi / 2), aplanar=hz / 0.3)
+        if z < nivel:
+            for _ in range(120):                         # el relleno de ch'äta, hasta donde queda
+                a = ctx.r.uniform(0, 2 * math.pi)
+                if e0 < a < e1:
+                    continue
+                rr = ctx.r.uniform(R - base + cara, R - cara)
+                zz = z + ctx.r.uniform(0, hz)
+                if zz < nivel:
+                    fina.poner(sobre(ctx, rr * math.cos(a) * k, rr * math.sin(a) * k, zz * k), 0.07 * k)
         z += hz
-        capa += 1
-    for a in entrada:                                    # las cabezas de la pirca en la entrada
+    for a in (e0, e1):                                   # las cabezas de la pirca en la entrada
         c = R - base / 2
         C.caja(sobre(ctx, c * math.cos(a) * k, c * math.sin(a) * k, alto / 2 * k), (base * k, 0.06 * k, alto * k),
-               ctx.m.tierra, "corte", rot=(0, 0, a + math.pi / 2))
-    C.monton(ped, ((R + 0.7) * math.cos(boca) * k, (R + 0.7) * math.sin(boca) * k), 0.85 * k, 0.32 * k, 0.3 * k, ctx.r,
-             z0=ctx.zc)                                 # las piedras de la cara que cayeron
-    # el techo: el cono de E2, sin palos sobre la pirca
-    Rb, Ra, Hc, za = p["Rb"], p["Ra"], p["Hc"], p["z_alero"]
-    pend = Hc / (Rb - Ra)
-    nz = 1 / math.hypot(pend, 1)
-
-    def zc_(r):
-        return za + (Rb - r) * pend
+               ctx.m.tierra, "cabeza", rot=(0, 0, a + math.pi / 2))
     rp = R - base / 2
-    anillo = [((rp * math.cos(math.radians(g))), rp * math.sin(math.radians(g)), zc_(rp) - 0.20 / nz - 0.05)
-              for g in range(0, 360, 30)]
-    for a_, b_ in zip(anillo, anillo[1:] + anillo[:1]):
-        _palo(ctx, a_, b_, 0.055, k, "anillo")
-    arriba = [((Ra + 0.12) * math.cos(math.radians(g)), (Ra + 0.12) * math.sin(math.radians(g)), zc_(Ra + 0.12) - 0.155 / nz)
-              for g in range(0, 360, 45)]
-    for a_, b_ in zip(arriba, arriba[1:] + arriba[:1]):
-        _palo(ctx, a_, b_, 0.04, k, "anillo_alto")
-    for i in range(16):
-        a = 2 * math.pi * i / 16 + 0.1
-        r0, r1 = Rb - 0.08, Ra + 0.1
-        _palo(ctx, (r0 * math.cos(a), r0 * math.sin(a), zc_(r0) - 0.155 / nz),
-              (r1 * math.cos(a), r1 * math.sin(a), zc_(r1) - 0.155 / nz), 0.045, k, "par")
-    faldon = math.hypot(Rb - Ra, Hc)
-    nc = math.ceil((faldon - 0.10) / 0.70 - 1e-9)
-    for q in range(nc + 1):                              # las correas, como en E2
-        rc = Rb - (0.05 + q * (faldon - 0.10) / nc) * (Rb - Ra) / faldon
-        for i in range(16):
-            a0, a1 = 2 * math.pi * i / 16 + 0.1, 2 * math.pi * (i + 1) / 16 + 0.1
-            _palo(ctx, (rc * math.cos(a0), rc * math.sin(a0), zc_(rc) - 0.085 / nz),
-                  (rc * math.cos(a1), rc * math.sin(a1), zc_(rc) - 0.085 / nz), 0.025, k, "correa")
-    t = C.tronco(sobre(ctx, 0, 0, za * k), Rb * k, Ra * k, Hc * k, ctx.m.barro, lados=40, abierto_arriba=True, nombre="pira")
-    md = t.modifiers.new("espesor", 'SOLIDIFY'); md.thickness = 0.06 * k; md.offset = -1
-    C.paja_sobre(t, ctx.m.paja, densidad=900000, largo=(0.022, 0.034), ancho=0.0007, semilla=17, capa=0.2 * k)
-    # el puente: dos tijeras de queñua empalmada, al norte y al sur, y una viga armada de piezas cortas
-    Y, Z = p["puente_y"], p["puente_z"]
-    for s in (-1, 1):
-        for dx in (-1.3, 1.3):
-            _palo_empalmado(ctx, (dx, s * Y, 0.0), (0, s * Y, Z), 0.07, k, 4)
-        _atadura(ctx, (0, s * Y, Z), k, 0.12)
-    for zz in (Z, Z - 0.45):                             # los dos cordones de la viga
-        _palo_empalmado(ctx, (0, -Y - 0.3, zz), (0, Y + 0.3, zz), 0.06, k, 6)
-    n_tramos = 8
-    for i in range(n_tramos + 1):                        # montantes y diagonales cortos
-        y = -Y + 2 * Y * i / n_tramos
-        _palo(ctx, (0, y, Z - 0.45), (0, y, Z), 0.045, k, "montante")
-        if i < n_tramos:
-            y2 = -Y + 2 * Y * (i + 1) / n_tramos
-            _palo(ctx, (0, y, Z - 0.45), (0, y2, Z), 0.04, k, "diagonal")
-    for g in range(0, 360, 90):                          # el cono cuelga de su anillo de arriba
-        a = math.radians(g + 45)
-        _soga(ctx, (0, 0.25 * math.sin(a), Z - 0.45), arriba[int(g / 45)], k, 0.018)
-    # las chhaxwa: piedras hincadas en lo alto de la pirca, donde se amarra el techo contra el viento
-    for g in p["chhaxwa"]:
+    aleros = techo_de_e2(ctx, k, rp, p["postes"], 0.0, alto)
+    # las sogas del alero a las redes de lastre, que se apoyan en el suelo y se levantan si el viento tira del techo
+    rr = radio_de_la_red(p["relleno"])
+    for g in p["lastres"]:
         a = math.radians(g)
-        ped.poner(sobre(ctx, rp * math.cos(a) * k, rp * math.sin(a) * k, (alto + 0.16) * k), 0.42 * k,
-                  rot=(math.pi / 2, 0, a), aplanar=0.45, nombre="chhaxwa")
-        borde = (Rb - 0.15) * math.cos(a), (Rb - 0.15) * math.sin(a), zc_(Rb - 0.15) - 0.155 / nz
-        _soga(ctx, (rp * math.cos(a), rp * math.sin(a), alto + 0.3), borde, k)
-    # el lastre: la ch'äta del tramo vaciado, en redes colgadas del borde del techo
-    for g in p["redes"]:
-        a = math.radians(g)
-        borde = (Rb - 0.05) * math.cos(a), (Rb - 0.05) * math.sin(a), zc_(Rb - 0.05) - 0.155 / nz
-        _red(ctx, (borde[0] * 1.04, borde[1] * 1.04, 1.55), 0.26, k, colgar_de=borde)
-    return k, "El corral desfondado", dict(elevacion=13, acimut=135)
+        _, punta = min(aleros, key=lambda t: abs(((t[0] - a) + math.pi) % (2 * math.pi) - math.pi))
+        c = (p["r_lastre"] * math.cos(a), p["r_lastre"] * math.sin(a), rr * 0.95)
+        _red(ctx, c, rr, k, colgar_de=punta, r_soga=0.025)
+    return k, "El corral desfondado", dict(elevacion=13, acimut=-28)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -349,109 +336,108 @@ def forma_F2(ctx):
 # f3. La trinchera en el montón
 # ----------------------------------------------------------------------------------------------------------------
 
-F3 = dict(parcelas=160, largo=7.0, talud=40.0, trinchera=0.6, forro=1.8, codales=(0.6, 1.2, 1.7), paso_postes=1.0,
-          celda=0.7)
+F3 = dict(radio=4.0, talud=40.0, ancho=1.35, abre=6.0, frente=2.4, fondo=3.6, placa=0.022, paso=1.5, tronco=0.12,
+          vuelo=0.3)
 
 
-def alto_del_monton(parcelas, largo=7.0, talud=40.0, m3=0.44):
-    """El alto de un montón alargado de talud dado: un prisma de sección triangular con medio cono en cada punta."""
-    V = parcelas * m3
-    tg = math.tan(math.radians(talud))
-    h = 0.1
-    for _ in range(60):
-        f = largo * h * h / tg + math.pi / 3 * h ** 3 / tg ** 2 - V
-        df = 2 * largo * h / tg + math.pi * h * h / tg ** 2
-        h -= f / df
-    return h
+def f3_medidas(p=F3):
+    """Las medidas de la montaña de f3: alto de la punta, alto de la piedra junto a la placa en el medio, largo de la
+    trinchera y piedra (m³) que queda en las dos mitades."""
+    tg = math.tan(math.radians(p["talud"]))
+    H = p["radio"] * tg
+    w = p["ancho"] / 2
+    h0 = (p["radio"] - w) * tg
+    L = 2 * math.sqrt(p["radio"] ** 2 - w * w)
+    n, V = 400, 0.0                                        # el cono menos la franja de la trinchera, por tajadas
+    for i in range(n):
+        x = w + (p["radio"] - w) * (i + 0.5) / n
+        c = math.sqrt(max(0.0, p["radio"] ** 2 - x * x))
+        # la sección del cono por el plano x: alto (R - sqrt(x²+y²))·tg, para |y| < c
+        m, a = 200, 0.0
+        for j in range(m):
+            y = -c + 2 * c * (j + 0.5) / m
+            a += (p["radio"] - math.sqrt(x * x + y * y)) * tg * 2 * c / m
+        V += 2 * a * (p["radio"] - w) / n
+    return dict(H=H, h0=h0, largo=L, piedra=V)
 
 
 def forma_F3(ctx):
-    """La trinchera en el montón. La piedra de 160 parcelas despedregadas (0,44 m³ cada una, la prueba 1) en un montón
-    alargado, partido por una trinchera de 60 cm forrada abajo con callapos de queñua y codales, como el plano 450 de la
-    mina (p. 145); arriba, donde la piedra puede tenderse a 40°, se abre en V. Al centro, una celda volada forrada de
-    ichu, donde cuelgan el arado y el yugo, sin bueyes (pp. 31, 105 y 156)."""
+    """La trinchera en el montón, como la imaginó el autor el 29 de noviembre: una montaña de piedra de la cosecha,
+    cortada al medio por una trinchera forrada con placas de acero corten que se abren un poco hacia arriba y pasan por
+    encima de la piedra. Troncos de queñua, a la altura de la piedra, impiden que su peso cierre las placas, y vigas de
+    queñua en lo alto de las placas cargan un techo de ichu de un agua, más alto atrás. Del tronco del medio cuelgan el
+    arado y el yugo, sin bueyes (pp. 31, 105 y 156)."""
     p = F3
     k = 1 / 25
     ped = ctx.pedrera()
     ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
-    tg = math.tan(math.radians(p["talud"]))
-    h = alto_del_monton(p["parcelas"], p["largo"], p["talud"])
-    Lm, w, hv = p["largo"] / 2, p["trinchera"] / 2, p["forro"]
+    corten = C.mat_liso("corten", (0.22, 0.075, 0.03), 0.65)
+    me = f3_medidas(p)
+    Rm, tg, w, Lm = p["radio"], math.tan(math.radians(p["talud"])), p["ancho"] / 2, me["largo"] / 2
+    abre = math.tan(math.radians(p["abre"]))
+    e = max(p["placa"], 0.012)
 
-    def b(zz):                                           # medio ancho del montón a la altura zz
-        return max(0.0, (h - zz) / tg)
+    def alto_placa(y):                                     # el borde de arriba de las placas sube hacia atrás
+        return p["frente"] + (p["fondo"] - p["frente"]) * (y + Lm) / (2 * Lm)
 
-    def medio_trinchera(zz):
-        return w if zz <= hv else w + (zz - hv) / tg
-    # el cuerpo oscuro del montón, en cuatro piezas, para que no se vea a través
-    for s in (-1, 1):
-        _prisma(ctx, [(-b(0), 0), (b(0), 0), (0, h)], "x", s * (w + (h - hv) / tg), s * Lm, ctx.sombra, k, "nucleo")
-        _prisma(ctx, [(-b(0), 0), (b(0), 0), (b(hv), hv), (-b(hv), hv)], "x", s * w * 1.05, s * (w + (h - hv) / tg),
-                ctx.sombra, k, "nucleo")
-        cono = C.tronco(sobre(ctx, s * Lm * k, 0, 0), b(0) * 0.97 * k, 0.02 * k, h * 0.97 * k, ctx.sombra, lados=24,
-                        nombre="nucleo")
-    # las piedras de la superficie: los dos faldones, las dos puntas y la V de la trinchera
-    paso = 0.36
-    for s in (-1, 1):
-        for i in range(int(Lm / paso) + 1):
-            x = s * (w + 0.1 + i * paso)
-            if abs(x) > Lm:
-                break
-            n = int(b(0) / paso * 1.3)
-            for j in range(n + 1):
-                for lado in (-1, 1):
-                    t = j / n
-                    yy, zz = lado * b(0) * (1 - t), h * t
-                    if abs(x) < medio_trinchera(zz) + 0.1:
-                        continue
-                    ped.poner(sobre(ctx, (x + ctx.r.uniform(-0.08, 0.08)) * k, yy * k, (zz + 0.08) * k),
-                              ctx.r.uniform(0.28, 0.42) * k, rot=(ctx.r.uniform(-0.5, 0.5), ctx.r.uniform(-0.5, 0.5),
-                                                                   ctx.r.uniform(0, 6.28)), aplanar=0.75)
-        for j in range(int(h / 0.3) + 1):               # las puntas: medio cono de piedra
-            zz = j * 0.3
-            rr = b(zz)
-            m = max(1, int(math.pi * rr / 0.34))
-            for i in range(m + 1):
-                a = -math.pi / 2 + math.pi * i / m
-                ped.poner(sobre(ctx, (s * Lm + s * rr * math.cos(a)) * k, rr * math.sin(a) * k, (zz + 0.1) * k),
-                          ctx.r.uniform(0.28, 0.4) * k, rot=(ctx.r.uniform(-0.5, 0.5), 0.3, ctx.r.uniform(0, 6.28)),
-                          aplanar=0.75)
-        zz = hv                                          # la V: piedras tendidas a 40°
-        while zz < h - 0.1:
-            x = s * (medio_trinchera(zz) + 0.05)
-            n = int(2 * b(zz) / 0.34)
-            for i in range(n + 1):
-                yy = -b(zz) + 2 * b(zz) * i / max(n, 1)
-                ped.poner(sobre(ctx, x * k, yy * k, (zz + 0.08) * k), ctx.r.uniform(0.26, 0.36) * k,
-                          rot=(0.2, s * 0.7, ctx.r.uniform(0, 6.28)), aplanar=0.7)
-            zz += 0.22
-    # el forro de callapos, los postes y los codales
-    zz = 0.05
-    while zz < hv:
-        for s in (-1, 1):
-            if s == 1 and zz < 1.0:
-                for (y0, y1) in ((-b(zz), -p["celda"] / 2 - 0.05), (p["celda"] / 2 + 0.05, b(zz))):
-                    if y1 - y0 > 0.2:
-                        _palo(ctx, (s * (w + 0.05), y0, zz), (s * (w + 0.05), y1, zz), 0.05, k, "callapo")
-            else:
-                _palo(ctx, (s * (w + 0.05), -b(zz), zz), (s * (w + 0.05), b(zz), zz), 0.05, k, "callapo")
-        zz += 0.1
-    ny = int(b(0) / p["paso_postes"])
-    for i in range(-ny, ny + 1):
-        y = i * p["paso_postes"]
-        if abs(y) < p["celda"] / 2 + 0.1:
-            continue
-        top = min(hv, h - abs(y) * tg) - 0.05
-        if top < 0.3:
-            continue
-        for s in (-1, 1):
-            _palo(ctx, (s * (w - 0.05), y, 0.0), (s * (w - 0.05), y, top), 0.05, k, "poste")
-        for zc in p["codales"]:
-            if zc < top:
-                _palo(ctx, (-(w - 0.1), y, zc), (w - 0.1, y, zc), 0.04, k, "codal")
-    _palo(ctx, (w + 0.05, -p["celda"] / 2 - 0.1, 1.05), (w + 0.05, p["celda"] / 2 + 0.1, 1.05), 0.06, k, "dintel")
-    C.caja(sobre(ctx, (w + 0.4) * k, 0, 0.5 * k), (0.6 * k, p["celda"] * k, 1.0 * k), ctx.sombra, "boca")
-    return k, "La trinchera en el montón", dict(acimut=18, elevacion=36)
+    def piedra(x, y):
+        return max(0.0, (Rm - math.hypot(x, y)) * tg)
+    # la montaña: el cuerpo oscuro, partido por la trinchera, y la piedra de la superficie en anillos
+    cono = C.tronco(sobre(ctx, 0, 0), Rm * 0.985 * k, 0.02 * k, me["H"] * 0.985 * k, ctx.sombra, lados=48)
+    corte = C.caja(sobre(ctx, 0, 0, 2.5 * k), (2 * (w + e) * k, 2 * Rm * 1.1 * k, 5.2 * k), ctx.sombra, "corte")
+    md = cono.modifiers.new("trinchera", 'BOOLEAN'); md.object = corte; md.operation = 'DIFFERENCE'; corte.hide_render = True
+    z = 0.0
+    while z < me["H"] - 0.15:
+        rr = Rm - z / tg
+        m = max(3, int(2 * math.pi * rr / 0.31))
+        fase = ctx.r.uniform(0, 6.28)
+        for j in range(m):
+            a = fase + 2 * math.pi * j / m
+            x, y = rr * math.cos(a), rr * math.sin(a)
+            if abs(x) < w + e + 0.15:
+                continue
+            ped.poner(sobre(ctx, x * k, y * k, (z + 0.1) * k), ctx.r.uniform(0.32, 0.46) * k,
+                      rot=(ctx.r.uniform(-0.3, 0.3), -math.radians(p["talud"]) * 0.6, a), aplanar=0.7)
+        z += 0.22
+    # las placas de acero corten: dos paredes que se abren hacia arriba, con el borde de arriba en pendiente, y el piso
+    import bmesh as _bm
+    for s_ in (-1, 1):
+        bm = _bm.new()
+        vs = []
+        for (y, zz) in ((-Lm, 0.0), (Lm, 0.0), (Lm, alto_placa(Lm)), (-Lm, alto_placa(-Lm))):
+            x = s_ * (w + abre * zz)
+            vs.append(bm.verts.new((x * k, y * k, ctx.zc + zz * k)))
+        bm.faces.new(vs)
+        ob = C.objeto("placa", C.malla_de_bm(bm, "placa", corten, suave=False))
+        md = ob.modifiers.new("espesor", 'SOLIDIFY'); md.thickness = e * k; md.offset = -s_
+    C.caja(sobre(ctx, 0, 0, e / 2 * k), ((2 * w + 2 * e) * k, 2 * Lm * k, e * k), corten, "piso")
+    # los troncos, a la altura de la piedra junto a la placa, y un larguero a lo largo de cada placa
+    ny = int(round(2 * Lm / p["paso"]))
+    for i in range(1, ny):
+        y = -Lm + i * 2 * Lm / ny
+        zt = min(alto_placa(y) - 0.2, max(2.0, piedra(w, y)))
+        xs = w + abre * zt
+        _palo(ctx, (-(xs - 0.02), y, zt), (xs - 0.02, y, zt), p["tronco"] / 2, k, "tronco")
+    # las vigas de queñua sobre las placas y el techo de un agua: pares de lado a lado, fajas de p'ira e ichu
+    for s_ in (-1, 1):
+        a_ = (s_ * (w + abre * alto_placa(-Lm) + 0.05), -Lm - p["vuelo"], alto_placa(-Lm - p["vuelo"]) + 0.07)
+        b_ = (s_ * (w + abre * alto_placa(Lm) + 0.05), Lm + p["vuelo"], alto_placa(Lm + p["vuelo"]) + 0.07)
+        _palo(ctx, a_, b_, 0.07, k, "viga")
+    xa = w + abre * p["fondo"] + p["vuelo"]
+    for i in range(int(round(2 * Lm / 0.6)) + 1):
+        y = -Lm + i * 2 * Lm / int(round(2 * Lm / 0.6))
+        _palo(ctx, (-xa, y, alto_placa(y) + 0.17), (xa, y, alto_placa(y) + 0.17), 0.035, k, "par")
+    f = _losa(ctx, (0, -Lm - p["vuelo"], alto_placa(-Lm - p["vuelo"]) + 0.24), (0, Lm + p["vuelo"], alto_placa(Lm + p["vuelo"]) + 0.24),
+              2 * xa, 0.05, ctx.m.barro, k, "pira")
+    C.paja_sobre(f, ctx.m.paja, densidad=700000, largo=(0.02, 0.032), ancho=0.0007, semilla=33, capa=0.15 * k)
+    # el arado y el yugo, colgados de un tronco
+    zt = min(alto_placa(0) - 0.2, max(2.0, piedra(w, 0)))
+    _palo(ctx, (-0.35, 0.0, zt - 0.35), (0.25, 0.1, zt - 0.65), 0.03, k, "arado")
+    _soga(ctx, (-0.3, 0.0, zt - 0.05), (-0.3, 0.02, zt - 0.37), k)
+    _palo(ctx, (-0.45, 0.35, zt - 0.4), (0.45, 0.35, zt - 0.4), 0.035, k, "yugo")
+    for x in (-0.25, 0.25):
+        _soga(ctx, (x, 0.35, zt - 0.05), (x, 0.35, zt - 0.38), k)
+    return k, "La trinchera en el montón", dict(acimut=-25, elevacion=18)
 
 
 # ----------------------------------------------------------------------------------------------------------------

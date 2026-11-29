@@ -1,12 +1,15 @@
-"""Piloto paramétrico de E3, la casa redonda: una pirca redonda con una cúpula de champa volada y un relleno de tierra.
+"""Piloto paramétrico de E3, la casa redonda: una pirca redonda con una cúpula de champa volada, envuelta por la
+pirámide de adobitos de pie de E4 y llena de tierra.
 
 Cambian el radio del cuarto, el alto de la pirca y cómo vuela la cúpula: lo que vuela la primera hilada y lo que vuela
 la última. La cúpula es la de la lámina 3 (detalles/dibujar_detalles.py, cupula_perfil): hiladas de champa de 12 cm
-y 40 cm de largo que vuelan cada vez más, hasta un óculo de 60 cm. Encima, un relleno de tierra de perfil elíptico,
-que baja hasta el borde de la pirca.
+y 40 cm de largo que vuelan cada vez más, hasta un óculo de 60 cm. Desde el 29 de noviembre la envuelve, sobre un disco
+de lajas de 10 cm, la pirámide de E4: hiladas de 21 cm que se retiran 7 cm hasta un remate de 2 m o menos, con la
+primera tan ancha como el cuarto más la cola de la champa y el adobito; la pirca se ensancha hasta que las esquinas de
+la pirámide caen sobre el disco. Adentro, tierra.
 Las reglas:
     K  la pirca es al menos tan alta como el paso de 96 cm de la prueba 3 y la laja que lo cubre, de 8 cm;
-    C  el relleno de tierra cubre la cola de cada hilada: si no, la hilada no tiene qué la cargue;
+    C  la piel de adobitos no corta la cola de ninguna hilada de champa, y la tierra de adentro la carga;
     V  la hilada que más vuela no pasa de lo que aguanta la champa con la cola cargada, en los escenarios de la prueba 3.
 Mide el área donde se está de pie (1,70 m libres), los bloques de champa de 40 × 25 × 12 cm, la tierra del relleno y la
 piedra de la pirca, en parcelas de 2 × 2 m. Se corre desde la raíz: python3 chhaxwa/parametrico/cupula_e3.py
@@ -21,7 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import piloto as P                                         # noqa: E402
 from dibujar_detalles import cupula_perfil                 # noqa: E402
 
-E, HH, COLA, ANCHO, R_OCULO = 0.6, 0.12, 0.40, 0.25, 0.30  # pirca, hilada, largo y ancho del bloque, óculo (proyecto)
+HH, COLA, ANCHO, R_OCULO = 0.12, 0.40, 0.25, 0.30         # hilada, largo y ancho del bloque, óculo (proyecto)
+FONDO, HILADA, RETIRO, CIMA, DISCO = 0.14, 0.21, 0.07, 2.0, 0.10   # la pirámide de E4 sobre el disco de lajas (proyecto)
 PASO, LAJA, CABEZA, TALUD = 0.96, 0.08, 1.70, math.tan(math.radians(5))
 PARCELA = 0.44
 RADIOS = [round(1.4 + 0.1 * k, 1) for k in range(15)]      # radio del cuarto, de 1,4 a 2,8 m
@@ -37,31 +41,35 @@ def variante(Ri, Hb, vuelos):
     n = len(rs)
     z_c = Hb + n * HH
     r_ocu = rs[-1] + 0.15
-    R = Ri + E
-    A = R - TALUD * Hb + 0.02 - r_ocu                       # el relleno: un cuarto de elipse, como en la lámina 3
-    Hd = z_c - Hb + 0.1
-    z0 = Hb - 0.02
+    lados = []
+    lado = 2 * (Ri + COLA + FONDO)
+    while lado > CIMA + 1e-9:
+        lados.append(lado)
+        lado -= 2 * RETIRO
+    z0p = Hb + DISCO
+    alto = z0p + len(lados) * HILADA
+    R = lados[0] / math.sqrt(2) - DISCO + 0.04 + TALUD * Hb   # la pirca, tan ancha como pide la pirámide
 
-    def x_relleno(z):
-        t = (z - z0) / Hd
-        return r_ocu + A * math.sqrt(max(0.0, 1 - t * t))
-    colas = all(x_relleno(Hb + (i + 1) * HH) >= r + COLA - 1e-9 for i, r in enumerate(rs))
+    def medio_lado(z):                                       # la cara de adentro de la piel, en el medio de cada lado
+        q = int((z - z0p) / HILADA) if z >= z0p else 0
+        return lados[min(q, len(lados) - 1)] / 2 - FONDO
+    colas = all(medio_lado(Hb + (i + 1) * HH - 1e-6) >= r + COLA - 1e-9 for i, r in enumerate(rs))
     vuelo_max = max(a - b for a, b in zip(rs, rs[1:]))
     k = math.floor((CABEZA - Hb) / HH + 1e-9)
     r_pie = Ri if Hb >= CABEZA else (rs[k] if k < n else 0.0)
     bloques = sum(2 * math.pi * (r + COLA / 2) / ANCHO for r in rs)
-    tierra = 0.0
-    pasos = 200
-    for q in range(pasos):                                   # el relleno, por rebanadas, menos las colas que tapa
-        z = z0 + (Hd + 0.0) * (q + 0.5) / pasos
+    tierra, pasos = 0.0, 300
+    for q in range(pasos):                                   # la tierra dentro de la piel, menos la cúpula y el óculo
+        z = z0p + (alto - z0p) * (q + 0.5) / pasos
         i = int((z - Hb) / HH)
-        dentro = rs[i] + COLA if 0 <= i < n else (rs[-1] if z > z_c else R)
-        tierra += math.pi * max(0.0, x_relleno(z) ** 2 - dentro ** 2) * Hd / pasos
+        hueco = rs[i] + COLA if 0 <= i < n else r_ocu
+        tierra += max(0.0, (2 * medio_lado(z)) ** 2 - math.pi * hueco ** 2) * (alto - z0p) / pasos
+    adobitos = sum(4 * (ld - FONDO) / 0.075 for ld in lados)
     piedra = math.pi * (R * R - Ri * Ri) * Hb
-    v = dict(radio=Ri, pirca=Hb, vuelos=vuelos, v0=v0, v1=v1, hiladas=n, radios=rs, cima=z_c, alto=z0 + Hd,
-             vuelo_max=vuelo_max, r_pie=r_pie, de_pie=math.pi * r_pie ** 2, piso=math.pi * Ri * Ri, bloques=bloques,
-             champa=bloques * COLA * ANCHO * HH, tierra=tierra, piedra=piedra, parcelas=piedra / PARCELA,
-             r_ocu=r_ocu, A=A, Hd=Hd, z0=z0)
+    v = dict(radio=Ri, pirca=Hb, vuelos=vuelos, v0=v0, v1=v1, hiladas=n, radios=rs, cima=z_c, alto=alto, lados=lados,
+             z0p=z0p, R=R, vuelo_max=vuelo_max, r_pie=r_pie, de_pie=math.pi * r_pie ** 2, piso=math.pi * Ri * Ri,
+             bloques=bloques, champa=bloques * COLA * ANCHO * HH, tierra=tierra, adobitos=adobitos, piedra=piedra,
+             parcelas=piedra / PARCELA, r_ocu=r_ocu)
     v["falla"] = ("K" if Hb < PASO + LAJA - 1e-9 else "") + ("" if colas else "C")
     v["escenarios"] = [not v["falla"] and vuelo_max <= f * COLA + 1e-9 for _, f in P.FRACCIONES]
     v["rinde"] = v["de_pie"] / v["bloques"] * 100
@@ -82,29 +90,39 @@ def elegir(vs):
 
 
 def seccion(L, v, o):
+    from shapely.geometry import Polygon
     ox, oz = o
-    Ri, Hb, rs, z_c = v["radio"], v["pirca"], v["radios"], v["cima"]
-    R = Ri + E
+    Ri, Hb, rs, z_c, R = v["radio"], v["pirca"], v["radios"], v["cima"], v["R"]
     for s in (-1, 1):
         def m(pts):
             return [(ox + s * x, oz + z) for x, z in pts]
         L.cortado(m([(Ri, 0), (R, 0), (R - TALUD * Hb, Hb), (Ri, Hb)]), "P_LLENO", juntas=False)
+        L.cortado(m([(Ri + COLA + 0.02, Hb), (R - TALUD * Hb + DISCO, Hb), (R - TALUD * Hb + DISCO, Hb + DISCO),
+                     (Ri + COLA + 0.02, Hb + DISCO)]), "L_LLENO", juntas=False)
         dentro, subida = [], []
         for i, r in enumerate(rs):
             dentro += [(r, Hb + i * HH), (r, Hb + (i + 1) * HH)]
             subida += [(r + COLA, Hb + i * HH), (r + COLA, Hb + (i + 1) * HH)]
-        bajada = subida[::-1]                                # las colas, de arriba abajo
-        L.cortado(m(dentro + bajada), "C_LLENO", juntas=False)
-        elipse = [(v["r_ocu"] + v["A"] * math.cos(math.pi / 2 * q / 30), v["z0"] + v["Hd"] * math.sin(math.pi / 2 * q / 30))
-                  for q in range(31)]
-        L.cortado(m(elipse + [(rs[-1], v["alto"]), (rs[-1], z_c)] + bajada), "T_LLENO", juntas=False)
+        L.cortado(m(dentro + subida[::-1]), "C_LLENO", juntas=False)
+        afuera = [(0, v["z0p"])]
+        for q, ld in enumerate(v["lados"]):
+            zq = v["z0p"] + q * HILADA
+            afuera += [(ld / 2 - FONDO, zq), (ld / 2 - FONDO, zq + HILADA)]
+            L.cortado(m([(ld / 2 - FONDO, zq), (ld / 2, zq), (ld / 2, zq + HILADA), (ld / 2 - FONDO, zq + HILADA)]), "A_LLENO",
+                      juntas=False)
+        afuera += [(0, v["alto"])]
+        hueco = [(0, Hb)] + subida + [(v["r_ocu"], z_c), (v["r_ocu"], v["alto"] + 1), (0, v["alto"] + 1)]
+        tierra = Polygon(afuera).buffer(0).difference(Polygon(hueco).buffer(0))
+        for g in getattr(tierra, "geoms", [tierra]):
+            if g.area > 1e-4:
+                L.cortado(m(list(g.exterior.coords)[:-1]), "T_LLENO", juntas=False)
     L.linea([(ox - R - 0.3, oz), (ox + R + 0.3, oz)], "TERRENO")
     if v["r_pie"] > 0:
         L.linea([(ox - v["r_pie"], oz + CABEZA), (ox + v["r_pie"], oz + CABEZA)], "JUNTAS")
 
 
 def textos(v):
-    return [f"{v['hiladas']} hiladas; alto {P.coma(v['alto'])} m; vuela hasta {P.cm(v['vuelo_max'])} cm",
+    return [f"{v['hiladas']} hiladas; cúpula a {P.coma(v['cima'])} m; vuela hasta {P.cm(v['vuelo_max'])} cm",
             f"{P.coma(v['de_pie'], 1)} m² de pie; {round(v['bloques'] / 10) * 10} bloques",
             P.estado(v)]
 
@@ -115,7 +133,7 @@ def main():
         ("radio_del_cuarto_m", "radio", 2), ("alto_de_la_pirca_m", "pirca", 2), ("vuelo_primera_m", "v0", 3),
         ("vuelo_ultima_m", "v1", 3), ("hiladas", "hiladas", None), ("alto_m", "alto", 2), ("vuelo_maximo_m", "vuelo_max", 3),
         ("area_de_pie_m2", "de_pie", 2), ("piso_m2", "piso", 2), ("bloques_de_champa", "bloques", 0),
-        ("tierra_m3", "tierra", 2), ("piedra_m3", "piedra", 2), ("parcelas", "parcelas", 1), ("falla", "falla", None),
+        ("tierra_m3", "tierra", 2), ("alto_de_la_piramide_m", "alto", 2), ("adobitos", "adobitos", 0), ("piedra_m3", "piedra", 2), ("parcelas", "parcelas", 1), ("falla", "falla", None),
         ("cumple_con_0_30", lambda x: x["escenarios"][0], None), ("cumple_con_un_tercio", lambda x: x["escenarios"][1], None),
         ("cumple_con_0_375", lambda x: x["escenarios"][2], None)], vs)
     actual, mejor, antes = buscar(vs, *ACTUAL), elegir(vs), buscar(vs, *ANTES)
@@ -138,10 +156,10 @@ def main():
     cols = (1.6, 2.0, 2.4, 2.8)
     filas = [[buscar(vs, Ri, ACTUAL[1], vu) for Ri in cols] for vu in VUELOS]
     cambio = P.lamina_matriz(
-        "e3_matriz", "P11", 100, "E3. La casa redonda, en variantes", "Exploración paramétrica: la matriz", [
-            "Cada corte es una variante de cupula_e3.py, con la pirca de 1,2 m. K: la pirca es al menos tan alta como el paso de 96 cm de la",
-            "prueba 3 y su laja; C, el relleno cubre la cola de cada hilada; la champa vuela, con la cola cargada, 0,30 del largo, un tercio o",
-            "0,375 (prueba 3). La línea corta marca el ancho donde quedan 1,70 m libres. Los bloques son de 40 × 25 × 12 cm, a tizón."],
+        "e3_matriz", "P11", 200, "E3. La casa redonda, en variantes", "Exploración paramétrica: la matriz", [
+            "Cada corte es una variante de cupula_e3.py, con la pirca de 1,2 m y la pirámide de E4. K: la pirca es al menos tan alta como el",
+            "paso de 96 cm de la prueba 3 y su laja; C, la piel no corta las colas de la champa; la champa vuela, con la cola cargada, 0,30 del",
+            "largo, un tercio o 0,375 (prueba 3). La línea corta marca el ancho donde quedan 1,70 m libres. Bloques de 40 × 25 × 12 cm, a tizón."],
         filas, None, (95, 66), seccion, textos, [f"vuela\n{nombre[vu]}" for vu in VUELOS],
         [f"cuarto de {P.coma(2 * Ri, 1)} m" for Ri in cols],
         "Doce variantes de la casa redonda, en corte", lambda x: x is actual, 45)

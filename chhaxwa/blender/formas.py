@@ -478,12 +478,26 @@ def forma_5C(ctx):
 # Las formas elegidas por el autor (27 de noviembre): recomposiciones de las anteriores
 # ----------------------------------------------------------------------------------------------------------------
 
+BOVEDA_E1 = dict(luz=0.8, arranque=0.5, canto=0.20, largo=3.8, asoma=1.0, anillo=0.20, contrafuertes=0)   # hasta la cámara
+
+
+def boveda_e1(p=BOVEDA_E1):
+    """La entrada de E1, una bóveda de cañón de medio punto: intradós, extradós y la clave (m)."""
+    ri = p["luz"] / 2
+    return ri, ri + p["canto"], p["arranque"] + ri + p["canto"]
+
+
 def forma_E1(ctx):
-    """La montaña habitada: el cono de piedra de 1B, más chato, con la entrada forrada de queñua de 1C. Desde el piloto
-    paramétrico (28 de noviembre), la cámara vuela 12 cm por hilada y un collar de piedra de 40 cm rodea el óculo, para
-    que las últimas hiladas tengan piedra encima de su cola; para no pasar de un talud de 40°, el pie crece a 4,2 m."""
+    """La montaña habitada: el cono de piedra de 1B, más chato. Desde el piloto paramétrico (28 de noviembre), la cámara
+    vuela 12 cm por hilada y un collar de piedra de 40 cm rodea el óculo, para que las últimas hiladas tengan piedra
+    encima de su cola; para no pasar de un talud de 40°, el pie crece a 4,2 m. Desde el 29 de noviembre, a pedido del
+    autor, se entra por una bóveda de cañón de adobe, de medio punto, con dovelas de canto, que asoma un metro del pie,
+    en lugar de la caja de queñua de 1C."""
     k = 1 / 20
     ped = ctx.pedrera()
+    ado = C.Adobera(ctx.m.adobe, n=12, semilla=13)
+    pb = BOVEDA_E1
+    ri, re, alto_boveda = boveda_e1(pb)
     R0, R1, H, COLLAR = 4.2, 0.32, 2.8, 0.40
     Rt = R1 + COLLAR                               # el cono termina en el borde del collar
     boca = math.radians(270)                       # la boca mira al sur
@@ -496,7 +510,7 @@ def forma_E1(ctx):
         for j in range(m):
             a = fase + 2 * math.pi * j / m
             da = abs(((a - boca) + math.pi) % (2 * math.pi) - math.pi)
-            if z < 1.05 and da * rr < 0.62:
+            if z < alto_boveda + 0.12 and da * rr < re + 0.4:
                 continue
             ped.poner(sobre(ctx, rr * math.cos(a) * k, rr * math.sin(a) * k, (z + 0.09) * k), 0.35 * k,
                       rot=(ctx.r.uniform(-0.12, 0.12), -math.radians(16), a), aplanar=0.55)
@@ -508,12 +522,42 @@ def forma_E1(ctx):
                       rot=(0, 0, a + math.pi / 2), aplanar=0.45)
     C.tronco(sobre(ctx, 0, 0), (R0 - 0.4) * k, (R1 - 0.08) * k, H * 0.98 * k, C.mat_liso("sombra", (0.04, 0.035, 0.03)),
              lados=32, abierto_arriba=True)
-    # la entrada de 1C: una caja de queñua que atraviesa el muro y asoma
-    y0 = -(R0 - 0.2)
-    for x in (-0.48, 0.48):
-        C.caja(sobre(ctx, x * k, y0 * k, 0.5 * k), (0.07 * k, 1.5 * k, 1.0 * k), ctx.m.palo, "forro")
-    C.caja(sobre(ctx, 0, y0 * k, 1.03 * k), (1.03 * k, 1.5 * k, 0.07 * k), ctx.m.palo, "dintel")
-    C.caja(sobre(ctx, 0, (y0 + 0.9) * k, 0.5 * k), (0.9 * k, 0.05 * k, 1.0 * k), C.mat_liso("oscuro", (0.02, 0.018, 0.015)), "fondo")
+    # la entrada: una bóveda de cañón de adobe, de medio punto, que atraviesa el pie del cono y asoma un metro. Se arma
+    # por anillos de 20 cm, con las dovelas de canto y las juntas hacia el centro, trabados a medio adobe
+    y_out = -(R0 + pb["asoma"])
+    y_in = y_out + pb["largo"]
+    zs, canto, hh = pb["arranque"], pb["canto"], 0.10
+    n_anillos = int(round(pb["largo"] / pb["anillo"]))
+    n_dov = int(round(math.pi * (ri + canto / 2) / hh))
+    for q in range(n_anillos):
+        y = y_out + (q + 0.5) * pb["anillo"]
+        dy = pb["anillo"] - 0.012
+        for lado in (-1, 1):                          # las jambas, de adobes echados
+            for h in range(int(round(zs / hh))):
+                ado.poner(sobre(ctx, lado * (ri + canto / 2) * k, y * k, (h + 0.5) * hh * k), (canto * k, dy * k, (hh - 0.01) * k),
+                          inclinar=0.005)
+        desfase = 0.5 * (q % 2)
+        for j in range(n_dov):                        # las dovelas, con la junta hacia el centro
+            t0 = math.pi * (j + desfase) / n_dov
+            t1 = min(math.pi, math.pi * (j + 1 + desfase) / n_dov)
+            if t1 - t0 < 0.05:
+                continue
+            tm = (t0 + t1) / 2
+            rm = ri + canto / 2
+            largo_t = rm * (t1 - t0) - 0.01
+            c = sobre(ctx, rm * math.cos(tm) * k, y * k, (zs + rm * math.sin(tm)) * k)
+            ob = ado.poner(c, (canto * k, dy * k, largo_t * k), inclinar=0.003, nombre="dovela")
+            ob.rotation_euler[1] = -tm                # el lado de canto, hacia el centro del arco
+    # contrafuertes en el tramo que asoma, si los hay (el autor los quitó)
+    for i in range(pb["contrafuertes"]):
+        y = y_out + 0.15 + i * (pb["asoma"] - 0.3) / max(1, pb["contrafuertes"] - 1)
+        for lado in (-1, 1):
+            for h in range(int(round((zs + 0.25) / hh))):
+                ado.poner(sobre(ctx, lado * (re + 0.12) * k, y * k, (h + 0.5) * hh * k), (0.24 * k, 0.2 * k, (hh - 0.01) * k),
+                          inclinar=0.004)
+    C.caja(sobre(ctx, 0, (y_in - 0.1) * k, (zs + ri) / 2 * k), (pb["luz"] * k, 0.05 * k, (zs + ri) * k),
+           C.mat_liso("oscuro", (0.02, 0.018, 0.015)), "fondo")
+    y0 = y_out
     C.figura_madera(sobre(ctx, 1.3 * k, (y0 - 1.6) * k), ctx.m.figura, giro=0.9, pose="cuclillas")
     return k, "La montaña habitada"
 
@@ -763,12 +807,15 @@ def forma_E6(ctx):
     return k, "La pirwa", dict(acimut=-24, elevacion=9, aire=1.06)
 
 
+TECHO_E4 = dict(columna=0.8, alto=2.4, capa=0.22, vuelo=0.5, cima=0.25)   # 2B sobre la chullpa (proyecto)
+
+
 def forma_E4(ctx):
-    """La chullpa: cuatro pilas de pirca que vuelan hacia los pasos, una cama de lajas, una hilada de piedra y una pirámide
-    de adobitos de pie, en aparejo de librero, con una cornisa de ichu prensado y una boca baja al este."""
+    """La chullpa: cuatro pilas de pirca que vuelan hacia los pasos y una cama de lajas. Desde el 29 de noviembre, a
+    pedido del autor, la pirámide de adobitos pasó a E3, y sobre la cama va 2B entera: cuatro columnas de mitad y mitad,
+    capas de tierra apisonada y de piedra, que cargan una pirámide de ichu a 45°."""
     k = 1 / 20
     ped = ctx.pedrera()
-    ado = C.Adobera(ctx.m.adobe, n=12, semilla=21)
     ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
     c, P, Hp, cara = 1.05, 1.2, 1.2, 0.3
     hz = 0.2
@@ -787,49 +834,28 @@ def forma_E4(ctx):
         C.hilada_recta(ped, (-S / 2 * k, y * k), (S / 2 * k, y * k), ctx.zc + z * k, 0.1 * k, S / 6 * k * 0.98, ctx.r,
                        largo=(5.0, 8.0), exacto=True)
     z += 0.1
-    caras_de_piedra(ctx, ped, -1.55, 1.55, -1.55, 1.55, z, 0.18, 0.3, k)   # la hilada de piedra bajo el adobe
-    nucleo(ctx, -1.25, 1.25, -1.25, 1.25, z, z + 0.18, k)
-    z += 0.18
-    # la pirámide de adobitos de pie (Agüero Benites et al., 2015: 3 y 6); medidas del adobito: proyecto
-    ha, mj, t, pr, g = 0.19, 0.02, 0.06, 0.14, 0.015
-    S0, ret = 3.0, 0.062
-    mortero = C.mat_tierra("mortero", capas=False, escala_obj=14, claro=(0.33, 0.27, 0.19), oscuro=(0.2, 0.16, 0.11))
-    ichu = C.mat_tierra("ichu_prensado", capas=True, escala_obj=90, claro=(0.64, 0.55, 0.34), oscuro=(0.34, 0.27, 0.15))
-    hiladas = 15
-    for i in range(hiladas):
-        s = S0 - 2 * i * ret
-        C.caja(sobre(ctx, 0, 0, (z + mj / 2) * k), ((s + 0.01) * k, (s + 0.01) * k, mj * k), mortero, "mortero")
-        z += mj
-        zc = z + ha / 2
-        nucleo(ctx, -s / 2 + pr * 0.9, s / 2 - pr * 0.9, -s / 2 + pr * 0.9, s / 2 - pr * 0.9, z, z + ha, k)
-        for lado in ("s", "n", "o", "e"):
-            largo_cara = s if lado in "sn" else s - 2 * pr
-            m = int((largo_cara + g) / (t + g))
-            paso = largo_cara / m
-            for j in range(m):
-                u = -largo_cara / 2 + (j + 0.5) * paso
-                if lado == "e" and i < 2 and abs(u) < 0.24:
-                    continue                         # la boca, al este y al nivel de la cama (Squier, 1877: 244)
-                if lado == "e" and i == 2 and abs(u) < 0.36:
-                    continue                         # aquí va el dintel
-                if lado in "sn":
-                    y = (-1 if lado == "s" else 1) * (s / 2 - pr / 2)
-                    ado.poner(sobre(ctx, u * k, y * k, zc * k), (t * k, pr * k, ha * k))
-                else:
-                    x = (-1 if lado == "o" else 1) * (s / 2 - pr / 2)
-                    ado.poner(sobre(ctx, x * k, u * k, zc * k), (pr * k, t * k, ha * k))
-        if i == 2:                                   # el dintel de la boca, una laja
-            C.caja(sobre(ctx, (s / 2 - pr / 2) * k, 0, zc * k), ((pr + 0.02) * k, 0.72 * k, ha * k), ctx.m.piedra,
-                   "dintel", bisel=0.008 * k)
-        z += ha
-        if i == hiladas - 3:                         # la cornisa de ichu prensado (Squier, 1877: 243)
-            C.caja(sobre(ctx, 0, 0, (z + 0.075) * k), ((s + 0.2) * k, (s + 0.2) * k, 0.15 * k), ichu, "cornisa",
-                   bisel=0.01 * k)
-            z += 0.15
-    s = S0 - 2 * hiladas * ret
-    C.caja(sobre(ctx, 0, 0, (z + 0.04) * k), ((s + 0.04) * k, (s + 0.04) * k, 0.08 * k), mortero, "tapa", bisel=0.01 * k)
-    C.figura_madera(sobre(ctx, -2.3 * k, -2.2 * k), ctx.m.figura, alto=1.65 * k, giro=-0.3)
-    C.figura_madera(sobre(ctx, 0.0, -1.2 * k), ctx.m.figura, alto=1.65 * k, giro=math.pi / 2, pose="cuclillas")
+    # 2B: cuatro columnas de mitad y mitad en las esquinas de la cama, una capa de tierra apisonada y otra de piedra
+    t = TECHO_E4
+    Pc = t["columna"]
+    cc = S / 2 - Pc / 2
+    for (sx, sy) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        cx, cy = sx * cc, sy * cc
+        zz, capa = z, 0
+        while zz < z + t["alto"] - 0.01:
+            h = t["capa"]
+            if capa % 2 == 0:
+                C.caja(sobre(ctx, cx * k, cy * k, (zz + h / 2) * k), (Pc * k, Pc * k, h * k), ctx.m.tierra, "tierra")
+            else:
+                for i in range(3):
+                    for j in range(3):
+                        ped.poner(sobre(ctx, (cx + (i - 1) * 0.26) * k, (cy + (j - 1) * 0.26) * k, (zz + 0.07) * k),
+                                  0.3 * k, aplanar=0.55)
+            zz += h
+            capa += 1
+    zt = z + t["alto"]
+    base, cima = S / 2 + t["vuelo"], t["cima"]
+    techo = C.tronco(sobre(ctx, 0, 0, zt * k), base * k, cima * k, (base - cima) * k, ctx.m.adobe, lados=4, abierto_arriba=True)
+    C.paja_sobre(techo, ctx.m.paja, densidad=900000, largo=(0.022, 0.034), ancho=0.0007, semilla=5, capa=0.2 * k)
     return k, "La chullpa", dict(acimut=48, elevacion=12, aire=1.08)
 
 
@@ -948,19 +974,42 @@ def cupula_perfil(Ri=2.0, hh=0.12, v0=0.08, v1=0.13, r_oculo=0.3):
     return [max(r_oculo, Ri - b * i * hh - a2 * (i * hh) ** 2) for i in range(n)]
 
 
+PIEL_E3 = dict(alto=0.19, grueso=0.06, fondo=0.14, mortero=0.02, junta=0.015, retiro=0.07, cima=2.0, disco=0.1,
+               laja=0.1, boca=0.48)
+
+
+def piel_e3(Ri, z0, p=PIEL_E3):
+    """Las hiladas de la pirámide de adobitos de E3: (lado, z de abajo). La primera deja adentro la cúpula de champa y
+    su cola de 40 cm; cada hilada se retira 7 cm, lo más que permite la regla R de E4, hasta un remate de p["cima"]."""
+    out, z, lado = [], z0, 2 * (Ri + 0.40 + p["fondo"])
+    while lado > p["cima"] + 1e-9:
+        out.append((lado, z))
+        z += p["mortero"] + p["alto"]
+        lado -= 2 * p["retiro"]
+    return out
+
+
+def pirca_e3(Ri=2.0, p=PIEL_E3):
+    """El radio de afuera de la pirca de E3 arriba: las esquinas de la pirámide caen sobre el disco de lajas."""
+    return piel_e3(Ri, 0.0, p)[0][0] / math.sqrt(2) - p["disco"] + 0.04
+
+
 def forma_E3(ctx):
     """La casa redonda (muruqu uta). Una pirca redonda de piedra de cosecha y, encima, una cúpula de champa por
-    aproximación de hiladas, cargada con tierra y cubierta con fajas de p'ira traslapadas como tejuelas. Se entra de
-    rodillas por un paso de hiladas voladas, al este. El óculo queda abierto bajo un sombrero de ichu cuyos palos se atan
-    a piedras hincadas (la chhaxwa de Bertonio); unas lajas hincadas sirven de escalones para subir. El t'uju, al noreste.
-    Sale de la imagen que mandó el autor, con sus correcciones (exploraciones.md)."""
+    aproximación de hiladas, cargada con tierra. Desde el 29 de noviembre, a pedido del autor, la tierra no se cubre
+    con fajas: sobre un disco de lajas la envuelve la pirámide de adobitos de pie de E4, cuadrada, en hiladas que se
+    retiran 7 cm, con una boca baja al este bajo un dintel, hasta un remate con el óculo. La pirca se ensancha para que
+    las esquinas de la pirámide caigan sobre el disco. Se entra de rodillas por un paso de hiladas voladas, al este. El óculo queda abierto bajo un sombrero
+    de ichu cuyos palos se atan a piedras hincadas (la chhaxwa de Bertonio); unas lajas hincadas entre las hiladas
+    sirven de escalones para subir. El t'uju, al noreste."""
     import bmesh
     k = 1 / 20
     ped, fina = ctx.pedrera(), ctx.pedrera("fina")
     ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
     ctx.m.champa = C.mat_tierra("champa_oscura", capas=False, escala_obj=14, claro=(0.10, 0.083, 0.06),
                                 oscuro=(0.035, 0.03, 0.022), paja=True)
-    Ri, e, Hb, cara = 2.0, 0.6, 1.2, 0.2             # cuarto de 4 m, pirca de 60 cm y 1,20 m de alto (proyecto)
+    Ri, Hb, cara = 2.0, 1.2, 0.2                     # cuarto de 4 m y pirca de 1,20 m de alto (proyecto)
+    e = pirca_e3(Ri) + math.tan(math.radians(5)) * Hb - Ri   # la pirca, tan ancha como pide la pirámide
     R = Ri + e
     tal = math.tan(math.radians(5))
     hz = 0.2
@@ -975,7 +1024,7 @@ def forma_E3(ctx):
                     continue
                 ped.poner(sobre(ctx, radio * math.cos(a) * k, radio * math.sin(a) * k, (z + hz / 2) * k), 0.34 * k,
                           rot=(0, 0, a + math.pi / 2), aplanar=hz / 0.3)
-        for _ in range(110):                         # el relleno de piedra menuda
+        for _ in range(int(110 * e / 0.6)):          # el relleno de piedra menuda
             a = ctx.r.uniform(0, 2 * math.pi)
             rr = ctx.r.uniform(Ri + cara, R - cara - tal * z)
             if math.cos(a) > 0 and abs(rr * math.sin(a)) < paso_y + 0.1:
@@ -1000,58 +1049,62 @@ def forma_E3(ctx):
         m = max(6, int(2 * math.pi * rc / 0.27))
         for j in range(m):
             a = 2 * math.pi * (j + 0.5 * (i % 2)) / m
+            zb = Hb + i * hh
+            if Hb + PIEL_E3["disco"] - 0.01 < zb < Hb + PIEL_E3["disco"] + 2 * 0.21 and abs(math.sin(a)) * rc < 0.3 and math.cos(a) > 0:
+                continue                             # el paso de la boca, al este
             bloque_champa(ctx, sobre(ctx, rc * math.cos(a) * k, rc * math.sin(a) * k, (Hb + i * hh + hh / 2) * k),
                           (0.40 * k, (2 * math.pi * rc / m - 0.012) * k, (hh - 0.01) * k), rot_z=a)
     z_c = Hb + len(radios) * hh
-    # el relleno de tierra, con forma de cúpula baja, que carga las colas de las hiladas
-    Hd, r_ocu = z_c - Hb + 0.1, radios[-1] + 0.15
-    A = R - tal * Hb + 0.02 - r_ocu
-
-    def elipse(t):
-        return Vector((r_ocu + A * math.cos(t), Hb - 0.02 + Hd * math.sin(t)))
-
-    def normal(t):
-        return Vector((Hd * math.cos(t), A * math.sin(t))).normalized()
-    revolver(ctx, [tuple(elipse(math.pi / 2 * q / 40)) for q in range(41)], ctx.m.tierra, k, espesor=0.06, nombre="relleno")
-    # las fajas de p'ira: 0,7 m de ancho (Šolc, 2011 [1975]: 105), traslapadas 15 cm como tejuelas, en cursos alrededor
-    ts = [math.pi / 2 * q / 400 for q in range(401)]
-    arco = [0.0]
-    for t0, t1 in zip(ts, ts[1:]):
-        arco.append(arco[-1] + (elipse(t1) - elipse(t0)).length)
-    S = arco[-1]
-
-    def en(sv):
-        for q in range(1, len(arco)):
-            if arco[q] >= sv:
-                f = (sv - arco[q - 1]) / (arco[q] - arco[q - 1])
-                return ts[q - 1] + f * (ts[q] - ts[q - 1])
-        return ts[-1]
-    ancho, paso_f, curso = 0.7, 0.55, 0
-    s0 = 0.0
-    while s0 < S - 0.05:
-        s1 = min(s0 + ancho, S)
-        filas = []
-        for q in range(4):
-            t = en(s0 + (s1 - s0) * q / 3)
-            pnt = elipse(t) + normal(t) * (0.05 * (1 - q / 3) + 0.012)
-            filas.append(pnt)
-        rm = (filas[0].x + filas[-1].x) / 2
-        piezas = max(3, round(2 * math.pi * rm / 2.3))
-        for pz in range(piezas):
-            a0 = 2 * math.pi * (pz + 0.5 * (curso % 2)) / piezas + 0.012 / rm
-            a1 = 2 * math.pi * (pz + 1 + 0.5 * (curso % 2)) / piezas - 0.012 / rm
-            seg = max(3, int((a1 - a0) * rm / 0.12))
-            bm = bmesh.new()
-            vs = [[bm.verts.new((p.x * math.cos(a0 + (a1 - a0) * g / seg) * k, p.x * math.sin(a0 + (a1 - a0) * g / seg) * k,
-                                 ctx.zc + p.y * k)) for p in filas] for g in range(seg + 1)]
-            for g in range(seg):
-                for q in range(3):
-                    bm.faces.new((vs[g][q], vs[g + 1][q], vs[g + 1][q + 1], vs[g][q + 1]))
-            ob = C.objeto("faja", C.malla_de_bm(bm, "faja", ctx.m.barro))
-            md = ob.modifiers.new("espesor", 'SOLIDIFY'); md.thickness = 0.045 * k; md.offset = -1
-        s0 += paso_f
-        curso += 1
-    z_tope = Hb - 0.02 + Hd
+    # el disco de lajas sobre la pirca, donde se apoya la pirámide
+    pl = PIEL_E3
+    R_disco = R - tal * Hb + pl["disco"]
+    for q in range(int(2 * R_disco / 0.6) + 1):
+        y = -R_disco + (q + 0.5) * 2 * R_disco / (int(2 * R_disco / 0.6) + 1)
+        xm = math.sqrt(max(0.0, R_disco ** 2 - y * y))
+        for sx in (-1, 1):
+            xi = math.sqrt(max(0.0, (Ri + 0.42) ** 2 - y * y))
+            if xm - xi > 0.1:
+                C.hilada_recta(ped, (sx * xi * k, y * k), (sx * xm * k, y * k), ctx.zc + Hb * k, pl["laja"] * k,
+                               2 * R_disco / (int(2 * R_disco / 0.6) + 1) * k * 0.98, ctx.r, largo=(4.0, 7.0), exacto=True)
+    # la pirámide de adobitos de pie de E4, en aparejo de librero: se retira 7 cm por hilada y sube hasta su remate;
+    # adentro, el relleno de tierra que carga las colas de la champa
+    piel = piel_e3(Ri, Hb + pl["disco"])
+    ado = C.Adobera(ctx.m.adobe, n=12, semilla=37)
+    mortero = C.mat_tierra("mortero", capas=False, escala_obj=14, claro=(0.33, 0.27, 0.19), oscuro=(0.2, 0.16, 0.11))
+    ha, t, pr, g = pl["alto"], pl["grueso"], pl["fondo"], pl["junta"]
+    for q, (lado_s, z0) in enumerate(piel):
+        C.caja(sobre(ctx, 0, 0, (z0 + pl["mortero"] / 2) * k), ((lado_s + 0.01) * k, (lado_s + 0.01) * k, pl["mortero"] * k),
+               mortero, "mortero")
+        zz = z0 + pl["mortero"]
+        zc = zz + ha / 2
+        nucleo(ctx, -lado_s / 2 + pr * 0.9, lado_s / 2 - pr * 0.9, -lado_s / 2 + pr * 0.9, lado_s / 2 - pr * 0.9, zz, zz + ha, k)
+        for lado in ("s", "n", "o", "e"):
+            largo_cara = lado_s if lado in "sn" else lado_s - 2 * pr
+            m = int((largo_cara + g) / (t + g))
+            paso_a = largo_cara / m
+            for j in range(m):
+                u = -largo_cara / 2 + (j + 0.5) * paso_a
+                if lado == "e" and q < 2 and abs(u) < pl["boca"] / 2:
+                    continue                         # la boca de E4, al este, sobre el paso
+                if lado == "e" and q == 2 and abs(u) < pl["boca"] / 2 + 0.12:
+                    continue                         # aquí va el dintel
+                if lado in "sn":
+                    y = (-1 if lado == "s" else 1) * (lado_s / 2 - pr / 2)
+                    ado.poner(sobre(ctx, u * k, y * k, zc * k), (t * k, pr * k, ha * k))
+                else:
+                    x = (-1 if lado == "o" else 1) * (lado_s / 2 - pr / 2)
+                    ado.poner(sobre(ctx, x * k, u * k, zc * k), (pr * k, t * k, ha * k))
+        if q == 2:                                   # el dintel de la boca, una laja
+            C.caja(sobre(ctx, (lado_s / 2 - pr / 2) * k, 0, zc * k), ((pr + 0.02) * k, (pl["boca"] + 0.24) * k, ha * k),
+                   ctx.m.piedra, "dintel", bisel=0.008 * k)
+    z_piel = piel[-1][1] + pl["mortero"] + ha
+    r_ocu = radios[-1] + 0.15
+    lado_f = piel[-1][0]
+    azotea = C.caja(sobre(ctx, 0, 0, (z_piel + 0.03) * k), ((lado_f - 0.02) * k, (lado_f - 0.02) * k, 0.06 * k), ctx.m.tierra,
+                    "azotea")
+    ojo = C.tronco(sobre(ctx, 0, 0, (z_piel - 0.5) * k), r_ocu * k, r_ocu * k, 1.2 * k, ctx.m.tierra, lados=32)
+    md = azotea.modifiers.new("oculo", 'BOOLEAN'); md.object = ojo; md.operation = 'DIFFERENCE'; ojo.hide_render = True
+    z_tope = z_piel + 0.06
     # el collar de piedra del óculo y las tres chhaxwa: piedras hincadas donde se atan los palos del sombrero
     for j in range(12):
         a = 2 * math.pi * j / 12
@@ -1070,15 +1123,12 @@ def forma_E3(ctx):
                0.012 * k, ctx.m.paja, lados=6, nombre="soga")
     gorro = C.tronco(sobre(ctx, 0, 0, zs * k), 0.62 * k, 0.04 * k, 0.4 * k, ctx.m.adobe, lados=32, abierto_arriba=True)
     C.paja_sobre(gorro, ctx.m.paja, densidad=900000, largo=(0.02, 0.03), ancho=0.0007, semilla=23, capa=0.1 * k)
-    # los escalones: lajas hincadas en el relleno, del lado sureste, para subir a poner y quitar el sombrero
-    a_e = math.radians(-60)
-    for zq in [Hb + 0.3 + 0.36 * q for q in range(6)]:
-        if zq > z_tope - 0.2:
-            break
-        t = math.asin(min(1.0, (zq - Hb + 0.02) / Hd))
-        p = elipse(t)
-        ped.poner(sobre(ctx, (p.x + 0.1) * math.cos(a_e) * k, (p.x + 0.1) * math.sin(a_e) * k, (p.y + 0.03) * k), 0.5 * k,
-                  rot=(0, 0, a_e), aplanar=0.2, nombre="escalon")
+    # los escalones: lajas hincadas entre hiladas, en la cara sur, para subir a poner y quitar el sombrero
+    for q, (lado_s, z0) in enumerate(piel):
+        if q % 2 == 0 or q > len(piel) - 2:
+            continue
+        ped.poner(sobre(ctx, 0.7 * k, -(lado_s / 2 + 0.1) * k, (z0 + 0.03) * k), 0.5 * k, rot=(0, 0, -math.pi / 2), aplanar=0.18,
+                  nombre="escalon")
     for dx in (-0.16, 0.16):                         # el fogón al centro, bajo el óculo
         for j in range(3):
             ped.poner(sobre(ctx, (j - 1) * 0.2 * k, dx * k, 0.09 * k), 0.17 * k, aplanar=0.8)
@@ -1086,7 +1136,7 @@ def forma_E3(ctx):
     s_ = C.vector_sol()
     p_in = Vector((Ri * math.cos(math.radians(45)), Ri * math.sin(math.radians(45)), 0.65))
     t = 0.0
-    while t < 3.0 and (p_in + s_ * t).xy.length < R - tal * (p_in + s_ * t).z:
+    while t < 4.0 and (p_in + s_ * t).xy.length < R - tal * (p_in + s_ * t).z:
         t += 0.02
     C.palo((p_in - s_ * 0.1) * k + Vector((0, 0, ctx.zc)), (p_in + s_ * (t + 0.03)) * k + Vector((0, 0, ctx.zc)), 0.075 * k,
            ctx.sombra, lados=12, nombre="tuju")

@@ -401,3 +401,19 @@ El autor aceptó todo lo que propone el §21: «Aplica las mejores que sugieres,
 **Lo que decide el autor.** Si el cono de f1 sigue colgado del puente o pasa a colgar de cuatro palos que se juntan sobre su punta, sin viga. Si f3 pasa a la variante que gasta menos queñua, con un forro de 1,2 m y palos de 6 cm. Si la rampa de f2 se alinea con el sol. Las referencias del §21 siguen sin comprobar.
 
 **Uso de IA.** Claude (Anthropic) modeló las cuatro exploraciones, escribió los pilotos y tomó la decisión de f4, que hacía falta para que la palanca funcionara. También redactó estos textos.
+
+## 23. Más tarde, el mismo día: las exploraciones finales
+
+El autor eligió seis exploraciones finales: E1, E2, E3, E4, E5 y f3. E6, f1, f2 y f4 quedan como registro. Pidió cambios con dibujos e imágenes suyas, que no se suben al repositorio porque las imágenes son exploración. Al final pidió que no se rehagan los renders finales, las láminas ni el documento hasta que las exploraciones estén decididas.
+
+- **E1.** La entrada pasa a ser una bóveda de cañón de adobe, de medio punto, de 80 cm de luz.
+- **E3.** Sobre un disco de lajas, la pirámide truncada de adobitos de E4 envuelve la cúpula de champa, con la boca de E4 y el sombrero de ichu. La pirca se ensancha a 1,64 m al pie.
+- **E4.** Sobre las pilas y la cama de lajas va la forma 2B entera, con sus columnas de mitad y mitad y su techo de ichu a 45°.
+- **f3.** Es una montaña de 4 m de radio partida por una trinchera de 1,35 m, forrada con placas de acero corten, con troncos de queñua y un techo de ichu de un agua. El piloto, rehecho para las placas, mostró que las de 10 mm se doblarían 16 cm, y el modelo pasó a 22 mm.
+- **f1.** Se modeló una versión dibujada por el autor, con postes en el relleno y sogas a redes de lastre, y después la descartó.
+
+**Lo que se rehízo y lo que no.** Están al día los modelos (`blender/formas.py` y `blender/segunda.py`), los diagramas en código (`blender/diagramas.py` y `diagramas_segunda.py`, con una serie nueva de las seis finales) y los pilotos de E3 y f3. Las láminas L1, L3 y L4 se rehicieron antes del pedido del autor y quedan como borrador. Los renders y los diagramas de `renders/` y el documento siguen siendo los de antes. Se rehacen cuando las exploraciones estén decididas.
+
+**Lo que decide el autor.** Si el techo de f3 queda de un agua con unos 12°, contra los 45° de la prueba 4. Si E4, que deja de ser una tumba cerrada, sigue llamándose «La chullpa». Además, tiene otras exploraciones para desarrollar aparte.
+
+**Uso de IA.** Claude (Anthropic) modeló los cambios, rehízo los pilotos de E3 y f3, tomó la decisión de la placa de f3, que hacía falta para que cumpliera, y redactó estos textos.

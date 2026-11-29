@@ -36,6 +36,8 @@ def colores():
     D["pira"] = C.mat_liso("d_pira", (0.56, 0.49, 0.40), 0.9)
     D["vacio"] = C.mat_liso("d_vacio", (0.16, 0.15, 0.14), 0.9)
     D["grano"] = C.mat_liso("d_grano", (0.86, 0.78, 0.55), 0.9)
+    D["corten"] = C.mat_liso("d_corten", (0.45, 0.22, 0.12), 0.9)
+    D["chata"] = C.mat_liso("d_chata", (0.52, 0.43, 0.36), 0.9)
 
 
 def figura(pos, giro=0.0, pose="pie"):
@@ -101,20 +103,34 @@ def caja(x0, x1, y0, y1, z0, z1, mat, nombre="caja"):
 # ----------------------------------------------------------------------------------------------------------------
 
 def x1(corte=True):
+    import formas as F
     R0, R1, H, hz, COLLAR = 4.2, 0.32, 2.8, 0.2, 0.40                 # el piloto: pie de 4,2 m y collar de 40 cm
     Rt = R1 + COLLAR
+    pb = F.BOVEDA_E1
+    ri, re, clave = F.boveda_e1(pb)
+    zs = pb["arranque"]
     a0, a1 = (-math.pi / 2, math.pi / 2) if corte else (-math.pi / 2, 1.5 * math.pi)
     for i in range(14):
         z = i * hz
         ro0, ro1 = R0 - (R0 - Rt) * z / H, R0 - (R0 - Rt) * (z + hz) / H
-        ri = 1.4 if z < 0.99 else max(R1, 1.4 - 0.12 * (i - 4))       # la cámara: vertical hasta 1 m y después volada
-        s = sector(ro0, ro1, ri, ri, z, hz, a0, a1, D["piedra"])
-        if z < 0.99:                                                   # la boca, al sur, de 0,9 × 1,0 m
-            P.restar(s, caja(-0.45, 0.45, -5.0, -1.0, -0.1, 1.0, D["piedra"]))
-    for x in ((0.48,) if corte else (-0.48, 0.48)):                     # la caja de queñua de la entrada
-        caja(x - 0.035, x + 0.035, -4.75, -3.25, 0, 1.0, D["madera"])
-    caja(0 if corte else -0.52, 0.52, -4.75, -3.25, 1.0, 1.07, D["madera"])
-    caja(0 if corte else -0.52, 0.52, -3.25, -1.265, 1.0, 1.08, D["laja"], "dintel")
+        ri_c = 1.4 if z < 0.99 else max(R1, 1.4 - 0.12 * (i - 4))     # la cámara: vertical hasta 1 m y después volada
+        s_ = sector(ro0, ro1, ri_c, ri_c, z, hz, a0, a1, D["piedra"])
+        if z < clave:                                                  # el hueco de la bóveda de la entrada
+            P.restar(s_, caja(-re - 0.01, re + 0.01, -6.0, -1.0, -0.1, clave + 0.01, D["piedra"]))
+    # la bóveda de cañón de adobe, de medio punto, con sus jambas; corre del frente que asoma hasta la cámara
+    y_out = -(R0 + pb["asoma"])
+    y_in = y_out + pb["largo"]
+    n = 16
+    arco_e = [(re * math.cos(math.pi / 2 * q / n), zs + re * math.sin(math.pi / 2 * q / n)) for q in range(n + 1)]
+    arco_i = [(ri * math.cos(math.pi / 2 * q / n), zs + ri * math.sin(math.pi / 2 * q / n)) for q in range(n, -1, -1)]
+    medio = [(ri, 0.0), (re, 0.0)] + arco_e + arco_i
+    lados = (1,) if corte else (-1, 1)
+    for sg in lados:
+        extruir([(sg * x, z) for (x, z) in medio], "y", y_out, y_in, D["adobe"], "boveda")
+    for i in range(pb["contrafuertes"]):                              # los contrafuertes del tramo que asoma
+        y = y_out + 0.15 + i * (pb["asoma"] - 0.3) / max(1, pb["contrafuertes"] - 1)
+        for sg in lados:
+            caja(*sorted((sg * re, sg * (re + 0.24))), y - 0.1, y + 0.1, 0, zs + 0.25, D["adobe"], "contrafuerte")
     figura((0.3, -4.6, 0), giro=math.pi / 2, pose="cuclillas")
     figura((0.6, 0.3, 0), giro=2.6)
 
@@ -197,8 +213,8 @@ def revolucion(perfil, a0, a1, mat, n=96, nombre="revolucion"):
 
 def x3(corte=True):
     import formas as F
-    Ri, e, Hb, hh, tal = 2.0, 0.6, 1.2, 0.12, math.tan(math.radians(5))
-    R = Ri + e
+    Ri, Hb, hh, tal = 2.0, 1.2, 0.12, math.tan(math.radians(5))
+    R = F.pirca_e3(Ri) + tal * Hb
     paso_y, Xe = 0.72, R + 0.6
     radios = F.cupula_perfil(Ri, hh, v0=0.08, v1=0.12)
     full = 2 * math.pi
@@ -219,46 +235,43 @@ def x3(corte=True):
                 caja(Ri - 0.05, Xe, -paso_y, -y_in, z, z + 0.12, D["piedra"], "paso")
     caja(R - 0.1, Xe + 0.05, -(paso_y + 0.04) * m, paso_y + 0.04, Hb, Hb + 0.08, D["laja"], "laja")
     a0, a1 = (0, math.pi) if corte else (0, full)
+    pl = F.PIEL_E3
+    zb0, zb1 = Hb + pl["disco"], Hb + pl["disco"] + 2 * (pl["mortero"] + pl["alto"])
     for i, r in enumerate(radios):                                     # la cúpula de champa, volada
-        sector(r + 0.4, r + 0.4, r, r, Hb + i * hh, hh - 0.005, a0, a1, D["champa"])
+        sc = sector(r + 0.4, r + 0.4, r, r, Hb + i * hh, hh - 0.005, a0, a1, D["champa"])
+        if zb0 - 0.01 < Hb + i * hh < zb1:                             # el paso de la boca, al este
+            P.restar(sc, caja(0, 4, -0.24, 0.24, zb0, zb1, D["champa"]))
     z_c = Hb + len(radios) * hh
-    Hd, r_ocu = z_c - Hb + 0.1, radios[-1] + 0.15
-    A = R - tal * Hb + 0.02 - r_ocu
-
-    def elipse(t):
-        return (r_ocu + A * math.cos(t), Hb - 0.02 + Hd * math.sin(t))
-
-    def normal(t):
-        v = (Hd * math.cos(t), A * math.sin(t))
-        n_ = math.hypot(*v)
-        return (v[0] / n_, v[1] / n_)
-    borde = []                                                         # el relleno de tierra sobre las colas
-    for i in range(len(radios) - 1, -1, -1):
-        borde += [(radios[i] + 0.4, Hb + (i + 1) * hh), (radios[i] + 0.4, Hb + i * hh)]
-    perfil = [elipse(math.pi / 2 * q / 30) for q in range(31)] + [(radios[-1], Hb - 0.02 + Hd), (radios[-1], z_c)] + borde
-    revolucion(perfil, a0, a1, D["tierra"], nombre="relleno")
-    ts = [math.pi / 2 * q / 300 for q in range(301)]                   # las fajas de p'ira, traslapadas
-    arco = [0.0]
-    for t0, t1 in zip(ts, ts[1:]):
-        p0, p1 = elipse(t0), elipse(t1)
-        arco.append(arco[-1] + math.hypot(p1[0] - p0[0], p1[1] - p0[1]))
-
-    def en(sv):
-        for q in range(1, len(arco)):
-            if arco[q] >= sv:
-                return ts[q - 1] + (sv - arco[q - 1]) / (arco[q] - arco[q - 1]) * (ts[q] - ts[q - 1])
-        return ts[-1]
-    s0 = 0.0
-    while s0 < arco[-1] - 0.05:
-        s1 = min(s0 + 0.7, arco[-1])
-        ta, tb = en(s0), en(s1)
-        (ra, za), (rb, zb), (na, nb) = elipse(ta), elipse(tb), (normal(ta), normal(tb))
-        lo = (ra + na[0] * 0.06, za + na[1] * 0.06)
-        hi = (rb + nb[0] * 0.01, zb + nb[1] * 0.01)
-        revolucion([lo, hi, (hi[0] - nb[0] * 0.045, hi[1] - nb[1] * 0.045), (lo[0] - na[0] * 0.045, lo[1] - na[1] * 0.045)],
-                   a0, a1, D["pira"], nombre="faja")
-        s0 += 0.55
-    z_t = Hb - 0.02 + Hd
+    # el disco de lajas y la pirámide de adobitos de E4, cuadrada, con el relleno de tierra adentro y la boca al este
+    R_disco = R - tal * Hb + pl["disco"]
+    sector(R_disco, R_disco, Ri + 0.42, Ri + 0.42, Hb, pl["laja"], a0, a1, D["laja"])
+    piel = F.piel_e3(Ri, Hb + pl["disco"])
+    r_ocu = radios[-1] + 0.15
+    hueco = [(0.0, Hb - 0.02)]
+    for i, r in enumerate(radios):
+        hueco += [(r + 0.4, Hb + i * hh - (0.02 if i == 0 else 0)), (r + 0.4, Hb + (i + 1) * hh)]
+    hueco += [(r_ocu, z_c), (r_ocu, z_c + 8.0), (0.0, z_c + 8.0)]
+    m0 = 0 if corte else 1
+    for q, (lado, z0) in enumerate(piel):
+        z1 = z0 + pl["mortero"] + pl["alto"]
+        h2 = lado / 2
+        e_ = pl["fondo"]
+        caja(-h2, h2, h2 - e_, h2, z0, z1, D["adobe"], "hilada")       # la piel: cuatro caras de adobitos
+        caja(-h2, -h2 + e_, -h2 * m0, h2 - e_, z0, z1, D["adobe"], "hilada")
+        este = caja(h2 - e_, h2, -h2 * m0, h2 - e_, z0, z1, D["adobe"] if q != 2 else D["laja"], "hilada")
+        if not corte:
+            caja(-h2 + e_, h2 - e_, -h2, -h2 + e_, z0, z1, D["adobe"], "hilada")
+        tierra = caja(-h2 + e_, h2 - e_, -(h2 - e_) * m0, h2 - e_, z0, z1, D["tierra"], "relleno")
+        P.restar(tierra, revolucion(hueco, 0, 2 * math.pi, D["tierra"], nombre="hueco"))
+        if q < 2:                                                      # la boca: atraviesa la piel y el relleno
+            for ob in (este, tierra):
+                P.restar(ob, caja(0, h2 + 0.1, -pl["boca"] / 2, pl["boca"] / 2, z0 - 0.01, z1 + 0.01, D["adobe"]))
+    z_t = piel[-1][1] + pl["mortero"] + pl["alto"]
+    h2 = piel[-1][0] / 2
+    tapa = caja(-h2, h2, -h2 * m0, h2, z_t, z_t + 0.06, D["tierra"], "azotea")
+    P.restar(tapa, revolucion([(0, z_t - 1), (r_ocu, z_t - 1), (r_ocu, z_t + 1), (0, z_t + 1)], 0, 2 * math.pi, D["tierra"],
+                              nombre="oculo"))
+    z_t += 0.06
     for j in range(3):                                                 # el sombrero, sus palos y las chhaxwa
         a = 2 * math.pi * j / 3 + 0.4
         if corte and math.sin(a) < 0:
@@ -268,15 +281,11 @@ def x3(corte=True):
         C.caja(((r_ocu + 0.28) * math.cos(a), (r_ocu + 0.28) * math.sin(a), z_t - 0.02), (0.5, 0.2, 0.1), D["laja"], "chhaxwa",
                rot=(0, 0, a))
     sector(0.62, 0.04, 0.5, 0.02, z_t + 0.3, 0.4, a0, a1, D["paja"])
-    if not corte:                                                      # los escalones, al sureste
-        a_e = math.radians(-60)
-        for q in range(6):
-            zq = Hb + 0.3 + 0.36 * q
-            if zq > z_t - 0.2:
-                break
-            r_e = elipse(math.asin(min(1.0, (zq - Hb + 0.02) / Hd)))[0]
-            C.caja(((r_e + 0.1) * math.cos(a_e), (r_e + 0.1) * math.sin(a_e), zq + 0.03), (0.5, 0.3, 0.07), D["laja"],
-                   "escalon", rot=(0, 0, a_e))
+    if not corte:                                                      # los escalones, en la cara sur
+        for q, (lado, z0) in enumerate(piel):
+            if q % 2 == 0 or q > len(piel) - 2:
+                continue
+            C.caja((0.7, -(lado / 2 + 0.1), z0 + 0.03), (0.3, 0.5, 0.07), D["laja"], "escalon")
     for dx in (-0.16, 0.16):                                           # el fogón
         caja(-0.3, 0.3, dx - 0.07 if not corte or dx > 0 else 0, dx + 0.07, 0, 0.16, D["piedra"], "fogon")
     if FIGURAS:
@@ -284,7 +293,7 @@ def x3(corte=True):
         s = C.vector_sol()                                              # el t'uju y el sol del 21 de junio a las 10
         p_in = Vector((Ri * math.cos(math.radians(45)), Ri * math.sin(math.radians(45)), 0.65))
         t = 0.0
-        while t < 3.0 and (p_in + s * t).xy.length < R - tal * (p_in + s * t).z:
+        while t < 4.0 and (p_in + s * t).xy.length < R - tal * (p_in + s * t).z:
             t += 0.02
         C.palo(p_in - s * 0.05, p_in + s * (t + 0.05), 0.09, D["vacio"], lados=12)
         C.palo(p_in - s * (p_in.z / s.z), p_in + s * (t + 1.4), 0.03, D["sol"], lados=8)
@@ -297,6 +306,7 @@ def x3(corte=True):
 # ----------------------------------------------------------------------------------------------------------------
 
 def x4(corte=True):
+    import formas as F
     m = 0 if corte else 1
     c, Pp = 1.05, 1.2
     for sx in (-1, 1):                                                  # las pilas, con sus dos hiladas voladas
@@ -308,45 +318,25 @@ def x4(corte=True):
                 caja(xs[0], xs[1], ys[0], ys[1], i * 0.2, (i + 1) * 0.2, D["piedra"], "pila")
     S = 2 * c + Pp
     caja(-S / 2, S / 2, -S / 2 * m, S / 2, 1.2, 1.3, D["laja"], "lajas")
-    caja(-1.55, 1.55, -1.55 * m, 1.55, 1.3, 1.48, D["piedra"], "cama")
-    z = 1.48
-    for i in range(15):                                                 # la pirámide de adobitos, con la cámara volada
-        s = 3.0 - 2 * i * 0.062
-        h = 0.21
-        cam = 0.5 if i < 3 else 0.5 - 0.04 * (i - 2)                    # vuela 4 cm por hilada (piloto, 28 de noviembre)
-        cerrada = i >= 3 and 0.5 - 0.04 * (i - 3) <= 0.15 + 1e-9         # una laja cierra el hueco de 28 cm
-        mat = D["adobe"]
-        cierre = cerrada and 0.5 - 0.04 * (i - 4) > 0.15 + 1e-9         # la primera hilada cerrada lleva la laja
-        if cierre and corte:
-            caja(-s / 2, -0.2, 0, s / 2, z, z + h, mat, "hilada")
-            caja(0.2, s / 2, 0, s / 2, z, z + h, mat, "hilada")
-            caja(-0.2, 0.2, 0.2, s / 2, z, z + h, mat, "hilada")
-            caja(-0.2, 0.2, 0, 0.2, z, z + 0.08, D["laja"], "cierre")
-            caja(-0.2, 0.2, 0, 0.2, z + 0.08, z + h, mat, "hilada")
-        elif not cerrada and corte:
-            caja(-s / 2, -cam, 0, s / 2, z, z + h, mat, "hilada")
-            caja(-cam, cam, cam, s / 2, z, z + h, mat, "hilada")
-            y0 = 0.24 if i < 2 else (0.36 if i == 2 else 0.0)
-            caja(cam, s / 2, y0, s / 2, z, z + h, mat, "hilada")
-            if i == 2:
-                caja(cam, s / 2, 0, 0.36, z, z + h, D["laja"], "dintel")
-        else:
-            if i < 3 and not corte:
-                y0 = 0.24 if i < 2 else 0.36
-                caja(-s / 2, s / 2 - 0.14, -s / 2, s / 2, z, z + h, mat, "hilada")
-                for sg in (-1, 1):
-                    caja(s / 2 - 0.14, s / 2, *sorted((sg * y0, sg * s / 2)), z, z + h, mat, "hilada")
-                if i == 2:
-                    caja(s / 2 - 0.14, s / 2, -0.36, 0.36, z, z + h, D["laja"], "dintel")
-            else:
-                caja(-s / 2, s / 2, -s / 2 * m, s / 2, z, z + h, mat, "hilada")
-        z += h
-        if i == 12:                                                     # la cornisa de ichu prensado
-            caja(-s / 2 - 0.1, s / 2 + 0.1, -(s / 2 + 0.1) * m, s / 2 + 0.1, z, z + 0.15, D["paja"], "cornisa")
-            z += 0.15
-    s = 3.0 - 30 * 0.062
-    caja(-s / 2 - 0.02, s / 2 + 0.02, -(s / 2 + 0.02) * m, s / 2 + 0.02, z, z + 0.08, D["adobe"], "tapa")
-    figura((0.0, 0.35 if corte else -0.2, 0), giro=math.pi / 2, pose="cuclillas")
+    t = F.TECHO_E4                                                      # 2B: las columnas de mitad y mitad y el techo
+    Pc, z0 = t["columna"], 1.3
+    cc = S / 2 - Pc / 2
+    for sx in (-1, 1):
+        for sy in ((1,) if corte else (-1, 1)):
+            z, q = z0, 0
+            while z < z0 + t["alto"] - 0.01:
+                caja(sx * cc - Pc / 2, sx * cc + Pc / 2, sy * cc - Pc / 2, sy * cc + Pc / 2, z, z + t["capa"],
+                     D["tierra"] if q % 2 == 0 else D["piedra"], "capa")
+                z += t["capa"]
+                q += 1
+    zt = z0 + t["alto"]
+    base, cima = S / 2 + t["vuelo"], t["cima"]
+    techo = C.tronco((0, 0, zt), base, cima, base - cima, D["paja"], lados=4)
+    adentro = C.tronco((0, 0, zt - 0.25), base, cima, base - cima, D["paja"], lados=4)
+    P.restar(techo, adentro)
+    if corte:
+        P.restar(techo, caja(-5, 5, -5, 0, 0, 10, D["paja"]))
+    figura((0.0, 0.35 if corte else -0.2, 1.3), giro=math.pi / 2, pose="cuclillas")
     figura((-2.6, 0.6, 0), giro=0.4)
 
 
@@ -479,19 +469,23 @@ def x6(corte=True):
 # Las seis a la misma escala, de izquierda a derecha
 # ----------------------------------------------------------------------------------------------------------------
 
+SERIE = (("E1", 0.0), ("E2", 9.0), ("E3", 17.6), ("E4", 24.9), ("E5", 31.9), ("f3", 40.6))   # las finales, en fila
+
+
 def serie():
+    """Las seis finales a la misma escala, de frente: E1, E2, E3, E4, E5 y f3."""
     global FIGURAS
-    lugares = ((x1, 0.0), (x2, 9.2), (x3, 16.0), (x4, 22.5), (x5, 29.8), (x6, 37.2))
-    for (f, ox) in lugares:
+    import diagramas_segunda as DS
+    hacer = {"E1": lambda: x1(corte=False), "E2": lambda: x2(corte=False), "E3": lambda: x3(corte=False),
+             "E4": lambda: x4(corte=False), "E5": lambda: x5(corte=False), "f3": lambda: DS.f3(entero=True)}
+    for (clave, ox) in SERIE:
         antes = set(bpy.data.objects)
         FIGURAS = False
-        f(corte=False)
+        hacer[clave]()
         FIGURAS = True
         for ob in bpy.data.objects:
             if ob not in antes:
                 ob.location.x += ox
-        y_fig = {x1: -4.4, x2: -3.6, x3: -3.4, x4: -2.3, x5: -3.4, x6: -1.6}[f]
-        P.figura((ox + (0.9 if f is not x6 else -2.2), y_fig, 0), giro=0.1)
 
 
 DIAGRAMAS = {"x1": x1, "x2": x2, "x3": x3, "x4": x4, "x5": x5, "x6": x6, "serie": serie}

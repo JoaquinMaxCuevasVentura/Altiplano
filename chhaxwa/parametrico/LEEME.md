@@ -39,10 +39,10 @@ El 29 de noviembre el piloto pasó a dos de las cuatro exploraciones de la segun
 
 | Exploración | Guion | Qué cambia | Las reglas |
 |---|---|---|---|
-| f3. La trinchera | `trinchera_f3.py` | Las parcelas, el alto del forro de callapos y el grosor de la queñua, de 6 o de 10 cm: 390 variantes | **Q**, ninguna pieza de queñua trabaja a más de la mitad de lo que aguanta, con el empuje de la cuña de Coulomb (proyecto); **F**, el forro no pasa del lomo; **C**, la boca de la celda queda en el tramo forrado, a 1,1 m o más (proyecto) |
+| f3. La trinchera | `trinchera_f3.py` | Desde el 29 de noviembre, la montaña partida con placas de corten: el radio de la montaña, el grueso de la placa y cada cuánto va un tronco, 1,5 o 3,0 m: 198 variantes | **R**, la placa trabaja a la mitad de su fluencia o menos, con el empuje de la cuña de Coulomb (proyecto); **D**, no se dobla más de 1/150 de su luz (proyecto); **M**, el larguero y los troncos de queñua trabajan a la mitad o menos (proyecto) |
 | f4. La palanca | `palanca_f4.py` | El relleno sacado de los tramos que corta el círculo y la cola de la palanca, con el techo de 90 o de 120 kg/m²: 330 | **E**, el momento del contrapeso sobre el fulcro es por lo menos el del techo; **S**, no pasa de 1,25 veces el del techo (proyecto) |
 
-Los supuestos son la piedra suelta de 40°, 16 kN/m³ y 1600 kg/m³, la queñua de 10 GPa y 30 MPa y el techo de 90 kg/m². f3 queda como estaba, y la variante que gasta menos queñua queda como propuesta. f4 pasó a la elegida, con una cola de 2,9 m, y su palanca se armó con dos cordones, porque un palo de 14 cm no aguantaba el momento sobre la pila.
+Los supuestos son la piedra suelta de 40°, 16 kN/m³ y 1600 kg/m³, la queñua de 10 GPa y 30 MPa, el acero corten de 355 MPa y 210 GPa y el techo de 90 kg/m². En f3, la placa de 10 mm del dibujo del autor se doblaba 16 cm, y el modelo pasó a la elegida, de 22 mm. El piloto de E3 se puso al día con la pirámide de adobitos que la envuelve desde el 29 de noviembre, y el de E4 mide la cámara de la pirámide que E4 ya no tiene: queda como registro. f4 pasó a la elegida, con una cola de 2,9 m, y su palanca se armó con dos cordones, porque un palo de 14 cm no aguantaba el momento sobre la pila.
 
 En los campos, el gris mide lo que cada exploración gasta o da: la piedra del cono, la queñua del techo, el área de pie, el volumen de la cámara o lo que se guarda. En blanco quedan las variantes que fallan una regla, con su letra, y con una V las que cumplen la forma pero piden que la pieza vuele más de un tercio de su largo.
 
