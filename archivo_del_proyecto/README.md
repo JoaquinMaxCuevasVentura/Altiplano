@@ -6,8 +6,8 @@ No es una versión nueva del proyecto ni una selección: guarda también los bor
 
 ## Qué abarca
 
-- **La rama del artículo,** `claude/altiplano-botelho-article-jm2nlr`: 68 commits, del 25.09.2026 al 28.11.2026 (de `903f43e` a `0d3f5e8`).
-- **De git:** 642 versiones anteriores de archivos (627 copiadas tal cual y 15 que repiten un contenido ya guardado) y los 349 archivos vigentes, registrados en su lugar.
+- **La rama del artículo,** `claude/altiplano-botelho-article-jm2nlr`: 69 commits, del 25.09.2026 al 29.11.2026 (de `903f43e` a `253a265`).
+- **De git:** 644 versiones anteriores de archivos (629 copiadas tal cual y 15 que repiten un contenido ya guardado) y los 350 archivos vigentes, registrados en su lugar.
 - **De la conversación:** 123 piezas de la carpeta de trabajo (111 copiadas): borradores, dos Word de cambios que se enviaron al autor, guiones de comprobación y vistas de página.
 - **Copias funcionales:** 319 imágenes copiadas junto a las páginas que las piden, para que se vean como entonces.
 - **Otras ramas:** 211 registros. Las dos ramas de Codex entregaron su archivo a la rama del artículo. La de los registros de arquitectura (`claude/eager-bohr-mx9420`) y la de *La tierra que queda* (`proyecto/la-tierra-que-queda`), que hizo GPT, son otros trabajos que salen de esta rama; se registran y no se copian.
@@ -44,11 +44,11 @@ archivo_del_proyecto/
 | [El artículo](versiones/articulo/README.md) | 35 de git, 5 de la conversación | [`articulo/`](../articulo/) |
 | [Las figuras y las imágenes del artículo](versiones/figuras/README.md) | 26 de git, 1 de la conversación | [`articulo/figuras/`](../articulo/figuras/) |
 | [Los esquemas, las notaciones y las guías](versiones/esquemas/README.md) | 10 de git | [`analisis/esquemas/`](../analisis/esquemas/) |
-| [El registro de análisis](versiones/analisis/README.md) | 63 de git | [`analisis/`](../analisis/) |
+| [El registro de análisis](versiones/analisis/README.md) | 64 de git | [`analisis/`](../analisis/) |
 | [Los entregables](versiones/entregables/README.md) | 9 de git | [`entregables/`](../entregables/) |
 | [La taxonomía visual](versiones/taxonomia/README.md) | 5 de git | [`taxonomia/`](../taxonomia/) |
 | [El informe de convocatorias](versiones/convocatorias/README.md) | 6 de git | [`reports/`](../reports/) |
-| [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/README.md) | 13 de git | [`chhaxwa/`](../chhaxwa/) |
+| [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/README.md) | 14 de git | [`chhaxwa/`](../chhaxwa/) |
 | [El índice y las reglas del repositorio](versiones/repositorio/README.md) | 56 de git | [`README.md y AGENTS.md`](../) |
 | [Las comprobaciones de la conversación](versiones/comprobaciones/README.md) | 8 de la conversación | no entraron en git |
 | [La tierra que queda (rama de GPT, sin unir)](versiones/tierra/README.md) | 1 de la rama relacionada | no está en esta rama |
@@ -108,7 +108,7 @@ Las fichas citan el mensaje del commit y el documento de `analisis/` que respald
 
 ## La versión vigente
 
-Es el estado de la rama en el commit `0d3f5e8` (28.11.2026): el artículo en [`articulo/articulo_cosecha_de_piedras.md`](../articulo/articulo_cosecha_de_piedras.md), sus Word y los archivos de [`entregables/`](../entregables/). Qué es cada cosa: el [`README.md`](../README.md) de la raíz. Lo que falta para enviar el artículo: [`entregables/02_lista_de_envio.md`](../entregables/02_lista_de_envio.md).
+Es el estado de la rama en el commit `253a265` (29.11.2026): el artículo en [`articulo/articulo_cosecha_de_piedras.md`](../articulo/articulo_cosecha_de_piedras.md), sus Word y los archivos de [`entregables/`](../entregables/). Qué es cada cosa: el [`README.md`](../README.md) de la raíz. Lo que falta para enviar el artículo: [`entregables/02_lista_de_envio.md`](../entregables/02_lista_de_envio.md).
 
 ## Cómo recuperar una versión
 

@@ -7,17 +7,18 @@
 | Línea | [El registro de análisis](../README.md) |
 | Origen | commit `0d3f5e8` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-28 14:48 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`analisis/`](../../../../analisis/) |
 | La versión anterior | [2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1](../2026-11-28_1415_a0af7fe_lleva-el-piloto-parametrico-a-e1/ficha.md) |
+| La versión siguiente | [2026-11-29_0426_253a265_analiza-la-segunda-generacion-de](../2026-11-29_0426_253a265_analiza-la-segunda-generacion-de/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`analisis/43_chhaxwa.md`](../../../../analisis/43_chhaxwa.md).
+- **1 archivo de esta versión que ya no es el vigente,** con su ruta original: [`analisis/43_chhaxwa.md`](analisis/43_chhaxwa.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 44 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 44 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0d3f5e8`. Para tenerla entera: `git worktree add ../altiplano_0d3f5e8 0d3f5e8`.
+En este commit, la línea tenía 44 archivos: 1 están en esta carpeta, 0 en carpetas de otras versiones y 43 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0d3f5e8`. Para tenerla entera: `git worktree add ../altiplano_0d3f5e8 0d3f5e8`.
 
 ## Qué cambió respecto de la anterior
 
