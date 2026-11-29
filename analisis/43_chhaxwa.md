@@ -367,3 +367,21 @@ La cámara de E4, alta y angosta, queda más cerca del arco apuntado de la chull
 **Lo que decide el autor.** Si acepta las tres decisiones que se tomaron por él. Cada guion guarda las variantes de antes, así que volver atrás es cambiar una constante.
 
 **Uso de IA.** Claude (Anthropic) tomó las tres decisiones que el autor le pidió, cambió los modelos, los diagramas, las láminas y los guiones y redactó estos textos.
+
+## 21. 29 de noviembre: la segunda generación, analizada
+
+El autor propuso cuatro exploraciones nuevas, f1 a f4, «más arriesgadas, poéticas y fieles tanto a *Cosecha de piedras* como a Radić», y pidió revisar antes si eran coherentes con el proyecto y mejorarlas donde se pudiera. El análisis está en `chhaxwa/segunda_generacion.md`. No se modeló nada.
+
+**Lo que se comprobó.** En el extracto de *Obra gruesa* están *Corral* (Radić, 2017: 204), la *Casa para el Poema del Ángulo Recto* (ibid.: 190) y *El Niño Escondido en un Pez* (ibid.: 230-231). *Meeting Point* (pp. 38-43) y *Habitación* (pp. 46-53) solo aparecen en el índice, así que no se pudo comprobar lo que las propuestas toman de ellas. El texto de la *Casa para el Poema* no habla de una rampa. *Pedra Tosca*, *La Trufa*, el *Quincho* de Iglesia y la obra de Al Borde no están en ninguna fuente del proyecto. Tampoco se encontró una «miniatura 15» con piedras colgadas.
+
+**Lo que se propone cambiar.**
+
+- **Nombres.** La *chhaxwa* de Bertonio es una piedra hincada en la pared para atar los palos del techo (2011 [1612]: 330). Las piedras que cuelgan de un techo pasan a llamarse lastre, hecho con la *ch'äta* que sale del muro.
+- **f1.** El techo cuelga de un marco propio, como la tienda de *Corral*, y se amarra a *chhaxwa* hincadas en la pirca. Se dibuja en el tiempo.
+- **f2.** Se forra con *p'ira* en lugar de un enrejado translúcido. La rampa termina en el dintel de 96 cm de la prueba 3, que ninguna de las cuatro usaba. La altura de dos metros sale de la novela (p. 30).
+- **f3.** Callapos en lugar de placas metálicas, como en el plano 450 (p. 145). El riesgo estaba planteado al revés. Con los supuestos del proyecto, el empuje de un montón de 160 parcelas, unos 10 kN por metro, no amenaza codales de queñua de 8 cm. El riesgo real depende de la inclinación de las paredes y del grosor de los codales. Su falla se dibuja como el «informe montón de rocas, lodo y maderos astillados» de la p. 154.
+- **f4.** Se diferencia de f1. El círculo del radio urbano decide qué tramo de pirca se vacía, y el relleno que sale es el contrapeso de la palanca. La cubierta pasa a tener un agua de 45°, como pide la prueba 4. Con 90 kg/m² supuestos, el relleno de 1,4 a 2,8 m de pirca equilibra un techo de 24 m².
+
+**Lo que decide el autor.** Si acepta las versiones mejoradas y si f1 y f4 se diferencian o se unen. También tiene que dar las páginas o las fuentes de las referencias sin comprobar. Se recomienda empezar por f3.
+
+**Uso de IA.** Claude (Anthropic) cotejó las propuestas con el artículo, las pruebas y el extracto de *Obra gruesa*, hizo las cuentas y redactó el análisis.

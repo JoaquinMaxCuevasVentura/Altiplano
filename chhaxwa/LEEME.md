@@ -58,6 +58,8 @@ Se necesita Blender como módulo de Python, instalado con `pip install bpy==5.0.
 
 **La exploración paramétrica.** En `parametrico/` está el piloto, que empezó en E5: la bóveda como función de sus reglas de construcción. Compara cientos de variantes de hiladas voladas y de bóveda verdadera de dovelas, y arma la misma bóveda en Geometry Nodes, con controles que se mueven en Blender. Después pasó a las otras cinco, cada una con sus reglas, su campo de variantes y una lámina con una matriz de cortes. Su `LEEME.md` explica las reglas, y el resultado está en `exploraciones.md`.
 
+**La segunda generación.** El 29 de noviembre el autor propuso cuatro exploraciones más arriesgadas, f1 a f4, a partir de *Cosecha de piedras* y de Radić. `segunda_generacion.md` revisa si son coherentes con el proyecto, qué referencias se pudieron comprobar y cómo mejorar cada una. Todavía no están modeladas.
+
 **Los renders son predicciones, no fotos.** Cada archivo se llama `render_…`, y su pie tiene que decirlo. Cuando se construya una maqueta, su foto se pone junto al render, tomada desde el mismo punto de vista. La regla 3 todavía dice que el modelo en el computador solo mide y planifica. `investigacion_blender.md` (§1) propone reescribirla, y lo decide el autor.
 
 ## El documento
