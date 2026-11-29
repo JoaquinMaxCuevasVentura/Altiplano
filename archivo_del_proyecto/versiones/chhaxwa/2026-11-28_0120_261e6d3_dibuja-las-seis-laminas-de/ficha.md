@@ -19,7 +19,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 96 archivos: 16 están en esta carpeta, 61 en carpetas de otras versiones y 19 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `261e6d3`. Para tenerla entera: `git worktree add ../altiplano_261e6d3 261e6d3`.
+En este commit, la línea tenía 96 archivos: 16 están en esta carpeta, 62 en carpetas de otras versiones y 18 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `261e6d3`. Para tenerla entera: `git worktree add ../altiplano_261e6d3 261e6d3`.
 
 ## Qué cambió respecto de la anterior
 

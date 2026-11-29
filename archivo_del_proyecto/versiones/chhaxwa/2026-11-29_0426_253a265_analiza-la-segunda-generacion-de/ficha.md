@@ -7,17 +7,18 @@
 | Línea | [Chhaxwa. Cinco pruebas de construcción](../README.md) |
 | Origen | commit `253a265` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-29 04:26 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`chhaxwa/`](../../../../chhaxwa/) |
 | La versión anterior | [2026-11-28_1448_0d3f5e8_aplica-lo-que-se-decidio-con-el](../2026-11-28_1448_0d3f5e8_aplica-lo-que-se-decidio-con-el/ficha.md) |
+| La versión siguiente | [2026-11-29_0518_0558844_modela-la-segunda-generacion-de](../2026-11-29_0518_0558844_modela-la-segunda-generacion-de/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **2 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/LEEME.md`](../../../../chhaxwa/LEEME.md), [`chhaxwa/segunda_generacion.md`](../../../../chhaxwa/segunda_generacion.md).
+- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`chhaxwa/LEEME.md`](chhaxwa/LEEME.md), [`chhaxwa/segunda_generacion.md`](chhaxwa/segunda_generacion.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 139 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 139 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `253a265`. Para tenerla entera: `git worktree add ../altiplano_253a265 253a265`.
+En este commit, la línea tenía 139 archivos: 2 están en esta carpeta, 7 en carpetas de otras versiones y 130 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `253a265`. Para tenerla entera: `git worktree add ../altiplano_253a265 253a265`.
 
 ## Qué cambió respecto de la anterior
 
