@@ -274,7 +274,57 @@ def f4():
               p["vigas"][-1] + 0.5, D["paja"], "ichu")
 
 
-DIAGRAMAS_F = {"f1": f1, "f2": f2, "f3": f3, "f4": f4}
+# ----------------------------------------------------------------------------------------------------------------
+# f5 y f6: cortes por el eje de la entrada (se quita la mitad oeste)
+# ----------------------------------------------------------------------------------------------------------------
+
+def f5():
+    p = S.F5
+    me = S.f5_medidas(p)
+    H, af = me["H"], me["afuera"]
+    perfil = [(af(H * q / 30), H * q / 30) for q in range(30)] + [(p["oculo"] + p["collar"], H), (p["oculo"], H)]
+    for (rr, z) in reversed(me["hiladas"]):
+        perfil += [(rr, z + p["hz"]), (rr, z)]
+    cupula = G.revolucion(perfil, -math.pi / 2, math.pi / 2, D["piedra"], nombre="cupula")
+    ri_b, re_b = p["luz"] / 2, p["luz"] / 2 + p["canto"]
+    clave = p["arranque"] + re_b
+    P.restar(cupula, G.caja(-re_b - 0.01, re_b + 0.01, -p["pie"] - 2, -p["ri"] + 0.3, -0.1, clave + 0.01, D["piedra"]))
+    y_out = -(p["pie"] + p["asoma"])
+    n = 16
+    arco = [(re_b * math.cos(math.pi / 2 * q / n), p["arranque"] + re_b * math.sin(math.pi / 2 * q / n)) for q in range(n + 1)]
+    arco += [(ri_b * math.cos(math.pi / 2 * q / n), p["arranque"] + ri_b * math.sin(math.pi / 2 * q / n)) for q in range(n, -1, -1)]
+    G.extruir([(ri_b, 0.0), (re_b, 0.0)] + arco, "y", y_out, -p["ri"], D["adobe"], "boveda")
+    w, hp = p["trinchera"] / 2, p["monton"] + p["sobre"]
+    y0 = y_out - p["largo"]
+    tg = math.tan(math.radians(p["talud"]))
+    G.caja(w, w + 0.03, y0, y_out, 0, hp, D["corten"], "placa")
+    G.extruir([(w + 0.03, 0), (w + 0.03, p["monton"]), (w + 0.03 + p["monton"] / tg, 0)], "y", y0, y_out, D["piedra"], "monton")
+    cono = G.revolucion([(0, 0), (p["monton"] / tg, 0), (0, p["monton"])], math.pi, 1.5 * math.pi, D["piedra"], nombre="punta")
+    cono.location = (w + 0.03, y0, 0)
+    for i in range(int(round(p["largo"] / p["paso"])) + 1):
+        y = y0 + 0.15 + i * (p["largo"] - 0.3) / int(round(p["largo"] / p["paso"]))
+        C.palo((0, y, hp + 0.06), (w + 0.08, y, hp + 0.06), 0.06, D["madera"])
+
+
+def f6():
+    p = S.F6
+    me = S.f6_medidas(p)
+    Rc, h, b, w = p["radio"], p["monton"], me["b"], p["paso_ancho"] / 2
+    anillo = G.revolucion([(Rc - b, 0), (Rc + b, 0), (Rc, h)], -math.pi / 2, math.pi / 2, D["piedra"], nombre="anillo")
+    P.restar(anillo, G.caja(-w - 0.03, w + 0.03, -Rc - b - 1, -Rc + b + 1, -0.1, 3, D["piedra"]))
+    y0, y1 = -(Rc + b + 0.15), -(Rc - b - 0.15)
+    hp = h + p["sobre"]
+    G.caja(w, w + 0.03, y0, y1, 0, hp, D["corten"], "placa")
+    C.palo((w + 0.06, y0 - p["vuelo"], hp + 0.06), (w + 0.06, y1 + p["vuelo"], hp + 0.06), 0.06, D["madera"])
+    for y in [y0 + 0.2 + q * (y1 - y0 - 0.4) / 3 for q in range(4)]:
+        C.palo((0, y, h * 0.9), (w - 0.02, y, h * 0.9), p["tronco"] / 2, D["madera"])
+    zl = hp + 0.12
+    G.caja(0, w + p["vuelo"], y0 - p["vuelo"], y1 + p["vuelo"], zl, zl + 0.06, D["pira"], "pira")
+    G.caja(0, w + p["vuelo"], y0 - p["vuelo"], y1 + p["vuelo"], zl + 0.06, zl + 0.06 + p["techo"], D["paja"], "ichu")
+
+
+DIAGRAMAS_F = {"f1": f1, "f2": f2, "f3": f3, "f4": f4, "f5": f5, "f6": f6}
 VISTAS_F = {"f1": dict(acimut=-62, elevacion=20, ancho=2400, alto=700, suelo=-0.01),
             "f2": dict(acimut=40, elevacion=28, ancho=2000, alto=1100, suelo=-0.01),
-            "f3": dict(acimut=-28, elevacion=22, suelo=-0.01), "f4": dict(acimut=-70, elevacion=28, suelo=-0.01)}
+            "f3": dict(acimut=-28, elevacion=22, suelo=-0.01), "f4": dict(acimut=-70, elevacion=28, suelo=-0.01),
+            "f5": dict(acimut=-60, elevacion=24, suelo=-0.01), "f6": dict(acimut=-62, elevacion=30, suelo=-0.01)}

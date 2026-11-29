@@ -417,3 +417,11 @@ El autor eligió seis exploraciones finales: E1, E2, E3, E4, E5 y f3. E6, f1, f2
 **Lo que decide el autor.** Si el techo de f3 queda de un agua con unos 12°, contra los 45° de la prueba 4. Si E4, que deja de ser una tumba cerrada, sigue llamándose «La chullpa». Además, tiene otras exploraciones para desarrollar aparte.
 
 **Uso de IA.** Claude (Anthropic) modeló los cambios, rehízo los pilotos de E3 y f3, tomó la decisión de la placa de f3, que hacía falta para que cumpliera, y redactó estos textos.
+
+## 24. Más tarde, el mismo día: f5 y f6, para contemplar
+
+El autor trajo dos exploraciones más y pidió desarrollarlas «para contemplarlas también». Se llaman f5, *La cúpula y la trinchera*, y f6, *El anillo de piedra*, con nombres provisionales. f5 es una cúpula de piedra volada como la cámara de E1, a la que se entra por la bóveda de adobe de E1 después de una trinchera de corten entre montones, como f3. f6 es un anillo de piedra amontonada que encierra un círculo a cielo abierto, con un paso de corten cubierto por una losa plana de ichu. Las medidas están en `chhaxwa/segunda_generacion.md`. Se modelaron con sus cortes y se probaron con renders rápidos, que no se suben. Como pidió el autor, no hay renders finales, láminas ni documento.
+
+**Lo que decide el autor.** Los nombres, el techo plano de f6, si la trinchera de f5 lleva techo y si las dos entran entre las finales.
+
+**Uso de IA.** Claude (Anthropic) modeló f5 y f6 a partir de las imágenes del autor, hizo las cuentas y redactó estos textos.

@@ -239,3 +239,30 @@ El autor eligió las exploraciones finales: E1, E2, E3, E4, E5 y f3 (`exploracio
 **El piloto de f3, rehecho.** `parametrico/trinchera_f3.py` barre 198 variantes: el radio de la montaña, de 3 a 5 m, el grueso de la placa, de 4 a 24 mm, y troncos cada 1,5 m o cada 3,0 m. El empuje se calcula con la cuña de Coulomb, con la piedra que baja a 40° desde la placa. Los supuestos son tres: la piedra suelta de 40° y 16 kN/m³, el acero de 355 MPa y 210 GPa de un acero patinable común y la queñua de 10 GPa y 30 MPa. Con la montaña de 4 m, la piedra llega a 2,79 m junto a la placa y empuja 10 kN por metro. Una placa de 10 mm trabajaría al 61 % de su fluencia y se doblaría 16 cm. La más delgada que cumple, con el límite de 1/150 de la luz, es de 22 mm, con 11 t de acero. El modelo pasó a 22 mm. Con troncos cada 3,0 m el larguero de queñua pasa de la mitad de lo que aguanta en las montañas grandes.
 
 **El riesgo que queda.** El techo de un agua, como en la imagen del autor, tiene unos 12° de pendiente, y la prueba 4 da unos 45° para la *p'ira* y el ichu. Con tan poca pendiente el ichu deja pasar el agua. Lo decide el autor.
+
+## f5 y f6, para contemplar (29 de noviembre, más tarde)
+
+El autor trajo dos exploraciones más, con imágenes suyas que no se suben porque son exploración, y pidió desarrollarlas para contemplarlas junto a las finales. Los nombres son provisionales y las medidas, del proyecto. Están modeladas en `blender/segunda.py` y tienen su corte en `blender/diagramas_segunda.py`. Como pidió el autor, no tienen todavía renders finales, láminas ni lugar en el documento.
+
+**f5. La cúpula y la trinchera.** Junta E1 con f3: para entrar a la montaña hay que pasar antes por la mina.
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Cúpula | De piedra de la cosecha, 5,2 m de diámetro al pie; por dentro, la cámara de E1, vertical hasta 1 m y nueve hiladas que vuelan 12 cm hasta un óculo de 64 cm con su collar, a 2,8 m | La cámara y el collar, del piloto de E1; la forma de afuera, del proyecto |
+| Entrada | La bóveda de cañón de adobe de E1, de 80 cm de luz, que asoma 1 m | E1 |
+| Trinchera | 5 m de largo y 0,9 m de ancho, entre placas de corten de 8 mm y 0,9 m de alto, con troncos de queñua arriba cada 1,25 m y sin techo | f3 |
+| Montones | 0,7 m de alto junto a las placas, a 40° | Prueba 1 |
+| Piedra | 30,9 m³ en la cúpula y 3,4 en los montones, unas 78 parcelas | Cálculo |
+
+**f6. El anillo de piedra.** Es la piedra de la cosecha amontonada en un anillo, sin pirca, que encierra un círculo de tierra a cielo abierto. Se entra por un paso de placas de corten que lo atraviesa, cubierto por una losa plana de ichu.
+
+| Medida | Valor | De dónde sale |
+|---|---|---|
+| Anillo | 10 m de diámetro por el eje, 1,0 m de alto, a 40°; adentro queda un círculo de 7,6 m | Proyecto; el talud, de la prueba 1 |
+| Paso | 2,7 m de largo y 1,1 m de ancho, entre placas de corten de 1,25 m de alto, con troncos y un larguero de queñua | Proyecto, como f3 |
+| Techo | Una losa plana de *p'ira* e ichu sobre el larguero, que vuela 25 cm | La imagen del autor |
+| Piedra | 36,1 m³, unas 82 parcelas | Cálculo |
+
+**Las cuentas.** Con los supuestos del piloto de f3, las placas aguantan con holgura, porque la piedra es baja. En f6 el anillo empuja como un muro de 1 m con la piedra plana detrás, unos 1,7 kN por metro, y una placa de 10 mm trabaja al 6 % de su fluencia y se dobla menos de 1 mm.
+
+**Lo que decide el autor.** Los nombres. El techo plano de f6, que choca con los 45° de la prueba 4, como el de f3. En f5, si la trinchera lleva techo. Y si f5 y f6 entran entre las finales.

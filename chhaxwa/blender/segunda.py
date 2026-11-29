@@ -547,5 +547,207 @@ def forma_F4(ctx):
     return k, "El corral vaciado y la palanca", dict(acimut=140, elevacion=22)
 
 
-FORMAS_F = {"F1": forma_F1, "F2": forma_F2, "F3": forma_F3, "F4": forma_F4}
+# ----------------------------------------------------------------------------------------------------------------
+# f5 y f6. Dos exploraciones más del autor (29 de noviembre), con nombres provisionales
+# ----------------------------------------------------------------------------------------------------------------
+
+def _boveda_canon(ctx, ado, k, y_out, largo, ri, canto, zs, anillo=0.20, hh=0.10):
+    """Una bóveda de cañón de adobe, de medio punto, a lo largo de y: jambas de adobes echados y anillos de dovelas de
+    canto con la junta hacia el centro, trabados a medio adobe. Es la de la entrada de E1."""
+    n_anillos = int(round(largo / anillo))
+    n_dov = int(round(math.pi * (ri + canto / 2) / hh))
+    for q in range(n_anillos):
+        y = y_out + (q + 0.5) * anillo
+        dy = anillo - 0.012
+        for lado in (-1, 1):
+            for h in range(int(round(zs / hh))):
+                ado.poner(sobre(ctx, lado * (ri + canto / 2) * k, y * k, (h + 0.5) * hh * k), (canto * k, dy * k, (hh - 0.01) * k),
+                          inclinar=0.005)
+        desfase = 0.5 * (q % 2)
+        for j in range(n_dov):
+            t0 = math.pi * (j + desfase) / n_dov
+            t1 = min(math.pi, math.pi * (j + 1 + desfase) / n_dov)
+            if t1 - t0 < 0.05:
+                continue
+            tm, rm = (t0 + t1) / 2, ri + canto / 2
+            ob = ado.poner(sobre(ctx, rm * math.cos(tm) * k, y * k, (zs + rm * math.sin(tm)) * k),
+                           (canto * k, dy * k, (rm * (t1 - t0) - 0.01) * k), inclinar=0.003, nombre="dovela")
+            ob.rotation_euler[1] = -tm
+
+
+def _monton_recto(ctx, ped, k, x0, sx, y0, y1, h, tg, puntas=(True, True)):
+    """Un montón de piedra apoyado en una placa: sección triangular a lo largo de y, del lado sx, con un cuarto de cono
+    en las puntas que se pidan."""
+    b = h / tg
+    _prisma(ctx, [(x0, 0), (x0, h), (x0 + sx * b, 0)], "y", y0, y1, ctx.sombra, k, "nucleo")
+    paso = 0.34
+    nf = int(b / paso * 1.4) + 1
+    for j in range(nf + 1):
+        t = j / nf
+        xx, zz = x0 + sx * b * t, h * (1 - t)
+        for i in range(int((y1 - y0) / paso) + 1):
+            yy = y0 + i * paso + ctx.r.uniform(-0.05, 0.05)
+            ped.poner(sobre(ctx, (xx + sx * 0.05) * k, yy * k, (zz + 0.05) * k), ctx.r.uniform(0.26, 0.38) * k,
+                      rot=(ctx.r.uniform(-0.4, 0.4), sx * math.atan(tg), ctx.r.uniform(0, 6.28)), aplanar=0.7)
+    for (yy, haz, sy) in ((y0, puntas[0], -1), (y1, puntas[1], 1)):
+        if not haz:
+            continue
+        for j in range(int(h / 0.25) + 1):
+            zz = j * 0.25
+            rr = (h - zz) / tg
+            m = max(1, int(math.pi / 2 * rr / 0.32))
+            for i in range(m + 1):
+                a = math.pi / 2 * i / m
+                ped.poner(sobre(ctx, (x0 + sx * rr * math.cos(a)) * k, (yy + sy * rr * math.sin(a)) * k, (zz + 0.07) * k),
+                          ctx.r.uniform(0.26, 0.36) * k, rot=(ctx.r.uniform(-0.4, 0.4), 0.3, ctx.r.uniform(0, 6.28)), aplanar=0.7)
+
+
+F5 = dict(ri=1.4, vertical=1.0, hz=0.2, vuelo=0.12, oculo=0.32, collar=0.40, pie=2.6, luz=0.8, arranque=0.5, canto=0.2,
+          asoma=1.0, trinchera=0.9, largo=5.0, monton=0.7, sobre=0.2, placa=0.008, paso=1.25, talud=40.0)
+
+
+def f5_medidas(p=F5):
+    """La cúpula de f5: el radio de adentro y el de afuera de cada hilada, su alto y la piedra (m³)."""
+    hil = []
+    r, z = p["ri"], 0.0
+    while True:
+        hil.append((r, z))
+        z += p["hz"]
+        if z >= p["vertical"] - 1e-9:
+            r -= p["vuelo"]
+        if r <= p["oculo"] + 1e-9:
+            hil.append((p["oculo"], z))
+            break
+    H = hil[-1][1] + p["hz"]
+    tope = p["oculo"] + p["collar"]
+    Hd = H / math.sqrt(1 - (tope / p["pie"]) ** 2)        # la cúpula de afuera: media elipse que pasa por el collar
+
+    def afuera(zz):
+        return p["pie"] * math.sqrt(max(0.0, 1 - (zz / Hd) ** 2))
+    V = sum(math.pi * (afuera(zz + p["hz"] / 2) ** 2 - rr ** 2) * p["hz"] for rr, zz in hil)
+    tg = math.tan(math.radians(p["talud"]))
+    h = p["monton"]
+    V_m = 2 * p["largo"] * h * h / (2 * tg) + 4 * math.pi / 12 * h * (h / tg) ** 2
+    return dict(hiladas=hil, H=H, Hd=Hd, afuera=afuera, piedra=V, monton=V_m)
+
+
+def forma_F5(ctx):
+    """La cúpula y la trinchera (nombre provisional), como la imaginó el autor el 29 de noviembre. Una cúpula de piedra
+    de la cosecha, volada hilada a hilada como la cámara de E1 hasta un óculo con su collar, a la que se entra por la
+    bóveda de cañón de adobe de E1. A la bóveda se llega por una trinchera de placas de acero corten entre dos montones
+    bajos de piedra, cruzada por troncos de queñua, como f3. Medidas del proyecto."""
+    p = F5
+    k = 1 / 20
+    ped = ctx.pedrera()
+    ado = C.Adobera(ctx.m.adobe, n=12, semilla=51)
+    ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
+    corten = C.mat_liso("corten", (0.22, 0.075, 0.03), 0.65)
+    me = f5_medidas(p)
+    afuera, H = me["afuera"], me["H"]
+    ri_b, re_b = p["luz"] / 2, p["luz"] / 2 + p["canto"]
+    clave = p["arranque"] + re_b
+    # la cúpula: un cuerpo oscuro y la piedra de la cara de afuera, hilada por hilada, sin tapar la bóveda
+    perfil = [(afuera(z), z) for z in [H * q / 30 for q in range(31)]]
+    F.revolver(ctx, perfil, ctx.sombra, k, espesor=0.35, nombre="nucleo")
+    for (rr, z) in me["hiladas"]:
+        ro = afuera(z + p["hz"] / 2)
+        if ro < p["oculo"] + 0.05:
+            continue
+        m = max(6, int(2 * math.pi * ro / 0.34))
+        fase = ctx.r.uniform(0, 6.28)
+        pend = math.atan2(afuera(z) - afuera(min(H, z + p["hz"])), p["hz"])
+        for j in range(m):
+            a = fase + 2 * math.pi * j / m
+            x, y = ro * math.cos(a), ro * math.sin(a)
+            if y < 0 and abs(x) < re_b + 0.1 and z < clave + 0.05:
+                continue
+            ped.poner(sobre(ctx, x * k, y * k, (z + p["hz"] / 2) * k), 0.36 * k, rot=(0, -pend * 0.8, a), aplanar=p["hz"] / 0.3)
+    for rr in (p["oculo"] + p["collar"] - 0.1, p["oculo"] + 0.12):     # el collar de piedra del óculo
+        m = int(2 * math.pi * rr / 0.3)
+        for j in range(m):
+            a = 2 * math.pi * j / m
+            ped.poner(sobre(ctx, rr * math.cos(a) * k, rr * math.sin(a) * k, (H - 0.05) * k), 0.3 * k, rot=(0, 0, a + math.pi / 2),
+                      aplanar=0.45)
+    # la entrada: la bóveda de cañón de adobe de E1, del frente que asoma hasta la cámara
+    y_out = -(p["pie"] + p["asoma"])
+    largo_b = p["pie"] + p["asoma"] - p["ri"]
+    _boveda_canon(ctx, ado, k, y_out, largo_b, ri_b, p["canto"], p["arranque"])
+    C.caja(sobre(ctx, 0, (y_out + largo_b - 0.1) * k, (p["arranque"] + ri_b) / 2 * k), (p["luz"] * k, 0.05 * k, (p["arranque"] + ri_b) * k),
+           C.mat_liso("oscuro", (0.02, 0.018, 0.015)), "fondo")
+    # la trinchera: dos placas de corten entre dos montones bajos, cruzadas por troncos
+    w = p["trinchera"] / 2
+    y1, y0 = y_out, y_out - p["largo"]
+    hp = p["monton"] + p["sobre"]
+    tg = math.tan(math.radians(p["talud"]))
+    for s_ in (-1, 1):
+        C.caja(sobre(ctx, s_ * (w + 0.006) * k, (y0 + y1) / 2 * k, hp / 2 * k), (0.012 * k, p["largo"] * k, hp * k), corten, "placa")
+        _monton_recto(ctx, ped, k, s_ * (w + 0.012), s_, y0, y1, p["monton"], tg, puntas=(True, False))
+    for i in range(int(round(p["largo"] / p["paso"])) + 1):
+        y = y0 + 0.15 + i * (p["largo"] - 0.3) / int(round(p["largo"] / p["paso"]))
+        _palo(ctx, (-(w + 0.08), y, hp + 0.06), (w + 0.08, y, hp + 0.06), 0.06, k, "tronco")
+    return k, "La cúpula y la trinchera", dict(acimut=-32, elevacion=20)
+
+
+F6 = dict(radio=5.0, monton=1.0, talud=40.0, paso_ancho=1.1, sobre=0.25, placa=0.010, tronco=0.12, techo=0.22, vuelo=0.25)
+
+
+def f6_medidas(p=F6):
+    tg = math.tan(math.radians(p["talud"]))
+    b = p["monton"] / tg
+    V = 2 * math.pi * p["radio"] * b * p["monton"] - p["paso_ancho"] * b * p["monton"]
+    return dict(b=b, piedra=V, adentro=p["radio"] - b)
+
+
+def forma_F6(ctx):
+    """El anillo de piedra (nombre provisional), como lo imaginó el autor el 29 de noviembre. La piedra de la cosecha
+    amontonada en un anillo, sin pirca, que encierra un círculo de tierra a cielo abierto. Se entra por un paso de
+    placas de acero corten que atraviesa el anillo, cubierto por una losa plana de ichu sobre un marco de queñua.
+    Medidas del proyecto."""
+    p = F6
+    k = 1 / 25
+    ped = ctx.pedrera()
+    ctx.sombra = C.mat_liso("sombra", (0.035, 0.03, 0.026))
+    corten = C.mat_liso("corten", (0.22, 0.075, 0.03), 0.65)
+    me = f6_medidas(p)
+    Rc, h, b = p["radio"], p["monton"], me["b"]
+    tg = math.tan(math.radians(p["talud"]))
+    w = p["paso_ancho"] / 2
+    # el anillo: un cuerpo oscuro, cortado por el paso, y la piedra de los dos faldones
+    anillo = F.revolver(ctx, [(Rc - b, 0.0), (Rc, h * 0.97), (Rc + b, 0.0)], ctx.sombra, k, lados=96, espesor=0.3, nombre="nucleo")
+    corte = C.caja(sobre(ctx, 0, -Rc * k, h * k), ((2 * w + 0.03) * k, (2 * b + 1.0) * k, 2.2 * h * k), ctx.sombra, "corte")
+    md = anillo.modifiers.new("paso", 'BOOLEAN'); md.object = corte; md.operation = 'DIFFERENCE'; corte.hide_render = True
+    for lado in (-1, 1):
+        for j in range(int(b / 0.3) + 1):
+            t = j / max(1, int(b / 0.3))
+            rr, zz = Rc + lado * b * (1 - t), h * t
+            m = max(6, int(2 * math.pi * rr / 0.34))
+            fase = ctx.r.uniform(0, 6.28)
+            for i in range(m):
+                a = fase + 2 * math.pi * i / m
+                x, y = rr * math.cos(a), rr * math.sin(a)
+                if y < 0 and abs(x) < w + 0.15:
+                    continue
+                ped.poner(sobre(ctx, x * k, y * k, (zz + 0.07) * k), ctx.r.uniform(0.3, 0.44) * k,
+                          rot=(ctx.r.uniform(-0.3, 0.3), -lado * math.atan(tg) * 0.7, a), aplanar=0.7)
+    # el paso: dos placas de corten que atraviesan el anillo, troncos y una losa plana de ichu sobre un marco de queñua
+    y0, y1 = -(Rc + b + 0.15), -(Rc - b - 0.15)
+    hp = h + p["sobre"]
+    for s_ in (-1, 1):
+        C.caja(sobre(ctx, s_ * (w + 0.006) * k, (y0 + y1) / 2 * k, hp / 2 * k), (0.012 * k, (y1 - y0) * k, hp * k), corten, "placa")
+        _palo(ctx, (s_ * (w + 0.06), y0 - p["vuelo"], hp + 0.06), (s_ * (w + 0.06), y1 + p["vuelo"], hp + 0.06), 0.06, k, "larguero")
+    for y in [y0 + 0.2 + q * (y1 - y0 - 0.4) / 3 for q in range(4)]:
+        _palo(ctx, (-(w - 0.02), y, h * 0.9), (w - 0.02, y, h * 0.9), p["tronco"] / 2, k, "tronco")
+    ax, ay = w + p["vuelo"], (y1 - y0) / 2 + p["vuelo"]
+    yc, zl = (y0 + y1) / 2, hp + 0.12
+    C.caja(sobre(ctx, 0, yc * k, (zl + 0.03) * k), (2 * ax * k, 2 * ay * k, 0.06 * k), ctx.m.barro, "pira")
+    bm = bmesh.new()                                     # el ichu: una superficie plana encima, para que crezca hacia arriba
+    vs = [bm.verts.new((x * k, (yc + y) * k, ctx.zc + (zl + 0.07) * k)) for (x, y) in ((-ax, -ay), (ax, -ay), (ax, ay), (-ax, ay))]
+    bm.faces.new(vs)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True)
+    cara = C.objeto("ichu", C.malla_de_bm(bm, "ichu", ctx.m.paja, suave=False))
+    C.paja_sobre(cara, ctx.m.paja, densidad=900000, largo=(0.006, 0.009), ancho=0.0006, semilla=61)
+    return k, "El anillo de piedra", dict(acimut=-20, elevacion=26)
+
+
+FORMAS_F = {"F1": forma_F1, "F2": forma_F2, "F3": forma_F3, "F4": forma_F4, "F5": forma_F5, "F6": forma_F6}
 F.FORMAS.update(FORMAS_F)
