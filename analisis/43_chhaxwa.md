@@ -462,7 +462,7 @@ Pidió además rehacer el documento final, y antes usar *El pez de oro* de Gamal
 
 ## 27. 30 de noviembre: el título, los nombres y el documento
 
-El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* (E1), «Soledad de paja» (E2), *Muruqu uta* (E3), *Aplluch* (E4) y «Abcdario mural» (E5). *Aplluch* no aparece en ninguna de las fuentes reunidas y su sentido queda para el autor; «Abcdario mural» se escribió tal como lo dio el autor. El documento se rehízo alrededor de las cinco, en cuarenta páginas: sale E6, sale la segunda generación, cambian los textos de E1, E3 y E4, las láminas y el piloto de E3, y entra Churata como segunda voz junto a la novela.
+El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* (E1), «Soledad de paja» (E2), *Muruqu uta* (E3), *Aplluch* (E4) y «Abcdario mural» (E5). *Aplluch* no aparece en ninguna de las fuentes reunidas: es *chullpa* al revés, leída con la *ch* y la *ll* como una sola letra, según explicó el autor después; «Abcdario mural» se escribió tal como lo dio el autor. El documento se rehízo alrededor de las cinco, en cuarenta páginas: sale E6, sale la segunda generación, cambian los textos de E1, E3 y E4, las láminas y el piloto de E3, y entra Churata como segunda voz junto a la novela.
 
 **Dos correcciones a la propuesta.** El rezo al *Achachila* de la p. 72 de *Altiplano* es de Vicente Villca y no de Paulo Huanca, como decía la propuesta. Y la frase de Churata sobre el «prurito de chullpas y de pirámides» no es una advertencia; no entra en el documento (§26).
 
