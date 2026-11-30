@@ -471,3 +471,5 @@ El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* 
 **Uso de IA.** Claude (Anthropic) rehízo el documento con los nombres del autor y redactó estos textos.
 
 Más tarde, el mismo día, el autor corrigió el nombre de E4: es *Aplluhc*, *chullpa* escrita al revés letra por letra, y no *Aplluch*. Se cambió en el documento, en `chhaxwa/exploraciones.md` y en `chhaxwa/LEEME.md`.
+
+El autor confirmó la grafía «Abcdario mural» para E5 y pidió generar el documento final, que es el de `chhaxwa/documento/chhaxwa.pdf`.
