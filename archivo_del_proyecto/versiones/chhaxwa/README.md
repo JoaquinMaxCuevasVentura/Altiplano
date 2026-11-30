@@ -24,4 +24,5 @@ Lo vigente está en su lugar: [`chhaxwa/`](../../../chhaxwa/). Cada carpeta guar
 | 2026-11-29 16:06 | `18ab3b7` | [Modela las exploraciones finales de Chhaxwa: E1, E3, E4 y f3](2026-11-29_1606_18ab3b7_modela-las-exploraciones-finales/ficha.md) | versión anterior | 20 |
 | 2026-11-29 16:15 | `90ddebc` | [Modela f5 y f6, dos exploraciones más de Chhaxwa para contemplar](2026-11-29_1615_90ddebc_modela-f5-y-f6-dos-exploraciones/ficha.md) | versión anterior | 2 |
 | 2026-11-29 23:44 | `0a71f4b` | [Modela las cinco exploraciones de Chhaxwa con los bocetos del autor](2026-11-29_2344_0a71f4b_modela-las-cinco-exploraciones/ficha.md) | versión anterior | 5 |
-| 2026-11-30 21:47 | `9f63677` | [Rehace los finales y el documento de Chhaxwa: Pueblo de piedra](2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md) | versión vigente | 0 |
+| 2026-11-30 21:47 | `9f63677` | [Rehace los finales y el documento de Chhaxwa: Pueblo de piedra](2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md) | versión anterior | 3 |
+| 2026-11-30 21:48 | `5daf0a8` | [Explica el nombre de E4: Aplluch es chullpa al revés](2026-11-30_2148_5daf0a8_explica-el-nombre-de-e4-aplluch/ficha.md) | versión vigente | 0 |
