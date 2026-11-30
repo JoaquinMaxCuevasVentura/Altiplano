@@ -7,17 +7,19 @@
 | Línea | [Chhaxwa. Cinco pruebas de construcción](../README.md) |
 | Origen | commit `0a71f4b` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-11-29 23:44 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`chhaxwa/`](../../../../chhaxwa/) |
 | La versión anterior | [2026-11-29_1615_90ddebc_modela-f5-y-f6-dos-exploraciones](../2026-11-29_1615_90ddebc_modela-f5-y-f6-dos-exploraciones/ficha.md) |
+| La versión siguiente | [2026-11-30_2147_9f63677_rehace-los-finales-y-el](../2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **6 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/LEEME.md`](../../../../chhaxwa/LEEME.md), [`chhaxwa/blender/diagramas.py`](../../../../chhaxwa/blender/diagramas.py), [`chhaxwa/blender/formas.py`](../../../../chhaxwa/blender/formas.py), [`chhaxwa/exploraciones.md`](../../../../chhaxwa/exploraciones.md), [`chhaxwa/parametrico/LEEME.md`](../../../../chhaxwa/parametrico/LEEME.md), [`chhaxwa/segunda_generacion.md`](../../../../chhaxwa/segunda_generacion.md).
+- **5 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`chhaxwa/LEEME.md`](chhaxwa/LEEME.md), [`chhaxwa/blender/diagramas.py`](chhaxwa/blender/diagramas.py), [`chhaxwa/blender/formas.py`](chhaxwa/blender/formas.py), [`chhaxwa/exploraciones.md`](chhaxwa/exploraciones.md), [`chhaxwa/parametrico/LEEME.md`](chhaxwa/parametrico/LEEME.md).
+- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`chhaxwa/segunda_generacion.md`](../../../../chhaxwa/segunda_generacion.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 159 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 159 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0a71f4b`. Para tenerla entera: `git worktree add ../altiplano_0a71f4b 0a71f4b`.
+En este commit, la línea tenía 159 archivos: 5 están en esta carpeta, 30 en carpetas de otras versiones y 124 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0a71f4b`. Para tenerla entera: `git worktree add ../altiplano_0a71f4b 0a71f4b`.
 
 ## Qué cambió respecto de la anterior
 
