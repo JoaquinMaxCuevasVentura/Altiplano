@@ -100,6 +100,7 @@ Todo lo que tiene fecha, en orden. Las fechas de los commits dicen cuándo entr�
 | 2026-11-30 21:47 | `9f63677` | Rehace los finales y el documento de Chhaxwa: Pueblo de piedra | [El registro de análisis](versiones/analisis/2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md), [El índice y las reglas del repositorio](versiones/repositorio/2026-11-30_2147_9f63677_rehace-los-finales-y-el/ficha.md) |
 | 2026-11-30 21:48 | `5daf0a8` | Explica el nombre de E4: Aplluch es chullpa al revés | [El registro de análisis](versiones/analisis/2026-11-30_2148_5daf0a8_explica-el-nombre-de-e4-aplluch/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-11-30_2148_5daf0a8_explica-el-nombre-de-e4-aplluch/ficha.md) |
 | 2026-11-30 21:50 | `4f1e149` | Corrige el nombre de E4: Aplluhc, chullpa al revés | [El registro de análisis](versiones/analisis/2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc/ficha.md) |
+| 2026-11-30 21:55 | `e16ccee` | Anota la confirmación de «Abcdario mural» y del documento final | [El registro de análisis](versiones/analisis/2026-11-30_2155_e16ccee_anota-la-confirmacion-de/ficha.md) |
 
 ## Lo que tiene fecha y no es un commit
 

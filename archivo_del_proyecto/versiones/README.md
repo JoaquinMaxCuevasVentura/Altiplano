@@ -7,7 +7,7 @@ Cada línea reúne los archivos que cambian juntos. Dentro, una carpeta por vers
 | [El artículo](articulo/README.md) | El texto fuente del artículo, sus Word, el Word con los cambios marcados, la plantilla de estilos y el generador. | 40 |
 | [Las figuras y las imágenes del artículo](figuras/README.md) | Las ocho figuras, las imágenes de dominio público de la serie aparte, su guía y el generador de los PNG. | 27 |
 | [Los esquemas, las notaciones y las guías](esquemas/README.md) | Los esquemas de encaje, las notaciones SVG de las figuras, las guías y máscaras para explorar los pasteles, y las cuatro referencias visuales de la primera ronda. | 10 |
-| [El registro de análisis](analisis/README.md) | Los documentos numerados de analisis/: cada etapa del proyecto, con su fecha. | 71 |
+| [El registro de análisis](analisis/README.md) | Los documentos numerados de analisis/: cada etapa del proyecto, con su fecha. | 72 |
 | [Los entregables](entregables/README.md) | El artículo en Word y PDF y los documentos que lo acompañan, con su generador. | 9 |
 | [La taxonomía visual](taxonomia/README.md) | Las 51 imágenes de dominio público, su catálogo y los tableros. | 5 |
 | [El informe de convocatorias](convocatorias/README.md) | El informe de convocatorias abiertas y las notas de la búsqueda. | 6 |
