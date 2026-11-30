@@ -341,7 +341,7 @@ El autor eligió el título del documento, *Pueblo de piedra*, del retablo «Pue
 | E1 | *Achachilita* | La montaña habitada | El *achachila*, el cerro ancestro: Vicente Villca reza al irse «con la vista clavada en el cerro, el Achachila de Jatun-Kolla» (p. 72), y Churata lo explica como «Jefe arcaico, o viejo» (2007 [1957], «Paralipómeno Orko-pata», § CXXXVI). El diminutivo es del autor |
 | E2 | Soledad de paja | El corral techado | «Hay que estar en soledad de paja, de roca, de viento, para sentir la primogenitura de la tierra» (Churata, 2007 [1957], «Homilía del Khori Challwa») |
 | E3 | *Muruqu uta* | La casa redonda | La casa redonda aymara (Yampara Blanco, 2019: 13) |
-| E4 | *Aplluch* | La chullpa | El autor: es *chullpa* al revés, leída con la *ch* y la *ll* como una sola letra |
+| E4 | *Aplluhc* | La chullpa | El autor: es *chullpa* escrita al revés, letra por letra |
 | E5 | Abcdario mural | La casa de la bóveda | La pared de la *chuklla* convertida «en abecedario mural» (Churata, 2007 [1957]: 20), con la grafía que eligió el autor |
 
 Los códigos de los archivos (E1 a E5) no cambian.

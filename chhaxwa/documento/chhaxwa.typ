@@ -27,7 +27,7 @@
 #let n1 = [_Achachilita_]
 #let n2 = [Soledad de paja]
 #let n3 = [_Muruqu uta_]
-#let n4 = [_Aplluch_]
+#let n4 = [_Aplluhc_]
 #let n5 = [Abcdario mural]
 
 // --- piezas ------------------------------------------------------------------------------------------------
@@ -243,7 +243,7 @@
 )
 
 #exploracion("E4", n4,
-  [*Una tumba levantada del suelo, cerrada.* Cuatro pilas de pirca cuyas dos últimas hiladas vuelan hacia los pasos, una cama de lajas, una hilada de piedra y una pirámide escalonada de adobitos de pie. Adentro hay una cámara volada, y la pirámide no tiene ningún vano: la cámara se cierra con su laja mientras la pirámide sube, y después ya no se entra. El autor pidió la base de piedra, el adobe en aparejo vertical y la pirámide sin vano. El nombre también es suyo: es _chullpa_ al revés, leída con la _ch_ y la _ll_ como una sola letra.
+  [*Una tumba levantada del suelo, cerrada.* Cuatro pilas de pirca cuyas dos últimas hiladas vuelan hacia los pasos, una cama de lajas, una hilada de piedra y una pirámide escalonada de adobitos de pie. Adentro hay una cámara volada, y la pirámide no tiene ningún vano: la cámara se cierra con su laja mientras la pirámide sube, y después ya no se entra. El autor pidió la base de piedra, el adobe en aparejo vertical y la pirámide sin vano. El nombre también es suyo: es _chullpa_ escrita al revés, letra por letra.
 
    La base sale de la chullpa que Squier vio cerca de Palca, de 16 pies de alto, con una plataforma «of roughly hewn stones» (Squier, 1877: 243). Esta llega a 4,7 m.
 

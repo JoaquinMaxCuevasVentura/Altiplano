@@ -469,3 +469,5 @@ El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* 
 **Las citas de *El pez de oro*.** Van con su retablo y, cuando lo tiene, su párrafo (§ CXXXVI), porque la versión digital no conserva la paginación; la de la p. 20 está cotejada. Quedan por cotejar con el PDF.
 
 **Uso de IA.** Claude (Anthropic) rehízo el documento con los nombres del autor y redactó estos textos.
+
+Más tarde, el mismo día, el autor corrigió el nombre de E4: es *Aplluhc*, *chullpa* escrita al revés letra por letra, y no *Aplluch*. Se cambió en el documento, en `chhaxwa/exploraciones.md` y en `chhaxwa/LEEME.md`.
