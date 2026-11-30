@@ -584,11 +584,15 @@ def forma_E1(ctx):
     # la entrada: una bóveda de cañón de adobe, de medio punto, de la boca a la cámara. Se arma por anillos de 40 cm, con
     # los adobes de canto y las juntas hacia el centro, trabados a medio adobe de un anillo al siguiente
     zs, canto, hh = pb["arranque"], pb["canto"], 0.10
-    n_anillos = max(1, int(round((y_in - y_out) / pb["anillo"])))
-    an = (y_in - y_out) / n_anillos
+    largo = y_in - y_out                          # anillos de un adobe; junto a la cámara, uno de medio adobe si sobra
+    anillos = [pb["anillo"]] * int(largo / pb["anillo"] + 1e-9)
+    if largo - sum(anillos) > 0.05:
+        anillos.append(largo - sum(anillos))
     n_dov = int(round(math.pi * (ri + canto / 2) / hh))
-    for q in range(n_anillos):
-        y = y_out + (q + 0.5) * an
+    y_q = y_out
+    for q, an in enumerate(anillos):
+        y = y_q + an / 2
+        y_q += an
         dy = an - 0.012
         for lado in (-1, 1):                          # las jambas, de adobes echados
             for h in range(int(round(zs / hh))):
@@ -858,9 +862,9 @@ def forma_E6(ctx):
 
 def forma_E4(ctx):
     """La chullpa: cuatro pilas de pirca que vuelan hacia los pasos, una cama de lajas, una hilada de piedra y una pirámide
-    de adobitos de pie, en aparejo de librero, con una boca baja al este. Desde el boceto del autor del 29 de noviembre
-    («Losa de piedra plana», «4 columnas ancladas de piedra», «Remate de adobes verticales») vuelve a ser la de antes del
-    techo de 2B, sin la cornisa de ichu."""
+    de adobitos de pie, en aparejo de librero. Desde el boceto del autor del 29 de noviembre («Losa de piedra plana»,
+    «4 columnas ancladas de piedra», «Remate de adobes verticales») vuelve a ser la de antes del techo de 2B, sin la
+    cornisa de ichu; al confirmarla, el autor pidió que la pirámide no tenga ningún vano, y la cámara queda cerrada."""
     k = 1 / 20
     ped = ctx.pedrera()
     ado = C.Adobera(ctx.m.adobe, n=12, semilla=21)
@@ -902,19 +906,12 @@ def forma_E4(ctx):
             paso = largo_cara / m
             for j in range(m):
                 u = -largo_cara / 2 + (j + 0.5) * paso
-                if lado == "e" and i < 2 and abs(u) < 0.24:
-                    continue                         # la boca, al este y al nivel de la cama (Squier, 1877: 244)
-                if lado == "e" and i == 2 and abs(u) < 0.36:
-                    continue                         # aquí va el dintel
                 if lado in "sn":
                     y = (-1 if lado == "s" else 1) * (s / 2 - pr / 2)
                     ado.poner(sobre(ctx, u * k, y * k, zc * k), (t * k, pr * k, ha * k))
                 else:
                     x = (-1 if lado == "o" else 1) * (s / 2 - pr / 2)
                     ado.poner(sobre(ctx, x * k, u * k, zc * k), (pr * k, t * k, ha * k))
-        if i == 2:                                   # el dintel de la boca, una laja
-            C.caja(sobre(ctx, (s / 2 - pr / 2) * k, 0, zc * k), ((pr + 0.02) * k, 0.72 * k, ha * k), ctx.m.piedra,
-                   "dintel", bisel=0.008 * k)
         z += ha
     s = S0 - 2 * hiladas * ret
     C.caja(sobre(ctx, 0, 0, (z + 0.04) * k), ((s + 0.04) * k, (s + 0.04) * k, 0.08 * k), mortero, "tapa", bisel=0.01 * k)

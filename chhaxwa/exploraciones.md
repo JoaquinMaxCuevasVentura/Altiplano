@@ -309,7 +309,7 @@ Al final del día el autor decidió que el proyecto tendrá cinco exploraciones:
 |---|---|---|
 | E1 | «Mampostería de piedra con barro como aglomerante en juntas» y «Bóveda de adobe». Después, piedra más junta, de distintos tamaños, «como una montaña de piedras», y una bóveda que sobresalga unos 60 cm | Hiladas de alto variable, de 10 a 19 cm, con piedras de 13 a 62 cm que se tocan, más grandes abajo, y piedra chica en las juntas, todo asentado en barro. El perfil se redondea: la ladera baja a 49° al pie y se tiende a 32° arriba. La bóveda usa adobes enteros de 40 × 20 × 10 cm puestos de canto, en anillos de 40 cm; asoma 60 cm del pie (el autor) y corre 3,4 m hasta la cámara |
 | E2 | «Doble muro de piedra centro de tierra», «Estructura eucalipto?» y «Techo de paja». Se probó una versión cuadrada y el autor prefirió la de antes | El corral redondo con su techo de cono, sin cambios |
-| E3 | «Muro de piedra», «Remate en cúpula de adobe» y «Entrada de piedra laja», con una foto de una cúpula de adobe sobre una base de piedra y una imagen de cómo la esperaba | La pirca redonda vuelve a 0,6 m de ancho y 1,2 m de alto. Encima, una cúpula de adobes de 40 × 20 × 10 cm a tizón, en 16 hiladas de 11 cm que vuelan de 6 a 13 cm y suben 1,76 m hasta un óculo de unos 1,15 m. Por fuera, el barro la redondea como media esfera: es relleno en los hombros, de hasta 41 cm, que carga las colas de las hiladas, y revoque de barro y paja, con un labio de 14 cm alrededor del óculo. Encima, un sombrero de ichu de 1,24 m sobre tres palos de queñua de 36 cm. Se entra por el paso de lajas de antes. Alto total, 3,8 m. La pirámide de adobitos, el disco de lajas y los escalones salen |
+| E3 | «Muro de piedra», «Remate en cúpula de adobe» y «Entrada de piedra laja», con una foto de una cúpula de adobe sobre una base de piedra y una imagen de cómo la esperaba | La pirca redonda vuelve a 0,6 m de ancho y 1,2 m de alto. Encima, una cúpula de adobes de 40 × 20 × 10 cm a tizón, en 16 hiladas de 11 cm que vuelan de 6 a 13 cm y suben 1,76 m; dejan arriba una abertura de 1,17 m, que el labio de barro cierra a 1,10 m. Por fuera, el barro la redondea como media esfera: es relleno en los hombros, de hasta 41 cm, que carga las colas de las hiladas, y revoque de barro y paja, con un labio de 14 cm alrededor del óculo. Encima, un sombrero de ichu de 1,24 m sobre tres palos de queñua de 36 cm. Se entra por el paso de lajas de antes. Alto total, 3,8 m. La pirámide de adobitos, el disco de lajas y los escalones salen |
 | E4 | «Losa de piedra plana», «4 columnas ancladas de piedra» y «Remate de adobes verticales» | Vuelve la chullpa de antes del techo de 2B (commit 0558844): las cuatro pilas, la cama de lajas, una hilada de piedra y la pirámide de adobitos de pie, sin la cornisa de ichu |
 | E5 | «Cerramiento muros de piedra», «Piedra laja» e «Interior bóveda piramidal de adobe». Se probó una versión con los muros largos en talud fuerte y cubierta de lajas, y el autor prefirió la de antes | La casa de la bóveda, sin cambios |
 
@@ -318,3 +318,30 @@ Al final del día el autor decidió que el proyecto tendrá cinco exploraciones:
 **El eucalipto.** El autor preguntó en el boceto de E2 si la estructura sería de eucalipto. El eucalipto no es nativo de los Andes; lo trajeron de Australia. El proyecto usa queñua en todos los palos, y E2 sigue así. Si el autor prefiere eucalipto, cambian el material y la sección de los palos.
 
 **Lo que dejan abierto.** E1 redondeada pasa de los 40° del piloto en el pie: ahí la ladera tiene 49°. El piloto puso ese límite para la piedra suelta, y con las juntas de barro la montaña es mampostería, pero hay que rehacer la cuenta con una regla para piedra asentada. La cúpula de E3 vuela 13 cm al final, un tercio del adobe de 40 cm, el mismo límite de E5. El piloto de E3 (`parametrico/cupula_e3.py`) todavía mide la cúpula de champa y hay que rehacerlo para el adobe y su relleno de barro. El piloto de E4 (`parametrico/chullpa_e4.py`) vuelve a medir la chullpa del modelo. `parametrico/todas.py` todavía corre E6, f3 y f4. Las láminas L1, L3 y L4 dibujan las versiones anteriores de E1, E3 y E4. Todo eso se rehace con los finales.
+
+## La confirmación y los finales (30 de noviembre)
+
+El autor confirmó las cinco exploraciones tal como estaban en los renders de prueba, con un cambio: la pirámide de adobes de E4 no lleva ningún vano. La boca y su dintel salen, y la cámara de adentro queda cerrada; se cierra con su laja mientras sube la pirámide. Sin la cornisa y sin la boca, la chullpa llega a 4,7 m, 15 cm menos que los 16 pies de la de Palca que daba Squier.
+
+Con eso se rehicieron los finales:
+
+- **Los renders** de E1, E3 y E4, a tamaño completo. Los de E2 y E5 no cambian.
+- **Los diagramas** de E1, E3 y E4 y la serie de las cinco a la misma escala.
+- **Las láminas de detalle**, ahora cinco: L1 dibuja la montaña redondeada y la bóveda que asoma 60 cm; L3, la cúpula de adobe con su barro y el sombrero; L4, la chullpa sin vano, con la cámara cerrada vista desde arriba. L2 y L5 solo cambian el «de 6» del cajetín. La lámina de E6 queda como registro, fuera de la serie y del PDF.
+- **Los pilotos.** El de E3 (`parametrico/cupula_e3.py`) se rehízo para la cúpula de adobe, con tres reglas: la pirca tan alta como el paso (K), la media esfera de barro de 2 m cubre el canto de todas las hiladas (B) y el adobe no vuela más de lo que aguanta con la cola cargada (V). La cúpula del modelo cumple: el barro la cubre con 8 cm de holgura, y el adobe vuela 12,7 cm, menos de un tercio de su largo. Cumple con un tercio y con 0,375, y no con 0,30, que pide 12 cm. Lleva unos 750 adobes, 6,9 m³ de barro y 10,4 m³ de piedra en la pirca, unas 24 parcelas. El piloto de E1 no cambió: su regla del talud es para la piedra suelta, y la montaña de ahora es mampostería asentada en barro. Mide la cuerda de la ladera, que sigue en 39°, aunque el pie llega a 49°. Con el perfil redondeado, la montaña lleva unos 60 m³ de piedra, contra los 52 del cono recto del piloto. `parametrico/todas.py` corre ahora E1, E2, E3 y E4; los guiones de E6, f3 y f4 quedan como registro.
+
+**Los nombres y el título.** El autor mandó *El pez de oro* de Gamaliel Churata para definir el título, los nombres de las exploraciones y la redacción del documento, y pidió revisar los otros textos de Churata y releer *Altiplano*. La propuesta, que decide el autor, está en `analisis/43_chhaxwa.md`, §26. El Word de *El pez de oro* no guarda la paginación del PDF, así que las citas nuevas de ese libro quedan con la página por cotejar.
+
+## El título y los nombres (30 de noviembre)
+
+El autor eligió el título del documento, *Pueblo de piedra*, del retablo «Pueblo de Piedra» de *El pez de oro*, y los nombres de las cinco exploraciones. Los nombres de antes quedan como descripción.
+
+| | Nombre | Antes | De dónde sale |
+|---|---|---|---|
+| E1 | *Achachilita* | La montaña habitada | El *achachila*, el cerro ancestro: Vicente Villca reza al irse «con la vista clavada en el cerro, el Achachila de Jatun-Kolla» (p. 72), y Churata lo explica como «Jefe arcaico, o viejo» (2007 [1957], «Paralipómeno Orko-pata», § CXXXVI). El diminutivo es del autor |
+| E2 | Soledad de paja | El corral techado | «Hay que estar en soledad de paja, de roca, de viento, para sentir la primogenitura de la tierra» (Churata, 2007 [1957], «Homilía del Khori Challwa») |
+| E3 | *Muruqu uta* | La casa redonda | La casa redonda aymara (Yampara Blanco, 2019: 13) |
+| E4 | *Aplluch* | La chullpa | El autor. La palabra no aparece en las fuentes reunidas; su sentido lo da el autor |
+| E5 | Abcdario mural | La casa de la bóveda | La pared de la *chuklla* convertida «en abecedario mural» (Churata, 2007 [1957]: 20), con la grafía que eligió el autor |
+
+Los códigos de los archivos (E1 a E5) no cambian.

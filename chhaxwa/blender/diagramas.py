@@ -260,7 +260,7 @@ def x3(corte=True):
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# E4. La chullpa: media chullpa, cortada por la boca del este
+# E4. La chullpa: media chullpa, cortada por la cámara cerrada
 # ----------------------------------------------------------------------------------------------------------------
 
 def x4(corte=True):
@@ -293,20 +293,9 @@ def x4(corte=True):
         elif not cerrada and corte:
             caja(-s / 2, -cam, 0, s / 2, z, z + h, mat, "hilada")
             caja(-cam, cam, cam, s / 2, z, z + h, mat, "hilada")
-            y0 = 0.24 if i < 2 else (0.36 if i == 2 else 0.0)
-            caja(cam, s / 2, y0, s / 2, z, z + h, mat, "hilada")
-            if i == 2:
-                caja(cam, s / 2, 0, 0.36, z, z + h, D["laja"], "dintel")
+            caja(cam, s / 2, 0, s / 2, z, z + h, mat, "hilada")           # sin vano: la cámara queda cerrada
         else:
-            if i < 3 and not corte:
-                y0 = 0.24 if i < 2 else 0.36
-                caja(-s / 2, s / 2 - 0.14, -s / 2, s / 2, z, z + h, mat, "hilada")
-                for sg in (-1, 1):
-                    caja(s / 2 - 0.14, s / 2, *sorted((sg * y0, sg * s / 2)), z, z + h, mat, "hilada")
-                if i == 2:
-                    caja(s / 2 - 0.14, s / 2, -0.36, 0.36, z, z + h, D["laja"], "dintel")
-            else:
-                caja(-s / 2, s / 2, -s / 2 * m, s / 2, z, z + h, mat, "hilada")
+            caja(-s / 2, s / 2, -s / 2 * m, s / 2, z, z + h, mat, "hilada")
         z += h
     s = 3.0 - 30 * 0.062
     caja(-s / 2 - 0.02, s / 2 + 0.02, -(s / 2 + 0.02) * m, s / 2 + 0.02, z, z + 0.08, D["adobe"], "tapa")

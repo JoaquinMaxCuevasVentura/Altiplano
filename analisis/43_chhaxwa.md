@@ -441,3 +441,31 @@ Las medidas, la respuesta a sus preguntas sobre el tamaño del adobe y el eucali
 **Lo que decide el autor.** Si confirma las cinco tal como están en los renders de prueba, para pasar a los renders finales, los diagramas, las láminas L1, L3 y L4, los pilotos y el documento. Si E2 lleva queñua o eucalipto.
 
 **Uso de IA.** Claude (Anthropic) interpretó los bocetos, modeló las versiones de prueba y las correcciones y redactó estos textos.
+
+## 26. 30 de noviembre: la confirmación, los finales y una propuesta de nombres desde Churata
+
+El autor confirmó las cinco exploraciones, con un cambio en E4: la pirámide de adobes no lleva ningún vano, y la cámara queda cerrada. Se rehicieron los renders, los diagramas, las láminas (ahora cinco) y los pilotos de E3 y del conjunto (`chhaxwa/exploraciones.md`, «La confirmación y los finales»).
+
+Pidió además rehacer el documento final, y antes usar *El pez de oro* de Gamaliel Churata para definir el título, los nombres de las exploraciones y la redacción; después, revisar los otros textos de Churata y releer *Altiplano*. El libro que mandó es el mismo Word que se usó el 2 de noviembre (`analisis/32`). Se buscó en él, en el Word de *Textos esenciales* y en *Altiplano*. *Resurrección de los muertos* no está a mano.
+
+**Las páginas.** El Word de *El pez de oro* no guarda la paginación del PDF: el pasaje de Wirakhocha que el PDF tiene en la p. 134 cae en la sección 167 del Word. Las citas nuevas de ese libro quedan con la página por cotejar; solo valen sin cotejo las pp. 20 y 134, cotejadas antes. En *Textos esenciales*, las secciones del Word coinciden con el índice del libro entre las pp. 90 y 123; antes y después se corren una o dos páginas.
+
+**Lo que se encontró.**
+
+- En *Altiplano*, Vicente Villca reza al irse de Jatun-Kolla en la sequía «con la vista clavada en el cerro, el Achachila de Jatun-Kolla» (p. 72). En la propuesta al autor se le atribuyó el rezo a Paulo Huanca, por error. El segundo capítulo se llama «El signo escalonado», y el vocabulario lo define como «Signo sagrado de Tiwanaco» (p. 163); los Villca, Huanca y Condori son «las generaciones del Signo Escalonado» (p. 38).
+- En *El pez de oro* (páginas por cotejar): el retablo «Pueblo de Piedra», que empieza «Wirakocha hizo a los hombres de piedra» y termina «Y las montañas fueron pueblos»; el *Achachila* como «Jefe arcaico, o viejo»; los *chullpares*, «no meras necrópolis, u osarios: altares necrolátricos, donde adquiere el hombre conciencia de estancia y de raíz», cuya profanación es «el mayor de los delitos»; «Hay que estar en soledad de paja, de roca, de viento, para sentir la primogenitura de la tierra»; y las manos que se hacen «molde para adobar la tierra».
+- En *Textos esenciales*: los *chullpares* donde la muerte «no es sino una devolución de la vida» (p. 122), y la frase de que el arte americano de su tiempo era «un arte arqueológico, un arte de desenterradores, un prurito de chullpas y de pirámides» (p. 66). En la propuesta al autor se la llamó una advertencia, y no lo es: en su contexto Churata describe ese arte y sigue con elogio hacia «la aventura de lo primitivo». No entra en el documento.
+
+**La propuesta, que decide el autor.** Como título, «Chhaxwa. Pueblos de piedra», «Chhaxwa. Cinco retablos de piedra» o el de ahora. Como nombres: E1, *Achachila*; E2, «Soledad de paja»; E3, *Muruqu uta* (Yampara Blanco, 2019: 13); E4, «El signo escalonado»; E5, «Abecedario mural» (Churata, 2007 [1957]: 20). Los de ahora quedan como segunda opción.
+
+**Uso de IA.** Claude (Anthropic) buscó los pasajes, hizo la propuesta, rehízo los finales y redactó estos textos.
+
+## 27. 30 de noviembre: el título, los nombres y el documento
+
+El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* (E1), «Soledad de paja» (E2), *Muruqu uta* (E3), *Aplluch* (E4) y «Abcdario mural» (E5). *Aplluch* no aparece en ninguna de las fuentes reunidas y su sentido queda para el autor; «Abcdario mural» se escribió tal como lo dio el autor. El documento se rehízo alrededor de las cinco, en cuarenta páginas: sale E6, sale la segunda generación, cambian los textos de E1, E3 y E4, las láminas y el piloto de E3, y entra Churata como segunda voz junto a la novela.
+
+**Dos correcciones a la propuesta.** El rezo al *Achachila* de la p. 72 de *Altiplano* es de Vicente Villca y no de Paulo Huanca, como decía la propuesta. Y la frase de Churata sobre el «prurito de chullpas y de pirámides» no es una advertencia; no entra en el documento (§26).
+
+**Las citas de *El pez de oro*.** Van con su retablo y, cuando lo tiene, su párrafo (§ CXXXVI), porque la versión digital no conserva la paginación; la de la p. 20 está cotejada. Quedan por cotejar con el PDF.
+
+**Uso de IA.** Claude (Anthropic) rehízo el documento con los nombres del autor y redactó estos textos.
