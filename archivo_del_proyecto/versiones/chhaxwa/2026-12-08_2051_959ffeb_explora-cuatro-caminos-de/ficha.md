@@ -7,17 +7,19 @@
 | Línea | [Chhaxwa. Cinco pruebas de construcción](../README.md) |
 | Origen | commit `959ffeb` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-12-08 20:51 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`chhaxwa/`](../../../../chhaxwa/) |
 | La versión anterior | [2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc](../2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc/ficha.md) |
+| La versión siguiente | [2026-12-08_2115_81f0b01_explora-los-tipos-de-proto](../2026-12-08_2115_81f0b01_explora-los-tipos-de-proto/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **4 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/LEEME.md`](../../../../chhaxwa/LEEME.md), [`chhaxwa/blender/caminos.py`](../../../../chhaxwa/blender/caminos.py), [`chhaxwa/blender/formas.py`](../../../../chhaxwa/blender/formas.py), [`chhaxwa/exploraciones.md`](../../../../chhaxwa/exploraciones.md).
+- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`chhaxwa/LEEME.md`](chhaxwa/LEEME.md), [`chhaxwa/blender/caminos.py`](chhaxwa/blender/caminos.py), [`chhaxwa/exploraciones.md`](chhaxwa/exploraciones.md).
+- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`chhaxwa/blender/formas.py`](../../../../chhaxwa/blender/formas.py).
 
 ## La versión completa
 
-En este commit, la línea tenía 160 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 160 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `959ffeb`. Para tenerla entera: `git worktree add ../altiplano_959ffeb 959ffeb`.
+En este commit, la línea tenía 160 archivos: 3 están en esta carpeta, 0 en carpetas de otras versiones y 157 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `959ffeb`. Para tenerla entera: `git worktree add ../altiplano_959ffeb 959ffeb`.
 
 ## Qué cambió respecto de la anterior
 
