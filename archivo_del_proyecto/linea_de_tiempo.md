@@ -101,6 +101,7 @@ Todo lo que tiene fecha, en orden. Las fechas de los commits dicen cuándo entr�
 | 2026-11-30 21:48 | `5daf0a8` | Explica el nombre de E4: Aplluch es chullpa al revés | [El registro de análisis](versiones/analisis/2026-11-30_2148_5daf0a8_explica-el-nombre-de-e4-aplluch/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-11-30_2148_5daf0a8_explica-el-nombre-de-e4-aplluch/ficha.md) |
 | 2026-11-30 21:50 | `4f1e149` | Corrige el nombre de E4: Aplluhc, chullpa al revés | [El registro de análisis](versiones/analisis/2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-11-30_2150_4f1e149_corrige-el-nombre-de-e4-aplluhc/ficha.md) |
 | 2026-11-30 21:55 | `e16ccee` | Anota la confirmación de «Abcdario mural» y del documento final | [El registro de análisis](versiones/analisis/2026-11-30_2155_e16ccee_anota-la-confirmacion-de/ficha.md) |
+| 2026-12-08 20:51 | `959ffeb` | Explora cuatro caminos de Chhaxwa desde Proto Vernacular | [El registro de análisis](versiones/analisis/2026-12-08_2051_959ffeb_explora-cuatro-caminos-de/ficha.md), [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/2026-12-08_2051_959ffeb_explora-cuatro-caminos-de/ficha.md) |
 
 ## Lo que tiene fecha y no es un commit
 
