@@ -345,3 +345,18 @@ El autor eligió el título del documento, *Pueblo de piedra*, del retablo «Pue
 | E5 | Abcdario mural | La casa de la bóveda | La pared de la *chuklla* convertida «en abecedario mural» (Churata, 2007 [1957]: 20), con la grafía que eligió el autor |
 
 Los códigos de los archivos (E1 a E5) no cambian.
+
+## Cuatro caminos desde Proto Vernacular (8 de diciembre)
+
+El autor trajo la lámina de *Proto Vernacular*, de Pezo von Ellrichshausen (Maas Lawrence, 2026, con ensayos de Hans Ibelings): veinte edificios dibujados a lápiz, uno por cuadro, en estantes. Se la leyó cuadro por cuadro contra las cinco exploraciones y las reglas del proyecto, y el autor pidió explorar cuatro caminos antes de decidir qué hacer con ellos. Están modelados en `blender/caminos.py`, con las claves V1 a V4, como exploraciones: hay renders de prueba, pero no renders finales, láminas ni cambios en el documento. La lámina del libro no está en el repositorio. Los tipos de la lámina son una lectura de los dibujos, sin sus pies.
+
+| | Camino | De la lámina | Lo que quedó en el modelo (proyecto, salvo que se diga) |
+|---|---|---|---|
+| V1 | La casa entre peñas | La casa metida entre peñas | Tres pedrones al oeste, al norte y al sur, de 2,1 a 3,1 m, y un cuarto, ancho y chato, que descansa sobre ellos y hace de techo a 1,65 m. Los huecos se cierran con pirca de 0,5 m asentada en barro; al este, un muro con una puerta de 0,7 × 1,1 m bajo una laja. Junto a la puerta, la piedra suelta del despedrado. El pasaje: en la sequía, «en la noche bajaban rodando algunos pedrones que la sequedad había desprendido del cerro» (p. 72) |
+| V2 | *Muruqu uta* con nervios | La cúpula de barro con relieves | E3 con filas de nervios de barro en V invertida, cada 26 cm de alto y 36 cm de ancho, que salen 3 cm del revoque: escalones para subir a poner el sombrero y a revocar, y cortes para el agua |
+| V3 | Abcdario mural con la pared rayada | La casa de tierra pintada | E5 con la bóveda revocada por dentro, de la base a la clave, y un abecedario rayado en el revoque, un renglón por hilada, como «abecedario mural» (Churata, 2007 [1957]: 20) |
+| V4 | La casa de techo de lajas | La casa de piedra con techo de lajas | Una casa de pirca de doble cara, de 3 × 2 m por dentro y 1,2 m de muro, cubierta solo con lajas de 10 cm que vuelan 15 cm por hilada desde los muros largos, siete hiladas, hasta la cumbre a 1,98 m. Por fuera forman dos aguas escalonadas, con la punta caída 3°; los hastiales se cierran con piedra. Puerta al este bajo una laja |
+
+**Lo que falta.** Cada técnica nueva necesita su fuente, como pide la primera regla del proyecto, y todavía no la tiene: la pirca asentada contra una roca que no se mueve (V1), los nervios del revoque como escalones (V2), la pared rayada (V3) y el techo de lajas voladas sin madera (V4). Las medidas son del proyecto. En V4, que la laja vuele 15 cm con 60 cm metidos en el muro lo diría una prueba como la 3, con lajas en lugar de adobe.
+
+**Lo que decide el autor.** Si alguno entra como exploración, como ajuste de una de las cinco o como registro.

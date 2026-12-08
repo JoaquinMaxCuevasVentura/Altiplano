@@ -473,3 +473,11 @@ El autor eligió *Pueblo de piedra* como título y estos nombres: *Achachilita* 
 Más tarde, el mismo día, el autor corrigió el nombre de E4: es *Aplluhc*, *chullpa* escrita al revés letra por letra, y no *Aplluch*. Se cambió en el documento, en `chhaxwa/exploraciones.md` y en `chhaxwa/LEEME.md`.
 
 El autor confirmó la grafía «Abcdario mural» para E5 y pidió generar el documento final, que es el de `chhaxwa/documento/chhaxwa.pdf`.
+
+## 28. 8 de diciembre: cuatro caminos desde Proto Vernacular
+
+El autor trajo la lámina de *Proto Vernacular*, de Pezo von Ellrichshausen (Maas Lawrence, 2026; ensayos de Hans Ibelings), y preguntó cuáles de sus veinte edificios convenía explorar. Se comprobó en las fichas de las librerías que el libro existe, con esos datos; su contenido solo se conoce por las capturas que mandó. Se propusieron cuatro caminos y el autor pidió explorarlos todos antes de decidir: V1, la casa entre peñas; V2, *Muruqu uta* con nervios; V3, Abcdario mural con la pared rayada, y V4, la casa de techo de lajas. Están en `chhaxwa/blender/caminos.py`, con renders de prueba fuera del repositorio. Lo que quedó y lo que falta está en `chhaxwa/exploraciones.md`, «Cuatro caminos desde Proto Vernacular».
+
+La sesión empezó en un entorno nuevo, y se reinstaló Blender (bpy 5.0.1) para modelarlos.
+
+**Uso de IA.** Claude (Anthropic) leyó la lámina, propuso los caminos, los modeló y redactó estos textos.

@@ -1156,3 +1156,4 @@ FORMAS = {f.__name__.split("_")[1]: f for f in (forma_1A, forma_1B, forma_1C, fo
                                                   forma_E5, forma_E6)}
 
 import segunda                                              # noqa: E402,F401  (la segunda generación: se suma sola, F1 a F4)
+import caminos                                              # noqa: E402,F401  (los cuatro caminos de Proto Vernacular, V1 a V4)
