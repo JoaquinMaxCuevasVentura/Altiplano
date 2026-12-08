@@ -481,3 +481,9 @@ El autor trajo la lámina de *Proto Vernacular*, de Pezo von Ellrichshausen (Maa
 La sesión empezó en un entorno nuevo, y se reinstaló Blender (bpy 5.0.1) para modelarlos.
 
 **Uso de IA.** Claude (Anthropic) leyó la lámina, propuso los caminos, los modeló y redactó estos textos.
+
+## 29. El mismo día: los tipos ya cubiertos, con la lógica de Pezo
+
+El autor pidió explorar también los tipos de la lámina que las cinco ya cubrían, siguiendo la lógica de sus dibujos: la casa enterrada y la torre, el sombrero sobre la caja y la casa redonda con alero, la colmena, el iglú y las cúpulas de barro, y la plataforma escalonada. Se modelaron nueve, W1 a W9, en `chhaxwa/blender/caminos.py`, y se armó una lámina de prueba en estantes, a la manera de *Proto Vernacular*, con ellos, las cinco, V1 y V4. El detalle está en `chhaxwa/exploraciones.md`, «Los tipos ya cubiertos, con la lógica de Pezo». Nada de esto toca todavía las cinco ni el documento.
+
+**Uso de IA.** Claude (Anthropic) leyó los dibujos, los tradujo a modelos, armó la lámina de prueba y redactó estos textos.

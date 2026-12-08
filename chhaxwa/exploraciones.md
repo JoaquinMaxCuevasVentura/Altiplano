@@ -360,3 +360,23 @@ El autor trajo la lámina de *Proto Vernacular*, de Pezo von Ellrichshausen (Maa
 **Lo que falta.** Cada técnica nueva necesita su fuente, como pide la primera regla del proyecto, y todavía no la tiene: la pirca asentada contra una roca que no se mueve (V1), los nervios del revoque como escalones (V2), la pared rayada (V3) y el techo de lajas voladas sin madera (V4). Las medidas son del proyecto. En V4, que la laja vuele 15 cm con 60 cm metidos en el muro lo diría una prueba como la 3, con lajas en lugar de adobe.
 
 **Lo que decide el autor.** Si alguno entra como exploración, como ajuste de una de las cinco o como registro.
+
+## Los tipos ya cubiertos, con la lógica de Pezo (8 de diciembre)
+
+Después de los cuatro caminos, el autor pidió explorar también los tipos de la lámina que las cinco ya cubrían, siguiendo la lógica de los dibujos de Pezo: un edificio solo, de frente, sin contexto, reducido a su gesto. Son nueve, en `blender/caminos.py`, con las claves W1 a W9, todavía como exploraciones. Cada uno traduce un dibujo de la lámina a la piedra de la cosecha, la tierra y el ichu del proyecto, con la puerta al sur.
+
+| | Exploración | Del dibujo | Lo que quedó en el modelo (proyecto) | Cerca de |
+|---|---|---|---|---|
+| W1 | La casa enterrada | La casa baja de piedra | Un cuarto de 2,4 × 3 m hundido 0,8 m en un montículo de tierra, con la pirca asomando 0,6 m, un techo de lajas voladas a dos aguas cubierto de champa y tres escalones de laja hasta la puerta | *Achachilita* |
+| W2 | La torre | La torre de piedra | Una torre cuadrada de pirca de 2,4 m de lado y 4,2 m de muro, 4,6 m con el remate, con 2° de talud, una puerta baja y una ventana chica, cerrada con lajas que vuelan hacia adentro | *Aplluhc* |
+| W3 | El sombrero sobre la caja | La caja con el sombrero de paja | Una caja de adobe de 3 × 3 × 1,6 m y un sombrero de ichu redondo y abombado que vuela 0,45 m más allá de las esquinas y remata en un moño atado, atravesado por un palo de queñua | Soledad de paja |
+| W4 | La casa redonda con alero | La casa redonda con galería | Una pirca redonda de 4,6 m y 1,2 m, y un cono de ichu de 38° que vuela hasta un anillo de diez palos de queñua: una galería cubierta alrededor | Soledad de paja |
+| W5 | La colmena | La colmena de paja | Una colmena de ichu de 3,8 m al pie y 3,4 m de alto, en seis faldones traslapados como tejas, sobre un anillo bajo de champa | *Muruqu uta* |
+| W6 | El iglú de champa | El iglú | Una cúpula de bloques de champa por aproximación de hiladas, de 4,3 m al pie y 2,1 m de alto, con un túnel de entrada más bajo que corta el viento | *Muruqu uta* |
+| W7 | La ojiva de barro | La cúpula ojival con relieves | Una cúpula de adobe revocada que arranca del suelo y sube en ojiva hasta 4,4 m, con nervios de barro en V invertida y una puerta en forma de cerradura | *Muruqu uta*, V2 |
+| W8 | La cúpula sobre el cubo | La cúpula blanca sobre un cubo | Un cubo de adobe revocado de 3,4 m y 2,2 m, un tambor bajo y una cúpula de 2,8 m; adentro, trompas de laja en las esquinas. Puerta de arco | *Muruqu uta* |
+| W9 | La plataforma escalonada | La plataforma con la casita arriba | Tres gradas de pirca de 0,5 m que se retiran 0,6 m, llenas de tierra y cubiertas de lajas, una escalera de lajas al frente y una casita de adobe de 1,6 m arriba | *Aplluhc* |
+
+**La lámina en estantes.** Para verlos con la lógica de la lámina, se renderizaron de frente y en proyección ortogonal, cada uno solo en su cuadro y del mismo tamaño aunque no a la misma escala, en gris sobre un fondo de grafito, apoyados en un estante claro. Van junto a las cinco y a V1 y V4, dieciséis en cuatro filas: la piedra amontonada y alzada, las casas de piedra, las cúpulas y las de paja. Es una prueba, fuera del repositorio, como los renders de los cuatro caminos.
+
+**Lo que falta.** Lo mismo que en los cuatro caminos: la fuente de cada técnica nueva. Además, W3, W4 y W5 usan más paja y queñua que las cinco. El techo de W4, de 38°, es más tendido que los 45° de la prueba 4. La champa de W6 está en el proyecto desde la cúpula que fue de E3, y su túnel bajo corta el viento, pero eso no está medido.
