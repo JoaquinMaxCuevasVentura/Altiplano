@@ -192,6 +192,7 @@ Las tres toman del Verticálix el soporte continuo y la mano. Cambian una sola c
 - **Lo que produce y no tiene el Verticálix:** los tramos vacíos. Si se avanza aunque no haya nada que dibujar, el blanco registra lo que no se miró. Se puede ubicar en el terreno.
 - **Lo que la distingue del tablero de 1880:** el tablero contaba los pasos para medir; P1 los cuenta para que el avance no dependa de la atención. Del tablero recupera la escala de pasos, no la brújula ni el clinómetro.
 - **Riesgo:** contar puede matar el dibujo. Otro riesgo: que P1 sea solo el tablero de Verner a pie, sin nada propio. La prueba de §33.8 sirve para saberlo.
+- *Nota posterior (§33.13):* Stanley (1890) muestra que en el tablero el papel avanzaba después de cada croquis, no por la distancia. Atar el avance a la cuenta de pasos es, entonces, lo propio de P1.
 - **Para qué proyecto:** sirve para cualquiera; no depende de *Altiplano*.
 
 ### P2. Rollo de lindero (avanza por las piedras)
@@ -362,3 +363,140 @@ Va con las fichas de §33.5:
 - Sitio de Hidalgo Zunino, página «Expresión gráfica»: https://www.vertikalix.com/copia-de-t-rotoss
 - Heatherwick Studio, «Seoul Biennale announces winners of Open Call...», 5 de marzo de 2025: https://heatherwick.com/studio/news/seoul-biennale-announces-winners-of-open-call-to-help-make-the-city-radically-more-human/
 - Libby Derham, ficha en Creative Spaces: https://creativespaces.net.au/community/profile/libby-derham
+
+## 33.13. Nota del 14 de diciembre: un segundo texto de otra herramienta
+
+El autor trajo un segundo texto hecho con otra herramienta de IA. Sigue el método del proyecto y trae:
+
+- cuatro familias de referencias;
+- un cuadro de seis aparatos;
+- tres «entradas» con su prueba mínima y lo que las refutaría:
+  - A, un péndulo o estilete que marca el terreno en el margen;
+  - B, dibujar sin mirar el rollo;
+  - C, una partitura con carriles.
+
+Primero se cotejaron las referencias que podían cambiar una decisión. Las demás quedan anotadas sin cotejar. Después, las tres entradas se pasan por los criterios de §33.6.
+
+### El cotejo
+
+| Lo que dice el texto | Resultado |
+|---|---|
+| Stanley, *Surveying and Levelling Instruments* (1890): tablero de 9¼ por 7½ pulgadas y tira de 7 pulgadas, de hasta 6 pies; correa, brújula, clinómetro y bandas elásticas | **Sí, en lo principal.** Stanley lo llama «Cavalry Sketching Case» y dice que permite dibujar «on horseback while continuing en route» (Stanley, 1890: 442). Es el modelo de Verner. Tiene rodillos en dos lados «to hold paper 7 inches wide and from 3 feet to 6 feet in length, according to its thickness», una brújula y dos bandas de caucho que sujetan una regla (ibid.: 443). El texto escaneado no deja leer las fracciones del tablero: 9 pulgadas y algo por 7 y algo. **No menciona correa ni clinómetro;** esos datos son de Verner y de sus patentes (§33.5, ficha A). La tercera edición (1901: 448) repite el pasaje |
+| Wilson, *Topographic Surveying* | **No cotejado** |
+| El perambulador u hodómetro: una rueda que mide la distancia (Beckmann, *History of Inventions*) | **El aparato, sí; Beckmann, no cotejado.** Stanley lo llama «a very ancient instrument» (1890: 470). La rueda tiene «6 feet in circumference» (ibid.: 471), y una caja de engranajes cuenta las vueltas (ibid.: 471-472). Dice: «Upon pavements and asphalt roads it measures accurately» (ibid.: 471). No dice nada del campo |
+| Cámara lúcida (Wollaston, 1807) y panoramas de W. H. Holmes (1877-1882) | **No cotejados.** Stanley nombra la cámara lúcida justo después del tablero, para dibujar el paisaje con las posiciones correctas (1890: 443) |
+| Jensen combinó el dibujo con el GPS: el GPS registraba dónde estaba, no lo que miraba, y se impuso fijar la mirada | **Sí, con un matiz.** Escribe: «As I did not plan my walks beforehand I traced them with GPS to have a reference for my recreation in VR afterwards» y «tracing my GPS only describes the position where I was located but not what I was looking at». Su remedio: «I often found it necessary to control my sight by only looking in one direction and focusing on a certain distance, comparable to sharpening a camera lens to ensure a correct sense of scale». **No era una regla fija:** «I kept this method open to be used as I still wanted to react impulsively on my surroundings» (Jensen, 2024) |
+| Richard Keating, máquina de dibujo para caminar (hacia 2011) | **No se encontró.** El buscador dio, en cambio, *Walking Drawing* (1999) de Tom Marioni: lápices de colores atados a la cintura, caminando sobre un papel largo. Sale de un resumen del buscador, sin una página que lo respalde; no cotejado |
+| Fırat Erdim, «Peripatetic Drawing Machine» o «Peregrine Projections» (2014-2021), ligado a la plancheta | **A medias.** La página de la Academia Estadounidense en Roma (programa SOFA, 2014-2015) se titula «Peregrine Projections». Muestra imágenes con el pie «Peripatetic Drawing Device, 2015» y varias «Procession», también de 2015, en San Pedro, el Gazometro y la Piazza del Popolo. La página no describe el aparato y no habla de plancheta ni de rollo. La plancheta aparece en otra obra suya, *Yeryüzü + Gökyüzü* (2013), un libro de líneas, según un artículo de E. Bahar Avanoğlu que solo vi en el extracto del buscador. Dice «Device», no «Machine», y la página no muestra fechas posteriores a 2015 |
+| Marey, *La Méthode graphique* (1878 y 1885), y el quimógrafo de Ludwig (1847) | **Marey: las dos ediciones están en Internet Archive** (identificadores b21919070 y b20411583); no las leí. Ludwig: no cotejado |
+| Anastasi, *Pocket Drawings* y *Subway Drawings*; Horn, *Pencil Mask* (1972); Knowles, *Windwalk*; Alÿs, *The Leak* (1995) y *Railings* (2004) | **No cotejados.** Las *Tree Drawings* de Knowles ya estaban en la ficha C (§33.5) |
+| Halprin, «Motation», *Progressive Architecture* (1965) | **Sí, por fuentes secundarias.** Una tesis de la Universidad Brown y un texto de *Artforum* lo describen así: un sistema para anotar el movimiento en la ciudad, visto desde el suelo y basado en los cuadros de una película. Sus signos se leen a lo largo de un marco de distancia y de tiempo. No leí el artículo de 1965 |
+| Cullen, la «visión serial» de *Townscape* (1961) | **No cotejado aquí.** Cullen ya está en el artículo, pero por sus dibujos para Lubetkin (§2), no por la visión serial |
+| Biserna, *Walking from Scores* (2022), y el corpus de Monoskop | **El libro, sí:** Les presses du réel, Dijon, septiembre de 2022, bilingüe, con unas 80 partituras para caminar (Brecht, Cardew, Forti, La Monte Young, entre otros). **En Monoskop no se encontró.** Sí está ahí el PDF de Lori Waxman, *Keep Walking Intently*, sobre el caminar de los surrealistas, los situacionistas y Fluxus; no lo leí |
+
+### Un hallazgo que corrige una idea
+
+Stanley dice cómo avanzaba el papel en el tablero de caballería: «After one sketch is made, a new part of the paper is rolled forward» (1890: 443). El papel avanzaba **después de cada croquis**: cuando quien dibujaba lo decidía, como en el Verticálix. La distancia se medía aparte, con los pasos del caballo y la escala de la regla (§33.5, ficha A).
+
+- **Para P1:** el riesgo era que P1 fuera «el tablero de Verner a pie, sin nada propio» (§33.7). La fuente muestra que no: ni el tablero ni el Verticálix hacen avanzar el papel por la distancia. Atar el avance a la cuenta de pasos es lo propio de P1.
+- **Para la cronología:** el Verticálix no se aparta del tablero en el modo de avanzar. Se aparta en el fin (§33.5).
+
+### Qué entra, con el filtro de la expansión
+
+Entra solo lo que resuelve una dificultad ya nombrada:
+
+- **La frase de Jensen sobre el GPS.** Nombra el problema de §33.6: el registro guarda la posición o la atención, pero no las dos. Y lo dice alguien que usó una máquina casi igual. Su remedio no oculta el papel: orienta la mirada hacia una dirección y una distancia.
+- **El perambulador.** Es la rueda que ya prevé el primer resultado de §33.8: «Se pasa a otra persona o a una rueda». No se construye ahora. Queda como plan B si contar con la mano mata el dibujo. Su límite: Stanley lo da por exacto en pavimento y asfalto. En el campo habría que probarlo.
+- **Halprin.** Solo como forma de la ficha de registro: carriles que se leen a lo largo de la distancia. No como proyecto aparte.
+- **Marey.** Solo como principio: su cilindro gira con un mecanismo de reloj, así que el eje del trazo es el tiempo. Hace falta leerlo solo si se elige la entrada A.
+
+No entran Wilson, Beckmann, la cámara lúcida, Holmes, Anastasi, Horn, *Windwalk*, Alÿs, Cullen, Biserna, Erdim ni Marioni. Ninguna resuelve una dificultad nueva. Erdim sería el más cercano, por ser arquitecto y por el nombre de su aparato, pero sin una descripción no hay nada que tomar.
+
+### Desarmar las tres entradas
+
+**Entrada A, el transductor.** Un péndulo o un estilete marca la pendiente y el paso en el margen mientras la mano dibuja en el centro. Puede llevar un hodómetro que hace avanzar el rollo cada tantos metros.
+
+- **Qué resuelve:** la dificultad de la ficha C, separar lo que viene del suelo de lo que viene de la atención. Es la misma idea que la ficha C saca de Knowles: un segundo trazo que nadie dirige.
+- **Primer problema: el trazo pasivo necesita su propio eje.** Si el rollo avanza cuando la mano decide, el trazo del margen se aprieta o se estira según la atención. No registra la pendiente por metro ni por segundo. El trazo de Marey tiene eje porque el cilindro gira con un reloj. Sin hodómetro, o sin un avance por tiempo, el «garabato indiferenciado» que el texto pone como refutación saldría por el diseño, no por el terreno. Con hodómetro, A se vuelve P1 más una columna.
+- **Segundo problema: un péndulo en un tablero de mano registra también el brazo.** Para separar el brazo del suelo hace falta un control: recorrer dos veces el mismo tramo llano. Si los dos trazos del llano difieren tanto como el llano y la cuesta, el péndulo registra el brazo.
+- **Una prueba anterior y más barata:** llevar un teléfono en la mano que dibuja, con una aplicación que guarde el acelerómetro, durante la caminata de §33.8. Si a la altura de la mano no se distingue el llano de la cuesta, ningún péndulo lo hará. Es una medición, no una simulación.
+- **Veredicto:** no como entrada aparte. Puede ser una tercera columna de P1 si P1 pasa sus dos primeros resultados y el acelerómetro muestra una señal.
+
+**Entrada B, la visión disociada.** Un visor y una cubierta para dibujar sin mirar la tira.
+
+- **Su base es floja.** La toma del dibujo a ciegas de Anastasi y de la mirada de Jensen. Pero el problema de Jensen es otro: el GPS no registraba **qué miraba del paisaje**. Su remedio fue orientar el ojo hacia el paisaje, no taparle el papel. Y *Locus* no informa de un problema de mirada dividida (§33.4).
+- **Choca con el criterio 3, legible por otro:** dibujar sin mirar hace el rollo más difícil de leer. Su propia refutación, «el rollo es irreconocible», es probable por diseño.
+- **Lo que acierta:** la pregunta por lo que se miró. Su forma más barata es la de Jensen: antes de cada tramo, anotar en el margen hacia dónde se mira (al frente, a un lado, al suelo, a lo lejos). Es una columna, no un visor.
+- **Veredicto:** se descarta el visor. La columna de la mirada queda como opción.
+
+**Entrada C, la partitura.** Una máscara con carriles, al modo de Halprin o de Cullen, o dos caminantes en un mismo rollo.
+
+- **Qué resuelve:** el criterio 3, legible por otro, y la dificultad de la ficha D, el registro colectivo. Los carriles de Halprin, leídos a lo largo de la distancia, son la forma que necesita la ficha de registro de §33.10, punto 5.
+- **Su riesgo, «rellenar casillas»,** es el mismo de P1 («contar puede matar el dibujo») y de P3 («leer contando materias puede empobrecer la lectura»). Se juzga igual: si en la prueba se deja de dibujar y solo se llenan carriles, se quitan carriles.
+- **Dos caminantes en un rollo** cambian la pregunta de quién guarda el rollo (§33.10, punto 3). Sirve solo si el autor responde «estudiantes» o «una comunidad».
+- **Veredicto:** no es una entrada. Es la forma de la tira.
+
+### Qué queda
+
+Las tres entradas no suman tres propuestas. Suman carriles a la tira de P1:
+
+1. el centro, para el dibujo;
+2. la cuenta de pasos (P1), que hace el rollo ubicable;
+3. la dirección de la mirada (lo que queda de B), que dice qué se miró;
+4. el trazo del terreno (lo que queda de A), solo si el acelerómetro muestra una señal.
+
+Cada carril entra con su resultado decidido de antemano. La prueba de §33.8 empieza solo con el dibujo y la cuenta. La mirada se añade en una segunda caminata si la primera deja el rollo ubicable pero no dice qué se miró.
+
+**Lo que las tres dejan fuera:** ninguna se liga a *Altiplano*. Si el artefacto es para el artículo, no aplican, y la recomendación sigue siendo P3 (§33.7).
+
+**Las tres preguntas que el texto le hace al autor** ya están en §33.10: la entrada es la pregunta 2, y la restricción constructiva es el criterio 5. La única nueva es **dónde se hace la prueba**. §33.8 pide «un recorrido conocido de 500 m a 1 km»; cuál, lo decide el autor.
+
+### Fuentes de esta sección
+
+- Stanley, W. F. (1890). *Surveying and Levelling Instruments Theoretically and Practically Described*. Londres: E. & F. N. Spon. Internet Archive: https://archive.org/details/surveyinglevelli00stanuoft. Tercera edición (1901): https://archive.org/details/StanleySurveyingInstruments1901. Cito por el texto que Internet Archive sacó del escaneo. Las páginas salen de los encabezados del texto y hay que confirmarlas en las imágenes.
+- Jensen, J. (2024), ya citado en §33.12. Las frases sobre el GPS y la mirada están en esa misma entrada; la etiqueta https://walkingartistsnetwork.org/tag/gps/ lleva a ella.
+- Erdim, F. «Peregrine Projections». SOFA, Academia Estadounidense en Roma, 2014-2015: https://sofa.aarome.org/2014-2015/firat-erdim
+- Marey, É.-J. (1878 y 1885). *La Méthode graphique dans les sciences expérimentales*. Internet Archive: https://archive.org/details/b21919070 y https://archive.org/details/b20411583
+- Halprin, «Motation»: tesis de la Universidad Brown, texto extraído (https://repository.library.brown.edu/studio/item/bdr:11216/EXTRACTED_TEXT/?embed=true), y una columna de *Artforum* sobre los talleres de los Halprin (https://www.artforum.com/columns/the-halprin-workshops-222472/)
+- Biserna, E. (ed.) (2022). *Walking from Scores*. Dijon: Les presses du réel: https://lespressesdureel.com/EN/ouvrage.php?id=9429
+- Waxman, L. *Keep Walking Intently*, en Monoskop: https://monoskop.org/images/e/ec/Waxman_Lori_Keep_Walking_Intently_The_Ambulatory_Art_of_the_Surrealists_the_Situationist_International_and_Fluxus.pdf
+
+## 33.14. Nota del 14 de diciembre: herramientas para trabajar con Claude Code
+
+El autor trajo también una lista de repositorios, *skills* y servidores MCP para cada paso del método, con una alerta de seguridad. Aquí se pasa por el mismo filtro: ¿qué dificultad de este proyecto resuelve cada herramienta?
+
+**La alerta de seguridad es cierta.** El 10 de diciembre de 2026 se publicó en PyPI una versión 0.18.1 de `zotero-mcp-server` con un programa malicioso para macOS y Windows. Los atacantes usaron la cuenta de GitHub del mantenedor (StepSecurity, Socket, Endor Labs).
+
+- Sobre la 0.18.2, las fuentes no coinciden: unas dicen que se publicó sobre el código comprometido y otras que PyPI la bloqueó.
+- La 0.18.0 se da por la última sana.
+- Las alternativas que propone el texto («zotero-mcp-stdio», «Xevos117/mcp-zotero») no las comprobé.
+- El proyecto no usa Zotero: no hay nada que cambiar aquí.
+
+**El filtro:**
+
+| Para qué | Lo que propone el texto | ¿Hace falta ahora? |
+|---|---|---|
+| Buscar y leer libros de Internet Archive | Servidores MCP de Internet Archive | **No.** Verner, Richards, Stanley y Marey se buscaron y leyeron con la API pública de Internet Archive, sin clave. El servidor de cyanheads existe, según los directorios de MCP |
+| Leer PDF y escaneos | Servidores de PDF y OCR | **No.** `pdftotext` bastó para *Locus* y para el manual |
+| Simular el mecanismo | *Skills* de Three.js y p5.js | **No.** Ninguna prueba pendiente la necesita. Según el método, una simulación muestra el mecanismo, no la caminata. Para la entrada A, la prueba previa es el acelerómetro (§33.13) |
+| Ver las simulaciones | Playwright como servidor MCP | **No.** El proyecto ya usa Chromium para las figuras, y en este entorno Playwright está instalado |
+| Fabricar en cartón o papel | Boxes.py, vpype, Inkscape | **No todavía.** La tira es un PDF para imprimir y el Verticálix son dos tubos y papel. Boxes.py serviría si se decide una caja cortada con láser |
+| Fabricar piezas en 3D | CAD paramétrico | **Solo si** el rollo se acopla a una rueda, es decir, si salta el primer resultado de §33.8 |
+| Criticar y refutar | *Skills* de crítica y abogado del diablo | **No.** Las refutaciones ya se fijan antes de probar (§33.8, §33.9). Una *skill* repetiría el paso |
+| Fijar el método | Un `CLAUDE.md` y una *skill* propia | **Decide el autor.** `AGENTS.md` ya sirve de instrucciones del proyecto, y Claude Code lo cargó en esta sesión. Si otra versión no lo lee, basta un `CLAUDE.md` con la línea `@AGENTS.md`. Escribir el método del autor en `AGENTS.md` es decisión suya |
+
+**Una regla general.** Los servidores MCP y los *scripts* de las *skills* se ejecutan con los permisos del usuario. Las respuestas de otras herramientas traídas a este informe ya tuvieron referencias que no se encontraron (§33.12 y §33.13). Antes de instalar un repositorio de una lista así, hay que comprobar:
+
+- que existe;
+- quién lo mantiene;
+- su historial reciente;
+- su código.
+
+Y hay que fijar la versión.
+
+**Fuentes de esta sección:**
+
+- StepSecurity, «zotero-mcp-server Compromised: Malicious 0.18.1 and 0.18.2 Releases Target macOS and Windows MCP Users»: https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised
+- Socket, «Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware»: https://socket.dev/blog/zotero-mcp-compromise
+- Endor Labs, «zotero-mcp-server 0.18.1»: https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper
+- Servidor MCP de Internet Archive de cyanheads, ficha en Glama: https://glama.ai/mcp/servers/cyanheads/internet-archive-mcp-server
