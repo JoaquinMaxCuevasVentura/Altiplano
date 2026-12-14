@@ -14,7 +14,7 @@ El informe sigue el método del autor: reunir, desarmar, proponer, ensayar, cont
 
 - **El Verticálix es de Carlos Francisco Hidalgo Zunino.** Es profesor en la Facultad de Arquitectura y Urbanismo de la Universidad Central del Ecuador y hace su doctorado en la FAU de la Universidad de São Paulo. Dos textos que él firma dicen que lo creó en 2021; su sitio dice 2022 (§33.2).
 - **Nació de otro aparato suyo, el Panorámix.** Lo inventó en clases de dibujo con Tomás Bucheli para dibujar un panorama de Quito desde un punto fijo. Lo giraron 90 grados para dibujar caminando, y de ahí el nombre.
-- **No encontré a la topógrafa ni a la geóloga.** El autor precisó, durante el trabajo, que la encontró en una página en inglés y que su aparato era casi el mismo que el Verticálix. Ninguna de las fuentes del Verticálix nombra un antecedente así, y las búsquedas en español, portugués e inglés no la encontraron (§33.11). No digo que no exista: digo que no la pude comprobar. Con el enlace o el nombre, se coteja.
+- **No encontré a la topógrafa ni a la geóloga.** El autor precisó, durante el trabajo, que la encontró en una página en inglés y que su aparato era casi el mismo que el Verticálix. Ninguna de las fuentes del Verticálix nombra un antecedente así, y las búsquedas en español, portugués e inglés no la encontraron (§33.11). No digo que no exista: digo que no la pude comprobar. Con el enlace o el nombre, se coteja. *Nota posterior, del mismo día:* una respuesta de otra herramienta que trajo el autor apuntó a Janice Jensen, una artista con un aparato de dos rodillos que habla de «topography». Probablemente es la persona que el autor recordaba (§33.12).
 - **Sí encontré un aparato casi igual, y es mucho anterior: el tablero de croquis de caballería.** Lo diseñó el coronel William Hamilton Richards, profesor de dibujo y topografía militar en Sandhurst. Wikipedia lo fecha en 1880; Willoughby Verner lo describe en 1889 (§33.5, ficha A):
   - un tablero de unas seis pulgadas, con dos rodillos de madera en los extremos;
   - una tira de papel «de cualquier largo» enrollada en ellos;
@@ -267,7 +267,7 @@ Está escrita para P1, que es la más general. Las de P3 van al final.
 1. **¿Para qué proyecto es el artefacto?** Para *Altiplano*, para otro o para una línea propia sobre caminar y dibujar.
 2. **¿Qué hace avanzar el rollo?** La atención, como el Verticálix; los pasos (P1); las piedras (P2); o las páginas (P3).
 3. **¿Quién lo usa y quién guarda el rollo?** El autor solo, estudiantes o una comunidad.
-4. **La fuente de la topógrafa o geóloga.** Con el nombre, el título o el enlace de la página en inglés, se coteja y se corrige §33.1. Una pregunta que ayuda: ¿el aparato tenía brújula o se ataba a la muñeca? Si es así, probablemente era un tablero de croquis como el de Richards y Verner.
+4. **La fuente de la topógrafa o geóloga.** Con el nombre, el título o el enlace de la página en inglés, se coteja y se corrige §33.1. Una pregunta que ayuda: ¿el aparato tenía brújula o se ataba a la muñeca? Si es así, probablemente era un tablero de croquis como el de Richards y Verner. *Nota posterior:* lo más probable es que fuera Janice Jensen; falta que el autor lo confirme (§33.12).
 5. **¿Se arma la prueba mínima?** Si sí, puedo preparar una tira imprimible de 11 cm con las marcas de pasos (o de páginas, para P3) y una ficha para anotar la caminata. No la hice todavía: depende de la respuesta 2.
 
 ## 33.11. Búsquedas y fuentes
@@ -309,3 +309,56 @@ Está escrita para P1, que es la más general. Las de P3 van al final.
 - No se subió al repositorio ningún PDF ni imagen de estas fuentes.
 - No se cambió el artículo.
 - No se escribió a Hidalgo Zunino.
+
+## 33.12. Nota del 14 de diciembre: cotejo de una respuesta de otra herramienta
+
+El autor trajo una respuesta hecha con otra herramienta de IA. Suma datos que este informe no tenía. Se cotejaron uno por uno, con las fuentes que figuran al final de esta sección.
+
+### El cotejo
+
+| Lo que dice la otra respuesta | Resultado |
+|---|---|
+| El Verticálix es de 2022 | **A medias.** Es la fecha del sitio. Los dos textos en portugués que firma Hidalgo dicen 2021 (§33.2) |
+| Janice Jensen (n. 1994), artista alemana, proyecto *walkingwhiledrawing*: un tablero de madera con dos rodillos y una perilla, y un rollo de unos dos metros | **Sí.** Ella misma escribe: «I connected two rollers on a wooden board and inserted a paper scroll between them» y «the paper then can be scrolled with a knob which is screwed to one of the rollers»; los rollos medían «around two meters» (Jensen, 2024). El año de nacimiento sale de un extracto del buscador; no lo leí en una página suya |
+| Empezó en 2020 | **Sus propias fuentes no coinciden.** Su presentación de 2026 dice «2020 Vilnius» y, junto a «drawingmachine», «walkinginwhiledrawinginVilnius 2020». Su texto de 2024 dice: «I started to work on my project walkingwhiledrawing in 2021 when I spent an Erasmus semester at Vilnius Art Academy». Un semestre de invierno entre 2020 y 2021 explicaría las dos fechas, pero es una conjetura |
+| «Dos años antes» del Verticálix | **No se sostiene.** Sale de comparar la fecha más temprana de Jensen (2020) con la más tardía de Hidalgo (2022). Según qué fechas se tomen, la diferencia va de cero a dos años, y lo más probable es de cero a uno |
+| Registraba «la topografía de donde estaba caminando» | **Sí, literal:** «The themes of the walks were the outlines of the dunes, their physicality and shape or the patterns of the sand drifts as the topography of where I was walking» (Jensen, 2024). Las caminatas fueron en la duna Parnidis, en Nida (Lituania). Su presentación las fecha en 2022 |
+| Academia de Artes de Vilna y Colonia de Arte de Nida | **La primera, sí** («Vilnius Art Academy», semestre Erasmus). **La Colonia de Arte de Nida no aparece** en las páginas leídas |
+| Libby Derham, «Walking Whilst Drawing», mayo de 2021 | **No se encontró.** Hay una ficha de la artista, pero nada sobre esa obra |
+| El tablero de caballería de Richards y Verner | **Sí.** Ya estaba en §33.5, ficha A, leído en los libros |
+| Catálogos del siglo XIX con un «Topographer's Plane Table with rollers» | **No se encontró.** En el catálogo al final de Richards (1875), los «rollers» son los de los mapas montados para colgar, no los de una plancheta |
+| Marie Tharp trabajaba con largos rollos de papel de la ecosonda | **Plausible, no comprobado.** La fuente leída habla de datos de ecosonda y de un registro de sonda («fathometer record», en 1968), pero no describe rollos en su trabajo de 1952 |
+| Orra White Hitchcock pintó láminas y rollos de tela para clases de geología (1828-1840) | **No cotejado.** No cambia la respuesta: no hizo un aparato para dibujar caminando |
+| El Verticálix se usó en La Paz con el arquitecto Salomón Espejo, en Expresión Gráfica | **Sí.** El sitio dice: «Uso del vertikálix como soporte pedagógico en la disciplina de Expresión gráfica dictada por el arquitecto Salomon Espejo, en La Paz, Bolivia» |
+| También se usó en Argentina | **No aparece** en el sitio ni en sus textos |
+| *The Walking Drawing* (Seúl, 2025), de Heatherwick Studio y Moon Joo Lee, con un rollo vertical: «Seoul Jige» | **Existe, pero no como lo describe.** Fue una de las propuestas ganadoras de la convocatoria abierta de la Bienal de Seúl. La hicieron SeoulShare, un grupo internacional de caminantes, y Frame, un grupo de estudiantes de la Universidad Hongik (Heatherwick Studio, 5 de marzo de 2025). La página no menciona un rollo, un aparato, «Seoul Jige» ni a Moon Joo Lee |
+
+### Qué cambia en este informe
+
+- **La persona que el autor recordaba es, probablemente, Janice Jensen.** Coinciden los tres rasgos: una página en inglés, un aparato casi igual y la palabra *topography*. No es topógrafa ni geóloga: es artista. En su texto critica la cartografía: «The tendency of Cartography to organize places in a system with a determined meaning felt strange to me» (Jensen, 2024). Falta que el autor lo confirme.
+- **La cronología queda así:**
+  1. **hacia 1880:** el tablero de caballería, con rodillos, correa a la muñeca y brújula. Militar;
+  2. **2020 o 2021:** la máquina de dibujo de Jensen, con dos rodillos en un tablero y una perilla. Artista, a pie;
+  3. **2021 o 2022:** el Verticálix de Hidalgo, con dos tubos y el apoyo en forma de guante. Pedagogía, a pie y en grupo.
+- **Entre Jensen y Hidalgo no se puede decir con seguridad cuál fue antes.** Ninguna fuente de uno nombra al otro. Parecen dos invenciones paralelas, de Vilna y de Quito, casi al mismo tiempo.
+
+### La ficha de Jensen
+
+Va con las fichas de §33.5:
+
+- **Qué es.** Una máquina de dibujo hecha para no interrumpir el andar pasando hojas. El avance no depende de la atención sino de un ritmo: «I found it best to keep a steady rhythm of turning, walking, looking and drawing» (Jensen, 2024). Dice que dibujar, girar el papel y caminar a la vez «can last up to ten minutes». Después reconstruye el paisaje en realidad virtual. En su trabajo sobre una escalera (2021) dibujaba puntos de referencia en cada caminata, «to recreate each staircase in Virtual Reality» (presentación de 2026).
+- **Se toma:**
+  - el avance por ritmo, que es pariente de P1;
+  - los puntos de referencia fijados durante la caminata, que son otra solución a la dificultad A: ubicar el rollo.
+- **Cambia:** el destino del rollo. Ella lo convierte en un espacio virtual; el Verticálix lo despliega y lo comparte.
+- **Se deja:** la realidad virtual. Exige un equipo que el proyecto no tiene, y no resuelve una dificultad que el papel no pueda resolver.
+- **Qué le exige a P1.** El avance por ritmo de Jensen ya hace parte de lo que propone P1. Lo que P1 añade es la cuenta marcada en el rollo, que deja ubicar cada tramo en el terreno. Si la prueba de §33.8 muestra que la cuenta no ayuda a ubicar los hitos, P1 no aporta nada frente a Jensen.
+
+### Fuentes de esta sección
+
+- Jensen, J. (2024). «walkingwhiledrawing * Parnidis Dune». *Walking Artists Network*, 25 de junio de 2024: https://www.walkingartistsnetwork.org/2024/06/25/walkingwhiledrawing-parnidis-dune/
+- Jensen, J. (2022). «walkingwhiledrawing * Parnidis Dune». *walk · listen · create*: https://walklistencreate.org/walkingpiece/walkingwhiledrawing-parnidis-dune
+- Jensen, J. (2026). Presentación para el curso WALC (Keynote, abril de 2026): https://supercluster.eu/resources/walc-course/03_janice_walc_2026.pdf
+- Sitio de Hidalgo Zunino, página «Expresión gráfica»: https://www.vertikalix.com/copia-de-t-rotoss
+- Heatherwick Studio, «Seoul Biennale announces winners of Open Call...», 5 de marzo de 2025: https://heatherwick.com/studio/news/seoul-biennale-announces-winners-of-open-call-to-help-make-the-city-radically-more-human/
+- Libby Derham, ficha en Creative Spaces: https://creativespaces.net.au/community/profile/libby-derham
