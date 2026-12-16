@@ -380,3 +380,9 @@ Después de los cuatro caminos, el autor pidió explorar también los tipos de l
 **La lámina en estantes.** Para verlos con la lógica de la lámina, se renderizaron de frente y en proyección ortogonal, cada uno solo en su cuadro y del mismo tamaño aunque no a la misma escala, en gris sobre un fondo de grafito, apoyados en un estante claro. Van junto a las cinco y a V1 y V4, dieciséis en cuatro filas: la piedra amontonada y alzada, las casas de piedra, las cúpulas y las de paja. Es una prueba, fuera del repositorio, como los renders de los cuatro caminos.
 
 **Lo que falta.** Lo mismo que en los cuatro caminos: la fuente de cada técnica nueva. Además, W3, W4 y W5 usan más paja y queñua que las cinco. El techo de W4, de 38°, es más tendido que los 45° de la prueba 4. La champa de W6 está en el proyecto desde la cúpula que fue de E3, y su túnel bajo corta el viento, pero eso no está medido.
+
+## Las cinco y un repositorio propio (16 de diciembre)
+
+El autor se quedó con las cinco exploraciones tal como estaban antes de la lámina de *Proto Vernacular*: E1 *Achachilita*, E2 «Soledad de paja», E3 *Muruqu uta*, E4 *Aplluhc* y E5 «Abcdario mural». V1 a V4 y W1 a W9 quedan como registro, en `blender/caminos.py` y en las dos secciones anteriores.
+
+Pidió además separar el proyecto del artículo, para que Codex lo analice y proponga cómo llevarlo a una versión final; él hará también la suya a mano. Desde ese día el proyecto sigue en su propio repositorio, [Pueblodepiedra](https://github.com/JoaquinMaxCuevasVentura/Pueblodepiedra), con la historia de esta carpeta. La carpeta `chhaxwa/` del repositorio *Altiplano* queda como estaba hasta que el autor decida qué hacer con ella.

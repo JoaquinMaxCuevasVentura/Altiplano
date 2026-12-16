@@ -487,3 +487,11 @@ La sesión empezó en un entorno nuevo, y se reinstaló Blender (bpy 5.0.1) para
 El autor pidió explorar también los tipos de la lámina que las cinco ya cubrían, siguiendo la lógica de sus dibujos: la casa enterrada y la torre, el sombrero sobre la caja y la casa redonda con alero, la colmena, el iglú y las cúpulas de barro, y la plataforma escalonada. Se modelaron nueve, W1 a W9, en `chhaxwa/blender/caminos.py`, y se armó una lámina de prueba en estantes, a la manera de *Proto Vernacular*, con ellos, las cinco, V1 y V4. El detalle está en `chhaxwa/exploraciones.md`, «Los tipos ya cubiertos, con la lógica de Pezo». Nada de esto toca todavía las cinco ni el documento.
 
 **Uso de IA.** Claude (Anthropic) leyó los dibujos, los tradujo a modelos, armó la lámina de prueba y redactó estos textos.
+
+## 30. 16 de diciembre: las cinco, y *Chhaxwa* en su propio repositorio
+
+El autor mandó las cinco elevaciones de E1 a E5 y dijo que se queda con ellas, las de antes de la lámina de Pezo von Ellrichshausen. V1 a V4 y W1 a W9 quedan como registro.
+
+Pidió también que Codex, con GPT 6.3 Astra, analice el proyecto y proponga mejoras para una versión final; él hará además su versión a mano. Para eso propuso separar el proyecto del artículo. Creó en GitHub el repositorio público [Pueblodepiedra](https://github.com/JoaquinMaxCuevasVentura/Pueblodepiedra), y se le pasó la carpeta `chhaxwa/` con su historia (`git subtree split`), con la carpeta en la raíz, las rutas corregidas, un `AGENTS.md` propio para Codex y una copia de este registro, que desde ahora sigue allá. La carpeta `chhaxwa/` de este repositorio queda como estaba, y lo que se haga con ella lo decide el autor. Lo que se decidió está también en `chhaxwa/exploraciones.md`, «Las cinco y un repositorio propio».
+
+**Uso de IA.** Claude (Anthropic) separó el repositorio, escribió su `AGENTS.md` y redactó estos textos.

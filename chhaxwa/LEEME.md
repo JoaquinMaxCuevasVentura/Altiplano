@@ -6,6 +6,8 @@ Es una serie de pruebas de construcción con piedra, tierra y paja del altiplano
 
 El proyecto es de Joaquin Max Cuevas Ventura. Va aparte de su artículo «Cosecha de piedras: el *ayllu*, el Estado y la mina», que lee la misma novela desde el dibujo, y no lo cambia. Es especulativo, porque Jatun-Kolla, el *ayllu* de la novela, no existe; las técnicas y los materiales, en cambio, son reales.
 
+**Este proyecto sigue en otro repositorio.** Desde el 16 de diciembre de 2026, *Pueblo de piedra* tiene su propio repositorio, [Pueblodepiedra](https://github.com/JoaquinMaxCuevasVentura/Pueblodepiedra), con la historia de esta carpeta. Lo que hay aquí queda como estaba ese día, y los cambios se hacen allá.
+
 ## Estado (28 de noviembre de 2026)
 
 **Planteado y modelado, sin construir.** Las cinco pruebas están descritas, sus quince formas y las cinco exploraciones que decidió el autor están modeladas en Blender, cada exploración tiene una lámina de detalle y un piloto de exploración paramétrica, pero todavía no se ha hecho ninguna maqueta. Los renders muestran lo que se espera. No son registros de lo que pasó ni fotos de maquetas, y no deben presentarse así.
@@ -45,7 +47,7 @@ Además de medir una técnica, cada prueba explora formas. `exploracion_formal.m
 `investigacion_blender.md` reúne la investigación previa al modelado (proyectos de código abierto, materiales procedurales, la luz del altiplano y la simulación), lo que se probó y lo que se propone. El código está en `blender/`:
 
 - `comun.py`, con los materiales procedurales, los generadores de piedra, tierra, paja y madera, el estudio de fotografía y el sol de La Paz;
-- `formas.py`, con las quince maquetas y las seis exploraciones, y `segunda.py`, con las cuatro de la segunda generación; `caminos.py`, con los cuatro caminos que salieron de *Proto Vernacular* el 8 de diciembre (V1 a V4) y los nueve tipos de esa lámina que las cinco ya cubrían, con la lógica de sus dibujos (W1 a W9), todavía como exploraciones;
+- `formas.py`, con las quince maquetas y las seis exploraciones, y `segunda.py`, con las cuatro de la segunda generación; `caminos.py`, con los cuatro caminos que salieron de *Proto Vernacular* el 8 de diciembre (V1 a V4) y los nueve tipos de esa lámina que las cinco ya cubrían, con la lógica de sus dibujos (W1 a W9), que quedan como registro: el 16 de diciembre el autor se quedó con las cinco;
 - `piezas.py`, con las piezas en diagrama para recomponer; `diagramas.py`, con el corte de cada exploración y las seis a la misma escala; `diagramas_segunda.py`, con los de f1 a f4, y `aligerar_piezas.py`, que aligera los PNG;
 - `renderizar.py`, que las renderiza;
 - `prototipo_pirca_paisaje.py`, la primera prueba del flujo, con una pirca en el altiplano.
