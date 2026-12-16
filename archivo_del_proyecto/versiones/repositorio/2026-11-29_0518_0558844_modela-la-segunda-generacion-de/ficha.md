@@ -14,12 +14,11 @@
 
 ## Qué contiene esta carpeta
 
-- **1 archivo de esta versión que ya no es el vigente,** con su ruta original: [`README.md`](README.md).
-- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`AGENTS.md`](../../../../AGENTS.md).
+- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`AGENTS.md`](AGENTS.md), [`README.md`](README.md).
 
 ## La versión completa
 
-En este commit, la línea tenía 2 archivos: 1 están en esta carpeta, 0 en carpetas de otras versiones y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0558844`. Para tenerla entera: `git worktree add ../altiplano_0558844 0558844`.
+En este commit, la línea tenía 2 archivos: 2 están en esta carpeta, 0 en carpetas de otras versiones y 0 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0558844`. Para tenerla entera: `git worktree add ../altiplano_0558844 0558844`.
 
 ## Qué cambió respecto de la anterior
 

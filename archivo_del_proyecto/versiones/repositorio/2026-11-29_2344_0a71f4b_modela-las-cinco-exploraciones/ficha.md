@@ -18,7 +18,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 2 archivos: 1 están en esta carpeta, 0 en carpetas de otras versiones y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0a71f4b`. Para tenerla entera: `git worktree add ../altiplano_0a71f4b 0a71f4b`.
+En este commit, la línea tenía 2 archivos: 1 están en esta carpeta, 1 en carpetas de otras versiones y 0 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0a71f4b`. Para tenerla entera: `git worktree add ../altiplano_0a71f4b 0a71f4b`.
 
 ## Qué cambió respecto de la anterior
 

@@ -6,8 +6,8 @@ No es una versión nueva del proyecto ni una selección: guarda también los bor
 
 ## Qué abarca
 
-- **La rama del artículo,** `claude/altiplano-botelho-article-jm2nlr`: 79 commits, del 25.09.2026 al 08.12.2026 (de `903f43e` a `81f0b01`).
-- **De git:** 751 versiones anteriores de archivos (736 copiadas tal cual y 15 que repiten un contenido ya guardado) y los 371 archivos vigentes, registrados en su lugar.
+- **La rama del artículo,** `claude/altiplano-botelho-article-jm2nlr`: 80 commits, del 25.09.2026 al 16.12.2026 (de `903f43e` a `6939b90`).
+- **De git:** 756 versiones anteriores de archivos (741 copiadas tal cual y 15 que repiten un contenido ya guardado) y los 371 archivos vigentes, registrados en su lugar.
 - **De la conversación:** 123 piezas de la carpeta de trabajo (111 copiadas): borradores, dos Word de cambios que se enviaron al autor, guiones de comprobación y vistas de página.
 - **Copias funcionales:** 319 imágenes copiadas junto a las páginas que las piden, para que se vean como entonces.
 - **Otras ramas:** 211 registros. Las dos ramas de Codex entregaron su archivo a la rama del artículo. La de los registros de arquitectura (`claude/eager-bohr-mx9420`) y la de *La tierra que queda* (`proyecto/la-tierra-que-queda`), que hizo GPT, son otros trabajos que salen de esta rama; se registran y no se copian.
@@ -44,12 +44,12 @@ archivo_del_proyecto/
 | [El artículo](versiones/articulo/README.md) | 35 de git, 5 de la conversación | [`articulo/`](../articulo/) |
 | [Las figuras y las imágenes del artículo](versiones/figuras/README.md) | 26 de git, 1 de la conversación | [`articulo/figuras/`](../articulo/figuras/) |
 | [Los esquemas, las notaciones y las guías](versiones/esquemas/README.md) | 10 de git | [`analisis/esquemas/`](../analisis/esquemas/) |
-| [El registro de análisis](versiones/analisis/README.md) | 74 de git | [`analisis/`](../analisis/) |
+| [El registro de análisis](versiones/analisis/README.md) | 75 de git | [`analisis/`](../analisis/) |
 | [Los entregables](versiones/entregables/README.md) | 9 de git | [`entregables/`](../entregables/) |
 | [La taxonomía visual](versiones/taxonomia/README.md) | 5 de git | [`taxonomia/`](../taxonomia/) |
 | [El informe de convocatorias](versiones/convocatorias/README.md) | 6 de git | [`reports/`](../reports/) |
-| [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/README.md) | 23 de git | [`chhaxwa/`](../chhaxwa/) |
-| [El índice y las reglas del repositorio](versiones/repositorio/README.md) | 60 de git | [`README.md y AGENTS.md`](../) |
+| [Chhaxwa. Cinco pruebas de construcción](versiones/chhaxwa/README.md) | 24 de git | [`chhaxwa/`](../chhaxwa/) |
+| [El índice y las reglas del repositorio](versiones/repositorio/README.md) | 61 de git | [`README.md y AGENTS.md`](../) |
 | [Las comprobaciones de la conversación](versiones/comprobaciones/README.md) | 8 de la conversación | no entraron en git |
 | [La tierra que queda (rama de GPT, sin unir)](versiones/tierra/README.md) | 1 de la rama relacionada | no está en esta rama |
 | [Los registros de arquitectura (rama relacionada, sin unir)](versiones/registros/README.md) | 3 de la rama relacionada | no está en esta rama |
@@ -108,7 +108,7 @@ Las fichas citan el mensaje del commit y el documento de `analisis/` que respald
 
 ## La versión vigente
 
-Es el estado de la rama en el commit `81f0b01` (08.12.2026): el artículo en [`articulo/articulo_cosecha_de_piedras.md`](../articulo/articulo_cosecha_de_piedras.md), sus Word y los archivos de [`entregables/`](../entregables/). Qué es cada cosa: el [`README.md`](../README.md) de la raíz. Lo que falta para enviar el artículo: [`entregables/02_lista_de_envio.md`](../entregables/02_lista_de_envio.md).
+Es el estado de la rama en el commit `6939b90` (16.12.2026): el artículo en [`articulo/articulo_cosecha_de_piedras.md`](../articulo/articulo_cosecha_de_piedras.md), sus Word y los archivos de [`entregables/`](../entregables/). Qué es cada cosa: el [`README.md`](../README.md) de la raíz. Lo que falta para enviar el artículo: [`entregables/02_lista_de_envio.md`](../entregables/02_lista_de_envio.md).
 
 ## Cómo recuperar una versión
 

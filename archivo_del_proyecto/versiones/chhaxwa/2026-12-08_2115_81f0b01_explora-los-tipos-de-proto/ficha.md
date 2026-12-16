@@ -7,17 +7,19 @@
 | Línea | [Chhaxwa. Cinco pruebas de construcción](../README.md) |
 | Origen | commit `81f0b01` de la rama `claude/altiplano-botelho-article-jm2nlr` |
 | Fecha | 2026-12-08 21:15 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`chhaxwa/`](../../../../chhaxwa/) |
 | La versión anterior | [2026-12-08_2051_959ffeb_explora-cuatro-caminos-de](../2026-12-08_2051_959ffeb_explora-cuatro-caminos-de/ficha.md) |
+| La versión siguiente | [2026-12-16_0202_6939b90_anota-que-chhaxwa-queda-con-las](../2026-12-16_0202_6939b90_anota-que-chhaxwa-queda-con-las/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **3 que siguen vigentes en su lugar,** sin cambios desde este commit: [`chhaxwa/LEEME.md`](../../../../chhaxwa/LEEME.md), [`chhaxwa/blender/caminos.py`](../../../../chhaxwa/blender/caminos.py), [`chhaxwa/exploraciones.md`](../../../../chhaxwa/exploraciones.md).
+- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original: [`chhaxwa/LEEME.md`](chhaxwa/LEEME.md), [`chhaxwa/exploraciones.md`](chhaxwa/exploraciones.md).
+- **1 que sigue vigente en su lugar,** sin cambios desde este commit: [`chhaxwa/blender/caminos.py`](../../../../chhaxwa/blender/caminos.py).
 
 ## La versión completa
 
-En este commit, la línea tenía 160 archivos: 0 están en esta carpeta, 0 en carpetas de otras versiones y 160 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `81f0b01`. Para tenerla entera: `git worktree add ../altiplano_81f0b01 81f0b01`.
+En este commit, la línea tenía 160 archivos: 2 están en esta carpeta, 0 en carpetas de otras versiones y 158 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `81f0b01`. Para tenerla entera: `git worktree add ../altiplano_81f0b01 81f0b01`.
 
 ## Qué cambió respecto de la anterior
 
