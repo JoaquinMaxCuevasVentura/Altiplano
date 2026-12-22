@@ -91,7 +91,7 @@ Los ajustes quedan guardados solo en ese navegador.
 
 El botón *El plano en SVG* descarga el plano del signo a escala: 4 px del lienzo son 1 mm de la placa.
 
-**La gramática de la página es la de Python.** `gramatica.js` es `simulacion/gramatica.py` portada a JavaScript, con el mismo azar de las recetas. Con los mismos ajustes, los contornos de los 55 signos coinciden con los de Python: sin contar el píxel del borde, que cada lenguaje pinta a su modo, la mayor diferencia es de 0,07 % del área de un signo (la «f»). Se comprueba con `comparar.js`:
+**La gramática de la página es la de Python.** `gramatica.js` es `simulacion/gramatica.py` portada a JavaScript, con el mismo azar de las recetas. Con los mismos ajustes, los contornos de los 55 signos coinciden con los de Python: sin contar el píxel del borde, que cada lenguaje pinta a su modo, la mayor diferencia no llega al 0,01 % del área de un signo. Se comprueba con `comparar.js`:
 
 ```bash
 python3 tipografia/aplicacion/exportar.py --prueba /tmp/prueba.json

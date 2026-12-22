@@ -41,6 +41,28 @@ function fuentes() {
   return Object.entries(archivos).map(([name, a]) => ({ name, data: fs.readFileSync(path.join(dir, a)) }));
 }
 
+// ------------------------------------------------------------------ los números de la simulación, leídos de sus fichas
+const N = (() => {
+  const F = Object.entries(JSON.parse(fs.readFileSync(path.join(SALIDA, "fichas_simuladas.json"), "utf8")));
+  const E = JSON.parse(fs.readFileSync(path.join(SALIDA, "roturas_esperables.json"), "utf8"));
+  const primeras = F.filter(([k]) => k.endsWith(".01")).map(([, f]) => f), todas = F.map(([, f]) => f);
+  const media = (v) => v.reduce((a, b) => a + b, 0) / v.length, suma = (v) => v.reduce((a, b) => a + b, 0);
+  const coma = (v, d = 1) => v.toFixed(d).replace(".", ",");
+  const de = (e, v) => v.filter((f) => f.estado === e);
+  const texto = fs.readFileSync(path.join(TIPO, "simulacion", "informe.md"), "utf8");
+  const [, sesiones] = texto.match(/horas de repujado en (\d+) sesiones/), [, punzon] = texto.match(/sale de la mano: ([\d,]+) horas/);
+  const n = { sesiones, punzon, placas: todas.length, horas: coma(suma(todas.map((f) => f.placa_.minutos)) / 60),
+    tramos: suma(primeras.map((f) => (f.cinta || {}).tramos || 0)), pliegues: suma(primeras.map((f) => (f.cinta || {}).pliegues || 0)),
+    esperadas: coma(E.total.media), desde: E.total.de, hasta: E.total.a };
+  for (const e of ["hallada", "reconstruida"]) {
+    n["frotadas_" + e] = coma(media(de(e, primeras).map((f) => f.frotado.legibles)));
+    n["contraste_" + e] = coma(media(de(e, primeras).map((f) => f.agua.contraste_de_la_letra)), 2);
+    n["rotas_" + e] = suma(de(e, todas).map((f) => f.placa_.roturas));
+  }
+  n.rotas = n.rotas_hallada + n.rotas_reconstruida;
+  return n;
+})();
+
 // ------------------------------------------------------------------ medidas (A4, en DXA)
 const A4_W = 11906, A4_H = 16838, MARGEN = 1247;
 const ANCHO = A4_W - 2 * MARGEN;                  // 9412 DXA = 16,6 cm
@@ -105,7 +127,7 @@ function tabla(cabeza, filas, anchos, o = {}) {
       spacing: { after: 20 },
     })),
   });
-  return new Table({
+  const t = new Table({
     width: { size: total, type: WidthType.DXA },
     columnWidths: anchos,
     rows: [
@@ -113,6 +135,8 @@ function tabla(cabeza, filas, anchos, o = {}) {
       ...filas.map((f) => new TableRow({ cantSplit: true, children: f.map((t, i) => celda(t, i, false)) })),
     ],
   });
+  // el aire después de la tabla: Word no lo pone
+  return [t, new Paragraph({ children: [], spacing: { before: 0, after: 0, line: 90, lineRule: LineRuleType.EXACT } })];
 }
 
 // ------------------------------------------------------------------ imágenes
@@ -194,7 +218,7 @@ function lineaIndice(t, nivel) {
   return new Paragraph({
     indent: { left: nivel === 2 ? 567 : 0 },
     tabStops: [{ type: TabStopType.RIGHT, position: ANCHO, leader: LeaderType.DOT }],
-    spacing: { before: nivel === 1 ? 110 : 0, after: 0, line: 240, lineRule: LineRuleType.AUTO },
+    spacing: { before: nivel === 1 ? 84 : 0, after: 0, line: 228, lineRule: LineRuleType.AUTO },
     children: [
       new TextRun({ text: t, font: nivel === 1 ? F.media : F.texto, size: nivel === 1 ? 20 : 18, color: TINTA }),
       new TextRun({ children: [new Tab(), pag ? String(pag) : ""], font: F.mono, size: 17, color: GRIS }),
@@ -226,7 +250,7 @@ function contenido() {
     new Paragraph({ spacing: { after: 600 }, children: [new TextRun({ text: "acciones para componer una voz", font: F.ligeraCursiva, size: 44, color: GRIS })] }),
     P("Un proyecto tipográfico en homenaje a *Contener una ruina: acciones para desenterrar una voz*, de Rebeca Paz Prada con CreaciónxAcuerpamiento (Artefacto Tatuajes, Sopocachi, La Paz, 22 de agosto de 2026).", { size: 26, spacing: { after: 1600 } }),
     new Paragraph({ border: { top: { style: BorderStyle.SINGLE, size: 4, color: FILETE, space: 8 } }, children: [
-      new TextRun({ text: "La Paz, 30 de septiembre de 2026 · documento de trabajo · hecho con asistencia de inteligencia artificial", font: F.mono, size: 16, color: GRIS })] }),
+      new TextRun({ text: "La Paz, 30 de septiembre de 2026 · revisado el 22 de diciembre · documento de trabajo · hecho con asistencia de inteligencia artificial", font: F.mono, size: 16, color: GRIS })] }),
     salto(),
     new Paragraph({ spacing: { before: 4200 }, alignment: AlignmentType.CENTER, children: runs("«Desenterrar una voz / es desenterrar la mano del que la escribió.»", { font: F.cursiva, size: 30, color: VIOLETA }) }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120 }, children: [new TextRun({ text: "del poema de la lámina", font: F.mono, size: 16, color: GRIS })] }),
@@ -265,7 +289,7 @@ function contenido() {
     numerada("se supone que estuvo en otro lugar.", "confesiones"),
     P("El objeto de origen es ilegible, su registro es una hipótesis y lo que codifica nadie lo ha leído. De ahí sale el proyecto.", { spacing: { before: 120 } }),
     H2("1.3. Qué es Contenida"),
-    P("*Contenida* es una familia tipográfica de caja baja, monoespaciada, hecha a mano en papel de aluminio. Sus letras salen del pie de la lámina que Rebeca usó. Su pauta sale de la piscina donde ocurrió la obra, y su caja, de la retícula de la cabeza del ídolo. Sus estilos no son pesos: son los estados por los que pasa la letra, del papel a la placa, al cuerpo, al agua y a la pared."),
+    P("*Contenida* es una familia tipográfica de caja baja, monoespaciada, hecha a mano en papel de aluminio. Sus letras salen del pie de la lámina que Rebeca usó. Su celda y su caja, de la retícula de la cabeza del ídolo. La piscina donde ocurrió la obra es su escenario: ahí se calca, se moja y se compone. Sus estilos no son pesos: son los estados por los que pasa la letra, del papel a la placa, al cuerpo, al agua y a la pared."),
     P("**El nombre.** Es el participio del verbo del título de Rebeca. Es femenino, como la «Monolita» del boceto y como «la ídolo» del poema. En español, una voz contenida es la que no sale del todo, que es la condición de la voz en la obra. Y en tipografía, contener es lo que hacen la caja y el cuerpo. El subtítulo, *acciones para componer una voz*, juega con *componer*, que se dice de los tipos y de la música."),
     P("**El nombre no es Kochamama.** El poema lo dice: «le pusieron nombre, / otra manera de enterrar». Ponerle a la fuente el nombre del ídolo sería enterrarlo otra vez."),
     H2("1.4. Método"),
@@ -327,9 +351,9 @@ function contenido() {
     H2("2.5. La iconografía Tiwanaku"),
     P("Agüero, Uribe y Berenguer (2003) estudian la escultura lítica de Tiwanaku, con la Kochamama entre sus piezas. Su dibujo de la Kochamama sale de Posnansky (1945, vol. 2, figs. 100, 101a, 101b y 102a). De su análisis se toman estructuras, no motivos:"),
     vineta("**elementos, motivos y figuras:** las partes de la gramática forman signos como los elementos forman motivos;"),
-    vineta("**los dobles opuestos varían:** las figuras enfrentadas casi nunca son idénticas. La ¿ no es la ? dada vuelta, ni el 9 el 6;"),
+    vineta("**los dobles opuestos:** las figuras enfrentadas a veces son idénticas, como las de la Puerta del Sol, y a veces varían. Aquí se toma la variación: la ¿ no es la ? dada vuelta, ni el 9 el 6;"),
     vineta("**el Personaje Frontal en el pecho y en la espalda** rima con las puertas de la obra (D4); **las cabezas de pez**, con las placas que se leen como peces (D7)."),
-    P("Villanueva Criales (2024) analiza los monolitos Bennett y Ponce con un método parecido, por componentes de diseño en tres niveles. Sirve para cotejar la gramática de las partes; lo que dice sobre las relaciones aymaras y quechuas entre cerros, piedras e imágenes no se toma, porque el proyecto no habla por esas tradiciones. Está pendiente leerlo entero.", { spacing: { before: 120 } }),
+    P("Villanueva Criales (2024) analiza los monolitos Bennett y Ponce con un método parecido, por componentes de diseño en tres niveles. Sirve para cotejar la gramática de las partes; lo que dice sobre las relaciones aymaras y quechuas entre cerros, piedras e imágenes no se toma, porque el proyecto no habla por esas tradiciones.", { spacing: { before: 120 } }),
     H2("2.6. Las manos no tienen lengua: Cárcamo y Johnson"),
     P("El arquitecto chileno Mauricio Cárcamo Pino llama *manuaje* al conjunto de lo que se hace con las manos: «un homólogo al lenguaje, pero con las manos» (2025a, 241). Recuerda que Marroquín propuso el nombre para el lenguaje de señas, «pues las manos no tienen lengua» (243). La obra tapa la boca y deja libres las manos, y el poema lo dice: «A la boca la taparon, a las manos no», «No tiene lengua pero igual dice». *Contenida* es manuaje: una letra hecha con las manos para una voz tapada. Galen A. Johnson (2007), filósofo y ebanista, escribe una estética de la madera que el mismo Cárcamo cita."),
     tabla(["Idea", "Qué toma Contenida"], [
@@ -344,11 +368,11 @@ function contenido() {
       ["La bisagra: adentro y afuera, dos caras de un pliegue (70-71)", "La puerta de la tapa abre con una bisagra de cinta"],
       ["Tres veces dado, nunca vendido (74)", "Los frotados se regalan; el colofón es una cadena de custodia"],
     ], [ANCHO / 2, ANCHO / 2]),
-    P("Johnson cuenta que los shakers prohibían firmar los muebles. *Contenida* hace lo contrario: nombra cada mano. Y la letra no se vuelve de madera; la madera ya está en el lápiz, en el papel y en la caja de tipos. El detalle, con las citas, está en `tipografia/09_las_manos_no_tienen_lengua.md`."),
-    P("**El pie del espécimen**, reescrito del pie de la lámina, va en caja baja bajo la foto de la caja abierta:"),
+    P("Johnson cuenta que los shakers prohibían firmar los muebles. *Contenida* hace lo contrario: nombra cada mano. Y la letra no se vuelve de madera; la madera ya está en el lápiz, en el papel y en la caja de tipos. Las citas están en `tipografia/09`."),
+    P("**El pie del espécimen**, reescrito del pie de la lámina, va bajo la foto de la caja abierta:"),
     verso("«la letra contenida, según las manos que la calcaron, presentada en amplio detalle reconstructivo, según viejas fotografías de un pie (hoy la placa está muy frotada y casi no se ven esos detalles). su alfabeto, todavía no bien leído, es distinto del de la lámina y muestra signos mucho más nuevos. suponemos que originariamente se encontraba en una piscina vacía, en el lugar en donde luego se puso el agua.»"),
     H2("2.7. Dónde Contenida se aparta"),
-    numerada("**Lo ilegible.** Las tesis quieren que una escritura se pueda leer y codificar (Noto viene de *no tofu*). *Contenida* no le da valor fonético a ningún signo de la Kochamama y deja que lo que no cabe se vea como celda vacía: el *tofu*. No por gusto de la pérdida, sino para no fingir una lectura que no existe.", "aparta"),
+    numerada("**Lo ilegible.** Las tesis quieren que una escritura se pueda leer y codificar (Noto viene de *no tofu*). *Contenida* no le da valor fonético a ningún signo de la Kochamama y deja que lo que no cabe se vea como celda vacía: el *tofu*. Así no finge una lectura que no existe.", "aparta"),
     numerada("**La comunidad.** Aquí no es una lengua y sus hablantes: son las personas de la obra (Rebeca, CreaciónxAcuerpamiento, el estudio que prestó su patio). Con ellas se acuerda el proyecto.", "aparta"),
     numerada("**La ruina.** La fuente de forma es la ruina moderna (la piscina) y el archivo (el pie). La piedra tiwanacota solo presta su manera de contener: una retícula de celdas vacías.", "aparta"),
   );
@@ -419,7 +443,7 @@ function contenido() {
       ["afuera", "Ascendentes", "94,1 mm"], ["borde", "Altura de x", "54,8 mm"], ["fondo", "Base", "0"],
       ["desagüe", "Descendentes", "−30,2 mm"],
     ], [2200, ANCHO - 4400, 2200], { mono: [0, 2] }),
-    P("El borde sale de la foto del pie: sus ascendentes miden 1,71 veces la altura de x. La celda cabe en una placa cuadrada de 150 mm.", { spacing: { before: 160 } }),
+    P("El borde sale de la foto del pie: sus ascendentes miden 1,71 veces la altura de x. El desagüe es todavía el de la letra sustituta: en la foto las descendentes miden 0,43 de la x y no 0,55, y se corrige una sola vez, cuando se mida el impreso con regla. La celda cabe en una placa cuadrada de 150 mm.", { spacing: { before: 160 } }),
     H2("4.5. La póliza"),
     P("En la imprenta de tipos móviles, la póliza dice cuántas piezas de cada letra trae una fuente. Aquí la dicta el poema: **94 placas** alcanzan para componer cualquier verso sin repetir placa, y **119** hacen la caja completa. Dentro de un verso ninguna letra se repite igual: cada «a» es una placa distinta. «La misma diosa dos veces / y ninguna igual.»"),
     P("**En lo digital, la regla ya está escrita.** `digital/poliza.py` la pasa a OpenType: a cada signo le toca la primera placa que no aparezca antes en el verso. Se probó con HarfBuzz en los 42 versos del poema, y ninguna placa se repite. El antecedente es *Beowolf* (LettError, 1990), con una diferencia: allí las variantes las hacía la máquina; aquí cada variante es una placa repujada, y la máquina solo reparte."),
@@ -447,7 +471,7 @@ function contenido() {
     H2("5.2. Los parámetros"),
     P("Cada parámetro controla una sola cosa y sale de una decisión de la obra. Las medidas van en píxeles del lienzo de la placa, a 4 px por milímetro, o en canales."),
     tabla(["Parámetro", "Valor", "Qué controla", "De dónde sale"], [
-      ["canal", "8,9 mm", "El grosor único del trazo, sin contraste", "El punzón y la cinta no modulan (D2, D12)"],
+      ["canal", "8,9 mm", "El grosor único del trazo, sin contraste: la media geométrica entre el grueso (11,2) y el fino (7,0) de la o", "El punzón y la cinta no modulan (D2, D12)"],
       ["radio_chapa", "0,6 canal", "El radio mínimo de toda curva", "El aluminio se rasga en un ángulo agudo (D2)"],
       ["trapecio", "0,70", "El fondo plano de cada cuenca", "La proyección en trapecio; la bandeja (D8)"],
       ["pared", "0,55", "Cuánto se abomba la pared de la cuenca", "El vaso"],
@@ -455,12 +479,12 @@ function contenido() {
       ["hombro", "3", "La tensión de los arcos altos (superelipse)", "La chapa curvada sobre un hombro (D3)"],
       ["hombro_caida", "0,40", "Dónde el arco se vuelve vertical", "El testigo de la n, a ojo"],
       ["facetas, quiebre", "3 planos, 1,6°", "Cada fuste en tres planos, que se apartan 1,6° del eje", "«Moverse como se mueve la piedra, es decir, apenas» (D11)"],
-      ["asiento", "2 y 0,9 canales", "El pie del fuste se ensancha hacia el fondo", "El peso se asienta en la tierra"],
+      ["asiento", "1,35 y 0,9 canales", "El pie del fuste se ensancha hacia el fondo, a 12 mm", "El peso se asienta en la tierra"],
       ["intemperie", "0,12 canal", "El radio con que se gastan las esquinas", "«Hoy está muy erosionado» (el pie)"],
       ["alivio", "0,28 canal", "El rebaje en cada rincón agudo", "Que el aluminio no se desgarre (D2)"],
       ["gancho_fin", "105°", "Dónde termina el gancho: ya mirando abajo", "Solo gotea lo que mira abajo"],
       ["gota", "1,4 y 2,4 canales; aire 0,5", "El terminal en gota: el trazo engorda hacia su final y hacia abajo. Si no tiene lugar, se achica", "El líquido que se vierte en la boca chorrea: corre y se junta abajo (D16)"],
-      ["sifon", "0,6 canal", "El cuello que une dos cuencas (g, 8)", "Vasos comunicantes"],
+      ["sifon", "0,6 canal", "El cuello que une dos cuencas (g, 8): el trazo más fino de una letra", "Vasos comunicantes"],
       ["cinta, punto", "1 canal", "El ancho de la cinta y el lado del punto", "La cinta que tapó ojos y boca (D12)"],
     ], [1750, 1500, 3000, ANCHO - 6250], { mono: [0, 1] }),
     P("**Una condición geométrica que es también material:** si una curva tiene un radio menor que medio canal, el contorno interior se cruza. Es la misma curva en la que el aluminio se rasga. `radio_chapa` cumple las dos.", { spacing: { before: 160 } }),
@@ -468,7 +492,7 @@ function contenido() {
     P("Cuatro letras dan las partes: la **o**, la cuenca (arriba el ojo del pie; abajo pared, fondo plano y desagüe); la **l**, el fuste en tres planos con su asiento; la **n**, el hombro que sale del fuste y baja como otro fuste; la **a**, el gancho que termina en gota: el propio trazo, engordado hacia abajo. Con esas partes, más el punto (un trozo cuadrado de cinta), la tilde en gota, la onda del agua tocada, la recta y el alivio, se arman los 55 signos."),
     ...figura(path.join(SALIDA, "20_gramatica.png"), "Los cuatro generadores: el testigo del pie con sus medidas, las curvas maestras, el cuerpo en vectores, el calco y la cinta puesta y arrancada. Propuesta de la máquina.", ANCHO),
     H2("5.4. De cuatro a cincuenta y cinco"),
-    P("Lo que falta se arma por analogía, dejando dicho de qué letras sale cada parte: é y ó con la tilde de á, í y ú; la ñ, de la n con la onda; la w, de dos v; la z, con dos alivios en sus rincones. **Los dobles opuestos varían**, como en la litoescultura de Tiwanaku: la ¿ no es la ? dada vuelta, ni el 9 el 6, porque la gravedad no se da vuelta. La gota cae siempre hacia abajo y el terminal que mira arriba termina en un corte. Cada cifra vive en su celda, un rectángulo dentro de otro, con desagüe."),
+    P("Lo que falta se arma por analogía, dejando dicho de qué letras sale cada parte: é y ó con la tilde de á, í y ú; la ñ, de la n con la onda; la w, de dos v; la z, con dos alivios en sus rincones. **Los dobles opuestos varían**, una de las dos maneras que tiene la litoescultura de Tiwanaku: la ¿ no es la ? dada vuelta, ni el 9 el 6, porque la gravedad no se da vuelta. La gota cae siempre hacia abajo y el terminal que mira arriba termina en un corte. Cada cifra vive en su celda: un marco solo, a un canal del borde, con desagüe."),
     ...figura(path.join(SALIDA, "21_gramatica_caja.png"), "Los 55 cuerpos base en la caja de 8 × 7: en tinta lo hallado, en violeta lo reconstruido. La celda 56 se hace con los dedos. Propuesta de la máquina.", ANCHO),
     H2("5.5. Los planos de la anatomía base"),
     P("La gramática se dibujó también como un plano de arquitectura (`planos/`): doce láminas A3, con cotas en milímetros de la placa y en unidades de la fuente, ejes, niveles (el fondo es el ±0), cortes del repujado, detalles y cajetín. En lugar del norte, cada lámina lleva la gravedad."),
@@ -488,8 +512,8 @@ function contenido() {
       ["Cifras y dobles opuestos", "Elzevirianas, en su celda; ? ¿, 6 9 y « » varían", "P-08 · P-09"],
       ["Mayúsculas", "Ninguna: solo caja baja", "P-10"],
     ], [2300, ANCHO - 3700, 1400], { mono: [2], violeta: [], cursiva: [] }),
-    P("**Medir también es discutir.** Al acotar sobre el cuerpo, los planos encontraron que la gota de la a dejaba 2,2 mm libres sobre su cuenca, y no los 3,5 que pedía la regla. Al revisar el proyecto se vio que el problema era la gota misma: un disco con cuello, colgado de un corte, que no era parte de la letra. Se rehízo como terminal: el trazo engorda hacia su final y hacia abajo, como chorrea el líquido en la obra (D16), y se achica si no tiene lugar. Y al volver a medir la lámina, enderezada, la celda resultó de 0,90 y no de 0,84: la cámara angostaba la cabeza. La última lámina, P-11, muestra cómo se midieron la celda y la altura de x en las dos imágenes. Los planos son la regla de la forma, no la pauta: la letra de la caja la calca la mano desde el pie.", { spacing: { before: 160 } }),
-    ...figura(path.join(TIPO, "planos", "png", "P-03_o_cuenca.png"), "Plano P-03: la o, la cuenca, a 1:1 sobre A3, con sus cotas, la pared, el desagüe y cómo se construye. A la derecha, el porqué de cada decisión. Propuesta de la máquina.", ANCHO),
+    P("**Medir también es discutir.** Al acotar sobre el cuerpo, los planos encontraron que la gota de la a dejaba 2,2 mm libres sobre su cuenca, y no los 3,5 que pedía la regla. Al revisar el proyecto se vio que el problema era la gota misma: un disco con cuello, colgado de un corte, que no era parte de la letra. Se rehízo como terminal: el trazo engorda hacia su final y hacia abajo, como chorrea el líquido en la obra (D16), y se achica si no tiene lugar. Y al volver a medir la lámina, enderezada, la celda resultó de 0,90 y no de 0,84: la cámara angostaba la cabeza. La última lámina, P-11, muestra cómo se midieron la celda y la altura de x en las dos imágenes. En diciembre se volvió a medir todo sobre el cuerpo dibujado: la v y la w flotaban, el 4 y el 9 estaban cerrados y el asiento medía 12 mm y no 17,8. Se corrigió, y `simulacion/comprobar.py` lo revisa ahora en cada cambio. Los planos son la regla de la forma, no la pauta: la letra de la caja la calca la mano desde el pie.", { spacing: { before: 160 } }),
+    ...figura(path.join(AQUI, "img", "P-03_detalle.png"), "Plano P-03, la o: la cuenca con sus cotas, la pared y el desagüe. Es un detalle: la hoja entera, a 1:1 sobre A3, lleva además cómo se construye y el porqué de cada decisión. Propuesta de la máquina.", Math.round(ANCHO * 0.9)),
   );
   mapa(4);
 
@@ -499,7 +523,7 @@ function contenido() {
     P("No hay Light ni Bold. Cada estilo es un estado de la letra en la cadena de la obra, y ninguno es la versión normal de los demás."),
     tabla(["Estado", "Acción", "Cómo se hace", "Rima con"], [
       ["Calco", "3", "Calco sobre el frotado de la pared: continuo lo hallado, punteado lo reconstruido. Todo contorno se abre abajo", "El dibujo reconstructivo, hecho desde fotos viejas"],
-      ["Placa", "4", "Repujado por el reverso, en espejo, con un punzón de bola de 1 mm: por el reverso un canal hundido, por el anverso un relieve", "Asperón → aluminio"],
+      ["Placa", "4", "Repujado por el reverso, en espejo, con un punzón de bola de 1 mm: repasando el contorno: por el reverso quedan dos surcos, las orillas del canal; por el anverso, dos relieves", "Asperón → aluminio"],
       ["Cinta", "6", "La letra puesta con masking sobre plástico negro: no curva, se pliega", "La cinta sobre ojos y boca"],
       ["Frotado 01 … n", "8", "Papel y grafito sobre la placa: cada frotada aplasta el relieve y sale más clara", "La pared frotada; «otra manera de enterrar»"],
       ["Agua", "9", "La placa en el fondo de una bandeja, reflejada hacia un azulejo; quieta o tocada", "La proyección a través del agua"],
@@ -507,6 +531,8 @@ function contenido() {
     ], [1700, 900, 4000, ANCHO - 6600], { mono: [1] }),
     H2("6.1. El peso se mide en frotadas"),
     P("La serie va del *Frotado 01*, el más cargado de grafito, al último que se lee. Es la cadena de la obra hecha escala tipográfica: cada frotada se lleva un poco del relieve. En la presentación, los frotados se reparten en orden de llegada: quien llega primero recibe el *Frotado 01*; quien llega último, casi nada."),
+    ...figura(path.join(TIPO, "laminas", "img", "08b_frotadas_de_la_a.jpg"), "La misma «a», frotada una y otra vez: 1, 5, 10, 20 y la última que se lee. Propuesta de la máquina.", ANCHO),
+    ...figura(path.join(SALIDA, "12_cadena_08.jpg"), "Una letra de punta a punta: la «a» (celda 8) en el pie, la gramática, el calco, la placa por las dos caras, la cinta, el frotado, el agua y la voz. En el agua y en la voz está cabeza abajo: es un reflejo. Propuesta de la máquina.", ANCHO),
     H2("6.2. En pausa"),
     P("*Piel* (la placa vestida el tiempo de un bucle), *Copia* (el hectógrafo) y *Azulejo* (la luz sobre la pared) salieron de la cadena. Sus acciones siguen escritas, por si se retoman."),
     H2("6.3. Los nombres, una propuesta"),
@@ -520,7 +546,6 @@ function contenido() {
       ["Voz", "Dicha", "«No tiene lengua pero igual dice.»"],
     ], [2200, 3000, ANCHO - 5200]),
     P("Lo digital no sería un estilo más, sino otra vuelta de todos: *Contenida Calcada, vuelta 2*. Nada se renombra hasta decidirlo y acordarlo con Rebeca (`tipografia/08_nombres.md`)."),
-    ...figura(path.join(SALIDA, "12_cadena_08.jpg"), "Una letra de punta a punta: la «a» (celda 8) en el pie, la gramática, el calco, la placa por las dos caras, la cinta, el frotado, el agua y la voz. Propuesta de la máquina.", ANCHO),
   );
   mapa(5);
 
@@ -547,11 +572,11 @@ function contenido() {
       ["12 · Cerrar la caja", "«Nos fuimos con las manos secas, / que es como se sale de todas las ruinas.»", "La regla 9"],
     ], [2500, 4200, ANCHO - 6700], { mono: [0], violeta: [1], cursiva: [1] }),
     P("**Lo que cambió en el taller:**", { spacing: { before: 200 } }),
-    vineta("**La Acción 4 se hace con las dos manos:** una hunde el canal por el reverso y la otra lee el relieve a ciegas (§2.6)."),
+    vineta("**La Acción 4 se hace con las dos manos:** una hunde el contorno por el reverso y la otra lee el relieve a ciegas (§2.6). Antes de las 119, tres placas de prueba: la o, la a y el punto y coma."),
     vineta("**La Acción 8 suma una variante a probar, el estampado:** papel de algodón mojado, cepillado contra la placa y secado en su lugar, como el *squeeze* de la epigrafía. Es un registro con agua y sin grafito, entre *Frotada* y *Mojada*. Si funciona, se decide si es un estado."),
     vineta("**La Acción 10 tiene antecedentes:** las figuras de arena de Chladni (1787), las ondas de Faraday en el agua que vibra (1831) y las figuras de voz de Margaret Watts Hughes (1891). Se toma el procedimiento, no sus figuras."),
-    vineta("**La Acción 4 tiene un antecedente directo:** el primer libro en relieve para ciegos, de Valentin Haüy (1786), se hacía igual. Las letras se apretaban al revés contra el reverso del papel y se leían con los dedos (§11.4)."),
-    vineta("**El fonógrafo une las Acciones 4 y 10:** en el de Edison (1877), la voz hundía una hoja de estaño. La voz también repuja; en la placa, la que hunde es la mano. Y el fonautógrafo de Scott de Martinville (1857-1860) escribía la voz sin poder devolverla: «lo que vuelve, vuelve escrito» (§11.4)."),
+    vineta("**La Acción 4 tiene un antecedente directo:** el primer libro en relieve para ciegos, de Valentin Haüy (1786), se hacía igual: las letras se apretaban al revés contra el reverso del papel (§11.4)."),
+    vineta("**El fonógrafo une las Acciones 4 y 10:** en el de Edison (1877), la voz hundía una hoja de estaño. La voz también repuja; en la placa, la que hunde es la mano."),
   );
 
   // ---------------------------------------------------------------- 8. la máquina
@@ -559,24 +584,26 @@ function contenido() {
     H1("8. La propuesta de la máquina"),
     H2("8.1. Qué hace y qué supone"),
     P("La simulación (`simulacion/`) arma el testigo del pie y la gramática, y corre seis estados sobre las 56 celdas y las 119 placas. La semilla es fija, el 22 de agosto de 2026: el resultado es siempre el mismo, y cambiarla es cambiar de mano. Es una hipótesis hecha con código, para confrontarla con la de la mano."),
-    P("**Lo que tuvo que suponer:** el testigo sustituto; el cuerpo del pie (8,5 puntos); la piscina (azulejo de 150 mm, junta de 3 mm); la celda (0,90, medida en la lámina enderezada); cuánto relieve se lleva cada frotada (entre un 5 y un 9 %); la voz (no es la de nadie); el signo final, las presiones de un pulgar genérico, porque la máquina no tiene dedos; y el pulso."),
+    P("**Lo que tuvo que suponer:** el testigo sustituto; el cuerpo del pie (8,5 puntos); la piscina (azulejo de 150 mm, junta de 3 mm); la celda (0,90, medida en la lámina enderezada); cuánto relieve se lleva cada frotada (entre un 5 y un 9 %); que lo repujado a puntos tiene menos relieve y se rompe más (16 de cada 100 intentos, contra 6 en surco); la voz (no es la de nadie); el signo final, las presiones de un pulgar genérico, porque la máquina no tiene dedos; y el pulso."),
     P("**El pulso de una persona, no el de una máquina** (`simulacion/pulso.py`). Las manos que calcan, repujan, encintan y frotan levantan la herramienta y retoman montándose sobre lo hecho, van más despacio en las curvas, siguen la línea con retardo, se desvían y se corrigen, tiemblan apenas, dudan, aprietan distinto, tienen direcciones cómodas, leen el anverso con la otra mano y se cansan a lo largo de la sesión. La voz que lee el poema no es un metrónomo, y el dedo que toca el agua nunca toca igual. Todo es sutil, como en una mano cuidadosa: se ve de cerca. Son supuestos de la motricidad, no medidas de una mano."),
-    H2("8.2. Lo que apareció sin diseñarlo"),
-    vineta("**Las hipótesis pesan menos.** Las halladas se leen, en promedio, hasta la frotada 24,6; las reconstruidas, hasta la 15,2. Hechas a puntos, tienen menos relieve que tomar el grafito."),
-    vineta("**En el agua, las hipótesis se ven menos.** El contraste de la letra en el agua quieta es de 3,73 en las halladas y de 1,28 en las reconstruidas."),
-    vineta("**El tiempo.** 17,2 horas de repujado para las 119 placas, en 14 sesiones de hasta dos horas, contando las que se rompieron; el plan estimaba entre 30 y 40. El tiempo sale de la mano (5,8 horas con el punzón en la hoja, más preparar y retirar cada placa) y no cuenta fotografiar ni anotar la ficha. Se rompieron 18: 6 de 93 halladas y 12 de 25 reconstruidas."),
-    vineta("**La cinta pierde la gravedad.** 438 tramos y 297 pliegues para los 55 signos, sin gotas ni asientos."),
+    H2("8.2. Lo que se supuso, hasta el final"),
+    P("La máquina supuso que lo punteado tiene menos relieve y se rompe más. Lo que sigue dice hasta dónde llega ese supuesto; no es un hallazgo, es una pregunta para la mano."),
+    vineta(`**En el frotado, las hipótesis pesan menos.** Las halladas se leen, en promedio, hasta la frotada ${N.frotadas_hallada}; las reconstruidas, hasta la ${N.frotadas_reconstruida}.`),
+    vineta(`**En el agua, se ven menos.** El contraste de la letra en el agua quieta es de ${N.contraste_hallada} en las halladas y de ${N.contraste_reconstruida} en las reconstruidas.`),
+    vineta(`**En el aluminio, se rompen más.** En esta corrida se rompieron ${N.rotas} intentos: ${N.rotas_hallada} al repujar las halladas y ${N.rotas_reconstruida} al repujar las reconstruidas. Cada placa se repite hasta que sale. Repetida veinte mil veces, lo normal son unos ${N.esperadas}, entre ${N.desde} y ${N.hasta}: de ahí salen los dos rollos de aluminio (Acción 4).`),
+    P("**Lo que no estaba puesto:**", { spacing: { before: 120 } }),
+    vineta(`**El tiempo.** ${N.horas} horas de repujado para las ${N.placas} placas, en ${N.sesiones} sesiones de hasta dos horas, contando los intentos rotos; el plan estimaba entre 30 y 40. Sale de la mano simulada (${N.punzon} horas con el punzón en la hoja, más preparar y retirar cada placa) y no cuenta fotografiar ni anotar la ficha.`),
+    vineta(`**La cinta pierde la gravedad.** ${N.tramos} tramos y ${N.pliegues} pliegues para los 55 signos, sin gotas ni asientos.`),
     vineta("**El signo final no se frota:** el domo del pulgar es liso y el papel lo acompaña. Da 0 frotadas legibles."),
-    vineta("**La intemperie borra las celdas de las cifras.** En la aplicación, si la intemperie pasa de 0,175 canales se come el trazo de la celda, que mide 0,35 canal."),
     H2("8.3. Lo que la máquina no sabe"),
-    P("Qué letra tiene el pie en su tamaño real. Cómo tiembla, duda y se cansa una mano de verdad: la suya es un supuesto, no se distrae, no aprende de una placa a la otra y no tiene días buenos ni malos. Cómo se rompe de verdad el aluminio. Cuánto se lleva el grafito. Cómo se despega la cinta. El agua de la simulación rebota una sola vez, y la voz no es la tuya."),
+    P("Qué letra tiene el pie en su tamaño real. Cómo tiembla, duda y se cansa una mano de verdad: la suya es un supuesto, no se distrae, no aprende de una placa a la otra y no tiene días buenos ni malos. Cómo se rompe de verdad el aluminio: en la simulación, la coma y la m tienen la misma probabilidad, así que no puede decir si el alivio sirve. Cuánto se lleva el grafito. Cómo se despega la cinta. El agua de la simulación rebota una sola vez, y la voz no es la tuya."),
     H2("8.4. Las decisiones de la letra, en el navegador"),
     P("La aplicación (`aplicacion/`) arma la gramática en JavaScript, en el mismo orden que Python. Se simplificó: mientras menos compleja, más sentido tiene con el proyecto. Quedó una sola pantalla:"),
     vineta("**El plano del signo elegido:** la celda con sus líneas y sus niveles en unidades de la fuente, el cuerpo, los ejes, los nodos, los alivios y las partes, con sus medidas en milímetros y en UPM."),
-    vineta("**Nueve decisiones, en siete planos de detalle,** que la mano puede discutir: la altura de x, el canal, el fondo plano y la pared de la panza, la tensión del hombro y dónde arranca, el quiebre del asta, la intemperie y la gota. Cada una se mueve en el dibujo de su parte, con el gesto de ese dibujo: el nivel del borde sube y baja, el corte del canal se ensancha, la pared se tira de su tirador, el asta se quiebra, el hombro se tensa, la gota se estira por su peso y el radio de la intemperie se acota desde su centro. Cada una lleva su porqué y el número de su plano. Lo que fija el material no se mueve, y se dice por qué."),
+    vineta("**Nueve decisiones, en siete planos de detalle,** que la mano puede discutir: la altura de x, el canal, el fondo plano y la pared de la panza, la tensión del hombro y dónde arranca, el quiebre del asta, la intemperie y la gota. Cada una se mueve en el dibujo de su parte, con el gesto de ese dibujo: el nivel del borde sube y baja, el corte del canal se ensancha, la pared se tira de su tirador, el asta se quiebra, el hombro se tensa, la gota engorda y se alarga con el trazo, y el radio de la intemperie se acota desde su centro. Cada una lleva su porqué y el número de su plano. Lo que fija el material no se mueve, y se dice por qué."),
     vineta("**La caja,** para elegir el signo."),
     P("No es un panel de deslizadores: la interfaz se hizo desde la lógica del proyecto. Los dibujos usan las convenciones de los planos (niveles, cortes, cotas, ejes y la gravedad en lugar del norte) y las mismas fórmulas de la gramática. La obra va en tinta y continua; lo que se aparta de ella, en violeta y a puntos, como lo reconstruido. Es el método de un reel de Aimeric sobre *Ultravaria*, una tipografía paramétrica con una interfaz inventada para ella: se toma el método, no la interfaz."),
-    P("Se sacaron los seis simuladores de los estados: los estados los hace la mano. Los ajustes vuelven a Python como `parametros.json` (`gramatica.py --parametros`). Con los mismos ajustes, los contornos de los 55 signos de la página y los de Python coinciden, porque la página repite el azar de las recetas: sin contar el píxel del borde, la mayor diferencia es de 0,07 % del área de un signo."),
+    P("Se sacaron los seis simuladores de los estados: los estados los hace la mano. Los ajustes vuelven a Python como `parametros.json` (`gramatica.py --parametros`). Con los mismos ajustes, los contornos de los 55 signos de la página y los de Python coinciden, porque la página repite el azar de las recetas: sin contar el píxel del borde, la mayor diferencia no llega al 0,01 % del área de un signo."),
   );
   const app = path.join(AQUI, "img", "aplicacion.png");
   if (fs.existsSync(app)) add(...figura(app, "La aplicación: el plano del signo y los planos de detalle donde se mueve cada decisión. Propuesta de la máquina.", ANCHO));
@@ -602,7 +629,7 @@ function contenido() {
       ["Interrogación retórica", "«Es lo que hacemos con todo, no?»", "La ? se arma sin modelo; la ¿ no es su espejo"],
     ], [2300, 3700, ANCHO - 6000], { mono: [0], violeta: [1], cursiva: [] }),
     H2("9.2. El verso como instrucción"),
-    P("Tres versos se vuelven números. «Moverse como se mueve la piedra, / es decir, apenas» se vuelve un quiebre de 1,6° entre los planos del fuste. «Ningún contenedor aguanta lo que contiene» se vuelve un desagüe de 3 mm en cada cuenca. «La misma diosa dos veces / y ninguna igual» se vuelve la póliza de 94 placas, en la que ninguna letra se repite dentro de un verso."),
+    P("Tres versos se vuelven números. «Moverse como se mueve la piedra, / es decir, apenas» se vuelve un quiebre de 1,6° entre los planos del fuste: el verso pide que sea apenas; el número es una elección. «Ningún contenedor aguanta lo que contiene» se vuelve un desagüe de 3 mm en cada cuenca. «La misma diosa dos veces / y ninguna igual» se vuelve la póliza de 94 placas, en la que ninguna letra se repite dentro de un verso."),
     P("Otros versos se vuelven orden. «Termina y empieza» pone el signo de comienzo al final. «Nos fuimos con las manos secas» cierra la caja sin sacar nada de la piscina. Y «desenterrar una voz / es desenterrar la mano del que la escribió» deja la mano en el centro: la máquina propone, la mano hace."),
   );
   mapa(6);
@@ -647,7 +674,7 @@ function contenido() {
     H2("11.3. La ruina: registros, no motivos"),
     P("Tiwanaku se registró así: el grabado de Squier (1877), el libro de Wiener (1880), Stübel y Uhle (1892), las fotos de las primeras excavaciones (1903-1904) y la guía de Posnansky de 1912, del mismo autor que la lámina. Interesa la cadena de registros, que es la de la obra: piedra, grabado, foto, lámina. «No se salvó la piedra, / solo la opinión sobre ella.»"),
     H2("11.4. Imágenes y libros de dominio público"),
-    P("Salen de dos búsquedas: el Public Domain Image Archive y archivos parecidos (las colecciones y los ensayos de The Public Domain Review, la Wellcome Collection, First Sounds, el Smithsonian y los archivos de libros para ciegos). Las buscó la máquina sin poder verlas: cada ficha sale de lo que dicen los archivos, y queda pendiente mirarlas. No se descargan ni se suben; queda el enlace a su página, en `tipografia/10`."),
+    P("Salen de dos búsquedas: el Public Domain Image Archive y archivos parecidos (las colecciones y los ensayos de The Public Domain Review, la Wellcome Collection, First Sounds, el Smithsonian y los archivos de libros para ciegos). Las buscó la máquina, y cada ficha sale de lo que dicen los archivos: queda pendiente que las mires. No se suben: queda el enlace a su página, en `tipografia/10`. Para el atlas de la taxonomía se bajaron 23, de dominio público, a una carpeta que no entra en el repositorio; la lámina las muestra reducidas."),
     tabla(["Obra", "Con qué rima"], [
       ["Valentin Haüy, *Essai sur l’éducation des aveugles*, 1786", "El primer libro en relieve para ciegos: letras apretadas al revés contra el reverso del papel, leídas con los dedos. Es la Acción 4"],
       ["Auer y Worring, 1852, y Bradbury, 1855: la impresión natural", "Un helecho deja su huella en una plancha de plomo; la forma pasa de plomo a cobre y a papel, como en la cadena de estados"],
@@ -668,16 +695,16 @@ function contenido() {
       ["«The Human Alphabet», alfabetos hechos con cuerpos, 1534-1789", "La vecina opuesta: *Contenida* no hace letras con un cuerpo"],
     ], [4200, ANCHO - 4200]),
     H2("11.5. La taxonomía: las referencias por su mecanismo"),
-    P("Las referencias de §11.4 están ordenadas en nueve láminas A3, en `tipografia/taxonomia/`. El método viene de un reel de Jason Murray, «A Taxonomy of Visuals» (Modern Art Direction, 2026): ordenar las imágenes por el mecanismo que activan, no por su estilo, en cuatro niveles (operación, dominio, técnica y ejecución). Se tomó con cuidado: del reel, la manera de ordenar; la manera de mostrar sale de las reglas de *Contenida*."),
+    P("Las referencias de §11.4 están ordenadas en diez láminas A3, en `tipografia/taxonomia/`. El método viene de un reel de Jason Murray, «A Taxonomy of Visuals» (Modern Art Direction, 2026): ordenar las imágenes por el mecanismo que activan, no por su estilo, en cuatro niveles (operación, dominio, técnica y ejecución). Se tomó con cuidado: del reel, la manera de ordenar; la manera de mostrar sale de las reglas de *Contenida*."),
     tabla(["", "Del reel", "En *Contenida*"], [
       ["Se toma", "Clasificar por el mecanismo; las cuatro operaciones (diferenciar, agrupar, secuenciar, inferir); ir del encargo a la referencia; un cuadro de muchos a muchos; la crítica a juntar imágenes por gusto", "Ya era una regla: se toma el procedimiento, no las formas. El encargo es la obra (D1 … D16) y el poema"],
       ["Cambia", "Los seis dominios; las campañas como ejecución; la taxonomía de Linneo como imagen", "Siete dominios: materia y tacto, estructura, espacio y tiempo, la mano, sentido, procedencia y huella. Obras de dominio público, con su procedencia. Se clasifican procedimientos, nunca personas ni culturas"],
-      ["Se deja", "Destacar; el color, la luz y el foco como recursos; las herramientas (Obsidian, Notion); las campañas", "El color es material (§3.9), y la obra se mueve «apenas»"],
+      ["Se deja", "Destacar; el color, la luz y el foco como recursos; las herramientas (Obsidian, Notion); las campañas", "El color es material (§4.6), y la obra se mueve «apenas»"],
       ["No se hace", "El rostro, la mirada y el cuerpo; citar un estilo o un motivo", "La obra tapa ojos y boca (D12); el cuerpo de Rebeca no se usa; ningún motivo pasa a las letras"],
       ["Se suma", "—", "La huella; en cada ficha, la procedencia, lo que no se toma y si ya se miró; un quinto nivel, dónde cae cada referencia; una figura retórica por operación; la celda vacía"],
     ], [1500, 3900, ANCHO - 5400]),
     P("**De las 41 técnicas del reel**, 15 se toman, 6 cambian, 13 se dejan y 7 no se hacen. Las 21 que sirven ya trabajaban en *Contenida*: cada una tiene su plano, su acción o su regla. **El reel no trae formas: trae un orden para las referencias.**"),
-    P("**Cómo se ve.** No se imita la presentación del reel. Las cuatro operaciones llevan la marca de capítulo de las láminas, cuatro celdas con desagüe; cada técnica va en su celda y se dibuja como un detalle de plano (corte, planta o serie), nunca como la imagen de la referencia. Lo que la máquina no vio va a puntos y en violeta, como lo reconstruido. Lo que se toma termina en punto y lo que no, en corte, como en el mapa 2. Ninguna caja de la taxonomía cierra: lo que se deja cae por el desagüe, bajo el fondo, y lo que no se encontró ocupa una celda vacía."),
+    P("**Cómo se ve.** No se imita la presentación del reel. Las cuatro operaciones llevan la marca de capítulo de las láminas, cuatro celdas con desagüe; cada técnica va en su celda y se dibuja como un detalle de plano (corte, planta o serie), nunca como la imagen de la referencia. Lo que nadie miró todavía va a puntos y en violeta, como lo reconstruido. Lo que se toma termina en punto y lo que no, en corte, como en el mapa 2. Ninguna caja de la taxonomía cierra: lo que se deja cae por el desagüe, bajo el fondo, y lo que no se encontró ocupa una celda vacía."),
     tabla(["Operación", "Técnicas y referencias"], [
       ["1 · Diferenciar · antítesis", "1 textura contra plano (Haüy, Moon); 2 huella en metal blando (el fonógrafo); 3 contraste semántico (las vecinas: Fry, Silvestre); 4 quién lo hizo (Moreda)"],
       ["2 · Agrupar · sinécdoque", "5 región común (Anianus, la mano de 1466, Cooperrider); 6 composición por partes (Page, Hoefnagel); 7 cuerpos que forman letra: no se hace (The Human Alphabet)"],
@@ -686,8 +713,8 @@ function contenido() {
     ], [3000, ANCHO - 3000]),
     P("**Lo que mostró el cuadro** (lámina R-02): las referencias se juntan en los planos, en la caja, en el repujado y en la voz. La cinta (Acción 6) no tiene ninguna: la oclusión se toma del reel, pero ningún archivo trajo una. Y de lo que se buscó sin éxito, casi todo caería en la voz o en el calco: ahí conviene seguir buscando."),
   );
-  apaisada(path.join(TIPO, "taxonomia", "png", "R-01_metodo.png"), "Lámina R-01: el método del reel, reformado. Arriba, sus niveles en corte; abajo, sus 41 técnicas por dominio, como cajas que se abren abajo: adentro, lo que se queda; bajo el fondo, lo que cae. A puntos, lo que se suma. Dibujo de la máquina, sin ver las imágenes.");
-  apaisada(path.join(TIPO, "taxonomia", "png", "R-02_cuadro.png"), "Lámina R-02: el cuadro de las referencias. Cada fila, una referencia, con su técnica, su archivo y la casilla de visto; cada columna, dónde cae: los planos, las trece acciones del taller, la cadena, el reparto y lo que no se hace. Las celdas vacías marcan lo que falta.");
+  apaisada(path.join(AQUI, "img", "R-01_detalle.png"), "Lámina R-01, detalle: el método del reel, reformado. Sus 41 técnicas por dominio, como cajas que se abren abajo: adentro, lo que se queda; bajo el fondo, lo que cae. A puntos, lo que se suma. Dibujo de la máquina, desde las fichas.");
+  apaisada(path.join(AQUI, "img", "R-02_detalle.png"), "Lámina R-02, detalle: el cuadro de las referencias, hasta la tercera operación. Cada fila, una referencia, con su técnica, su archivo y la casilla de visto; cada columna, dónde cae: los planos, las trece acciones del taller, la cadena, el reparto y lo que no se hace. Las celdas vacías marcan lo que falta.");
 
   // ---------------------------------------------------------------- 12. ética
   add(
@@ -699,20 +726,18 @@ function contenido() {
     H2("12.2. Lo que no está en el repositorio"),
     P("Las fotos de la obra y los dos videos, la foto de la lámina, el dibujo de la lámina con el poema, el libro de Posnansky y el artículo de Agüero, Uribe y Berenguer. Lo que el proyecto usa de ellos está descrito, y del pie solo se guardan letras sueltas, recortadas."),
     H2("12.3. Asistencia de inteligencia artificial"),
-    P("Los textos, los esquemas, la simulación, las láminas, la aplicación, los planos de la anatomía base, las láminas de la taxonomía, la póliza en OpenType y este informe se hicieron con asistencia de inteligencia artificial. También parte de la búsqueda de referencias: la máquina buscó las imágenes de dominio público sin poder verlas, y armó sus fichas desde lo que dicen los archivos. Las formas de letra que genera la simulación son la propuesta de la máquina: están hechas para confrontarlas con las de la mano y no entran en la caja ni en la fuente."),
+    P("Los textos, los esquemas, la simulación, las láminas, la aplicación, los planos de la anatomía base, las láminas de la taxonomía, la póliza en OpenType, el espécimen, la búsqueda de proyectos afines, las dos revisiones de las decisiones (`11` y `12`), el libro y este informe se hicieron con asistencia de inteligencia artificial. También parte de la búsqueda de referencias: la máquina armó las fichas de las imágenes de dominio público desde lo que dicen los archivos. Las formas de letra que genera la simulación son la propuesta de la máquina: están hechas para confrontarlas con las de la mano y no entran en la caja ni en la fuente."),
     H2("12.4. Las referencias visuales"),
-    P("Los motivos tiwanacotas y las tipografías «étnicas» entran como referencia visual, anotados aparte de las letras (§11). Se miran, no se calcan: ningún motivo pasa a las letras, a la caja ni a la fuente. Cada referencia dice quién hizo el registro, cuándo, con qué medio y con qué licencia, y lo ajeno se cita, no se descarga."),
+    P("Los motivos tiwanacotas y las tipografías «étnicas» entran como referencia visual, anotados aparte de las letras (§11). Se miran, no se calcan: ningún motivo pasa a las letras, a la caja ni a la fuente. Cada referencia dice quién hizo el registro, cuándo, con qué medio y con qué licencia, y lo ajeno se cita: no se sube. Solo el atlas muestra imágenes, reducidas y de dominio público; si la licencia no lo permite, va el enlace."),
     H2("12.5. Lo que el proyecto no afirma"),
     P("No interpreta la iconografía de Tiwanaku ni el «calendario» de la Kochamama. Los números del sistema son convenios, no lecturas: las 56 celdas y los 30 hallazgos cuentan contenedores y letras. No es una tipografía «andina»: es una tipografía latina de caja baja, hecha con las operaciones de una obra que ocurrió en La Paz."),
     H2("12.6. Pendientes"),
     numerada("Acción 0: hablar con Rebeca y con CreaciónxAcuerpamiento; pedir los permisos del estudio y del edificio.", "pendientes"),
     numerada("Identificar el libro de la lámina y fotografiar el pie de cerca, con luz rasante, para que dé formas y no solo medidas.", "pendientes"),
-    numerada("Medir la piscina y confirmar el lado de la placa; la pauta de calco ya dibuja la celda.", "pendientes"),
-    numerada("Medir en el libro lo que hoy es a ojo: la caída del hombro, el grueso y el fino, y la proporción de la celda.", "pendientes"),
-    numerada("Probar el repujado a dos manos, el frotado y el estampado: qué papel, qué grafito y cuántas frotadas aguanta una placa.", "pendientes"),
-    numerada("Verificar los datos de Posnansky, el nombre del ídolo y la ficha del «vaso».", "pendientes"),
+    numerada("Medir en el libro, con regla, la proporción de la celda, las descendentes, la caída del hombro, el grueso y el fino. Medir la piscina.", "pendientes"),
+    numerada("Tres placas de prueba, la o, la a y el punto y coma: si el aluminio aguanta, si el canal son dos orillas o un surco, cuántas frotadas resiste, si se ve en el agua y si la voz la mueve.", "pendientes"),
     numerada("Decidir con Rebeca los nombres de los estilos (`08`).", "pendientes"),
-    numerada("Leer entero Villanueva Criales (2024) y anotar con página lo que se use.", "pendientes"),
+    numerada("Verificar los datos de Posnansky, el nombre del ídolo y la ficha del «vaso», y leer entero Villanueva Criales (2024).", "pendientes"),
     numerada("Confrontar la propuesta de la mano con la de la máquina, placa por placa.", "pendientes"),
   );
 
@@ -720,42 +745,57 @@ function contenido() {
   add(
     H1("Referencias"),
     P("Agüero Piwonka, Carolina; Mauricio Uribe Rodríguez y José Berenguer Rodríguez (2003). «La iconografía Tiwanaku: el caso de la escultura lítica». *Textos Antropológicos* 14 (2): 47-82."),
+    P("American Type Founders Company (1912). *American Specimen Book of Type Styles*. Jersey City. La «New Model Remington», p. 851."),
     P("Anianus (1492). «Manual Mnemonic», grabado. En *Compotus cum commento*."),
+    P("Auer, Alois y Andreas Worring (1852). La impresión natural (*Naturselbstdruck*). Viena: Imprenta Imperial. Auer la contó en *Die Entdeckung des Naturselbstdruckes* (1853)."),
     P("Balcomb, J. T. (1878). «Edison Phonograph with a Carbon Microphone». Grabado coloreado. Wellcome Library."),
+    P("Bell, Alexander Graham (1885). «Hear my voice». Disco de cera del Volta Laboratory, 15 de abril. Smithsonian Institution."),
+    P("Bierpfaff, Jan Christian y Jeremias Falck (hacia 1650). *Libellus Novus Elementorum Latinorum*. Rijksmuseum."),
     P("Bonet, Juan Pablo (1620). *Reduction de las letras, y arte para enseñar a ablar los mudos*. Madrid: F. Abarca de Angulo."),
     P("Bulwer, John (1644). *Chirologia, or the Naturall Language of the Hand*. Londres."),
-    P("Catich, Edward M. (1968). *The Origin of the Serif: Brush Writing and Roman Letters*. Davenport: Catfish Press."),
-    P("Chladni, Ernst Florens Friedrich (1787). *Entdeckungen über die Theorie des Klanges*. Leipzig: Breitkopf und Härtel."),
     P("Cárcamo Pino, Mauricio A. (2025a). «Oralitura/literatura y manuaje/lenguaje: una revisión por reescritura». *Revista Chilena de Literatura* 112: 233-264."),
     P("Cárcamo Pino, Mauricio A. (2025b). «Madera, herramientas y manuaje. Notas para una ontología evolutiva del diseñar». *Revista Arteoficio* 21: 5-12."),
+    P("Catich, Edward M. (1968). *The Origin of the Serif: Brush Writing and Roman Letters*. Davenport: Catfish Press."),
+    P("Chladni, Ernst Florens Friedrich (1787). *Entdeckungen über die Theorie des Klanges*. Leipzig: Breitkopf und Härtel."),
     P("Cooperrider, Kensy (2022). «Handy Mnemonics: The Five-Fingered Memory Machine». *The Public Domain Review*."),
+    P("Dermisache, Mirtha (desde 1967). Escrituras."),
     P("Faraday, Michael (1831). «On a peculiar class of acoustical figures; and on certain forms assumed by groups of particles upon vibrating elastic surfaces». *Philosophical Transactions of the Royal Society of London* 121."),
     P("Feuillet, Raoul-Auger (1701). *Choregraphie, ou l’art de décrire la dance*. París."),
     P("Fry, Edmund (1799). *Pantographia*. Londres."),
     P("Haüy, Valentin (1786). *Essai sur l’éducation des aveugles*. París: impreso por los niños ciegos, bajo la dirección de Clousier."),
+    P("Hoefnagel, Joris (hacia 1595). Guía para construir las letras. En el libro de modelos de caligrafía de Georg Bocskay. Getty Museum, Ms. 20."),
+    P("«The Human Alphabet» (1534-1789). Alfabetos hechos con cuerpos. Colección de *The Public Domain Review*."),
     P("Johnson, Galen A. (2007). «Forest and Philosophy: Toward an Aesthetics of Wood». *Environmental Philosophy* 4 (1-2): 59-75."),
     P("Kempelen, Wolfgang von (1791). *Mechanismus der menschlichen Sprache nebst der Beschreibung seiner sprechenden Maschine*. Viena."),
     P("LettError (Erik van Blokland y Just van Rossum) (1990). *Beowolf*. Fuente tipográfica."),
     P("Mahendran, Vaishnavi (2020). *EthnoGraphemes: Scripts as Vessels for Culture*. Tesis de maestría en Diseño Gráfico, Rhode Island School of Design."),
-    P("Murray, Jason (2026). «A Taxonomy of Visuals». Reel de Instagram, Modern Art Direction (1 min 42 s). No se encontró una página del método."),
+    P("Moon, William (1845). El tipo Moon."),
     P("Moore, Thomas (1855). *The Ferns of Great Britain and Ireland*. Edición de John Lindley; láminas de impresión natural de Henry Bradbury. Londres: Bradbury and Evans."),
     P("Moreda Rodríguez, Eva (2021). *Inventing the Recording: The Phonograph and National Culture in Spain, 1877-1914*. Nueva York: Oxford University Press."),
+    P("Murray, Jason (2026). «A Taxonomy of Visuals». Reel de Instagram, Modern Art Direction (1 min 42 s). No se encontró una página del método."),
     P("Page, Wm. H. & Co. (1874). *Specimens of Chromatic Wood Type, Borders, Etc.*"),
     P("Paz Prada, Rebeca, con CreaciónxAcuerpamiento (2026). *Contener una ruina: acciones para desenterrar una voz*. Video en bucle y acción en vivo. Artefacto Tatuajes, La Paz, 22 de agosto."),
+    P("Posnansky, Arthur (1912). *Guía general ilustrada para la investigación de los monumentos prehistóricos de Tihuanacu é Islas del Sol y la Luna*. La Paz: Imprenta H. Heitmann."),
     P("Posnansky, Arthur (1945). *Tihuanacu, la cuna del hombre americano / Tihuanacu, the Cradle of American Man*, tomo I. Traducción de James F. Shearer. Nueva York: J. J. Augustin."),
-    P("*Punctuation Personified: or, Pointing Made Easy* (1824). Londres: John Harris."),
     P("Public Domain Image Archive. The Public Domain Review. pdimagearchive.org. Las imágenes y los libros de dominio público, con su página, están en `tipografia/10_imagenes_de_dominio_publico.md`."),
     P("Publicius, Jacobus (1482). «Mnemonic Alphabet», grabado. En *Ars Oratoria. Ars Epistolandi. Ars Memorativa*."),
+    P("*Punctuation Personified: or, Pointing Made Easy* (1824). Londres: John Harris."),
     P("Salazar, Cristian G. y Mauricio A. Cárcamo Pino (2021). «Acerca del “lenguaje” de las manos (manuaje). Una conversación con Mauricio Cárcamo». *Arte, Individuo y Sociedad* 33 (4): 1481-1487."),
+    P("Scott de Martinville, Édouard-Léon (1857-1860). Los fonautogramas. Según First Sounds (2008)."),
     P("Silvestre, Joseph-Balthazar (1843). *Alphabet-album: collection de soixante feuilles d’alphabets historiés et fleuronnés*. París."),
+    P("Squier, E. George (1877). *Peru: Incidents of Travel and Exploration in the Land of the Incas*. Nueva York: Harper & Brothers."),
     P("Stübel, Alphons y Max Uhle (1892). *Die Ruinenstaette von Tiahuanaco im Hochlande des alten Peru*. Leipzig: Hiersemann."),
     P("Tshuma, Osmond (2025). *Afrography: Scripting Futures Anchored in Culture & Community*. Tesis de maestría en Diseño Gráfico, Rhode Island School of Design."),
-    P("Villanueva Criales, Juan (2024). «Drunken Mountains: Analysis of the Bennett and Ponce Monoliths of Tiwanaku (AD 500–1100) from a Multispecies Perspective». *Latin American Antiquity*. DOI 10.1017/laq.2023.72."),
+    P("Vicuña, Cecilia (2018). *Quipu desaparecido* (*Disappeared Quipu*). Instalación. Brooklyn Museum y Museum of Fine Arts, Boston."),
+    P("Villanueva Criales, Juan (2024). «Drunken Mountains: Analysis of the Bennett and Ponce Monoliths of Tiwanaku (AD 500–1100) from a Multispecies Perspective». *Latin American Antiquity* 36 (1): 181-201 (en línea desde 2024). DOI 10.1017/laq.2023.72."),
     P("Watts Hughes, Margaret (1891). «Visible Sound: Voice-Figures». *The Century Magazine* 42."),
+    P("Wiener, Charles (1880). *Pérou et Bolivie: récit de voyage*. París: Hachette."),
     P("Worthington, A. M. (1895). *The Splash of a Drop*. Londres."),
+    P("Xu Bing (1987-1991). *Tianshu* (*Libro del cielo*). Tipos de madera, libros y rollos."),
+    P("Fuentes de contraste (§11.2): *Lithos* (Carol Twombly, Adobe, 1989), *Neuland* (Rudolf Koch, 1923), *Kigelia* (Mark Jamra y Neil Patel, 2018), *Silabario Amazónico* (Juan Casco) y *Tiwanacu*, esta última según el catálogo de Luc Devroye. De *Ablanda* (UCB, 2021), del *Silabario* y de *Tiwanacu* falta confirmar los datos."),
     P("El libro que reproduce la lámina «según Posnansky»: sin identificar."),
     H2("Documentos del proyecto"),
-    P("`tipografia/01` a `10` (la obra, las tesis, el sistema, la gramática, el taller, la migración, la ética, Posnansky, los nombres, las manos y las imágenes de dominio público), `simulacion/informe.md` (la propuesta de la máquina), `planos/` (los planos de la anatomía base, en SVG, PDF y DXF), `taxonomia/` (las referencias por su mecanismo, nueve láminas A3), `aplicacion/` (las decisiones de la letra, en el navegador) y `digital/poliza.py` (la póliza en OpenType)."),
+    P("`tipografia/01` a `12` (la obra, las tesis, el sistema, la gramática, el taller, la migración, la ética, Posnansky, los nombres, las manos, las imágenes de dominio público, los proyectos afines y la revisión de las decisiones), `simulacion/informe.md` (la propuesta de la máquina), `planos/` (los planos de la anatomía base, en SVG, PDF y DXF), `taxonomia/` (las referencias por su mecanismo, diez láminas A3), `especimen/` (dieciséis páginas), `editorial/` (el libro que junta todo), `aplicacion/` (las decisiones de la letra, en el navegador) y `digital/poliza.py` (la póliza en OpenType)."),
     H1("Colofón"),
     P("Compuesto en Newsreader (Production Type) y Courier Prime (Alan Dague-Greene), las dos con licencia SIL Open Font License e incrustadas en este archivo. Los mapas se dibujan con código (`tipografia/informe/mano.py`, `materia.py` y `mapas.py`), tomando como modelo las versiones mejoradas de Joaquin Max Cuevas Ventura, y el documento se arma con `tipografia/informe/informe.js`."),
     P("La letra de mano de los mapas es una fuente, La Belle Aurore (Kimberly Geswein, SIL Open Font License), no una mano. Las líneas tiemblan por cálculo; el aluminio, el grafito y el agua son filtros, no fotos. Los mapas se pueden repasar a mano sobre una impresión: sería la versión que el proyecto pide."),
@@ -775,14 +815,14 @@ function contenido() {
 // ------------------------------------------------------------------ el documento
 async function main() {
   const estilos = {
-    default: { document: { run: { font: F.texto, size: 21, color: TINTA } } },
+    default: { document: { run: { font: F.texto, size: 21, color: TINTA, language: { value: "es-BO" } } } },
     paragraphStyles: [
       { id: "Normal", name: "Normal", run: { font: F.texto, size: 21 },
-        paragraph: { spacing: { after: 120, line: 300, lineRule: LineRuleType.AUTO } } },
+        paragraph: { spacing: { after: 110, line: 292, lineRule: LineRuleType.AUTO } } },
       { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
-        run: { font: F.ligera, size: 44, color: TINTA }, paragraph: { spacing: { before: 0, after: 280 }, outlineLevel: 0 } },
+        run: { font: F.ligera, size: 44, color: TINTA }, paragraph: { spacing: { before: 0, after: 220 }, outlineLevel: 0 } },
       { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
-        run: { font: F.media, size: 26, color: TINTA }, paragraph: { spacing: { before: 320, after: 120 }, outlineLevel: 1 } },
+        run: { font: F.media, size: 26, color: TINTA }, paragraph: { spacing: { before: 250, after: 90 }, outlineLevel: 1 } },
       { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { font: F.mono, size: 18, color: GRIS }, paragraph: { spacing: { before: 200, after: 80 }, outlineLevel: 2 } },
     ],
@@ -808,7 +848,7 @@ async function main() {
     children: s.hijos,
   }));
   const doc = new Document({
-    creator: "Contenida",
+    creator: "Joaquin Max Cuevas Ventura",
     title: "Contenida: informe de decisiones",
     description: "Informe de decisiones del proyecto tipográfico Contenida, con seis mapas.",
     styles: estilos,

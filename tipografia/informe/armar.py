@@ -4,6 +4,8 @@ Uso (desde la raíz del repositorio):
     python3 tipografia/informe/mapas.py      # los seis mapas (si cambiaron)
     python3 tipografia/informe/armar.py
 
+Antes fotografía la aplicación (capturar_aplicacion.py), para que su captura sea la de hoy.
+
 Necesita node con el paquete docx (npm install docx; NODE_PATH si está en otra carpeta),
 fontTools y brotli. Con LibreOffice (soffice, con Writer) y PyMuPDF, además convierte a PDF,
 busca en qué página cae cada título y vuelve a armar el .docx con el índice paginado.
@@ -20,6 +22,25 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 DOCX = AQUI / "contenida_informe_de_decisiones.docx"
 PDF = DOCX.with_suffix(".pdf")
+
+
+DETALLES = {                 # imagen: (PDF, hoja, recuadro en mm). Una hoja A3 entera no se lee en una página de un libro
+    "P-03_detalle.png": ("planos/contenida_planos.pdf", 3, (22, 13, 272, 182)),
+    "R-01_detalle.png": ("taxonomia/contenida_taxonomia.pdf", 1, (22, 91, 281, 272)),
+    "R-02_detalle.png": ("taxonomia/contenida_taxonomia.pdf", 2, (25, 28, 280, 186)),
+}
+
+
+def detalles():
+    """Los recortes de las láminas A3 que van en el informe y en el libro, a 220 ppp."""
+    try:
+        import pymupdf
+    except ImportError:
+        return
+    mm = 72 / 25.4
+    for nombre, (pdf, hoja, caja) in DETALLES.items():
+        with pymupdf.open(AQUI.parent / pdf) as doc:
+            doc[hoja].get_pixmap(dpi=220, clip=pymupdf.Rect(*(v * mm for v in caja))).save(AQUI / "img" / nombre)
 
 
 def armar_docx():
@@ -58,6 +79,9 @@ def paginar(pdf):
 
 
 def main():
+    from capturar_aplicacion import capturar
+    capturar()
+    detalles()
     armar_docx()
     with tempfile.TemporaryDirectory() as tmp:
         pdf = a_pdf(tmp)

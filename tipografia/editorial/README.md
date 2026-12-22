@@ -6,13 +6,14 @@ Un solo documento editorial con todo el proyecto: el informe de decisiones, los 
 
 | Archivo | Qué es |
 |---|---|
-| `contenida_libro.pdf` | **El libro, para leer en pantalla:** 225 × 250 mm, sobre el papel del proyecto, con tapa y contratapa (83 páginas, más las tapas) |
-| `contenida_libro_imprenta.pdf` | El libro para la imprenta: papel blanco, 3 mm de sangre y marcas de corte (83 páginas) |
+| `contenida_libro.pdf` | **El libro, para leer en pantalla:** 225 × 250 mm, sobre el papel del proyecto, con tapa y contratapa (84 páginas, más las tapas), con marcadores |
+| `contenida_libro_imprenta.pdf` | El libro para la imprenta: papel blanco, 3 mm de sangre, marcas de corte y el texto a dos tintas (84 páginas) |
 | `contenida_cubierta_imprenta.pdf` | La cubierta para la imprenta: el pliego con el lomo, en dos páginas: lo que va en tinta y las planchas de relieve seco y troquel |
-| `imagenes.md` | Las 73 figuras con su página, de dónde salen en el repositorio y su estado |
+| `imagenes.md` | Las 75 figuras con su página, de dónde salen en el repositorio y su estado |
 | `muestras/` | Ocho dobles páginas en JPG |
 | `armar.py` | Arma todo: `python3 tipografia/editorial/armar.py` |
 | `libro.py`, `planas.py`, `cubierta.py`, `estilo.css` | Las piezas, las páginas compuestas, la cubierta y el sistema en CSS |
+| `dos_tintas.py` | Pasa los colores del PDF de imprenta a negro y un directo violeta (necesita `pikepdf`) |
 | `extraer_informe.js` | Saca el texto de `../informe/informe.js`: si el informe cambia, el libro cambia |
 | `placas_de_cerca.py`, `imagenes/` | Tres placas de la simulación a su resolución de trabajo, para «la placa, de cerca» |
 
@@ -25,7 +26,9 @@ python3 tipografia/editorial/armar.py --imprenta   # el libro y la cubierta para
 python3 tipografia/editorial/armar.py --sin-pdf    # solo .cache/libro/libro.html, para `npx vivliostyle preview`
 ```
 
-Necesita Node, Python 3 con Pillow, NumPy y PyMuPDF, y Chromium (si no está el de Playwright, Vivliostyle baja el suyo; la variable `CHROMIUM` elige otro). `pyphen` corta las palabras en español; sin él, el texto va sin cortes. Las placas de cerca se rehacen con `python3 tipografia/editorial/placas_de_cerca.py` (medio minuto). Todo lo que se arma va a `.cache/`, que no entra en el repositorio.
+Necesita Node, Python 3 con Pillow, NumPy y PyMuPDF (y pikepdf para la imprenta), y Chromium (si no está el de Playwright, Vivliostyle baja el suyo; la variable `CHROMIUM` elige otro). `pyphen` corta las palabras en español; sin él, el texto va sin cortes. Las placas de cerca se rehacen con `python3 tipografia/editorial/placas_de_cerca.py` (medio minuto). Todo lo que se arma va a `.cache/`, que no entra en el repositorio.
+
+Al terminar, `armar.py` comprueba el PDF y avisa si el número de páginas no es múltiplo de 4, si un salto repite texto, si se coló una letra ajena o si una página quedó en blanco o casi vacía.
 
 ## Las cinco referencias
 
@@ -72,6 +75,7 @@ No hay letra de mano. La Belle Aurore, la fuente de los mapas, imita una mano; e
 |---|---|---|
 | Propia | Sin marco | `propia` |
 | Propuesta de la máquina | Punteado | `propuesta de la máquina`, punteada |
+| Propia, con formas de la máquina (planos, mapas, láminas, espécimen) | Sin marco | `propia, con formas de la máquina`, punteada |
 | Hallada en la lámina | Continuo | `hallada en la lámina` |
 | Dominio público | Sin marco | `dominio público` |
 | Pendiente de permiso o de la mano | Un lugar vacío, punteado en violeta | `pendiente`, en violeta |
@@ -90,26 +94,27 @@ Todo marco se abre abajo, en su punto más bajo: el desagüe. Las imágenes de l
 | 8 | 1 | Introducción: una tipografía que contiene |
 | 13 | 2 | Marco: de dónde vienen las ideas |
 | 19 | 3 | La obra, decisión por decisión |
-| 23 | 4 | El sistema |
-| 28 | intermedio | La caja, celda por celda |
-| 30 | 5 | La gramática: del pie las medidas, de la obra la forma |
-| 38 | intermedio | Los planos de la anatomía base |
-| 39 | 6 | Los estados: una familia sin pesos |
-| 42 | intermedio | Una letra de punta a punta |
-| 44 | 7 | El taller: trece acciones en tres cuadernos |
-| 46 | intermedio | La ficha y el registro de las 119 placas |
-| 48 | 8 | La propuesta de la máquina |
-| 52 | intermedio | La placa, de cerca; los estados, simulados |
-| 56 | 9 | Retórica y poética |
-| 60 | intermedio | El poema en la caja |
-| 62 | 10 | Lo digital, si cierra |
-| 64 | 11 | Lo que está alrededor |
-| 71 | intermedio | El atlas y la taxonomía de las referencias |
-| 73 | 12 | Ética, fuentes y pendientes |
-| 76 | intermedio | Las láminas de exposición |
+| 22 | 4 | El sistema |
+| 26 | intermedio | La caja, celda por celda |
+| 28 | 5 | La gramática: del pie las medidas, de la obra la forma |
+| 36 | intermedio | Los planos de la anatomía base |
+| 37 | 6 | Los estados: una familia sin pesos |
+| 40 | intermedio | Una letra de punta a punta |
+| 42 | 7 | El taller: trece acciones en tres cuadernos |
+| 44 | intermedio | La ficha y el registro de las 119 placas |
+| 46 | 8 | La propuesta de la máquina |
+| 50 | intermedio | La placa, de cerca; los estados, simulados |
+| 54 | 9 | Retórica y poética |
+| 58 | intermedio | El poema en la caja |
+| 60 | 10 | Lo digital, si cierra |
+| 62 | 11 | Lo que está alrededor |
+| 68 | intermedio | El atlas, en doble página, y la taxonomía de las referencias |
+| 71 | 12 | Ética, fuentes y pendientes |
+| 74 | intermedio | Las láminas de exposición; el espécimen |
 | 78 | | Referencias |
 | 80 | | Las imágenes, con su origen y su estado |
 | 83 | | Colofón |
+| 84 | | Para quien lee: renglones para escribir a mano |
 
 El texto de los capítulos es el del informe de decisiones, sin cambios salvo tres frases (ver «Cómo seguir»). Lo nuevo son los intermedios: páginas compuestas que muestran lo que el informe solo cuenta.
 
@@ -117,17 +122,19 @@ El texto de los capítulos es el del informe de decisiones, sin cambios salvo tr
 
 | Plana | Página | Qué hace |
 |---|---|---|
-| La portadilla | 1 | La celda 1 con la coma de «KOCHAMAMA,», el primer signo hallado, recortada de la foto. Es lo que se ve por la puerta de la tapa |
+| La portadilla | 1 | La celda 1 con la coma, a máquina: es lo que se ve por la puerta de la tapa. Debajo, de dónde sale: «KOCHAMAMA,», con sus letras recortadas de la foto |
 | El pie de la lámina | 6–7 | A la izquierda, el pie a máquina, con la primera aparición de cada signo hallado y el número de su celda; a la derecha, las 336 letras de la foto, cada una en su celda de 0,90 |
-| La caja, celda por celda | 28–29 | La caja de 8 × 7 a la escala de la retícula: en las 30 halladas, su primera aparición en el pie; punteado, lo que falta hacer. Al lado, el índice de la caja y la póliza |
-| Los planos | 38 | Los doce planos de la anatomía base |
-| Una letra de punta a punta | 42–43 | La cadena de la «a» y de la «z» cruza el lomo |
-| La ficha y las 119 placas | 46–47 | La ficha de hallazgo en blanco, para la mano, junto a la que llenó la máquina; y el registro de las 119 placas, con una columna para la mano |
-| La placa, de cerca | 52–53 | La placa de la máquina, a la mitad, ya hecha; la de la mano, a tamaño real, por hacer |
-| Los estados, simulados | 54–55 | Las ocho láminas de la simulación |
-| El poema en la caja | 60–61 | El poema verso a verso, cada signo en su celda: así se compone con las placas. En violeta, los once versos que piden una letra reconstruida |
-| El atlas y la taxonomía | 71–72 | R-09, con las imágenes de dominio público, y las otras nueve láminas |
-| Las láminas de exposición | 76–77 | Las diecisiete láminas, de a doce lugares |
+| La caja, celda por celda | 26–27 | La caja de 8 × 7 a la escala de la retícula: en las 30 halladas, su primera aparición en el pie; punteado, lo que falta hacer. Al lado, el índice de la caja y la póliza |
+| Los planos | 36 | Los doce planos de la anatomía base |
+| Una letra de punta a punta | 40–41 | La cadena de la «a» y de la «z» cruza el lomo |
+| La ficha y las 119 placas | 44–45 | La ficha de hallazgo en blanco, para la mano, junto a la que llenó la máquina; y el registro de las 119 placas, con una columna para la mano |
+| La placa, de cerca | 50–51 | La placa de la máquina, a la mitad, ya hecha; la de la mano, a tamaño real, por hacer |
+| Los estados, simulados | 52–53 | Las ocho láminas de la simulación |
+| El poema en la caja | 58–59 | El poema verso a verso, cada signo en su celda: así se compone con las placas. En violeta, los once versos que piden una letra reconstruida |
+| El atlas y la taxonomía | 68–70 | R-09 en doble página, casi a su tamaño, y las otras nueve láminas |
+| Las láminas de exposición | 74–75 | La portada, grande, y las otras dieciséis |
+| El espécimen | 76–77 | Sus dieciséis páginas, de a ocho |
+| Para quien lee | 84 | Renglones vacíos: la primera lectora es Rebeca |
 
 La tapa es la tapa de la caja (D4): sin título, las 56 celdas en relieve seco, sin tinta, y la celda 1 calada: por esa puerta se ve la coma de la página 1. El título va en el lomo y en la contratapa.
 
@@ -145,12 +152,12 @@ La tapa es la tapa de la caja (D4): sin título, las 56 celdas en relieve seco, 
 
 ## Para la imprenta
 
-`contenida_libro_imprenta.pdf` y `contenida_cubierta_imprenta.pdf` están en RGB, con sangre y marcas de corte. Antes de imprimir:
+`contenida_libro_imprenta.pdf` y `contenida_cubierta_imprenta.pdf` llevan sangre y marcas de corte. `dos_tintas.py` pasa el texto y los trazos a negro solo y al directo «Violeta Contenida», y las imágenes sin color, a grises. Antes de imprimir:
 
-- **Tintas.** El libro está pensado a dos tintas: negro y un directo violeta, igualado en la imprenta con la tinta del esténcil. Las fotos simuladas del agua y de la voz piden color (el verde de su luz): o van a cuatro colores en esos pliegos, o se aceptan en dos tintas. Lo decide la prueba.
+- **Tintas.** El libro está pensado a dos tintas: negro y un directo violeta, igualado en la imprenta con la tinta del esténcil. Quedan en RGB, sin perfil de salida, las imágenes que llevan color: los mapas, la gramática, el agua, la voz y las láminas (pp. 12, 18, 21, 32, 35, 39, 41, 53, 56, 68, 69 y 75–77). O van a cuatro colores en esos pliegos, o se convierten a las dos tintas. Lo decide la prueba, y el perfil lo da la imprenta.
 - **Papel.** Interior ahuesado sin estucar, de 100 a 120 g; tapa de cartulina sin estucar, de unos 300 g, que tome bien el relieve seco.
 - **Cubierta.** Una plancha de relieve seco para las 55 celdas y un troquel de 20,4 × 22,6 mm en la celda 1, a 19 mm del lomo y 28 mm del borde de arriba (página 2 del PDF de la cubierta).
-- **Lomo.** 7,3 mm para 83 páginas, a 0,15 mm por hoja: se confirma con el papel elegido. `cubierta.py` lo recalcula (`LOMO_POR_HOJA`).
+- **Lomo.** 7,3 mm para 84 páginas, a 0,15 mm por hoja: se confirma con el papel elegido. `cubierta.py` lo recalcula (`LOMO_POR_HOJA`).
 - **Encuadernación.** Cosida, con lomo abierto, para que abra plano.
 
 ## Cómo seguir

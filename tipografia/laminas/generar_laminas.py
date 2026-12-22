@@ -743,6 +743,18 @@ def correr(args):
     subprocess.run(base + args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def firmar(ruta):
+    """El autor del proyecto, en los datos del PDF: Chromium no lo escribe."""
+    try:
+        import pymupdf
+    except ImportError:
+        return
+    doc = pymupdf.open(ruta)
+    doc.set_metadata({**doc.metadata, "author": "Joaquin Max Cuevas Ventura", "subject": "Contenida: acciones para componer una voz"})
+    doc.saveIncr()
+    doc.close()
+
+
 def main():
     HTML.mkdir(exist_ok=True)
     PNG.mkdir(exist_ok=True)
@@ -761,6 +773,7 @@ def main():
     ruta = HTML / "todas.html"
     ruta.write_text(pagina("\n".join(todas), imprimir=True), encoding="utf8")
     correr([f"--print-to-pdf={AQUI / 'contenida_laminas.pdf'}", "--no-pdf-header-footer", ruta.as_uri()])
+    firmar(AQUI / "contenida_laminas.pdf")
     print("listo:", AQUI / "contenida_laminas.pdf")
 
 

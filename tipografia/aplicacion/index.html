@@ -60,6 +60,8 @@ h1 { font-weight: 300; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.02; m
 .plano-cabeza .estado.r { color: var(--violeta); }
 .plano-cabeza .receta { font-style: italic; color: var(--gris); flex-basis: 100%; margin: 0; font-size: 15px; }
 #plano { width: 100%; height: auto; display: block; background: var(--papel); border: 1px solid var(--filete); }
+/* en el teléfono, el plano mide la mitad: los rótulos crecen y los menores se callan (están en la lista de abajo) */
+@media (max-width: 720px) { #plano text { font-size: 23px; } #plano .chico { display: none; } }
 .medidas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; }
 .medidas li span { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
 .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

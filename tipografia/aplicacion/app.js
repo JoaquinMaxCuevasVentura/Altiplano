@@ -230,7 +230,7 @@
     { id: "canal", rombo: "P-02 · 1", nombre: "el canal", origen: "medida del pie", claves: ["canal"],
       dibujo() {
         const s = 1.9, cx = 180, yh = 76, yp = 204, o = [];
-        o.push(texto(16, 22, "corte A–A · dos orillas; el canal, entre ellas"));
+        o.push(texto(16, 22, "corte A–A · dos orillas"));
         const corte = (v, estilo) => {
           const w = v.canal * s, g = 11.4, h = 15;          // cada orilla: el surco del punzón, 3 mm con sus lomas
           const orilla = (x) => `H${f(x - g)} C${f(x - g * 0.35)},${yh} ${f(x - g * 0.55)},${yh + h} ${f(x)},${yh + h} S${f(x + g * 0.35)},${yh} ${f(x + g)},${yh}`;
@@ -581,7 +581,7 @@
         `<path d="M${xn},${y} l0,-10 h6 z" fill="${TINTA}"/>` +
         `<text x="${xn + 10}" y="${y - 3}" font-family="Courier Prime, monospace" font-size="13" fill="${TINTA}">${nivelUPM(y)}</text>`);
     }
-    o.push(`<text x="${cx1 + 40}" y="${cy0 - 8}" font-family="Courier Prime, monospace" font-size="11" fill="${GRIS}">NIVELES (UPM)</text>`);
+    o.push(`<text class="chico" x="${cx1 + 40}" y="${cy0 - 8}" font-family="Courier Prime, monospace" font-size="11" fill="${GRIS}">NIVELES (UPM)</text>`);
     // el cuerpo
     o.push(`<path d="${dTrazo(r.geo)}" fill="url(#metal)" fill-rule="evenodd" stroke="${rec ? VIOLETA : TINTA}" ` +
       `stroke-width="${rec ? 2.2 : 2}" ${rec ? 'stroke-dasharray="0.5 4.5" stroke-linecap="round"' : ""} stroke-linejoin="round"/>`);
@@ -599,22 +599,22 @@
       if (vistas.has(k)) continue;
       vistas.add(k);
       o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${VIOLETA}"/>` +
-        `<text x="${(x + 7).toFixed(1)}" y="${(y - 6).toFixed(1)}" font-family="Courier Prime, monospace" font-size="11" fill="${VIOLETA}" ` +
+        `<text class="chico" x="${(x + 7).toFixed(1)}" y="${(y - 6).toFixed(1)}" font-family="Courier Prime, monospace" font-size="11" fill="${VIOLETA}" ` +
         `paint-order="stroke" stroke="${PAPEL}" stroke-width="3">${esc(n)}</text>`);
     }
     // cotas: los lados y la tinta, en mm de la placa (UPM)
-    const yc = 624;
+    const yc = 622;
     o.push(cotaPlano(cx0, x0, yc, coma((x0 - cx0) / 4)));
     o.push(cotaPlano(x0, x1, yc, mmU(x1 - x0)));
     o.push(cotaPlano(x1, cx1, yc, coma((cx1 - x1) / 4)));
-    o.push(cotaPlano(cx0, cx1, yc + 24, `celda ${mmU(cx1 - cx0)} · avance`));
+    o.push(cotaPlano(cx0, cx1, yc + 34, `celda ${mmU(cx1 - cx0)} · avance`));
     // la gravedad, en lugar del norte
-    const gx = 660, gy = 40;
+    const gx = 672, gy = 130;
     o.push(`<circle cx="${gx}" cy="${gy}" r="16" fill="none" stroke="${TINTA}" stroke-width="1"/>` +
       `<line x1="${gx}" y1="${gy - 22}" x2="${gx}" y2="${gy + 8}" stroke="${TINTA}" stroke-width="1.2"/>` +
       `<path d="M${gx},${gy + 20} l-6,-14 h12 z" fill="${TINTA}"/>` +
-      `<text x="${gx}" y="${gy + 36}" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10" fill="${TINTA}">GRAVEDAD</text>`);
-    o.push(`<text x="-100" y="662" font-family="Courier Prime, monospace" font-size="11" fill="${GRIS}">placa de 150 mm · 4 px = 1 mm · ` +
+      `<text class="chico" x="${gx}" y="${gy + 36}" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10" fill="${TINTA}">GRAVEDAD</text>`);
+    o.push(`<text class="chico" x="-100" y="-12" font-family="Courier Prime, monospace" font-size="11" fill="${GRIS}">placa de 150 mm · 4 px = 1 mm · ` +
       `1000 UPM = la celda · Contenida · propuesta de la máquina</text>`);
     return o.join("");
   }
@@ -752,6 +752,8 @@
   });
 
   // ------------------------------------------------------------------ arrancar
+  // index.html#a abre en la «a»
+  try { const pedido = decodeURIComponent(location.hash.slice(1)); if (pedido && G.RECETAS[pedido]) seleccion = pedido; } catch (e) { /* un # que no es un signo */ }
   if (!G.RECETAS[seleccion]) seleccion = "o";
   armarDetalles();
   armarRapido();

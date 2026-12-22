@@ -5,8 +5,8 @@ Uso (desde la raíz del repositorio):
     python3 tipografia/taxonomia/generar_taxonomia.py [--solo R-03]
 
 Escribe en tipografia/taxonomia/:
-  svg/R-00_… R-08_….svg      nueve láminas A3 apaisadas,
-  png/R-00_… R-08_….png      vistas previas,
+  svg/R-00_… R-09_….svg      diez láminas A3 apaisadas,
+  png/R-00_… R-09_….png      vistas previas,
   contenida_taxonomia.pdf    las nueve, una por página, en A3, con los enlaces a los archivos.
 
 Usa la hoja de los planos (planos/dibujo.py): el marco, el cajetín, las líneas,
@@ -1854,7 +1854,9 @@ def r09(h):
     # las bocas: la cadena del taller
     n = len(T.COLUMNAS)
     yn = 208.0
-    xs = [XA + 4 + i * (XB - XA - 8) / (n - 1) for i in range(n)]
+    # un aire entre el segundo cuaderno y el tercero: ahí se parte la lámina en la doble página del libro
+    aire, corte = 24.0, 1 + max(i for i, c in enumerate(T.COLUMNAS) if c[2] == 2)
+    xs = [XA + 4 + i * (XB - XA - 8 - aire) / (n - 1) + (aire if i >= corte else 0) for i in range(n)]
     cuenta = cuenta_columnas()
     # las líneas: de cada celda, por su desagüe, a cada acción donde cae
     canales = {}           # canal (entre columnas) → líneas que bajan por él
@@ -2025,6 +2027,18 @@ FUNCIONES = {"R-00": r00, "R-01": r01, "R-02": r02, "R-03": r03, "R-04": r04, "R
              "R-07": r07, "R-08": r08, "R-09": r09}
 
 
+def firmar(ruta):
+    """El autor del proyecto, en los datos del PDF: Chromium no lo escribe."""
+    try:
+        import pymupdf
+    except ImportError:
+        return
+    doc = pymupdf.open(ruta)
+    doc.set_metadata({**doc.metadata, "author": "Joaquin Max Cuevas Ventura", "subject": "Contenida: acciones para componer una voz"})
+    doc.saveIncr()
+    doc.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--solo", help="solo esta lámina (R-03, por ejemplo), sin el PDF completo")
@@ -2057,6 +2071,7 @@ def main():
     if args.solo:
         ruta_pdf.unlink()
         return
+    firmar(ruta_pdf)
     print("listo:", ruta_pdf)
 
 

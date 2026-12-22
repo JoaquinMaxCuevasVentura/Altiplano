@@ -129,6 +129,7 @@ def plano(t):
 FIGURAS = []           # una por figura: n, id, qué es, de dónde sale, estado
 ESTADOS = {
     "propia": ("propia", ""),
+    "mixta": ("propia, con formas de la máquina", "maquina"),
     "maquina": ("propuesta de la máquina", "maquina"),
     "hallada": ("hallada en la lámina", ""),
     "dominio": ("dominio público", ""),
@@ -149,7 +150,7 @@ def etiqueta(estado):
 
 
 def pie(n, estado, t, cortar=False):
-    return f'<span class="fn">fig. {n}</span>{etiqueta(estado)}{md(t, cortar)}'
+    return f'<span class="fn">fig. {n}</span> {etiqueta(estado)} {md(t, cortar)}'
 
 
 def fondo(im):
@@ -184,6 +185,18 @@ def caja_de_lamina(im):
 
 def recorte_de_lamina(im):
     return im.crop(caja_de_lamina(im))
+
+
+def sin_titulo(origen, renglones):
+    """El recuadro de una imagen de la simulación sin sus primeros `renglones` de texto, o None si no lleva título."""
+    if not renglones:
+        return None
+    im = Image.open(origen)
+    a = np.asarray(im.convert("L")).astype(np.int16)
+    tinta = np.r_[False, (np.abs(a - a[3, 3]) > 30).any(axis=1), False].astype(int)
+    fines = np.flatnonzero(np.diff(tinta) == -1)
+    comienzos = np.flatnonzero(np.diff(tinta) == 1)
+    return (0, int((fines[renglones - 1] + comienzos[renglones]) // 2), im.width, im.height)
 
 
 def celda_de_lamina(im, celda, columnas=8, filas=7, borde=0.035):
@@ -275,7 +288,7 @@ def en_papel(im_l, papel, tinta=(29, 28, 26)):
 CAMBIOS_DE_TEXTO = [
     ("Este informe ordena esas decisiones", "Este libro ordena esas decisiones"),
     ("El informe incluye también la propuesta de la máquina", "El libro incluye también la propuesta de la máquina"),
-    ("la póliza en OpenType y este informe se hicieron", "la póliza en OpenType, el informe de decisiones y este libro se hicieron"),
+    ("el libro y este informe se hicieron", "el informe de decisiones y este libro se hicieron"),
 ]
 
 
@@ -417,7 +430,8 @@ class Libro:
                 n, tt = partir_numero(b["md"])
                 sid = f"s-{n.replace('.', '-')}"
                 saltos = "".join(e for e in extras.get(n, []) if e.startswith('<span class="salto"'))
-                o.append(f'<h2 id="{sid}" data-corrida="{esc(n)} {esc(plano(minuscula(tt)))}"><span class="n">{esc(n)}</span>'
+                nueva = ' class="pagina-nueva"' if n in self.PAGINA_NUEVA else ""
+                o.append(f'<h2{nueva} id="{sid}" data-corrida="{esc(n)} {esc(plano(minuscula(tt)))}"><span class="n">{esc(n)}</span>'
                          f'{md(tt, False)}{saltos}</h2>')
                 o.extend(e for e in extras.get(n, []) if not e.startswith('<span class="salto"'))
             elif t == "p":
@@ -433,11 +447,12 @@ class Libro:
                 o.append(f'<{etiqueta_lista} class="{lista}">{"".join(items)}</{etiqueta_lista}>')
             elif t == "verso":
                 v = b["md"].replace(" / ", "<br>")
-                o.append(f'<p class="verso">{md(v, False).replace("&lt;br&gt;", "<br>")}</p>')
+                largo = " largo" if len(b["md"]) > 200 and " / " not in b["md"] else ""
+                o.append(f'<p class="verso{largo}">{md(v, False).replace("&lt;br&gt;", "<br>")}</p>')
             elif t == "cita":
                 if "→" in b["md"]:
                     pasos = [p.strip() for p in b["md"].split("→")]
-                    o.append('<p class="cita cadena">' + f" {FLECHA}<br>".join(esc(p) for p in pasos) + "</p>")
+                    o.append('<p class="cita cadena">' + f"&nbsp;{FLECHA} ".join(esc(p) for p in pasos) + "</p>")
                 else:
                     o.append(f'<p class="cita">{md(b["md"], False)}</p>')
             elif t == "tabla":
@@ -460,25 +475,30 @@ class Libro:
         for f in despues or []:
             f()
 
+    PAGINA_NUEVA = {"12.6"}      # secciones que empiezan página, para no dejar tres renglones solos en la siguiente
+
+    TITULOS = {"20_gramatica.png": 2, "21_gramatica_caja.png": 3}      # renglones de título que lleva la imagen: los dice el pie
+
     FIGS_INFORME = {
         "20_gramatica.png": (SIM / "20_gramatica.png", "Los cuatro generadores de la gramática", "maquina", "flota ancho pie-abajo"),
         "21_gramatica_caja.png": (SIM / "21_gramatica_caja.png", "Los 55 cuerpos base en la caja", "maquina",
                                   "flota ancho pie-al-lado"),
-        "P-03_o_cuenca.png": (TIPO / "planos" / "png" / "P-03_o_cuenca.png", "Plano P-03: la o, la cuenca", "propia",
-                              "plana"),
+        "P-03_detalle.png": (TIPO / "informe" / "img" / "P-03_detalle.png", "Plano P-03, detalle: la o, la cuenca", "mixta",
+                             "plana"),
+        "08b_frotadas_de_la_a.jpg": None,  # en el libro, el frotado se ve en los estados simulados y en el espécimen
         "12_cadena_08.jpg": None,         # va de punta a punta de una doble página (planas.punta_a_punta)
         "aplicacion.png": (TIPO / "informe" / "img" / "aplicacion.png", "La aplicación de las decisiones de la letra",
                            "maquina", "plana"),
-        "R-01_metodo.png": (TIPO / "taxonomia" / "png" / "R-01_metodo.png", "Lámina R-01: el método", "propia", "plana"),
-        "R-02_cuadro.png": (TIPO / "taxonomia" / "png" / "R-02_cuadro.png", "Lámina R-02: el cuadro de las referencias",
-                            "propia", "plana"),
+        "R-01_detalle.png": None,          # el método ya está en las tablas de §11.5, y la lámina, en su galería
+        "R-02_detalle.png": (TIPO / "informe" / "img" / "R-02_detalle.png",
+                             "Lámina R-02, detalle: el cuadro de las referencias", "propia", "plana"),
     }
 
     def figura_del_informe(self, b):
         if self.FIGS_INFORME[b["archivo"]] is None:
             return ""
         origen, que, estado, clase = self.FIGS_INFORME[b["archivo"]]
-        return self.figura(origen, que, estado, b["pie"], clase=clase)
+        return self.figura(origen, que, estado, b["pie"], clase=clase, recorte=sin_titulo(origen, self.TITULOS.get(b["archivo"], 0)))
 
     # -------------------------------------------------------------- las planas
     def plana(self, contenido, clase="", pid=None, rotulo=None):
@@ -487,6 +507,11 @@ class Libro:
             self.rotulo = rotulo
         pid_attr = f' id="{pid}"' if pid else ""
         self.add(f'<section class="plana {clase}"{pid_attr} data-rotulo="{esc(self.rotulo)}">', *contenido, "</section>")
+
+    def respiro(self, lineas, clase=""):
+        """Una página con un verso del poema, donde la retícula dejaría una página en blanco."""
+        self.plana([f'<p style="{en(4, 4, 5)};font:italic 14pt/7mm Newsreader;color:#4a2470">{"<br>".join(map(esc, lineas))}</p>',
+                    f'<p class="rotulo" style="{en(4, 4, 5, dy=7 * len(lineas) + 3)}">del poema</p>'], clase=clase, rotulo="")
 
     def plana_figura(self, b):
         """Una figura del informe en su propia página, a todo el ancho, con el pie abajo en c4–c8."""
@@ -504,14 +529,14 @@ class Libro:
     def plana_mapa(self, b):
         n_mapa = b["mapa"]
         origen = TIPO / "informe" / "mapas" / b["archivo"]
-        n, fid = registrar(f"Mapa {n_mapa}", str(origen.relative_to(TIPO)), "propia")
+        n, fid = registrar(f"Mapa {n_mapa}", str(origen.relative_to(TIPO)), "mixta")
         w, h = Image.open(origen).size
         if w > h:                                     # el mapa 2, apaisado: a todo el ancho, el pie abajo
             ancho = ANCHO
             alto = ancho * h / w
             ruta, _ = self.im.preparar(origen, ancho, nombre=f"{n:03d}_mapa_{n_mapa}")
             self.plana([f'<div style="{en(1, 1, 8)}"><img src="{ruta}" style="width:100%" alt=""></div>',
-                        f'<p class="rotulo" style="{en(4, 1, 5, dy=alto + 5)}">{pie(n, "propia", b["pie"])}</p>'],
+                        f'<p class="rotulo" style="{en(4, 1, 5, dy=alto + 5)}">{pie(n, "mixta", b["pie"])}</p>'],
                        pid=fid)
         else:                                         # en c3–c8, a toda la altura; el pie en c1–c2, abajo
             ancho = an(6)
@@ -520,5 +545,5 @@ class Libro:
             ruta, _ = self.im.preparar(origen, ancho, nombre=f"{n:03d}_mapa_{n_mapa}")
             self.plana([f'<div style="left:{ANCHO - ancho:.3f}mm;top:0;width:{ancho:.3f}mm"><img src="{ruta}" '
                         f'style="width:100%" alt=""></div>',
-                        f'<p class="rotulo" style="left:0;bottom:0;width:{an(2)}mm">{pie(n, "propia", b["pie"])}</p>'],
+                        f'<p class="rotulo" style="left:0;bottom:0;width:{an(2)}mm">{pie(n, "mixta", b["pie"])}</p>'],
                        pid=fid)

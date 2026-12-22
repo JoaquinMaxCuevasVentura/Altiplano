@@ -40,6 +40,7 @@ FUENTES_TESTIGO = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
 ]
 FUENTES_ROTULO = [
+    str(Path(__file__).resolve().parent.parent / "laminas" / "fuentes" / "courier-prime-latin-400-normal.woff2"),   # la del proyecto
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
     "/System/Library/Fonts/Menlo.ttc",

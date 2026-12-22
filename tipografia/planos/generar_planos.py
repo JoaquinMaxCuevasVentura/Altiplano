@@ -1702,6 +1702,18 @@ def imprimir(hojas, ruta_pdf):
     tmp.unlink()
 
 
+def firmar(ruta):
+    """El autor del proyecto, en los datos del PDF: Chromium no lo escribe."""
+    try:
+        import pymupdf
+    except ImportError:
+        return
+    doc = pymupdf.open(ruta)
+    doc.set_metadata({**doc.metadata, "author": "Joaquin Max Cuevas Ventura", "subject": "Contenida: acciones para componer una voz"})
+    doc.saveIncr()
+    doc.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", help="guarda (o lee) la geometría de la gramática en este JSON")
@@ -1742,6 +1754,7 @@ def main():
                            ("P-06", "a", "a_gancho_y_gota")):
         dxf(D, M, DXF / f"{cod}_{nombre}.dxf", [s])
     dxf(D, M, DXF / "P-10_caja.dxf", [], caja=True)
+    firmar(ruta_pdf)
     print("listo:", ruta_pdf)
 
 

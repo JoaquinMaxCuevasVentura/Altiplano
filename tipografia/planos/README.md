@@ -16,7 +16,7 @@ Doce láminas A3 que dibujan la concepción formal de *Contenida* con la precisi
 |---|---|---|---|
 | [P-00](png/P-00_indice.png) | Índice, convenciones y el cuadro de las 24 decisiones anatómicas | — | lo hallado y lo reconstruido; las tres reglas de la gravedad |
 | [P-01](png/P-01_celda.png) | La celda y las cuatro líneas, en la placa de 150 mm | 1:1 · 1:3 | el cuerpo (la celda de la cabeza); el ancho (monoespaciada); las líneas (nombres de vasija); la altura de x (1,71) |
-| [P-02](png/P-02_canal.png) | El canal y la chapa: el radio mínimo, lo que no se hace, los cortes A–A y B–B, la intemperie | 2:1 · 5:1 | contraste: ninguno; la curva mínima; remates: ninguno; el desagüe; el relieve |
+| [P-02](png/P-02_canal.png) | El canal y la chapa: el radio mínimo, lo que no se hace, los cortes A–A y B–B, la intemperie | 2:1 · 5:1 | contraste: ninguno; la curva mínima; remates: ninguno; el desagüe; la placa: dos orillas |
 | [P-03](png/P-03_o_cuenca.png) | **o · la cuenca**, con la pared, el desagüe y cómo se construye | 1:1 · 2:1 · 4:1 · 1:2 | el ojo, arriba; la panza, abajo; el sobrepaso; la apertura; el eje |
 | [P-04](png/P-04_l_fuste.png) | **l · el fuste**, con el quiebre y el asiento | 1:1 · 2:1 · 1:2 | el asta en tres planos; arriba, un corte; abajo, el asiento |
 | [P-05](png/P-05_n_hombro.png) | **n · el hombro**, con la familia de arcos y el encuentro tangente | 1:1 · 2:1 · 1:2 | la superelipse; el arranque tangente; la altura del arranque; la bajada |
@@ -36,11 +36,14 @@ Doce láminas A3 que dibujan la concepción formal de *Contenida* con la precisi
 
 ## Lo que los planos encontraron
 
-Medir es también discutir. Al acotar sobre el cuerpo, y no sobre las reglas, aparecieron dos cosas; al volver a medir la lámina, una tercera:
+Medir es también discutir. Al acotar sobre el cuerpo, y no sobre las reglas, aparecieron dos cosas; al volver a medir la lámina, una tercera; en diciembre, otras tres:
 
 1. **La gota de la a dejaba 2,2 mm libres, no 3,5.** La regla pedía 0,4 canal entre la gota y la cuenca, pero lo medía desde la gota sin estirar. Los planos lo encontraron al acotarla. Se resolvió al rehacer la gota como terminal: ahora la gota se adapta al lugar, deja 5,1 mm, y el ojo de la a no se corre (`../03c_gramatica.md`, §4c).
 2. **El quiebre se describía mal.** Cada plano del asta se aparta 1,6° del eje: entre el primero y el segundo hay 3,2°, y entre el segundo y el tercero, 1,6°. Se corrigió la descripción en `gramatica.py` y en `03c`; la forma no cambió.
 3. **La celda medía 0,90, no 0,84.** En la lámina enderezada, sin la perspectiva de la cámara, la retícula de la cabeza mide 0,90 de ancho por alto; la foto de cámara la angostaba (0,86), y el 0,84 quedaba fuera de todas las columnas. La celda pasó a 0,90 el 8 de noviembre: se rehicieron las doce láminas (en el cajetín, «REV. 08.11.2026»), la gramática y el libro. Está en P-11; con las capturas de la lámina, en P-11A, que no se sube.
+4. **La v y la w flotaban, y el 4 y el 9 estaban cerrados.** Ahora `../simulacion/comprobar.py` lo revisa en cada cambio.
+5. **El asiento no medía lo que decía la cota:** 17,8 mm escritos y 11,9 dibujados. Mide 12, y lo dice.
+6. **El corte de P-02 dibujaba un surco ancho,** y el taller repasa el contorno. Ahora muestra las dos orillas, con la revisión «REV. 22.12.2026» en el cajetín.
 
 ## Archivos
 

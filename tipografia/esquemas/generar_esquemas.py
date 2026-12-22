@@ -425,6 +425,18 @@ def a_pdf(paginas, destino):
                         f"--print-to-pdf={destino}", html.as_uri()], check=True, capture_output=True)
 
 
+def firmar(ruta):
+    """El autor del proyecto, en los datos del PDF: Chromium no lo escribe."""
+    try:
+        import pymupdf
+    except ImportError:
+        return
+    doc = pymupdf.open(ruta)
+    doc.set_metadata({**doc.metadata, "author": "Joaquin Max Cuevas Ventura", "subject": "Contenida: acciones para componer una voz"})
+    doc.saveIncr()
+    doc.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--azulejo", type=float, default=150, help="lado del azulejo de pared, en mm")
@@ -455,6 +467,7 @@ def main():
     print("pauta_de_calco.png · ficha_de_hallazgo.png")
     caja_a4 = svg_caja.replace("<svg ", '<svg width="210mm" height="297mm" preserveAspectRatio="xMidYMin meet" ', 1)
     a_pdf([svg_pauta, svg_ficha, caja_a4], AQUI / "plantillas_imprimibles.pdf")
+    firmar(AQUI / "plantillas_imprimibles.pdf")
     print("plantillas_imprimibles.pdf")
 
 

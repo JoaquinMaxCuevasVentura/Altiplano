@@ -136,6 +136,29 @@ Esta vez se midió el cuerpo dibujado y no los parámetros, se rehízo todo en u
 
 **Lo que costó ver.** Varias de estas cosas estaban a la vista desde el principio y pasaron la primera revisión, porque se revisaron los parámetros y los textos por separado. Una regla escrita no es una regla cumplida: hay que medir la letra.
 
+**Los entregables**
+
+| Qué se encontró | Qué se hizo |
+|---|---|
+| La pauta imprimible salía cortada y se llamaba «del azulejo» | Entera, y es la pauta de calco |
+| Textos de 4 y 5 puntos en planos, taxonomía y espécimen | Nada baja de 6 puntos en los planos ni en la taxonomía; en el espécimen, solo los números de celda y de placa |
+| El libro repetía texto en dos saltos, perdía su letra en el poema y tenía 83 páginas | 84, y `editorial/armar.py` comprueba los saltos, las letras y los blancos cada vez que lo arma |
+| Las láminas A3 se achicaban a una página del libro | Se muestran detalles, y el atlas va en doble página |
+| El archivo de imprenta estaba todo en RGB | Texto y trazos en negro y un directo violeta (`editorial/dos_tintas.py`) |
+| La captura de la aplicación era vieja | Se toma sola al armar el informe |
+| El atlas mostraba, reducida, una imagen que se publica con CC BY-ND (la tira de Scott) | Queda el enlace |
+| La portada de las láminas componía el nombre con la letra de la máquina | Muestra sus nueve celdas, vacías |
+
+**Las cifras de la simulación, otra vez**
+
+| | Noviembre | Diciembre |
+|---|---|---|
+| Horas de repujado | 17,2 | 14,7 |
+| Intentos rotos | 18, y una placa que nunca salió | 8 en esta corrida; lo normal, entre 7 y 19. Salen las 119 |
+| Frotadas que se leen: halladas y reconstruidas | 24,6 y 15,2 | 24,6 y 15,1 |
+| Contraste en el agua quieta | 3,73 y 1,28 | 3,73 y 1,28 |
+| Cinta: tramos y pliegues | 438 y 297 | 387 y 265 |
+
 ## 12.9. Lo que queda abierto
 
 1. **Los terminales del pie real.** La letra sustituta termina en pico, sin gota. Falta ver en el libro cómo terminan la a, la c, la f y la r del pie. Si tienen gota, se mide.

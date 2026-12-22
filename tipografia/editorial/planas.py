@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 from libro import (ADENTRO, AFUERA, ALTO, ANCHO, CELDA, CELDAS, CERCA, FICHAS, IMG, LETRAS_PIE, PIE_TEXTO, POEMA, POLIZA, SIM, TIPO, al, an, en,
-                   en_papel, esc, md, PAGINA, pie, plano, primera_aparicion, recorte_testigo, registrar, x, y)
+                   en_papel, esc, md, PAGINA, pie, plano, primera_aparicion, recorte_testigo, registrar, sin_titulo, x, y)
 
 TINTA, VIOLETA, FILETE, GRIS = "#1d1c1a", "#4a2470", "#cfcac0", "#6d6a63"
 MONO = "Courier Prime"
@@ -30,7 +30,9 @@ def marco(x0, y0, w, h, punteado=False, color=TINTA, grosor=0.2, hueco=2.0):
 
 
 def texto_svg(x0, y0, t, tam=2.3, color=TINTA, ancla="start", peso=400, familia=MONO, estilo=""):
-    return (f'<text x="{x0:.3f}" y="{y0:.3f}" font-family="{familia}" font-size="{tam}" font-weight="{peso}" '
+    # la familia va en el estilo y no en el atributo: Vivliostyle renombra las fuentes en el CSS, y con el atributo
+    # el texto caería en la letra del sistema
+    return (f'<text x="{x0:.3f}" y="{y0:.3f}" style="font-family:\'{familia}\'" font-size="{tam}" font-weight="{peso}" '
             f'fill="{color}" text-anchor="{ancla}" {estilo}>{esc(t)}</text>')
 
 
@@ -61,25 +63,39 @@ def img(ruta, estilo):
 
 # ------------------------------------------------------------------ preliminares
 def portadilla(lb):
-    """Página 1. La tapa de la caja tiene una sola puerta, sobre la celda 1 (D4): detrás, la coma."""
-    l = LETRAS_PIE[16]                                   # la coma de «KOCHAMAMA,»: el primer signo hallado
-    assert l["signo"] == "," and l["palabra"] == "KOCHAMAMA"
-    im = Image.open(TIPO / "simulacion" / "testigos" / l["archivo"]).convert("L").crop((l["x0"] - 2, 56, l["x1"] + 2, 96))
-    im = im.resize((im.width * 16, im.height * 16), Image.LANCZOS)
-    n, fid = registrar("La coma de «KOCHAMAMA,», el primer signo hallado", f"simulacion/testigos/{l['archivo']}", "hallada")
-    ruta = guardar_png(en_papel(im, lb.papel), f"{n:03d}_coma")
-    h = 10.0                                              # a 0,25 mm por píxel de la foto: la coma mide unos 4 mm
-    w = h * im.width / im.height
-    lb.coma = dict(ruta=ruta, w=w, arriba=7.0)           # la tapa la deja ver por su puerta
+    """Página 1. La tapa de la caja tiene una sola puerta, sobre la celda 1 (D4): detrás, la coma, a máquina.
+    Abajo, de dónde sale: la palabra del pie que la trae, con sus letras recortadas de la foto."""
+    letras = LETRAS_PIE[7:17]                            # K, O, C, H, A, M, A, M, A y la coma
+    assert "".join(l["signo"] for l in letras) == "KOCHAMAMA," and letras[-1]["palabra"] == "KOCHAMAMA"
+    recortes = [recorte_testigo(l, 4, 100) for l in letras]
+    alto = recortes[0].height
+    tira = Image.new("L", (sum(t.width for t in recortes) + 6 * len(recortes), alto), 255)
+    px = 0
+    for t in recortes:
+        tira.paste(t, (px, 0))
+        px += t.width + 6
+    tira = tira.resize((tira.width * 4, tira.height * 4), Image.BICUBIC)
+    n, fid = registrar("«KOCHAMAMA,»: de ahí sale la coma, el primer signo hallado",
+                       f"simulacion/testigos/{letras[-1]['archivo']}", "hallada")
+    ruta = guardar_png(en_papel(tira, lb.papel), f"{n:03d}_kochamama")
     lb.plana([
         svg([marco(x(1), y(1), an(1), al(1))]),
-        img(ruta, f"left:{x(1) + (an(1) - w) / 2:.3f}mm;top:7mm;width:{w:.3f}mm"),
-        rotulo(en(1, 2, 2), f'<b>celda 1</b><br>La coma que sigue a «KOCHAMAMA,»: el primer signo que se halla en el pie. '
-                            f'Es el testigo 017 de las 336 letras recortadas de la foto de la lámina.'
-                            f'<br><span class="fn">fig. {n}</span> {lb_etiqueta("hallada")}'),
+        coma_a_maquina(x(1), y(1)),
+        rotulo(en(1, 2, 2), '<b>celda 1</b><br>La coma que sigue a «KOCHAMAMA,»: el primer signo que se halla en el pie. '
+                            'En su celda, a máquina; abajo, en la foto de la lámina.'),
+        img(ruta, f"left:0;top:{y(3):.3f}mm;width:{an(2):.3f}mm"),
+        rotulo(en(1, 3, 2, dy=an(2) * tira.height / tira.width + 2),
+               f'<span class="fn">fig. {n}</span> {lb_etiqueta("hallada")} Diez de las 336 letras recortadas de la foto. La coma '
+               f'es la última, el testigo 017.'),
         f'<p class="titulo" style="{en(4, 7, 5)}">contenida</p>',
         f'<p style="{en(4, 7, 5, dy=12)};font-style:italic;color:#6d6a63;font-size:11pt">acciones para componer una voz</p>',
     ], clase="derecha", pid=fid, rotulo="")
+
+
+def coma_a_maquina(x0, y0):
+    """La coma de la celda 1, en Courier Prime: se ve en la página 1 y, por la puerta, en la tapa."""
+    return (f'<p style="position:absolute;margin:0;left:{x0:.3f}mm;top:{y0 - 4.5:.3f}mm;width:{an(1):.3f}mm;text-align:center;'
+            f'font:400 62pt/1 \'Courier Prime\';color:{TINTA}">,</p>')
 
 
 def lb_etiqueta(estado):
@@ -99,7 +115,7 @@ def creditos(lb):
                "Un proyecto tipográfico de Joaquin Max Cuevas Ventura, en homenaje a <em>Contener una ruina: acciones para "
                "desenterrar una voz</em>, de Rebeca Paz Prada con CreaciónxAcuerpamiento (Artefacto Tatuajes, Sopocachi, "
                "La Paz, 22 de agosto de 2026).<br><br>"
-               "Documento de trabajo. La Paz, octubre de 2026. No es un producto comercial.<br>"
+               "Documento de trabajo. La Paz, diciembre de 2026. No es un producto comercial.<br>"
                "Hecho con asistencia de inteligencia artificial: ver el colofón."),
     ], clase="izquierda")
 
@@ -112,7 +128,7 @@ def portada(lb):
                             'a <em>Contener una ruina: acciones para desenterrar una voz</em>, de Rebeca Paz Prada con '
                             'CreaciónxAcuerpamiento (Artefacto Tatuajes, Sopocachi, La Paz, 22 de agosto de 2026).</p>',
                clase="lead"),
-        rotulo(en(1, 7, 3), "<b>Joaquin Max Cuevas Ventura</b><br>La Paz, octubre de 2026<br>documento de trabajo"),
+        rotulo(en(1, 7, 3), "<b>Joaquin Max Cuevas Ventura</b><br>La Paz, diciembre de 2026<br>documento de trabajo"),
     ], clase="derecha")
 
 
@@ -231,7 +247,7 @@ def pie_letra_por_letra(lb, columnas=24):
         img(ruta, f"left:0;top:0;width:{ANCHO}mm"),
         svg(dibujo, ANCHO, alto),
         rotulo(f"left:{x(4):.3f}mm;top:{alto + 6:.3f}mm;width:{an(5):.3f}mm",
-               f'<span class="fn">fig. {n}</span>{lb_etiqueta("hallada")} El pie, letra por letra: las 336 letras recortadas de '
+               f'<span class="fn">fig. {n}</span> {lb_etiqueta("hallada")} El pie, letra por letra: las 336 letras recortadas de '
                f'la foto de la lámina, cada una en su celda de 0,90, como en una letra monoespaciada. La «i» queda rodeada '
                f'de piel; la «m» no llega a llenar su celda. Entre palabras, una celda vacía. La retícula no mide la letra: la recibe, '
                f'y sus juntas cortan las palabras. En violeta, la primera aparición de cada signo hallado; en gris, las '
@@ -271,7 +287,7 @@ def caja(lb):
     lb.entrada("la-caja", "la caja, celda por celda", 2)
     piezas.insert(0, svg(dibujo))
     piezas.append(rotulo(f"left:{x(4):.3f}mm;top:{ALTO + 5:.3f}mm;width:{an(5):.3f}mm",
-                         f'<span class="fn" id="{fid}">fig. {n}</span>{lb_etiqueta("hallada")} La caja de 8 × 7, hoy, a la '
+                         f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("hallada")} La caja de 8 × 7, hoy, a la '
                          f'escala de la retícula: cada módulo de esta página es una celda. En las 30 halladas, su primera '
                          f'aparición en el pie, recortada de la foto de la lámina, sin retocar, y la palabra donde aparece. '
                          f'Punteado, lo que falta hacer a mano: en violeta, los 25 reconstruidos, con la palabra del poema '
@@ -352,7 +368,7 @@ def galeria_planos(lb):
             [(TIPO / "planos" / "png" / a, c, t) for a, c, t in PLANOS],
             "Doce láminas A3 que dibujan la gramática como un plano de arquitectura, con cotas, escalas y, al lado de cada "
             "forma, el porqué de cada decisión. Se imprimen al 100 % desde <code>planos/contenida_planos.pdf</code>; aquí, "
-            "en miniatura, son su índice.")
+            "en miniatura, son su índice. Las letras que dibujan son la propuesta de la máquina.", estado="mixta")
 
 
 TAXONOMIA = [
@@ -369,21 +385,30 @@ TAXONOMIA = [
 
 
 def atlas(lb):
-    origen = TIPO / "taxonomia" / "png" / "R-09_atlas.png"
-    n, fid = registrar("Lámina R-09: el atlas de las referencias", "taxonomia/png/R-09_atlas.png", "dominio")
-    ruta, (pw, ph) = lb.im.preparar(origen, ANCHO, nombre=f"{n:03d}_R-09_atlas", calidad=90)
-    alto = ANCHO * ph / pw
+    """R-09 en una doble página, casi a su tamaño: reducida a una sola, no se leía."""
+    import pymupdf
+    mm, pdf = 72 / 25.4, TIPO / "taxonomia" / "contenida_taxonomia.pdf"
+    n, fid = registrar("Lámina R-09: el atlas de las referencias", "taxonomia/contenida_taxonomia.pdf", "dominio")
+    y0, y1, corte = 41.0, 227.5, 213.4                    # de los dominios a las acciones; se parte entre «sentido» y «la mano»
+    e = ALTO / (y1 - y0)
+    izquierda = corte - 22.0                              # hasta el marco de la lámina, sin tomarlo
+    rutas = []
+    with pymupdf.open(pdf) as doc:
+        for lado, (a, b) in (("izq", (corte - izquierda, corte)), ("der", (corte, corte + izquierda))):
+            m = doc[9].get_pixmap(dpi=300, clip=pymupdf.Rect(a * mm, y0 * mm, b * mm, y1 * mm))
+            im = Image.frombytes("RGB", (m.width, m.height), m.samples)
+            from libro import igualar
+            rutas.append(guardar_jpg(igualar(im, lb.papel), f"{n:03d}_atlas_{lado}"))
     lb.entrada("el-atlas", "el atlas de las referencias", 2)
-    lb.plana([
-        rotulo(en(1, 1, 3, dy=-6.5), "<b>el atlas de las referencias</b>"),
-        img(ruta, f"left:0;top:0;width:{ANCHO}mm"),
-        rotulo(f"left:{x(4):.3f}mm;top:{alto + 5:.3f}mm;width:{an(5):.3f}mm",
-               f'<span class="fn" id="{fid}">fig. {n}</span>{lb_etiqueta("propia")}{lb_etiqueta("dominio")} Lámina R-09: las obras de '
-               f'dominio público con su imagen, al modo del cuadro de materiales de Kengo Kuma. Arriba, los siete dominios; en '
-               f'el medio, cada obra en su celda, de la más antigua a la más nueva; abajo, la cadena del taller. Cada celda se '
-               f'vacía por su desagüe. Cada imagen lleva su licencia y su fuente en <code>10_imagenes_de_dominio_publico.md</code>; '
-               f'las imágenes no están en el repositorio: se bajan para armar la lámina.'),
-    ], pid="el-atlas", rotulo="intermedio · el atlas de las referencias")
+    pie_ = (f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("propia")} {lb_etiqueta("dominio")} Lámina R-09: las obras de '
+            f'dominio público con su imagen, al modo del cuadro de materiales de Kengo Kuma. Arriba, los siete dominios; en '
+            f'el medio, cada obra en su celda, de la más antigua a la más nueva; abajo, la acción del taller donde cae. Cada celda '
+            f'se vacía por su desagüe. La licencia y la fuente de cada imagen, en <code>10_imagenes_de_dominio_publico.md</code>.')
+    lb.plana([rotulo(en(1, 1, 3, dy=-6.5), "<b>el atlas de las referencias</b>"),
+              img(rutas[0], f"left:{ANCHO - izquierda * e:.3f}mm;top:0;width:{izquierda * e:.3f}mm"),
+              rotulo(f"left:{x(3):.3f}mm;top:{ALTO + 5:.3f}mm;width:{an(6):.3f}mm", pie_)],
+             clase="izquierda", pid="el-atlas", rotulo="intermedio · el atlas de las referencias")
+    lb.plana([img(rutas[1], f"left:0;top:0;width:{izquierda * e:.3f}mm")], clase="derecha")
 
 
 def galeria_taxonomia(lb):
@@ -391,7 +416,7 @@ def galeria_taxonomia(lb):
     galeria(lb, "la taxonomía de las referencias", "la-taxonomia",
             [(TIPO / "taxonomia" / "png" / a, c, t) for a, c, t in TAXONOMIA],
             "Las referencias ordenadas por su mecanismo, no por su estilo: diez láminas A3 en <code>taxonomia/</code> "
-            "(<code>contenida_taxonomia.pdf</code>). R-09, el atlas, va en la página anterior.")
+            "(<code>contenida_taxonomia.pdf</code>). R-09, el atlas, va en las páginas anteriores.")
 
 
 LAMINAS = [
@@ -404,18 +429,64 @@ LAMINAS = [
     ("11_placa.png", "11", "placa, por las dos caras"), ("12_cinta.png", "12", "cinta"),
     ("13_frotado.png", "13", "frotado"), ("14_agua_y_voz.png", "14", "agua y voz"),
     ("15_de_punta_a_punta.png", "15", "una letra de punta a punta"),
-    ("16_lo_que_aparecio.png", "16", "lo que apareció sin buscarlo"), ("17_lo_que_sigue.png", "17", "lo que sigue"),
+    ("16_lo_que_se_supuso.png", "16", "lo que se supuso, hasta el final"), ("17_lo_que_sigue.png", "17", "lo que sigue"),
 ]
 
 
 def galeria_laminas(lb):
     lb.entrada("las-laminas", "las láminas de exposición", 2)
     items = [(TIPO / "laminas" / "png" / a, c, t) for a, c, t in LAMINAS]
-    galeria(lb, "las láminas de exposición", "las-laminas", items[:12],
-            "Diecisiete láminas de 4:3 sobre una retícula de 16 × 12 módulos, para mostrar el proyecto en la pared o en "
-            "pantalla (<code>laminas/contenida_laminas.pdf</code>). Las de la simulación son la propuesta de la máquina.",
-            clase="izquierda")
-    galeria(lb, "las láminas de exposición", None, items[12:], "", clase="", vacias=False)
+
+    def pieza(k, estilo, w):
+        origen, codigo, t = items[k]
+        n, fid = registrar(f"{codigo}: {plano(t)}", str(Path(origen).relative_to(TIPO)), "mixta")
+        ruta, _ = lb.im.preparar(origen, w, nombre=f"{n:03d}_{Path(origen).stem}", igualar_papel=False)
+        return (f'<div id="{fid}" style="{estilo}"><img src="{ruta}" style="width:100%;display:block" alt="">'
+                f'<p class="rotulo" style="margin-top:1.6mm"><span class="fn">{esc(codigo)}</span> {md(t, False)}</p></div>')
+
+    # a la izquierda, la portada, grande, y el primer capítulo; a la derecha, las otras doce
+    lb.plana([rotulo(en(1, 1, 3, dy=-6.5), "<b>las láminas de exposición</b>"),
+              pieza(0, en(1, 1, 5), an(5)),
+              rotulo(en(6, 1, 3), f"{lb_etiqueta('mixta')}<br>Diecisiete láminas de 4:3 sobre una retícula de 16 × 12 módulos, para "
+                                  "mostrar el proyecto en la pared o en pantalla (<code>laminas/contenida_laminas.pdf</code>). "
+                                  "Las de la simulación son la propuesta de la máquina, y la portada no compone el nombre con "
+                                  "ella: muestra sus nueve celdas vacías."),
+              *(pieza(k, en(2 * k - 1, 5, 2), an(2)) for k in range(1, 5))],
+             clase="izquierda", pid="las-laminas", rotulo="intermedio · las láminas de exposición")
+    lugares = [(c, f) for f in (1, 3, 5) for c in (1, 3, 5, 7)]
+    lb.plana([pieza(5 + k, en(c, f, 2), an(2)) for k, (c, f) in enumerate(lugares)], clase="derecha")
+
+
+def galeria_especimen(lb):
+    """Las dieciséis páginas del espécimen, de a ocho, en una doble página."""
+    import pymupdf
+    lb.entrada("el-especimen", "el espécimen", 2)
+    pdf = TIPO / "especimen" / "contenida_especimen.pdf"
+    nombres = ["portada", "qué es", "ficha técnica", "la celda, 1:1", "estados, no pesos", "el peso: frotadas",
+               "la caja: lo hallado", "la propuesta de la máquina", "anatomía", "de punta a punta", "componer con placas",
+               "acercar las placas", "la póliza", "las proporciones", "las reglas y lo que falta", "colofón"]
+    n, fid = registrar("El espécimen, dieciséis páginas", "especimen/contenida_especimen.pdf", "mixta")
+    w = an(2)
+    with pymupdf.open(pdf) as doc:
+        assert doc.page_count == len(nombres), "el espécimen cambió de páginas: revisa los nombres de galeria_especimen()"
+        for mitad, clase in ((0, "izquierda"), (8, "derecha")):
+            piezas = []
+            for k in range(8):
+                m = doc[mitad + k].get_pixmap(dpi=round(300 * w / 180))
+                im = Image.frombytes("RGB", (m.width, m.height), m.samples)
+                ruta = guardar_jpg(im, f"{n:03d}_especimen_{mitad + k + 1:02d}")
+                c, f = 1 + 2 * (k % 4), 1 + 3 * (k // 4)
+                piezas.append(f'<div style="{en(c, f, 2)}"><img src="{ruta}" style="width:100%;display:block;outline:0.15mm solid '
+                              f'{FILETE}" alt=""><p class="rotulo" style="margin-top:1.6mm"><span class="fn">{mitad + k + 1:02d}</span> '
+                              f'{nombres[mitad + k]}</p></div>')
+            if not mitad:
+                piezas.insert(0, rotulo(en(1, 1, 3, dy=-6.5), "<b>el espécimen</b>"))
+                piezas.append(rotulo(en(1, 7, 4, dy=2),
+                                     f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("mixta")} Un espécimen muestra una '
+                                     f'letra; este muestra lo que hay antes de ella: la caja, lo hallado, la celda, los estados y la '
+                                     f'regla de componer. No compone texto con la letra de la máquina '
+                                     f'(<code>especimen/contenida_especimen.pdf</code>, 180 × 200 mm).'))
+            lb.plana(piezas, clase=clase, pid="el-especimen" if not mitad else None, rotulo="intermedio · el espécimen")
 
 
 # ------------------------------------------------------------------ una letra de punta a punta (doble página)
@@ -428,7 +499,7 @@ def punta_a_punta(lb):
         origen = SIM / archivo
         n, fid = registrar(f"Una letra de punta a punta: {que}", f"simulacion/salida/{archivo}", "maquina")
         im = Image.open(origen).convert("RGB")
-        im = im.crop((0, 0, im.width, im.height))
+        im = im.crop(sin_titulo(origen, 1))
         px = int(round(tira_w / 25.4 * 300))
         im = im.resize((px, round(im.height * px / im.width)), Image.LANCZOS)
         from libro import igualar
@@ -440,7 +511,7 @@ def punta_a_punta(lb):
         izq.append(img(a, f"left:0;top:{y(fila):.3f}mm;width:{tira_w / 2:.3f}mm"))
         der.append(img(b, f"left:-17mm;top:{y(fila):.3f}mm;width:{tira_w / 2:.3f}mm"))
         izq.append(rotulo(f"left:0;top:{y(fila) + alto + 3:.3f}mm;width:{an(4):.3f}mm",
-                          f'<span class="fn" id="{fid}">fig. {n}</span>{lb_etiqueta("maquina")}{esc(que)}'))
+                          f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("maquina")} {esc(que)}'))
     lb.entrada("punta-a-punta", "una letra de punta a punta", 2)
     izq.insert(0, f'<p class="titulo" style="{en(1, 1, 4, dy=-2)}">una letra de punta a punta</p>')
     izq.append(rotulo(en(5, 1, 4, dy=-1), '<p class="lead">Del pie a la voz, una letra por todos sus estados: el testigo, la '
@@ -503,7 +574,7 @@ def ficha(lb):
         rotulo(en(1, 1, 3, dy=-6.5), "<b>la ficha de hallazgo</b>"),
         f'<p class="titulo" style="{en(1, 1, 4, dy=-2)}">la mano</p>',
         f'<p class="titulo" style="{en(5, 1, 4, dy=-2)}">la máquina</p>',
-        rotulo(en(1, 1, 3, dy=11), "Una por signo. Acompaña a la placa en su celda. Se llena a mano, con lápiz."),
+        rotulo(en(1, 1, 3, dy=11), "Una por placa: 119. La acompaña en su celda. Se llena a mano, con lápiz."),
         rotulo(en(5, 1, 3, dy=11), "La misma ficha, llenada por la simulación para la placa a.01 (celda 8)."),
     ]
     for k, (nombre, _) in enumerate(FILAS_FICHA):
@@ -517,7 +588,7 @@ def ficha(lb):
     piezas.append(f'<div class="vacio violeta" style="left:{x(3):.3f}mm;top:{y(7) - 4:.3f}mm;width:{an(2):.3f}mm;'
                   f'height:{al(1) + 4:.3f}mm"></div>')
     piezas.append(rotulo(f"left:0;top:{y(7) - 4:.3f}mm;width:{an(2):.3f}mm",
-                         f'<span class="fn" id="{fid}">fig. {n}</span>{lb_etiqueta("mano")} el signo, dibujado a mano, y el '
+                         f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("mano")} el signo, dibujado a mano, y el '
                          f'número de su celda'))
     lb.entrada("la-ficha", "la ficha y el registro de las 119 placas", 2)
     lb.plana(piezas, clase="izquierda", pid="la-ficha", rotulo="intermedio · la ficha y las 119 placas")
@@ -568,7 +639,7 @@ def de_cerca(lb):
         rotulo(en(1, 1, 3, dy=-6.5), "<b>la placa, de cerca</b>"),
         f'<figure id="{fid}" class="maquina" style="left:0;top:0;width:{75 + 4.8:.3f}mm"><div class="marco">'
         f'<img src="{ruta}" alt=""></div></figure>',
-        rotulo(en(5, 1, 4), f'<span class="fn">fig. {n}</span>{lb_etiqueta("maquina")} La primera «a», por el anverso, a la '
+        rotulo(en(5, 1, 4), f'<span class="fn">fig. {n}</span> {lb_etiqueta("maquina")} La primera «a», por el anverso, a la '
                             f'mitad de su tamaño: papel de aluminio de cocina repujado por el reverso con un punzón de bola, '
                             f'con luz rasante desde la izquierda.<br><br>'
                             f'[ a.01 · celda 8 · sesión {pu["sesion"]} · minuto {_coma(pu["minuto"])} ]<br>'
@@ -576,7 +647,7 @@ def de_cerca(lb):
                             f'levantadas {pu["levantadas"]} · dudas {pu["dudas"]} · lecturas {pu["lecturas"]} · '
                             f'roturas {pl["roturas"]}<br>cansancio {_coma(pu["cansancio"], 2)}'),
     ]
-    chicas = [(8, "reverso", "la misma «a», por el reverso: al revés y hundida"),
+    chicas = [(8, "reverso", "la misma «a», por el reverso: al revés, entre sus dos orillas"),
               (32, "anverso", "la «z», reconstruida: a puntos"),
               (56, "anverso", "el signo final: dos presiones de un pulgar que la máquina no tiene")]
     for k, (celda, cara, t) in enumerate(chicas):
@@ -590,7 +661,7 @@ def de_cerca(lb):
     lb.plana([
         '<div class="vacio violeta" style="left:0;top:0;width:150mm;height:150mm"></div>',
         rotulo(f"left:0;top:{150 + 5:.3f}mm;width:{an(4):.3f}mm",
-               f'<span class="fn" id="{fid2}">fig. {n2}</span>{lb_etiqueta("mano")} La placa de la mano, a tamaño real: '
+               f'<span class="fn" id="{fid2}">fig. {n2}</span> {lb_etiqueta("mano")} La placa de la mano, a tamaño real: '
                f'150 × 150 mm, el lado de un azulejo de la piscina. Va acá cuando exista.'),
         f'<p class="titulo" style="left:{x(5):.3f}mm;top:{y(7) + 4:.3f}mm;width:{an(4):.3f}mm;text-align:right">'
         f'la de la mano, no</p>',
@@ -601,13 +672,14 @@ HOJAS = [
     ("03_calco.png", "calco", "En papel de calco, sobre el frotado de la pared: el contorno del cuerpo de la gramática, abierto "
                               "en su punto más bajo (el desagüe). Continuo lo hallado, punteado lo reconstruido."),
     ("04_placa_reverso.jpg", "placa por el reverso", "Papel de aluminio de cocina cortado a tijera. El calco, dado vuelta, se "
-                                                     "repasa con un punzón de bola de 1 mm sobre una base blanda: un canal."),
+                                                     "repasa con un punzón de bola de 1 mm sobre una base blanda: quedan dos surcos, las "
+                                                     "orillas del canal."),
     ("04_placa.jpg", "placa", "La misma placa por el anverso: la letra se lee, en relieve. Luz rasante desde la izquierda. "
                               "La celda 56, presiones de pulgar."),
     ("07_cinta.jpg", "cinta", "La letra puesta con masking sobre el plástico negro de la plataforma: no hace gotas ni asientos."),
     ("08_frotado.jpg", "frotado", "Papel sobre la placa, frotado con grafito: se marca lo que sobresale. La primera frotada de cada placa."),
-    ("09_agua_quieta.jpg", "agua quieta", "La placa en el fondo de una bandeja con un dedo de agua: la luz rebota y cae, al revés y "
-                                          "en trapecio. El verde es luz."),
+    ("09_agua_quieta.jpg", "agua quieta", "La placa en el fondo de una bandeja con un dedo de agua: la luz rebota y cae cabeza "
+                                          "abajo y en trapecio. El verde es luz."),
     ("09b_agua_tocada.jpg", "agua tocada", "Un dedo toca el agua en una esquina: ondas concéntricas. Nunca en el mismo punto."),
     ("10_voz.jpg", "voz", "El agua vibra con el ritmo silábico del poema, leído una vez mientras se fotografían las 56 placas."),
 ]
@@ -619,10 +691,10 @@ def hojas_de_la_simulacion(lb):
     for parte, clase in ((HOJAS[:4], "izquierda"), (HOJAS[4:], "")):
         piezas = [rotulo(en(1, 1, 3, dy=-6.5), "<b>los estados, en la simulación</b>")] if clase else []
         for k, (archivo, nombre, t) in enumerate(parte):
-            c, f = ((1, 1), (4, 1), (1, 4), (4, 4))[k]
+            c, f, dy = ((1, 1, 0), (4, 1, 0), (1, 4, 7), (4, 4, 7))[k]
             n, fid = registrar(f"{nombre.capitalize()}, en la simulación", f"simulacion/salida/{archivo}", "maquina")
             ruta, (pw, ph) = lb.im.preparar(SIM / archivo, an(3) - 4.8, nombre=f"{n:03d}_{Path(archivo).stem}", recorte="lamina")
-            piezas.append(f'<figure id="{fid}" class="maquina" style="{en(c, f, 3)}"><div class="marco"><img src="{ruta}" alt="">'
+            piezas.append(f'<figure id="{fid}" class="maquina" style="{en(c, f, 3, dy=dy)}"><div class="marco"><img src="{ruta}" alt="">'
                           f'</div><figcaption>{pie(n, "maquina", f"**{nombre}.** {t}")}</figcaption></figure>')
         lb.plana(piezas, clase=clase, pid="los-estados-simulados" if clase else None,
                  rotulo="intermedio · los estados, en la simulación")
@@ -677,7 +749,7 @@ def poema(lb):
     lb.plana([
         svg(d2, ANCHO, h2, "overflow:visible"),
         rotulo(f"left:{x(4):.3f}mm;top:{h2 + 8:.3f}mm;width:{an(5):.3f}mm",
-               f'<span class="fn" id="{fid}">fig. {n}</span>{lb_etiqueta("propia")} El poema compuesto con la caja, verso a '
+               f'<span class="fn" id="{fid}">fig. {n}</span> {lb_etiqueta("propia")} El poema compuesto con la caja, verso a '
                f'verso: cada signo, una placa; entre palabras, una celda vacía, la piel. Sin mayúsculas: la caja no las tiene. '
                f'En tinta lo hallado; en violeta y punteado lo reconstruido. Los versos que piden al menos un signo '
                f'reconstruido llevan su número en violeta: son {con_reconstruidas} de {nverso}. Las letras van a máquina, en '
@@ -699,6 +771,19 @@ def referencias(lb):
     lb.add(*o)
 
 
+def para_quien_lee(lb):
+    """La última página, vacía y con renglones: la primera lectora es Rebeca, y lo que escriba vale más que lo de antes."""
+    lb.entrada("para-quien-lee", "para quien lee", 1, num="")
+    renglones = [f'<path d="M{x(4):.3f} {yy:.3f}H{ANCHO:.3f}" stroke="{VIOLETA}" stroke-width="0.25" stroke-dasharray="0.01 0.62" '
+                 f'stroke-linecap="round"/>' for yy in [y(1) + 8.873 * k for k in range(3, 21)]]
+    lb.plana([
+        rotulo(en(1, 1, 2), "<b>para quien lee</b>"),
+        f'<p class="lead" style="{en(4, 1, 5)}">Esta página es para escribir a mano: lo que hay que cambiar, lo que no se hace, '
+        f'los nombres, los permisos.</p>',
+        svg(renglones),
+    ], clase="", pid="para-quien-lee", rotulo="para quien lee")
+
+
 def lista_de_imagenes(lb):
     lb.entrada("imagenes", "las imágenes, con su origen y su estado", 1, num="")
     lb.add("<!--IMAGENES-->")
@@ -706,6 +791,7 @@ def lista_de_imagenes(lb):
 
 def lista_html():
     from libro import FIGURAS, ESTADOS
+    corto = {"mixta": "propia y de la máquina", "maquina": "de la máquina"}
     o = ['<section class="lista-imagenes" id="imagenes">', '<p class="rotulo-seccion">las imágenes</p>',
          '<p class="intro">Cada figura dice qué es. <b>Propia:</b> dibujada para el proyecto (con código, desde sus documentos). '
          '<b>Propuesta de la máquina:</b> sale de la simulación o de la aplicación; ninguna de sus formas entra en la caja ni en '
@@ -714,7 +800,7 @@ def lista_html():
          '<table class="tabla-imagenes"><thead><tr><th>fig.</th><th>pág.</th><th>qué es</th><th>de dónde sale, en '
          '<code>tipografia/</code></th><th>estado</th></tr></thead><tbody>']
     for f in FIGURAS:
-        nombre = ESTADOS[f["estado"]][0]
+        nombre = corto.get(f["estado"], ESTADOS[f["estado"]][0])
         o.append(f'<tr><td>{f["n"]}</td><td><a class="pag" href="#{f["id"]}"></a></td><td>{md(f["que"], False)}</td>'
                  f'<td class="ruta">{esc(f["origen"])}</td><td>{nombre}</td></tr>')
     o.append("</tbody></table></section>")
@@ -726,13 +812,13 @@ def colofon(lb):
     lb.plana([
         rotulo(en(1, 1, 2), "<b>colofón</b>"),
         f'<div class="colofon" style="{en(4, 1, 5)}">'
-        '<p><b>Contenida: acciones para componer una voz.</b> El libro de trabajo del proyecto, armado el 19 de octubre de 2026 y rehecho el 8 de noviembre con la celda medida en la lámina enderezada, '
+        '<p><b>Contenida: acciones para componer una voz.</b> El libro de trabajo del proyecto, armado el 19 de octubre de 2026, rehecho el 8 de noviembre con la celda medida en la lámina enderezada y corregido el 22 de diciembre después de una auditoría, '
         'desde <code>tipografia/</code> en el repositorio del proyecto. Homenaje a <em>Contener una ruina: acciones para desenterrar '
         'una voz</em>, de Rebeca Paz Prada con CreaciónxAcuerpamiento (Artefacto Tatuajes, Sopocachi, La Paz, 22 de agosto de 2026). '
         'Proyecto: Joaquin Max Cuevas Ventura.</p>'
         '<p><b>Las letras.</b> Newsreader (Production Type), para leer, y Courier Prime (Alan Dague-Greene), a máquina: lo que ya '
         'estaba escrito y lo que hay que saber. Las dos con licencia SIL Open Font License, incrustadas en este archivo. Un signo, '
-        'σ, va en DejaVu Serif. Los mapas usan además La Belle Aurore (Kimberly Geswein, SIL OFL), que es una fuente y no una mano.</p>'
+        '<span class="sigma">σ</span>, va en DejaVu Serif. Los mapas usan además La Belle Aurore (Kimberly Geswein, SIL OFL), que es una fuente y no una mano.</p>'
         '<p><b>La retícula.</b> La página mide 225 × 250 mm: tiene la proporción de la celda, 0,90. Su retícula es la caja: 8 '
         'columnas por 7 filas de celdas de 20,4 × 22,6 mm, con juntas de 4 mm; cada fila, con su junta, son seis líneas de texto. '
         'La retícula no se espeja: todas las páginas son la misma caja.</p>'
@@ -746,7 +832,7 @@ def colofon(lb):
         'El texto sale del informe de decisiones (<code>tipografia/informe/informe.js</code>); si el informe cambia, el libro se '
         'vuelve a armar.</p>'
         '<p><b>Asistencia de inteligencia artificial.</b> Los textos, los esquemas, la simulación, las láminas, la aplicación, '
-        'los planos, la taxonomía, el informe y sus mapas se hicieron con asistencia de inteligencia artificial (<code>06</code>, '
+        'los planos, la taxonomía, el informe y sus mapas, el espécimen y las revisiones de las decisiones se hicieron con asistencia de inteligencia artificial (<code>06</code>, '
         '§6.3). Este libro también: su sistema editorial, la maqueta y el código que lo arma los propuso y los escribió un '
         'asistente de inteligencia artificial, a partir de los documentos del proyecto y de cinco referencias visuales elegidas '
         'por Joaquin Max Cuevas Ventura. Las formas de letra de sus figuras son la propuesta de la máquina: no entran en la caja '
@@ -788,15 +874,21 @@ def componer(lb):
     lb.capitulo(8, extras={"8.1": [lb.al_margen("de-cerca", "la placa, de cerca")],
                            "8.2": [lb.al_margen("los-estados-simulados", "los estados, simulados")]},
                 despues=[lambda: de_cerca(lb), lambda: hojas_de_la_simulacion(lb)])
-    lb.capitulo(9, extras={"9.2": [lb.al_margen("el-poema", "el poema en la caja")]}, despues=[lambda: poema(lb)])
-    lb.capitulo(10)
+    lb.capitulo(9, extras={"9.2": [lb.al_margen("el-poema", "el poema en la caja")]}, despues=[lambda: lb.respiro(["Vuelve sin que la llames."]), lambda: poema(lb)])
+    with Image.open(TIPO / "esquemas" / "cadena_de_estados.png") as im:
+        sin_titulo = (0, round(im.height * 0.145), im.width, im.height)      # el título lo dice el pie de la figura
+    cadena = lb.figura(TIPO / "esquemas" / "cadena_de_estados.png", "La cadena de estados, que vuelve a pasar por el agua", "propia",
+                       "La cadena de estados: del pie a la fuente digital, que se proyecta a través del agua, se imprime como "
+                       "esténcil y vuelve a ser placa.", clase="en-texto ancho pie-abajo", ancho=ANCHO, recorte=sin_titulo)
+    lb.capitulo(10, extras={"fin": [cadena]})
     lb.capitulo(11, extras={"11.4": [lb.al_margen("el-atlas", "el atlas")],
                             "11.5": [lb.al_margen("la-taxonomia", "las diez láminas")]},
                 despues=[lambda: atlas(lb), lambda: galeria_taxonomia(lb)])
-    lb.capitulo(12, despues=[lambda: galeria_laminas(lb)])
+    lb.capitulo(12, despues=[lambda: galeria_laminas(lb), lambda: galeria_especimen(lb)])
     referencias(lb)
     lista_de_imagenes(lb)
     colofon(lb)
+    para_quien_lee(lb)
 
     i = lb.partes.index("<!--INDICE-->")
     lb.partes[i] = indice_html(lb)

@@ -42,8 +42,7 @@ python3 tipografia/informe/armar.py     # el .docx; con LibreOffice (Writer), ta
 | `fuentes_docx.py` | Convierte Newsreader y Courier Prime (SIL OFL) a TTF, una familia por cara, para incrustarlas |
 | `armar.py` | Arma el .docx, lo pasa a PDF, busca la página de cada título y vuelve a armarlo con el índice paginado |
 | `paginas.json` | Las páginas del índice, de la última vez que se armó con LibreOffice |
-| `img/aplicacion.png` | Captura de la aplicación (`../aplicacion/`), para el capítulo 8 |
-| `../planos/png/P-03_o_cuenca.png` | Un plano de la anatomía base, para el §5.5 (lo rehace `../planos/generar_planos.py`) |
-| `../taxonomia/png/R-01_metodo.png`, `R-02_cuadro.png` | Dos láminas de la taxonomía, para el §11.5, en páginas apaisadas (las rehace `../taxonomia/generar_taxonomia.py`) |
+| `capturar_aplicacion.py` | Abre la aplicación (`../aplicacion/`) en Chromium y la fotografía en `img/aplicacion.png`, para el capítulo 8 y el libro. La llama `armar.py` |
+| `img/P-03_detalle.png`, `R-01_detalle.png`, `R-02_detalle.png` | Detalles de un plano (§5.5) y de dos láminas de la taxonomía (§11.5), para el informe y el libro. Los recorta `armar.py` de sus PDF |
 
 Hecho con asistencia de IA.

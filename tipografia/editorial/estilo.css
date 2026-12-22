@@ -160,7 +160,8 @@ svg.flecha { width: 0.95em; height: 0.6em; vertical-align: 0.02em; overflow: vis
 
 /* listas: la raya en violeta, los números a máquina */
 .texto ul, .texto ol { list-style: none; margin-bottom: var(--media); }
-.texto li { position: relative; padding-left: 5mm; margin-bottom: 0.9mm; }
+/* un punto de lista no se parte: partido, Vivliostyle lo repetía entero en la página siguiente */
+.texto li { position: relative; padding-left: 5mm; margin-bottom: 0.9mm; break-inside: avoid; }
 .texto ul > li::before {
   content: "–";
   position: absolute;
@@ -195,6 +196,8 @@ svg.flecha { width: 0.95em; height: 0.6em; vertical-align: 0.02em; overflow: vis
   margin: var(--linea) 0 var(--linea) 24.357mm;
   break-inside: avoid;
 }
+.texto .verso.largo { margin-left: 5mm; }
+.texto h2.pagina-nueva { break-before: page; margin-top: 0; }
 .texto .verso .de { display: block; font: 400 6.4pt/var(--linea) "Courier Prime"; color: var(--gris); font-style: normal; }
 
 /* la cita: lo que ya estaba escrito, a máquina */
@@ -305,7 +308,7 @@ figcaption {
   color: var(--grafito);
   margin-top: 2mm;
 }
-figcaption .fn { color: var(--tinta); font-weight: 700; margin-right: 1.2mm; }
+.fn { color: var(--tinta); font-weight: 700; margin-right: 0.8mm; white-space: nowrap; }
 figcaption em { font-style: italic; }
 
 .etiqueta {
@@ -333,7 +336,7 @@ figure.en-texto.seis { margin-left: -24.357mm; }
 figure.en-texto.ancho { margin-left: -73.071mm; }
 /* el pie de una figura ancha va en c1–c2, junto a la imagen, o abajo en c4–c8 */
 figure.pie-al-lado { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; }
-figure.pie-al-lado .marco { width: 142.142mm; flex: none; }
+figure.pie-al-lado .marco { width: 142.142mm; flex: none; box-sizing: border-box; }
 figure.pie-al-lado figcaption { width: 44.714mm; margin-top: 0; }
 figure.pie-abajo figcaption { margin-left: 73.071mm; width: 117.785mm; }
 
@@ -361,6 +364,9 @@ figure.pie-abajo figcaption { margin-left: 73.071mm; width: 117.785mm; }
   border-bottom: 0.2mm solid var(--filete);
 }
 .tabla tr { break-inside: avoid; }
+/* ninguna fila sola al pie o a la cabeza de una página */
+.tabla tbody tr:first-child, .tabla tr.grupo { break-after: avoid; }
+.tabla tbody tr:last-child { break-before: avoid; }
 .tabla td.mono { font: 400 6.8pt/3.55mm "Courier Prime"; }
 .tabla td.violeta { color: var(--violeta); }
 .tabla td.cursiva { font-style: italic; }
@@ -516,7 +522,8 @@ a.pag::before { content: target-counter(attr(href), page, decimal-leading-zero);
 .lista-imagenes .intro b { font-weight: 500; }
 .tabla-imagenes { width: 190.856mm; font-size: 6pt; line-height: 3mm; }
 .tabla-imagenes th { padding: 0 2mm 1mm 0; }
-.tabla-imagenes td { padding: 0.8mm 2mm 0.8mm 0; border-bottom: 0.12mm solid var(--filete); vertical-align: top; }
+.tabla-imagenes td:last-child { white-space: nowrap; padding-right: 0; }
+.tabla-imagenes td { padding: 0.72mm 2mm 0.72mm 0; border-bottom: 0.12mm solid var(--filete); vertical-align: top; }
 .tabla-imagenes td.ruta { color: var(--grafito); overflow-wrap: anywhere; }
 .tabla-imagenes tr { break-inside: avoid; }
 

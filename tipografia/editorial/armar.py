@@ -16,7 +16,9 @@ Qué hace:
    las lleva a 300 ppp en su tamaño de página e iguala su papel con el del libro;
 3. compone libro.html: el texto del informe en la retícula y, entre capítulos, las planas
    (páginas compuestas en la retícula) con el pie, la caja, la ficha, el poema y los registros;
-4. lo pasa a PDF con Vivliostyle, que compone con Chromium.
+4. lo pasa a PDF con Vivliostyle, que compone con Chromium;
+5. comprueba el resultado (páginas, saltos, letras, blancos) y, para la imprenta, pasa los colores a dos tintas
+   (dos_tintas.py; necesita pikepdf).
 
 El sistema está explicado en README.md y en estilo.css.
 """
@@ -49,18 +51,74 @@ def construir(args):
     vivliostyle(LIBRO / "libro.html", pdf, args.imprenta)
     import pymupdf
     paginas = pymupdf.open(pdf).page_count
+    comprobar(pdf)
     lomo = cubierta.escribir(lb, paginas)
     if args.imprenta:                        # el pliego de la cubierta va aparte, con sus planchas
+        from dos_tintas import convertir
+        convertir(pdf)
         vivliostyle(LIBRO / "cubierta.html", AQUI / "contenida_cubierta_imprenta.pdf", True, metadatos=False)
+        convertir(AQUI / "contenida_cubierta_imprenta.pdf")
         print(f"lomo: {lomo} mm para {paginas} páginas")
     else:                                    # en pantalla, el libro empieza por su tapa y termina en su contratapa
         vivliostyle(LIBRO / "tapa.html", CACHE / "tapa.pdf", False, metadatos=False)
         vivliostyle(LIBRO / "contratapa.html", CACHE / "contratapa.pdf", False, metadatos=False)
-        encuadernar(pdf, CACHE / "tapa.pdf", CACHE / "contratapa.pdf")
+        encuadernar(pdf, CACHE / "tapa.pdf", CACHE / "contratapa.pdf", lb)
         lista_de_imagenes(pdf)
         muestras(pdf)
     if args.vistas:
         vistas(pdf)
+
+
+def comprobar(pdf):
+    """Lo que se vio fallar alguna vez y no se ve en el HTML: el número de páginas, el texto repetido en un salto,
+    las letras que no son las del libro, las páginas en blanco y las casi vacías."""
+    import re
+    import pymupdf
+    d = pymupdf.open(pdf)
+    avisos = []
+    if d.page_count % 4:
+        avisos.append(f"{d.page_count} páginas: un libro cosido pide un múltiplo de 4")
+    anterior = []
+    for i, p in enumerate(d, 1):
+        corte = max(0, (p.rect.height - 250 * 72 / 25.4) / 2)          # las marcas de corte agrandan la hoja
+        renglones = [re.sub(r"\s+", " ", b[4].replace("\u00ad", "")).strip() for b in p.get_text("blocks")
+                     if b[4].strip() and 79 < b[1] - corte < 616]           # sin la cabeza ni el folio
+        renglones = [l for l in renglones if len(l) > 60]
+        repetidos = [l for l in renglones if any(l[:50] == a[:50] for a in anterior)]
+        if repetidos:
+            avisos.append(f"p. {i}: repite de la anterior «{repetidos[0][:60]}»")
+        anterior = renglones
+        ajenas = {f[3].split("+")[-1] for f in p.get_fonts()} - {""}
+        ajenas = {f for f in ajenas if not re.search(r"Newsreader|Courier ?Prime|DejaVuSerif", f)}
+        if ajenas:
+            avisos.append(f"p. {i}: letras ajenas al libro: {', '.join(sorted(ajenas))}")
+        alto = max([b[3] for b in p.get_text("blocks")] + [r.y1 for im in p.get_image_info() for r in [pymupdf.Rect(im["bbox"])]] + [0])
+        texto_ = len(p.get_text().strip())
+        if texto_ < 8 and not p.get_images() and not p.get_drawings():
+            avisos.append(f"p. {i}: en blanco")
+        elif alto < p.rect.height * 0.36:
+            avisos.append(f"p. {i}: casi vacía")
+    print("comprobar:", "nada que avisar" if not avisos else "")
+    for a in avisos:
+        print("  !", a)
+    return avisos
+
+
+def marcadores(d, lb, corrida):
+    """Los marcadores del PDF, desde el índice del libro: cada entrada, con su página."""
+    indice = next(p for p in d if p.get_text().lstrip().startswith("índice"))
+    # Vivliostyle no deja los enlaces en el PDF: se leen los números de la columna de páginas del índice
+    margen = min(w[0] for w in indice.get_text("words"))
+    numeros = [int(w[4]) for w in sorted(indice.get_text("words"), key=lambda w: w[1])
+               if w[0] < margen + 6 and w[4].isdigit() and w[1] < indice.rect.height * 0.85]
+    if len(numeros) != len(lb.entradas):
+        print(f"  ! marcadores: {len(lb.entradas)} entradas y {len(numeros)} números en el índice; no los pongo")
+        return
+    from libro import plano
+    toc = [[1, "Portadilla", 1 + corrida], [1, "Índice", indice.number + 1]]
+    for (iid, num, titulo, nivel), pagina in zip(lb.entradas, numeros):
+        toc.append([1, (f"{num} · " if num else "") + plano(titulo), pagina + corrida])
+    d.set_toc(toc)
 
 
 def lista_de_imagenes(pdf):
@@ -121,7 +179,7 @@ def muestras(pdf, dpi=96):
     print("muestras:", destino, len(MUESTRAS))
 
 
-def encuadernar(pdf, tapa, contratapa):
+def encuadernar(pdf, tapa, contratapa, lb):
     """Pone la tapa adelante y la contratapa atrás, con etiquetas de página que respetan los folios."""
     import pymupdf
     libro = pymupdf.open(pdf)
@@ -131,14 +189,12 @@ def encuadernar(pdf, tapa, contratapa):
     junto.insert_pdf(libro)
     junto.insert_pdf(pymupdf.open(contratapa))
     junto.set_metadata(libro.metadata)
-    toc = libro.get_toc(simple=False)
     junto.set_page_labels([{"startpage": 0, "prefix": "tapa", "style": "", "firstpagenum": 1},
                            {"startpage": 1, "prefix": "", "style": "D", "firstpagenum": 1},
                            {"startpage": n + 1, "prefix": "contratapa", "style": "", "firstpagenum": 1}])
-    if toc:
-        for entrada in toc:
-            entrada[2] += 1
-        junto.set_toc(toc)
+    marcadores(junto, lb, 1)
+    junto.xref_set_key(junto.pdf_catalog(), "Lang", "(es-BO)")
+    junto.set_pagelayout("TwoPageRight")
     temporal = pdf.with_suffix(".tmp.pdf")
     junto.save(temporal, garbage=3, deflate=True)
     temporal.replace(pdf)
@@ -194,6 +250,7 @@ def vivliostyle(html_, pdf, imprenta, metadatos=True):
                                "de Rebeca Paz Prada con CreaciónxAcuerpamiento",
                     "keywords": "Contenida, tipografía, repujado, documento de trabajo",
                     "creator": "tipografia/editorial/armar.py · Vivliostyle", "producer": "Vivliostyle + PyMuPDF"})
+    d.xref_set_key(d.pdf_catalog(), "Lang", "(es-BO)")
     d.saveIncr()
     print("listo:", pdf, d.page_count, "páginas", f"{pdf.stat().st_size / 1e6:.1f} MB")
 

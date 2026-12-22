@@ -860,7 +860,7 @@ def mapa_4():
     H.eje(600, 218, 600, 1012, GRAFITO, 0.6, marcas=(0.5,))
     H.flecha([(560, 216), (420, 236), (330, 300)], TINTA, 0.7)
     H.flecha([(640, 216), (780, 232), (872, 250)], TINTA, 0.7)
-    H.sobre([(612, 640), (614, 940)], "20 parámetros y la altura de x", 13, GRAFITO, dy=-3)
+    H.sobre([(612, 640), (614, 940)], "21 parámetros y la altura de x", 13, GRAFITO, dy=-3)
 
     # o · la cuenca
     P, _ = generador(H, "o", 300, 520, e, "la cuenca", (60, 300, "start", (196, 380)), "vasija abierta → cuenca")
@@ -876,16 +876,15 @@ def mapa_4():
     cota(H, P(282, 54), P(318, 54), "", -1, 10)
     H.maquina(P(300, 54)[0], P(300, 54)[1] - 18, "facetas 3 · quiebre 1,6°", 12, TINTA, "middle")
     nota(H, 960, 330, ["tres planos"], P(318, 200))
-    nota(H, 960, 440, ["asiento 17,8 × 8 mm", "intemperie 1,1 mm"], P(322, 422))
+    nota(H, 960, 440, ["asiento 12 × 8 mm", "intemperie 1,1 mm"], P(322, 422))
 
     # n · el hombro
     P, _ = generador(H, "n", 300, 900, e, "el hombro", (60, 690, "start", (210, 760)), "la chapa sobre el cuerpo → hombro")
     cota(H, P(211, 212), P(389, 212), "hombro 3 · caída 0,40", -1, 14)
-    nota(H, 124, 772, ["alivio 2,5 mm"], P(250, 262), ancla="start")
 
     # a · el gancho y la gota
     P, _ = generador(H, "a", 880, 900, e, "el gancho y la gota", (1150, 680, "end", (960, 740)), "gravedad → gota")
-    cota(H, P(278, 214), P(363, 214), "gota 11,1 mm", -1, 14)
+    cota(H, P(278, 214), P(363, 214), "gota 12,4 mm", -1, 14)
     gx, gy = P(286, 232)
     H.trazo([(gx - 30, gy + 4), (gx, gy)], GRAFITO, 0.6, temblor=0.05, deriva=0)
     H.trazo(elipse_pts(gx, gy, 18, 18, 0, math.radians(150), math.radians(255)), TINTA, 0.7)
@@ -986,7 +985,7 @@ def mapa_5():
     # la placa
     X.aluminio(H, 790, 520, 200, 236, 7, rota=True)
     X.relieve(H, a, _tr(790, 536, 0.36, 7), 2.8, 0.36)
-    X.rotulo(H, 930, 316, "Placa", ["acción 4", "punzón de bola de 1 mm,", "por el reverso", f"119 placas · {roturas} roturas"],
+    X.rotulo(H, 930, 316, "Placa", ["acción 4", "punzón de bola de 1 mm,", "por el reverso", f"119 placas · {roturas} intentos rotos"],
              mayus=True, verso=["«de la boca sale un signo", " hecho con las manos»"])
 
     # la cinta
