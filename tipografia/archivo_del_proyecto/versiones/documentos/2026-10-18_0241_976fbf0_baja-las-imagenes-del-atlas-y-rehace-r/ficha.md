@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **1 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `10_imagenes_de_dominio_publico.md`.
 
 ## La versión completa
 
-En este commit, la línea tenía 14 archivos: 0 están en esta carpeta, 8 en carpetas de versiones anteriores y 6 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `976fbf0`.
+En este commit, la línea tenía 14 archivos: 1 están en esta carpeta, 11 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `976fbf0`.
 
 ## Qué cambió respecto de la anterior
 

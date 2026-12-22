@@ -5,17 +5,18 @@
 | Línea | [El libro de Contenida](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/editorial/`](../../../../editorial/) |
 | La versión anterior | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](../2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) |
+| La versión siguiente | [2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas](../2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **8 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `editorial/contenida_cubierta_imprenta.pdf`, `editorial/contenida_libro.pdf`, `editorial/contenida_libro_imprenta.pdf`, `editorial/muestras/02_el_pie.jpg`, `editorial/muestras/03_el_sistema.jpg`, `editorial/muestras/05_la_ficha.jpg`, `editorial/muestras/08_punta_a_punta.jpg`, `editorial/planas.py`.
 
 ## La versión completa
 
-En este commit, la línea tenía 29 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 29 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 29 archivos: 8 están en esta carpeta, 14 en carpetas de versiones anteriores y 7 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -46,4 +47,4 @@ El mensaje del commit `8d8fc7b`:
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.

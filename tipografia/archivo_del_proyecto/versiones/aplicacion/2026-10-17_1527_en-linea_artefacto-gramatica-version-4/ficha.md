@@ -15,7 +15,7 @@ La página del artefacto «Gramática de Contenida» en su versión 4: la aplica
 ## Qué contiene esta carpeta
 
 - [`L-001`](artefacto/index.html) · Gramática de Contenida, versión 4 en línea: la página · versión anterior.
-- Y 3 copias de dependencias, para que abra: `D-0326`, `D-0315`, `D-0332`.
+- Y 3 copias de dependencias, para que abra: `D-0372`, `D-0385`, `D-0392`.
 
 ## Lo que lo respalda
 

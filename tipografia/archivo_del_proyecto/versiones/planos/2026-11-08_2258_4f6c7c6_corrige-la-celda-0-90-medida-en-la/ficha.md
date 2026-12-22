@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **23 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `planos/README.md`, `planos/contenida_planos.pdf`, `planos/dxf/P-01_celda.dxf`, `planos/dxf/P-03_o_cuenca.dxf`, `planos/dxf/P-04_l_fuste.dxf`, `planos/dxf/P-05_n_hombro.dxf`, `planos/dxf/P-06_a_gancho_y_gota.dxf`, `planos/dxf/P-10_caja.dxf`, `planos/generar_planos.py`, `planos/png/P-01_celda.png`, `planos/png/P-02_canal.png`, `planos/png/P-06_a_gancho_y_gota.png`, `planos/png/P-07_partes.png`, `planos/png/P-09_dobles_opuestos.png` y 9 más.
+- **36 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `planos/README.md`, `planos/contenida_planos.pdf`, `planos/dibujo.py`, `planos/dxf/P-01_celda.dxf`, `planos/dxf/P-03_o_cuenca.dxf`, `planos/dxf/P-04_l_fuste.dxf`, `planos/dxf/P-05_n_hombro.dxf`, `planos/dxf/P-06_a_gancho_y_gota.dxf`, `planos/dxf/P-10_caja.dxf`, `planos/generar_planos.py`, `planos/png/P-00_indice.png`, `planos/png/P-01_celda.png`, `planos/png/P-02_canal.png`, `planos/png/P-03_o_cuenca.png` y 22 más.
 - **8 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2`.
 
 ## La versión completa
 
-En este commit, la línea tenía 37 archivos: 23 están en esta carpeta, 1 en carpetas de versiones anteriores y 13 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
+En este commit, la línea tenía 37 archivos: 36 están en esta carpeta, 1 en carpetas de versiones anteriores y 0 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
 
 ## Qué cambió respecto de la anterior
 
@@ -50,7 +50,7 @@ El mensaje del commit `4f6c7c6`:
 > proporciones_sobre_la_lamina.py, que arma P-11A con capturas de la lámina en
 > planos/privado/, fuera del repositorio: la foto no se sube (07, §3).
 
-Y el README de la línea en ese commit: [H-0728](planos/README.md).
+Y el README de la línea en ese commit: [H-0907](planos/README.md).
 
 ## Lo que deduce el archivo
 

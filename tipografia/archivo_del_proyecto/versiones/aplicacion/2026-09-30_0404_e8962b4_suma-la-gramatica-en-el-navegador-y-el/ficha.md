@@ -43,7 +43,7 @@ El mensaje del commit `e8962b4`:
 > leen con --parametros (comun.usar_parametros); sin ajustes, la salida no cambia.
 > exportar.py regenera datos.js desde el pie.
 
-Y el README de la línea en ese commit: [H-0565](aplicacion/README.md).
+Y el README de la línea en ese commit: [H-0716](aplicacion/README.md).
 
 ## Lo que deduce el archivo
 

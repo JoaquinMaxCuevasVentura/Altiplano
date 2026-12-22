@@ -2,8 +2,8 @@
 
 La gramática en el navegador: de la aplicación de cuatro vistas a la de los planos de detalle.
 
-- **Lo vigente:** [`tipografia/aplicacion/`](../../../aplicacion/), el estado de la rama en `8d8fc7b`. No se copia aquí.
-- **Versiones:** 7 de git, 3 de la conversación y 4 en línea.
+- **Lo vigente:** [`tipografia/aplicacion/`](../../../aplicacion/), el estado de la rama en `0dce2b8`. No se copia aquí.
+- **Versiones:** 9 de git, 3 de la conversación y 5 en línea.
 - **Volver:** [al índice del archivo](../../README.md).
 
 | Fecha (UTC) | Origen | Versión | Estado | Qué cambió o qué es |
@@ -20,5 +20,8 @@ La gramática en el navegador: de la aplicación de cuatro vistas a la de los pl
 | 2026-10-30 03:20 | en línea | [2026-10-30_0320_en-linea_artefacto-gramatica-version-5](2026-10-30_0320_en-linea_artefacto-gramatica-version-5/ficha.md) | versión anterior | La página del artefacto «Gramática de Contenida» en su versión 5, la de los planos de detalle, como la sirve claude.ai. |
 | 2026-11-08 22:58 | commit `4f6c7c6` | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) | versión anterior | Corrige la celda: 0,90, medida en la lámina enderezada |
 | 2026-11-08 23:10 | en línea | [2026-11-08_2310_en-linea_artefacto-gramatica-version-6](2026-11-08_2310_en-linea_artefacto-gramatica-version-6/ficha.md) | versión anterior | La versión 6 del artefacto «Gramática de Contenida»: la misma página, con el gramatica.js de la celda de 0,90. |
-| 2026-11-12 17:18 | en línea | [2026-11-12_1718_en-linea_artefacto-gramatica-version-7](2026-11-12_1718_en-linea_artefacto-gramatica-version-7/ficha.md) | versión vigente | La versión 7 del artefacto «Gramática de Contenida»: la misma página, con la gota rehecha como terminal en gota. |
-| 2026-11-12 17:20 | commit `8d8fc7b` | [2026-11-12_1720_8d8fc7b_revisa-todas-las-decisiones-la-gota-pasa](2026-11-12_1720_8d8fc7b_revisa-todas-las-decisiones-la-gota-pasa/ficha.md) | versión vigente | Revisa todas las decisiones: la gota pasa a ser un terminal del trazo |
+| 2026-11-12 17:18 | en línea | [2026-11-12_1718_en-linea_artefacto-gramatica-version-7](2026-11-12_1718_en-linea_artefacto-gramatica-version-7/ficha.md) | versión anterior | La versión 7 del artefacto «Gramática de Contenida»: la misma página, con la gota rehecha como terminal en gota. |
+| 2026-11-12 17:20 | commit `8d8fc7b` | [2026-11-12_1720_8d8fc7b_revisa-todas-las-decisiones-la-gota-pasa](2026-11-12_1720_8d8fc7b_revisa-todas-las-decisiones-la-gota-pasa/ficha.md) | versión anterior | Revisa todas las decisiones: la gota pasa a ser un terminal del trazo |
+| 2026-12-22 21:14 | commit `c00dd4c` | [2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los](2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los/ficha.md) | versión anterior | Corrige la letra, la simulación, los planos, las láminas, la taxonomía y el espécimen |
+| 2026-12-22 21:36 | commit `0dce2b8` | [2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas](2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas/ficha.md) | versión vigente | Corrige el informe y el libro: 84 páginas, textos a dos tintas y capturas al día |
+| 2026-12-22 21:39 | en línea | [2026-12-22_2139_en-linea_artefacto-gramatica-version-8](2026-12-22_2139_en-linea_artefacto-gramatica-version-8/ficha.md) | versión vigente | La versión 8 del artefacto «Gramática de Contenida»: la letra corregida en la auditoría (v y w apoyadas en el fondo, 4 y 9 abiertos, un solo marco en las cifras) y los rótulos del plano legibles en el teléfono. |

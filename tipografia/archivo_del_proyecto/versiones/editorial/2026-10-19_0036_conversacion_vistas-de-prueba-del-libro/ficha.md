@@ -67,8 +67,8 @@
 - [`C-130`](vistas_del_armado/091832_hoja_06.png) · vista de prueba del libro: hoja_06.png · prueba o experimento.
 - [`C-131`](vistas_del_armado/091832_hoja_07.png) · vista de prueba del libro: hoja_07.png · prueba o experimento.
 - [`C-132`](vistas_del_armado/092030_saltos.png) · vista de prueba del libro: saltos.png · prueba o experimento.
-- `C-134` · vista de prueba del libro: 02_el_pie.jpg · no se copia (duplicado exacto): duplicado exacto de H-0809.
-- `C-135` · vista de prueba del libro: 05_la_ficha.jpg · no se copia (duplicado exacto): duplicado exacto de H-0812.
+- `C-134` · vista de prueba del libro: 02_el_pie.jpg · no se copia (duplicado exacto): duplicado exacto de H-1057.
+- `C-135` · vista de prueba del libro: 05_la_ficha.jpg · no se copia (duplicado exacto): duplicado exacto de H-1060.
 
 ## Lo que lo respalda
 

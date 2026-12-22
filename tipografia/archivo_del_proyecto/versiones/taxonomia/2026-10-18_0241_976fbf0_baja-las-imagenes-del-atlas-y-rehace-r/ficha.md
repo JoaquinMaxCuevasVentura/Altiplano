@@ -12,11 +12,15 @@
 
 ## Qué contiene esta carpeta
 
-- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `taxonomia/contenida_taxonomia.pdf`, `taxonomia/generar_taxonomia.py`.
+- **6 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `taxonomia/README.md`, `taxonomia/descargar_imagenes.py`, `taxonomia/generar_taxonomia.py`, `taxonomia/png/R-04_agrupar.png`, `taxonomia/svg/R-04_agrupar.svg`, `taxonomia/taxonomia.py`.
+- **8 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2`.
+- **No se copia:** `taxonomia/contenida_taxonomia.pdf` (`N-007`). Incluye la lámina R-09 con la imagen de Scott (CC BY-ND). El historial de git todavía lo guarda, en el commit 976fbf0.
+- **No se copia:** `taxonomia/png/R-09_atlas.png` (`N-008`). Llevaba, recortada y reducida, una imagen con licencia CC BY-ND (el fonautograma de Scott), que no admite obras derivadas. Salió de la lámina el 22.12.2026: queda el enlace. El historial de git todavía lo guarda, en el commit 976fbf0.
+- **No se copia:** `taxonomia/svg/R-09_atlas.svg` (`N-009`). Llevaba, recortada y reducida, una imagen con licencia CC BY-ND (el fonautograma de Scott), que no admite obras derivadas. Salió de la lámina el 22.12.2026: queda el enlace. El historial de git todavía lo guarda, en el commit 976fbf0.
 
 ## La versión completa
 
-En este commit, la línea tenía 26 archivos: 2 están en esta carpeta, 2 en carpetas de versiones anteriores y 22 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `976fbf0`.
+En este commit, la línea tenía 26 archivos: 6 están en esta carpeta, 17 en carpetas de versiones anteriores y 0 siguen vigentes en su lugar; 3 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `976fbf0`.
 
 ## Qué cambió respecto de la anterior
 
@@ -42,8 +46,9 @@ El mensaje del commit `976fbf0`:
 > - Hoefnagel suma el Getty como archivo, en su ficha y en 10.
 > - imagenes/ sigue fuera del repositorio (06, §6.4).
 
-Y el README de la línea en ese commit: [V-0574](../../../../taxonomia/README.md).
+Y el README de la línea en ese commit: [H-1018](taxonomia/README.md).
 
 ## Lo que deduce el archivo
 
 - «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.
+- Las dependencias son copias del estado de la rama en ese mismo commit; no cambian nada de lo que se archivó.

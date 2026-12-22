@@ -6,11 +6,14 @@ ruta original debajo de tipografia/ y las dependencias que necesita para abrirse
 la conversación (escrituras, vistas de prueba, pruebas) y en línea (los artefactos de claude.ai). Escribe el
 inventario, las fichas, la línea de tiempo, los pendientes y la guía. Los originales no se tocan.
 
-Se corrió en la sesión donde se hizo el proyecto (el 02.11.2026 y, con la celda corregida, el 09.11.2026), desde la raíz
-del repositorio y en su rama:
+Se corre desde la raíz del repositorio y en su rama. En noviembre de 2026 (el 02, el 09 y el 12) se armó en la sesión
+donde se hizo el proyecto, con el registro de la conversación:
     python3 armar_archivo.py --conversacion REGISTRO.jsonl --scratch CARPETA --artefactos CARPETA
-La parte de git se puede rehacer en cualquier copia del repositorio; la de la conversación necesita su registro,
-que no está en el repositorio. Para comprobar el archivo ya armado: verificar_archivo.py.
+Desde el 22.12.2026, lo de la conversación y lo que estaba en línea se toman del propio archivo, de una copia hecha antes:
+    cp -a tipografia/archivo_del_proyecto /otra/carpeta/anterior
+    python3 /otra/carpeta/anterior/herramientas/armar_archivo.py --anterior /otra/carpeta/anterior
+La parte de git se rehace siempre desde git: así se puede poner al día en cualquier copia del repositorio, sin la sesión.
+--en-linea CARPETA suma las páginas nuevas que se hayan publicado. Para comprobar lo armado: verificar_archivo.py.
 """
 
 import argparse
@@ -38,7 +41,7 @@ ARCHIVO = "tipografia/archivo_del_proyecto"
 UTC = dt.timezone.utc
 
 LINEAS = {   # el orden es el del índice
-    "documentos": ("Los documentos", "Los documentos 01 a 10, el README de tipografia/ e inventario.py: la obra, las tesis, el sistema, la anatomía, la gramática, el taller, lo digital, la ética, Posnansky, los nombres, el manuaje y las imágenes de dominio público."),
+    "documentos": ("Los documentos", "Los documentos 01 a 12, el README de tipografia/ e inventario.py: la obra, las tesis, el sistema, la anatomía, la gramática, el taller, lo digital, la ética, Posnansky, los nombres, el manuaje, las imágenes de dominio público, los proyectos afines y la revisión de las decisiones."),
     "textos": ("Los textos de partida", "El poema, el pie de la lámina y el inventario de letras halladas y por reconstruir."),
     "esquemas": ("Los esquemas", "La caja, la pauta de calco, la ficha de hallazgo, la cadena de estados, los montajes y las plantillas imprimibles."),
     "simulacion": ("La simulación del taller", "La propuesta de la máquina: los testigos del pie, la gramática en Python y los estados simulados, con sus salidas."),
@@ -63,7 +66,17 @@ RETIROS = {
     "bbeb653": ("material descartado", "«Fuera de la simulación: piel, caja, hectógrafo, azulejo y estrofa» (mensaje del commit bbeb653)."),
     "deb0435": ("material descartado", "«Saca un __pycache__ del repositorio y lo ignora» (mensaje del commit deb0435)."),
     "7f57d95": ("versión anterior", "El juego de láminas se rehízo: «Diecisiete láminas…» (mensaje del commit 7f57d95). No consta una correspondencia una a una con las nuevas."),
+    "c00dd4c": ("versión anterior", "«Corrige la letra, la simulación, los planos, las láminas, la taxonomía y el espécimen» (mensaje del commit c00dd4c)."),
     "3f66520": ("estado sin confirmar", "«Piel, copia y azulejo quedan en pausa, con sus acciones escritas en 04» (mensaje del commit 3f66520). Si lo retirado es eso o algo más, el mensaje no lo precisa."),
+}
+
+# Lo que git guarda y el archivo no vuelve a copiar, por permiso o por licencia. Se registra, con la manera de encontrarlo.
+NO_SE_COPIA = {   # (commit, ruta): por qué
+    ("22cf306", "tipografia/09_las_manos_no_tienen_lengua.md"): "Resumía un texto inédito de Mauricio Cárcamo, que no se cita ni se resume en público sin su permiso. El resumen salió del documento el 22.12.2026.",
+    ("976fbf0", "tipografia/taxonomia/png/R-09_atlas.png"): "Llevaba, recortada y reducida, una imagen con licencia CC BY-ND (el fonautograma de Scott), que no admite obras derivadas. Salió de la lámina el 22.12.2026: queda el enlace.",
+    ("976fbf0", "tipografia/taxonomia/svg/R-09_atlas.svg"): "Llevaba, recortada y reducida, una imagen con licencia CC BY-ND (el fonautograma de Scott), que no admite obras derivadas. Salió de la lámina el 22.12.2026: queda el enlace.",
+    ("976fbf0", "tipografia/taxonomia/contenida_taxonomia.pdf"): "Incluye la lámina R-09 con la imagen de Scott (CC BY-ND).",
+    ("4f6c7c6", "tipografia/taxonomia/contenida_taxonomia.pdf"): "Incluye la lámina R-09 con la imagen de Scott (CC BY-ND).",
 }
 
 GENERADORES = [   # (patrón de la ruta, generador); «deducido» cuando no lo dice el propio generador o su README
@@ -368,6 +381,8 @@ class Archivo:
         self.cabeza = self.commits[-1]
         self.VIG = {r: b for r, b in arbol(self.cabeza["h"]).items() if linea_de(r)}
         self.indice = {c["c"]: i for i, c in enumerate(self.commits)}
+        self.no_se_copia = {arbol(git("rev-parse", c).strip())[r]: por_que for (c, r), por_que in NO_SE_COPIA.items()}
+        self.excluidos = {}                    # (ruta, blob) -> fila de lo que se registra sin copiar
         eventos = defaultdict(list)            # ruta -> [(i, est, blob o None, otra ruta)]
         primera = {}                           # (ruta, blob) -> commit donde aparece
         compartidos = []
@@ -400,7 +415,7 @@ class Archivo:
         carpeta = f"{c['fecha']:%Y-%m-%d_%H%M}_{c['c']}_{slug(c['asunto'])}"
         v = {"linea": l, "carpeta": carpeta, "origen": "git", "commit": c, "fecha": c["fecha"], "asunto": c["asunto"],
              "cuerpo": c["cuerpo"], "aqui": [], "dependencias": [], "vigentes": [], "repetidos": [], "retirados": [],
-             "renombrados": [], "anadidos": [], "modificados": [], "residuos": [], "rotos": []}
+             "renombrados": [], "anadidos": [], "modificados": [], "residuos": [], "rotos": [], "excluidos": []}
         for x in xs:
             if x["est"] == "D":
                 v["retirados"].append(x["viejo"])
@@ -428,6 +443,16 @@ class Archivo:
                 v["repetidos"].append((ruta, self.archivados[(ruta, blob)]))
                 continue
             datos = contenido(blob)
+            if blob in self.no_se_copia:
+                f = self.fila(id="", nombre=posixpath.basename(ruta), descripcion=descripcion(ruta, datos), categoria=categoria(ruta), linea=l,
+                              version_o_etapa=carpeta, estado="versión anterior", formato=formato(ruta), copia="no se archiva",
+                              ruta_original=ruta, rama=RAMA, commit=c["c"], fecha=fecha_txt(c["fecha"]),
+                              que_representa_la_fecha=QUE_FECHA["git"], fuente_o_generador=generador(ruta), sha256=sha256(datos),
+                              bytes=len(datos), blob_git=blob, relacion=f"versión anterior de {ruta}",
+                              observaciones=self.no_se_copia[blob] + f" El historial de git todavía lo guarda, en el commit {c['c']}.")
+                self.excluidos[(ruta, blob)] = f
+                v["excluidos"].append(f)
+                continue
             dest = self.copiar(datos, f"versiones/{l}/{carpeta}/{bajo_tipografia(ruta)}")
             f = self.fila(id="", nombre=posixpath.basename(ruta), descripcion=descripcion(ruta, datos), categoria=categoria(ruta),
                           linea=l, version_o_etapa=carpeta, estado="", formato=formato(ruta), copia="copia exacta",
@@ -460,6 +485,9 @@ class Archivo:
                 blob = arbol_ref.get(objetivo)
                 if blob is None:
                     faltan.append(ref)
+                    continue
+                if blob in getattr(self, "no_se_copia", {}):
+                    resueltos.add(posixpath.basename(objetivo))       # existe, pero no se copia: está registrado
                     continue
                 resueltos.add(posixpath.basename(objetivo))
                 datos_d = contenido(blob)
@@ -530,10 +558,13 @@ class Archivo:
     def composicion(self):
         for v in self.versiones:
             estado = {r: b for r, b in arbol(v["commit"]["h"]).items() if linea_de(r) == v["linea"]}
-            cuenta = {"aqui": 0, "antes": 0, "vigente": 0, "otro": 0}
+            cuenta = {"aqui": 0, "antes": 0, "vigente": 0, "otro": 0, "sin_copiar": 0}
             ids_aqui = {id(f) for f in v["aqui"]}
             for r, b in estado.items():
                 t = self.titular(r, b)
+                if (r, b) in self.excluidos:
+                    cuenta["sin_copiar"] += 1
+                    continue
                 if t is None:
                     cuenta["otro"] += 1
                     continue
@@ -798,7 +829,7 @@ class Archivo:
                    estado="versión vigente", copia="copia de la fuente publicada", fecha=fecha_v7, que_fecha=QUE_FECHA["en_linea"],
                    observaciones="La fuente de la página tal como se publicó, sin el envoltorio que le agrega la plataforma; es la misma de las versiones 5 y 6.",
                    id_prefijo="L", fuente=fuente_v6)
-        cabeza = arbol(self.cabeza["h"])
+        cabeza = arbol(git("rev-parse", "8d8fc7b").strip())         # el repositorio cuando se publicó la versión 7
         for nombre in ("datos.js", "gramatica.js", "app.js"):
             r = "tipografia/aplicacion/" + nombre
             self.dependencia_extra(v, contenido(cabeza[r]), f"artefacto/{nombre}", r, cabeza[r], "Igual al publicado en la versión 7.")
@@ -848,6 +879,102 @@ class Archivo:
                    estado="versión vigente", copia="copia de la fuente publicada", fecha=fecha_r4, que_fecha=QUE_FECHA["en_linea"],
                    observaciones="La fuente de la página tal como se publicó, sin el envoltorio de la plataforma. El repositorio guarda su fuente en tipografia/repujado/.",
                    id_prefijo="L", fuente=fuente_r4)
+
+    def desde_el_archivo(self, anterior):
+        """Lo de la conversación y lo que estaba en línea, tomado de una copia del archivo anterior: las piezas, byte a byte,
+        y lo que dicen sus fichas. Lo que cambia es su relación con git: los números y qué es vigente se calculan de nuevo."""
+        viejas = list(csv.DictReader(open(anterior / "inventario.csv", encoding="utf-8-sig")))
+        por_id = {f["id"]: f for f in viejas}
+        nuevas = {}
+        def objeto(viejo):                      # la fila de hoy que corresponde a un número de antes
+            if viejo in nuevas:
+                return nuevas[viejo]
+            f = por_id[viejo]
+            t = self.titular(f["ruta_original"], f["blob_git"]) or self.excluidos.get((f["ruta_original"], f["blob_git"]))
+            if t is None:
+                raise SystemExit(f"no se encuentra hoy lo que era {viejo}: {f['ruta_original']}")
+            return t
+        por_carpeta = defaultdict(list)
+        for f in viejas:
+            if f["ruta_archivada"].startswith(f"{ARCHIVO}/versiones/") and f["id"][0] in "CLD":
+                por_carpeta[f["version_o_etapa"]].append(f)
+        for p in sorted((anterior / "versiones").glob("*/*/ficha.md")):
+            carpeta, linea = p.parent.name, p.parent.parent.name
+            m = re.match(r"\d{4}-\d\d-\d\d_\d{4}_(conversacion|en-linea)_", carpeta)
+            if not m:
+                continue
+            texto = p.read_text(encoding="utf8")
+            cab = re.match(r"# .+? · (\d{4}-\d\d-\d\d \d\d:\d\d) UTC · (.+)", texto)
+            def seccion(nombre):
+                return re.search(rf"## {nombre}\n\n(.*?)(?=\n\n## |\Z)", texto, re.S).group(1).strip()
+            v = {"linea": linea, "carpeta": carpeta, "origen": m.group(1), "asunto": cab.group(2),
+                 "fecha": dt.datetime.strptime(cab.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=UTC),
+                 "estado": re.search(r"^\| Estado \| (.+?) \|$", texto, re.M).group(1), "resumen": seccion("Qué es"),
+                 "respaldo": seccion("Lo que lo respalda"), "deduccion": seccion("Lo que deduce el archivo"),
+                 "aqui": [], "dependencias": [], "registrados": [], "rotos": []}
+            orden = re.findall(r"^- \[?`([CL]-\d+)`", texto, re.M)
+            for viejo in orden:
+                f = por_id[viejo]
+                n = self.fila(**{**f, "id": ""})
+                n["_prefijo"], nuevas[viejo] = viejo[0], n
+                v["registrados" if viejo[0] == "L" and f["copia"].startswith("no se copia") else "aqui"].append(n)
+            for f in por_carpeta[carpeta]:
+                if f["id"][0] == "D":
+                    t = self.titular(f["ruta_original"], f["blob_git"])
+                    n = self.fila(**{**f, "id": "", "relacion": ""})
+                    if t:
+                        n.update(estado=t["estado"], commit=t["commit"], fecha=t["fecha"], que_representa_la_fecha=t["que_representa_la_fecha"])
+                    n["_titular"], n["_requerida_por"] = t, f["relacion"].split("que pide ", 1)[-1]
+                    v["dependencias"].append(n)
+                elif f["id"] not in nuevas:
+                    raise SystemExit(f"{f['id']} no está en la ficha de {carpeta}")
+                if not f["copia"].startswith("no se copia"):
+                    self.copiar((anterior / Path(f["ruta_archivada"]).relative_to(ARCHIVO)).read_bytes(),
+                                Path(f["ruta_archivada"]).relative_to(ARCHIVO))
+            self.versiones.append(v)
+        for viejo, n in nuevas.items():         # los números de antes, por la fila de hoy
+            if n["copia"].startswith("no se copia"):
+                n["_dup"] = objeto(re.search(r"duplicado exacto de ([A-Z]-\d+)", n["relacion"]).group(1))
+                n["ruta_archivada"] = n["_dup"]["ruta_archivada"]
+            n["relacion"] = re.sub(r"\b[VHDCL]-\d{3,4}\b", lambda x: f"@{id(objeto(x.group(0)))}", n["relacion"])
+        self.anteriores = viejas
+
+    def en_linea_de_diciembre(self, carpeta):
+        """La versión 8 de la gramática y la 5 del repujado (22.12.2026): la letra corregida en la auditoría."""
+        def reemplazada(trozo, por, cambios):
+            v = next(x for x in self.versiones if x["carpeta"].endswith(trozo))
+            v["estado"] = "versión anterior"
+            v["deduccion"] = f"«Versión anterior»: la reemplazó la versión {por} el 22.12.2026, con la letra corregida en la auditoría." + cambios
+            for f in v["aqui"]:
+                f["estado"] = "versión anterior"
+            return v
+        if any(v["carpeta"].endswith("artefacto-gramatica-version-8") for v in self.versiones):
+            return
+        v = reemplazada("artefacto-gramatica-version-7", 8, "")
+        v["respaldo"] = v["respaldo"].replace("que son los de la cabeza del repositorio", "que son los del commit 8d8fc7b")
+        reemplazada("repujado-de-contenida-version-4", 5, " El duplicado sigue con la versión 2.")
+        fecha = dt.datetime.fromtimestamp(1797975585, UTC)
+        v = self.version_extra("aplicacion", fecha, "en-linea", "artefacto gramatica version 8", "versión vigente",
+                               "La versión 8 del artefacto «Gramática de Contenida»: la letra corregida en la auditoría (v y w apoyadas en el fondo, 4 y 9 abiertos, un solo marco en las cifras) y los rótulos del plano legibles en el teléfono.",
+                               "La publicación en la conversación (22.12.2026, versión 1797975585-f99f): cambiaron la página, datos.js, gramatica.js y app.js; los tres guiones son los de tipografia/aplicacion/ en 0dce2b8.",
+                               "«Versión vigente» en línea: es la última publicada. No consta una aprobación.")
+        self.poner(v, (carpeta / "gramatica_v8.html").read_bytes(), "artefacto/index.html", ruta_original="https://claude.ai/artifact/MD4hC81MMftYgHHB1RT9bL (versión 8)",
+                   descripcion_="Gramática de Contenida, versión 8 en línea: la página", categoria_="aplicación (página en línea)",
+                   estado="versión vigente", copia="copia de la fuente publicada", fecha=fecha, que_fecha=QUE_FECHA["en_linea"],
+                   observaciones="La fuente de la página tal como se publicó, sin el envoltorio que le agrega la plataforma.", id_prefijo="L")
+        publicada = arbol(git("rev-parse", "0dce2b8").strip())
+        for nombre in ("datos.js", "gramatica.js", "app.js"):
+            r = "tipografia/aplicacion/" + nombre
+            self.dependencia_extra(v, contenido(publicada[r]), f"artefacto/{nombre}", r, publicada[r], "Igual al publicado en la versión 8.")
+        fecha = dt.datetime.fromtimestamp(1797975586, UTC)
+        v = self.version_extra("repujado", fecha, "en-linea", "artefacto el repujado de contenida version 5", "versión vigente",
+                               "La mesa del repujado, versión 5: la misma página, con la letra corregida en la auditoría en los calcos.",
+                               "La publicación en la conversación (22.12.2026, versión 1797975586-9100): se reemplazaron los datos y la gramática que lleva adentro por los de tipografia/aplicacion/ en 0dce2b8.",
+                               "«Versión vigente» en línea para AzCijUBf7Grujskuw7qPmE. El duplicado sigue con la versión 2.")
+        self.poner(v, (carpeta / "repujado_v5.html").read_bytes(), "artefacto/index.html", ruta_original="https://claude.ai/artifact/AzCijUBf7Grujskuw7qPmE (versión 5)",
+                   descripcion_="El repujado de Contenida, versión 5 en línea: la mesa", categoria_="aplicación (página en línea)",
+                   estado="versión vigente", copia="copia de la fuente publicada", fecha=fecha, que_fecha=QUE_FECHA["en_linea"],
+                   observaciones="La fuente de la página tal como se publicó, sin el envoltorio de la plataforma. El repositorio guarda su fuente en tipografia/repujado/.", id_prefijo="L")
 
     def dependencia_extra(self, v, datos, rel, ruta_original, blob, nota):
         dest = self.copiar(datos, f"versiones/{v['linea']}/{v['carpeta']}/{rel}")
@@ -932,6 +1059,9 @@ class Archivo:
             f = self.fila(id="", copia=k.pop("copia", "no se archiva"), **k)
             f["_prefijo"] = "N"
             return f
+        for f in getattr(self, "anteriores", []):               # el video y sus fotogramas: solo se registran
+            if f["id"][0] == "N" and (f["formato"] == "MP4" and f["sha256"] or f["nombre"] == "video_ui/"):
+                self.fila(**{**f, "id": ""})["_prefijo"] = "N"
         if video and video.exists():
             d = video.read_bytes()
             n(nombre=video.name, descripcion="El reel de referencia para la interfaz de la aplicación (Ultravaria, de Aimeric)",
@@ -959,8 +1089,8 @@ class Archivo:
              "(fuera del repositorio)", "", "",
              "De ella salen los testigos de simulacion/testigos/. «La foto no se sube al repositorio: solo letras sueltas» (extraer_testigos.py; 07_posnansky.md, §3)."),
             ("Las imágenes del atlas", "imágenes de dominio público (fuera del repositorio)", "taxonomia", "JPG/PNG",
-             "tipografia/taxonomia/imagenes/ (ignorada por git)", "2026-10-18", "día en que se bajaron (commit 976fbf0)",
-             "Veinticuatro imágenes de dominio público. «imagenes/ sigue fuera del repositorio (06, §6.4)». No están en este contenedor; se rehacen con taxonomia/descargar_imagenes.py."),
+             "tipografia/taxonomia/imagenes/ (ignorada por git)", "2026-12-22", "día en que se bajaron por última vez; la primera, el 2026-10-18 (commit 976fbf0)",
+             "Veintitrés imágenes de dominio público. Eran veinticuatro: la tira de Scott, con licencia CC BY-ND, salió el 22.12.2026 y queda enlazada. «imagenes/ sigue fuera del repositorio (06, §6.4)». Se vuelven a bajar con taxonomia/descargar_imagenes.py."),
             ("Los dos zips de entregables (documentos e imágenes)", "resultado exportado", "(todas)", "ZIP",
              "(enviados en la conversación)", "anterior al 2026-10-19", "se enviaron antes del 19.10; sin fecha en este registro",
              "Se armaron con armar_entregables.sh y se enviaron en la conversación (uno de 32 MB). No están en este contenedor; su contenido sale del repositorio de entonces (commit sin confirmar)."),
@@ -970,9 +1100,15 @@ class Archivo:
             ("El registro de la conversación del 29.09 al 18.10", "conversación", "(todas)", "—",
              "(contenedores anteriores)", "2026-09-29 a 2026-10-18", "lo que abarcaba",
              "No está en este contenedor. Quedan los commits, los documentos y el resumen con que sigue la conversación (19.10.2026), del que salen los pedidos sin fecha de la línea de tiempo."),
+            ("El registro de la conversación del 19.10 al 12.11", "conversación", "(todas)", "—",
+             "(contenedores anteriores)", "2026-10-19 a 2026-11-12", "lo que abarcaba",
+             "Con él se armó este archivo en noviembre y se comprobó cada pieza. Desde diciembre no está en el contenedor: esas piezas se toman del archivo de noviembre (commit 1aeb21e), byte a byte."),
+            ("Los zips de entregables de noviembre y diciembre", "resultado exportado", "(todas)", "ZIP",
+             "(enviados en la conversación)", "2026-11-15 y 2026-12-22", "cuándo se armaron",
+             "Reúnen archivos que ya están en el repositorio, vigentes ese día: no se copian."),
             ("Las versiones 1 a 3 del artefacto «Gramática de Contenida»", "aplicación (página en línea)", "aplicacion", "HTML",
              "https://claude.ai/artifact/MD4hC81MMftYgHHB1RT9bL", "", "",
-             "No se pudieron leer: se archivan la versión 4 (del registro de la conversación), la 5 y la 6 (la vigente)."),
+             "No se pudieron leer: se archivan de la versión 4 (del registro de la conversación) a la 8 (la vigente)."),
             ("La primera versión del artefacto «El repujado de Contenida»", "aplicación (página en línea)", "repujado", "HTML",
              "https://claude.ai/artifact/AzCijUBf7Grujskuw7qPmE", "", "",
              "El resumen de la conversación la nombra «v2»: la anterior no se pudo leer."),
@@ -1008,6 +1144,8 @@ class Archivo:
             "Los dos zips de entregables (documentos e imágenes)": ("estado sin confirmar", AUSENTE),
             "Herramientas de trabajo de contenedores anteriores": ("estado sin confirmar", AUSENTE),
             "El registro de la conversación del 29.09 al 18.10": ("estado sin confirmar", AUSENTE),
+            "El registro de la conversación del 19.10 al 12.11": ("estado sin confirmar", AUSENTE),
+            "Los zips de entregables de noviembre y diciembre": ("no aplica: se regenera", REGENERA),
             "Las versiones 1 a 3 del artefacto «Gramática de Contenida»": ("versión anterior", AUSENTE),
             "La primera versión del artefacto «El repujado de Contenida»": ("versión anterior", AUSENTE),
             "Los estados intermedios hechos con ediciones por guion": ("versión anterior", AUSENTE),
@@ -1139,11 +1277,14 @@ class Archivo:
         if v["dependencias"]:
             L.append(f"- **{len(v['dependencias'])} copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: "
                      + self.lista([d["ruta_original"] for d in v["dependencias"]], 8) + ".")
+        for f in v["excluidos"]:
+            L.append(f"- **No se copia:** `{bajo_tipografia(f['ruta_original'])}` (`{f['id']}`). {f['observaciones']}")
         if v["rotos"]:
             L.append(f"- **Referencias que no existían en ese commit:** " + ", ".join(f"`{r}` en `{bajo_tipografia(a)}`" for a, r in v["rotos"][:8]) + ".")
         L += ["", "## La versión completa", "",
               f"En este commit, la línea tenía {v['total']} archivos: {cu['aqui']} están en esta carpeta, {cu['antes']} en carpetas de versiones "
-              f"anteriores y {cu['vigente']} siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna "
+              f"anteriores y {cu['vigente']} siguen vigentes en su lugar"
+              + (f"; {cu['sin_copiar']} se registran sin copiar" if cu["sin_copiar"] else "") + ". Para ver cuáles, filtra `inventario.csv` por la columna "
               f"`en_versiones` con `{c['c']}`.", "",
               "## Qué cambió respecto de la anterior", ""]
         for nombre, rutas in (("Añadidos", v["anadidos"]), ("Modificados", v["modificados"]), ("Retirados", v["retirados"])):
@@ -1224,6 +1365,8 @@ class Archivo:
             for r in sorted(set(hist) | {r for r in self.vigentes if linea_de(r) == "documentos"}):
                 antes = " · ".join(f"[{f['commit']}]({self.enlace(doc, f['ruta_archivada'])})" for f in sorted(hist[r], key=lambda f: self.indice[f["commit"]]))
                 vig = self.vigentes.get(r)
+                sin = " · ".join(f"{f['commit']} (no se copia)" for (ruta, _), f in self.excluidos.items() if ruta == r)
+                antes = " · ".join(x for x in (antes, sin) if x)
                 L.append(f"| `{bajo_tipografia(r)}` | {antes or '—'} | " + (f"[{vig['id']}]({self.enlace(doc, r)})" if vig else "ya no está") + " |")
         self.escribir(f"versiones/{l}/README.md", L)
 
@@ -1254,6 +1397,11 @@ class Archivo:
         ("2026-10-30T02:39", "", "«Ojo no te pido copiar la interfaz, ves el ejemplo de como desarrollar interfaces AD hoc a cada proyecto y que no todos sean iguales»."),
         ("2026-11-02T18:41", "", "Pide este archivo: organizar todo lo generado, con sus versiones e iteraciones."),
         ("2026-11-02T21:46", "", "«Continua», después de un reinicio de la sesión."),
+        ("2026-11-12T16:46", "", "Pide auditar todas las decisiones y rehacer la gota: «parece muy forzado en la implementacion a la estructura anatomica de la tipografia»."),
+        ("2026-11-15T21:48", "", "Pide recopilar los entregables más recientes en un zip."),
+        ("2026-12-03T02:20", "", "Adjunta dos gráficos de un estudio propio, por si pueden respaldar una mejora de la anatomía."),
+        ("2026-12-22T20:19", "", "Pide auditar el proyecto antes de editar nada: un diagnóstico completo, un plan y las preguntas."),
+        ("2026-12-22T20:47", "", "«Aplicar todo el plan»."),
     ]
 
     def linea_de_tiempo(self):
@@ -1304,6 +1452,8 @@ class Archivo:
         doc = f"{ARCHIVO}/pendientes.md"
         ns = [f for f in self.filas if f["id"].startswith("N-")]
         reglas = [f for f in ns if f["copia"] == "no se archiva"]
+        sin_copia = ", ".join(f"`{f['id']}`" for f in self.excluidos.values())
+        libros = ", ".join(f"`{f['id']}`" for f in self.filas if f["copia"] == "copia exacta" and f["ruta_original"].startswith("tipografia/editorial/contenida_libro"))
         otros = [f for f in ns if f["copia"] != "no se archiva" and f["categoria"] not in ("compartido con otro proyecto", "residuo técnico")]
         compartidos = [f for f in self.filas if f["categoria"] == "compartido con otro proyecto"]
         dups = [f for f in self.filas if f["copia"] == "no se copia (duplicado exacto)"]
@@ -1325,7 +1475,11 @@ class Archivo:
               "- **La lámina enderezada y el pie aparte** (8.11.2026), las dos imágenes en que se volvieron a medir las proporciones: "
               "no se suben, como la foto del pie (07, §3). Quedan sus medidas (`esquemas/celda_medida.json` y `razon_medida.json`) y "
               "P-11A, la lámina con capturas, que se arma desde ellas con `planos/proporciones_sobre_la_lamina.py` y queda en `planos/privado/`, "
-              "fuera del repositorio.", "",
+              "fuera del repositorio.",
+              f"- **Lo que se dejó de copiar el 22.12.2026** está en la primera tabla, con su motivo: {sin_copia}. "
+              "Git lo guarda en sus commits: sacarlo de ahí obliga a reescribir la historia de la rama, y eso no se hizo. Los libros anteriores "
+              f"({libros}) reproducen en pequeño la lámina R-09 con esa imagen; se copian porque son versiones del libro, "
+              "y conviene no difundirlos.", "",
               "## Dudas que solo puedes resolver tú", "",
               "1. **«Contenedor» y «Vasijas».** Son dos artefactos de claude.ai del 27 y el 28 de septiembre, anteriores a esta conversación. "
               "Por su texto parecen el primer y el segundo intento de esta tipografía. ¿Son parte del proyecto? Si lo son, entran como antecedentes.",
@@ -1333,7 +1487,8 @@ class Archivo:
               "3. **¿Se usó el encargo para GPT Astra 6?** Figura como «alternativa» porque no consta.",
               "4. **¿Se borra el duplicado del artefacto del repujado** (`Y3FyvuU5q3hZjo9TW8qKor`)? Sigue publicado, con la celda de 0,84.",
               "5. **¿Cuándo se escribieron los textos de partida** (el poema, el pie de la lámina)? El archivo solo tiene la fecha del commit en que entraron.",
-              "6. **¿Mide 0,90 la retícula de la cabeza en el impreso?** La celda sale de la lámina enderezada (8.11.2026); falta medirla con regla.", "",
+              "6. **¿Autoriza Mauricio Cárcamo que se cite su texto inédito?** Mientras no conste, no se resume ni se copia.",
+              "7. **¿Mide 0,90 la retícula de la cabeza en el impreso?** La celda sale de la lámina enderezada (8.11.2026); falta medirla con regla.", "",
               "## Lo que el archivo deduce y conviene revisar", "",
               "- **El `app.js` de la versión 4 en línea** se toma del commit `1eaf342` porque mide lo mismo (21 438 bytes); no se comparó su contenido.",
               "- **Las fechas de las versiones en línea** salen de su identificador de versión, que es una marca de tiempo: con la versión 5 coincide con la publicación registrada (03:20 UTC del 30.10.2026).",
@@ -1480,8 +1635,8 @@ class Archivo:
               "que deduce el archivo, como el estado. Ninguna decisión se atribuye al autor sin un registro, y lo que es deducción se dice.", "",
               "## La versión vigente", "",
               f"Está en su lugar, en [`tipografia/`]({self.enlace(doc, 'tipografia')}/), y no se copia. El inventario la registra con su número "
-              "`V-`, su hash y el commit en que entró cada archivo. En línea, lo vigente son los artefactos «Gramática de Contenida» (versión 6) "
-              "y «El repujado de Contenida» (versión 3), copiados en sus líneas.", "",
+              "`V-`, su hash y el commit en que entró cada archivo. En línea, lo vigente son los artefactos «Gramática de Contenida» (versión 8) "
+              "y «El repujado de Contenida» (versión 5), copiados en sus líneas.", "",
               "## Cómo recuperar una versión", "",
               "- **Un archivo:** copia el de su carpeta de versión. Es idéntico al de git: tiene el mismo hash.",
               "- **Desde git, sin pasar por el archivo:** `git show <commit>:<ruta>`. Por ejemplo, "
@@ -1491,8 +1646,8 @@ class Archivo:
               "## Verificación", "",
               "[verificacion.md](verificacion.md) dice qué se comprobó y con qué resultado. Para repetirlo, desde la raíz del repositorio:", "",
               "```bash", "python3 tipografia/archivo_del_proyecto/herramientas/verificar_archivo.py", "```", "",
-              "El armado se puede leer en `herramientas/armar_archivo.py`. Su parte de git se puede rehacer en cualquier copia del "
-              "repositorio; la de la conversación necesita su registro, que no está en el repositorio.", "",
+              "El armado se puede leer en `herramientas/armar_archivo.py`. Su parte de git se rehace desde git; la de la conversación y la de las "
+              "páginas en línea se toman del archivo anterior, byte a byte. Así se puede poner al día en cualquier copia del repositorio.", "",
               "## Asistencia de IA", "",
               "Este archivo lo armó Claude a pedido de quien lleva el proyecto. Ordena y registra; no decide. Lo que deduce, lo dice."]
         self.escribir("README.md", L)
@@ -1504,17 +1659,27 @@ def main():
     ap.add_argument("--scratch", type=Path, help="la carpeta de trabajo de la sesión")
     ap.add_argument("--artefactos", type=Path, help="las páginas descargadas de los artefactos")
     ap.add_argument("--video", type=Path, help="el video adjunto (solo se registra)")
+    ap.add_argument("--anterior", type=Path, help="una copia del archivo anterior, fuera de su lugar: de ahí sale lo de la conversación")
+    ap.add_argument("--en-linea", type=Path, help="las páginas publicadas después (gramatica_v8.html y repujado_v5.html)")
     args = ap.parse_args()
     raiz = Path(git("rev-parse", "--show-toplevel").strip())
     if Path.cwd() != raiz:
         sys.exit("Córrelo desde la raíz del repositorio.")
     destino = raiz / ARCHIVO
+    if not (args.anterior or args.conversacion):
+        sys.exit("Falta --anterior: sin una copia del archivo anterior se perdería lo de la conversación.")
+    if args.anterior and (not (args.anterior / "inventario.csv").is_file() or args.anterior.resolve() == destino.resolve()):
+        sys.exit("--anterior tiene que ser una copia completa del archivo, en otra carpeta.")
     if destino.exists():
         shutil.rmtree(destino)
     a = Archivo(raiz, destino)
     a.desde_git()
     if args.conversacion:
         a.conversacion(args.conversacion, args.scratch, args.artefactos)
+    if args.anterior:
+        a.desde_el_archivo(args.anterior)
+    if args.en_linea:
+        a.en_linea_de_diciembre(args.en_linea)
     a.ausentes(args.video, args.scratch / "video_ui" if args.scratch else None)
     a.numerar()
     a.escribir_inventario()

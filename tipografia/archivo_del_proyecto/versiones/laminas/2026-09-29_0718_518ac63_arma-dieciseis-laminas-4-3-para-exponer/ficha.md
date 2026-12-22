@@ -11,12 +11,12 @@
 
 ## Qué contiene esta carpeta
 
-- **66 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `laminas/README.md`, `laminas/contenida_laminas.pdf`, `laminas/generar_laminas.py`, `laminas/html/01_portada.html`, `laminas/html/02_una_piscina_vacia.html`, `laminas/html/03_lo_que_dice_la_lamina.html`, `laminas/html/04_dos_tesis.html`, `laminas/html/05_56_celdas.html`, `laminas/html/06_la_pauta.html`, `laminas/html/07_anatomia.html`, `laminas/html/08_doce_reglas.html`, `laminas/html/09_no_hay_regular.html`, `laminas/html/10_la_propuesta_de_la_maquina.html`, `laminas/html/11_piel_y_copia.html` y 52 más.
-- **9 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2` y 1 más.
+- **67 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `laminas/README.md`, `laminas/contenida_laminas.pdf`, `laminas/generar_laminas.py`, `laminas/html/01_portada.html`, `laminas/html/02_una_piscina_vacia.html`, `laminas/html/03_lo_que_dice_la_lamina.html`, `laminas/html/04_dos_tesis.html`, `laminas/html/05_56_celdas.html`, `laminas/html/06_la_pauta.html`, `laminas/html/07_anatomia.html`, `laminas/html/08_doce_reglas.html`, `laminas/html/09_no_hay_regular.html`, `laminas/html/10_la_propuesta_de_la_maquina.html`, `laminas/html/11_piel_y_copia.html` y 53 más.
+- **8 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2`.
 
 ## La versión completa
 
-En este commit, la línea tenía 77 archivos: 66 están en esta carpeta, 0 en carpetas de versiones anteriores y 11 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `518ac63`.
+En este commit, la línea tenía 77 archivos: 67 están en esta carpeta, 0 en carpetas de versiones anteriores y 10 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `518ac63`.
 
 ## Qué cambió respecto de la anterior
 
@@ -44,7 +44,7 @@ El mensaje del commit `518ac63`:
 > - Newsreader y Courier Prime, con licencia SIL OFL.
 > - fila_de_paneles ya no corta los títulos largos (la gelatina, 08b).
 
-Y el README de la línea en ese commit: [H-0321](laminas/README.md).
+Y el README de la línea en ese commit: [H-0399](laminas/README.md).
 
 ## Lo que deduce el archivo
 

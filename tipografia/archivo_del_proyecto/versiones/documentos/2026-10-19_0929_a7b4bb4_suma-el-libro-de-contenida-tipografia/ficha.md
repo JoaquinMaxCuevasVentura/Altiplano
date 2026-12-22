@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **1 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `README.md`.
+- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `06_etica_fuentes_y_pendientes.md`, `README.md`.
 - **1 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `esquemas/caja_8x7.png`.
 
 ## La versión completa
 
-En este commit, la línea tenía 14 archivos: 1 están en esta carpeta, 6 en carpetas de versiones anteriores y 7 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a7b4bb4`.
+En este commit, la línea tenía 14 archivos: 2 están en esta carpeta, 10 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a7b4bb4`.
 
 ## Qué cambió respecto de la anterior
 
@@ -51,7 +51,7 @@ El mensaje del commit `a7b4bb4`:
 >
 > Declara la asistencia de IA en el colofón y en 06, §6.3.
 
-Y el README de la línea en ese commit: [H-0096](README.md).
+Y el README de la línea en ese commit: [H-0101](README.md).
 
 ## Lo que deduce el archivo
 

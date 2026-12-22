@@ -14,7 +14,7 @@ La mesa del repujado, versión 3: la misma página, con la celda de 0,90 en la g
 
 ## Qué contiene esta carpeta
 
-- [`L-007`](artefacto/index.html) · El repujado de Contenida, versión 3 en línea: la mesa · versión anterior.
+- [`L-008`](artefacto/index.html) · El repujado de Contenida, versión 3 en línea: la mesa · versión anterior.
 
 ## Lo que lo respalda
 

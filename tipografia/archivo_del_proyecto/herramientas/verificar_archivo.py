@@ -12,6 +12,7 @@ import base64
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import posixpath
 import re
@@ -20,7 +21,8 @@ import sys
 from pathlib import Path
 
 ARCHIVO = "tipografia/archivo_del_proyecto"
-ANTES = "8d8fc7b"             # el último commit del proyecto antes del archivo: fuera del archivo, nada cambia respecto de él
+ANTES = "0dce2b8"             # el último commit del proyecto antes del archivo: fuera del archivo, nada cambia respecto de él
+NOVIEMBRE = "1aeb21e"         # el archivo de noviembre: cada pieza de la conversación se comprobó entonces contra su registro
 COPIAS = ("copia exacta", "copia funcional (dependencia)", "copia de la conversación", "copia reducida (de la conversación)",
           "copia de la versión en línea", "copia de la fuente publicada")
 DOCUMENTOS = re.compile(r"^(README\.md|inventario\.csv|pendientes\.md|linea_de_tiempo\.md|verificacion\.md|herramientas/[^/]+\.py|"
@@ -108,6 +110,15 @@ def main():
     # lo que viene de la conversación
     conv = [f for f in filas if f["copia"] == "copia reducida (de la conversación)"
             or (f["copia"] == "copia de la conversación" and not f["ruta_original"].startswith("(sesión) scratchpad/"))]
+    viejo = git("show", f"{NOVIEMBRE}:{ARCHIVO}/inventario.csv").lstrip("\ufeff")
+    de_entonces = {(f["nombre"], f["sha256"]) for f in csv.DictReader(io.StringIO(viejo)) if f["id"][0] in "CL"}
+    hoy = [f for f in filas if f["id"][0] in "CL"]
+    nuevas = [f["id"] for f in hoy if (f["nombre"], f["sha256"]) not in de_entonces]
+    perdidas = de_entonces - {(f["nombre"], f["sha256"]) for f in hoy}
+    bien = bool(de_entonces) and not perdidas and all(i.startswith("L-") for i in nuevas)
+    r.append(("Lo de la conversación y lo que estaba en línea siguen siendo lo del archivo de noviembre", bien,
+              f"{len(hoy) - len(nuevas)} piezas con el SHA-256 que tenían en {NOVIEMBRE}, comprobado entonces contra el registro; publicadas después: {', '.join(nuevas) or 'ninguna'}"
+              + (f"; faltan: {sorted(perdidas)[:3]}" if perdidas else "")))
     if args.conversacion and args.conversacion.exists():
         escritos = set()
         for l in open(args.conversacion, encoding="utf8"):
@@ -125,7 +136,7 @@ def main():
         malas = [f["id"] for f in conv if f["sha256"] not in escritos]
         r.append(("Lo de la conversación es lo que quedó en su registro", not malas, f"{len(conv)} copias encontradas en el registro" + (f"; no están: {malas[:5]}" if malas else "")))
     else:
-        r.append(("Lo de la conversación es lo que quedó en su registro", True, f"no se comprobó ahora: hace falta el registro (--conversacion); {len(conv)} copias"))
+        r.append(("Lo de la conversación es lo que quedó en su registro", None, f"hace falta el registro de octubre y noviembre (--conversacion); {len(conv)} copias"))
 
     # los originales: fuera del archivo, nada cambió
     cambios = [l for l in git("diff", "--name-only", ANTES, "--", ".", f":(exclude){ARCHIVO}").splitlines() if l]
@@ -170,6 +181,11 @@ def main():
               + (f"; rotos: {rotos[:5]}" if rotos else "")
               + f". Además, {info} enlaces comunes de documentos archivados apuntan al proyecto de entonces, fuera de su carpeta: se abren con git (ver README)."))
 
+    # lo que no se copia por permiso o por licencia: que no esté en ninguna carpeta
+    vedados = {f["sha256"] for f in filas if f["copia"] == "no se archiva" and f["blob_git"] and f["ruta_original"].startswith("tipografia/")}
+    malas = [p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file() and sha256(p.read_bytes()) in vedados]
+    r.append(("Lo que no se copia por permiso o licencia no está", bool(vedados) and not malas, f"{len(vedados)} archivos registrados sin copiar" + (f"; aparecen: {malas[:5]}" if malas else "")))
+
     # las ausencias y las relaciones
     pend = (base / "pendientes.md").read_text(encoding="utf8")
     sin = [f["id"] for f in filas if f["id"].startswith("N-") and f["categoria"] not in ("compartido con otro proyecto", "residuo técnico") and f["id"] not in pend]
@@ -191,19 +207,19 @@ def main():
     r.append(("Sin direcciones de correo ni colas de commit en lo que escribe el archivo", not malas,
               f"{len(propios)} documentos del archivo y {len(escritos)} copias de la conversación y en línea" + (f"; aparecen en: {malas[:5]}" if malas else "")))
 
-    ok = all(x[1] for x in r)
+    ok = all(x[1] is not False for x in r)      # None: no se comprobó en esta corrida
     cabeza = git("rev-parse", "--short", "HEAD").strip()
     L = ["# Verificación del archivo", "",
          f"Se corrió el {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC sobre el commit `{cabeza}` (con lo que hubiera sin commit), "
          "con `herramientas/verificar_archivo.py`" + (" y el registro de la conversación." if args.conversacion else "."), "",
-         f"**Resultado: {'todo correcto' if ok else 'hay fallas'}.**", "",
+         f"**Resultado: {('todo correcto' + (', salvo lo que no se comprobó' if any(x[1] is None for x in r) else '')) if ok else 'hay fallas'}.**", "",
          "| Comprobación | Resultado | Detalle |", "|---|---|---|"]
     for nombre, bien, det in r:
-        L.append(f"| {nombre} | {'correcto' if bien else 'FALLA'} | {det} |")
+        L.append(f"| {nombre} | {'no se comprobó' if bien is None else 'correcto' if bien else 'FALLA'} | {det} |")
     L += ["", "[Volver al índice](README.md)."]
     (base / "verificacion.md").write_text("\n".join(L) + "\n", encoding="utf8")
     for nombre, bien, det in r:
-        print(("ok    " if bien else "FALLA ") + nombre + ": " + det)
+        print(("—     " if bien is None else "ok    " if bien else "FALLA ") + nombre + ": " + det)
     sys.exit(0 if ok else 1)
 
 

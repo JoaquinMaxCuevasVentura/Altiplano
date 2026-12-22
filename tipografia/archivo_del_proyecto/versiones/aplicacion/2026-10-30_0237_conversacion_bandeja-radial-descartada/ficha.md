@@ -16,7 +16,7 @@ La primera respuesta al video de referencia: una «bandeja» radial con las deci
 
 - [`C-002`](aplicacion/index.html) · Gramática de Contenida · material descartado.
 - [`C-003`](aplicacion/app.js) · Las decisiones de la letra: la mesa. · material descartado.
-- Y 9 copias de dependencias, para que abra: `D-0179`, `D-0211`, `D-0227`, `D-0195`, `D-0136`, `D-0152`, `D-0323`, `D-0328`, `D-0317`.
+- Y 9 copias de dependencias, para que abra: `D-0147`, `D-0169`, `D-0207`, `D-0229`, `D-0251`, `D-0273`, `D-0374`, `D-0381`, `D-0387`.
 
 ## Lo que lo respalda
 

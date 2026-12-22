@@ -21,7 +21,7 @@ La primera escritura de siete archivos del libro, tal como quedaron en la conver
 - [`C-103`](editorial/placas_de_cerca.py) · Las placas de la simulación, de cerca, para el libro: la «a» (celda 8), la «z» (celda 32) y el signo final. · versión anterior.
 - [`C-120`](editorial/cubierta.py) · La cubierta del libro de Contenida: tapa, lomo y contratapa. · versión anterior.
 - [`C-133`](editorial/README.md) · El libro de *Contenida* · versión anterior.
-- Y 7 copias de dependencias, para que abra: `D-0339`, `D-0340`, `D-0341`, `D-0342`, `D-0343`, `D-0344`, `D-0345`.
+- Y 7 copias de dependencias, para que abra: `D-0402`, `D-0403`, `D-0404`, `D-0405`, `D-0406`, `D-0407`, `D-0408`.
 
 ## Lo que lo respalda
 

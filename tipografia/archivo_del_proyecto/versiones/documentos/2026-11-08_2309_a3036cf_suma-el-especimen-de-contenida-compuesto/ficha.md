@@ -17,7 +17,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 14 archivos: 1 están en esta carpeta, 4 en carpetas de versiones anteriores y 9 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a3036cf`.
+En este commit, la línea tenía 14 archivos: 1 están en esta carpeta, 10 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a3036cf`.
 
 ## Qué cambió respecto de la anterior
 
@@ -42,7 +42,7 @@ El mensaje del commit `a3036cf`:
 > TTF, recortes, datos) y compila especimen.typ; el PDF sale idéntico al
 > rehacerlo. El README del proyecto lo suma a sus entregables.
 
-Y el README de la línea en ese commit: [H-0103](README.md).
+Y el README de la línea en ese commit: [H-0109](README.md).
 
 ## Lo que deduce el archivo
 

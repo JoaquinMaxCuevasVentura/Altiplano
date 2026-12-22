@@ -16,7 +16,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 23 archivos: 17 están en esta carpeta, 3 en carpetas de versiones anteriores y 3 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `f4229fb`.
+En este commit, la línea tenía 23 archivos: 17 están en esta carpeta, 4 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `f4229fb`.
 
 ## Qué cambió respecto de la anterior
 
@@ -36,7 +36,7 @@ El mensaje del commit `f4229fb`:
 > la gramática; el mapa 6 usa el texto exacto del poema. El informe
 > actualiza los pies de figura, «Cómo leer los mapas» y el colofón.
 
-Y el README de la línea en ese commit: [H-0645](informe/README.md).
+Y el README de la línea en ese commit: [H-0805](informe/README.md).
 
 ## Lo que deduce el archivo
 

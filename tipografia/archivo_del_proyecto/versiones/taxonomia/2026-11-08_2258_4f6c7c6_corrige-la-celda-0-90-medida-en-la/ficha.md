@@ -12,11 +12,13 @@
 
 ## Qué contiene esta carpeta
 
-- **1 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `taxonomia/generar_taxonomia.py`.
+- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `taxonomia/generar_taxonomia.py`, `taxonomia/png/R-06_inferir.png`, `taxonomia/svg/R-06_inferir.svg`.
+- **8 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2`.
+- **No se copia:** `taxonomia/contenida_taxonomia.pdf` (`N-010`). Incluye la lámina R-09 con la imagen de Scott (CC BY-ND). El historial de git todavía lo guarda, en el commit 4f6c7c6.
 
 ## La versión completa
 
-En este commit, la línea tenía 26 archivos: 1 están en esta carpeta, 0 en carpetas de versiones anteriores y 25 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
+En este commit, la línea tenía 26 archivos: 3 están en esta carpeta, 20 en carpetas de versiones anteriores y 0 siguen vigentes en su lugar; 3 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
 
 ## Qué cambió respecto de la anterior
 
@@ -51,3 +53,4 @@ El mensaje del commit `4f6c7c6`:
 ## Lo que deduce el archivo
 
 - «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.
+- Las dependencias son copias del estado de la rama en ese mismo commit; no cambian nada de lo que se archivó.

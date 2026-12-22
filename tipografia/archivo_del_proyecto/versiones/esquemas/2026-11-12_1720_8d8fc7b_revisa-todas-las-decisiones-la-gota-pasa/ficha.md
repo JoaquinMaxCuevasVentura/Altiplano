@@ -5,17 +5,18 @@
 | Línea | [Los esquemas](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/esquemas/`](../../../../esquemas/) |
 | La versión anterior | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](../2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) |
+| La versión siguiente | [2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los](../2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **5 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `esquemas/cadena_de_estados.png`, `esquemas/caja_8x7.png`, `esquemas/ficha_de_hallazgo.png`, `esquemas/generar_esquemas.py`, `esquemas/plantillas_imprimibles.pdf`.
 
 ## La versión completa
 
-En este commit, la línea tenía 15 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 15 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 15 archivos: 5 están en esta carpeta, 7 en carpetas de versiones anteriores y 3 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -46,4 +47,4 @@ El mensaje del commit `8d8fc7b`:
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.

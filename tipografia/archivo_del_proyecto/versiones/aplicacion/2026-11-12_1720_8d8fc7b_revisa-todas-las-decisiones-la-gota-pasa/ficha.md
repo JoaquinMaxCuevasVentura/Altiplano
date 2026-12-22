@@ -5,17 +5,18 @@
 | Línea | [La aplicación de las decisiones de la letra](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/aplicacion/`](../../../../aplicacion/) |
 | La versión anterior | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](../2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) |
+| La versión siguiente | [2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los](../2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **5 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `aplicacion/README.md`, `aplicacion/app.js`, `aplicacion/datos.js`, `aplicacion/exportar.py`, `aplicacion/gramatica.js`.
 
 ## La versión completa
 
-En este commit, la línea tenía 8 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 8 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 8 archivos: 5 están en esta carpeta, 1 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -45,8 +46,8 @@ El mensaje del commit `8d8fc7b`:
 > - 11: proyectos afines, citados (Trajan, Beowolf, ATF 1912, Tinkuy);
 > - los generadores usan el Chromium que haya.
 
-Y el README de la línea en ese commit: [V-0491](../../../../aplicacion/README.md).
+Y el README de la línea en ese commit: [H-0734](aplicacion/README.md).
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.

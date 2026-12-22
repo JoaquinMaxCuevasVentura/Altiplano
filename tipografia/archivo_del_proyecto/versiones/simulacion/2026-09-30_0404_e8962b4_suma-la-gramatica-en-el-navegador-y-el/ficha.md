@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/desenterrar.py`, `simulacion/gramatica.py`, `simulacion/simular.py`.
+- **4 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/comun.py`, `simulacion/desenterrar.py`, `simulacion/gramatica.py`, `simulacion/simular.py`.
 
 ## La versión completa
 
-En este commit, la línea tenía 374 archivos: 3 están en esta carpeta, 29 en carpetas de versiones anteriores y 342 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `e8962b4`.
+En este commit, la línea tenía 374 archivos: 4 están en esta carpeta, 30 en carpetas de versiones anteriores y 340 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `e8962b4`.
 
 ## Qué cambió respecto de la anterior
 

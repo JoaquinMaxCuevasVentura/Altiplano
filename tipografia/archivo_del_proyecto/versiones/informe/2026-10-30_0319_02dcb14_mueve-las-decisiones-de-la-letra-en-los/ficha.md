@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/informe.js`.
+- **4 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/img/aplicacion.png`, `informe/informe.js`.
 
 ## La versión completa
 
-En este commit, la línea tenía 23 archivos: 3 están en esta carpeta, 14 en carpetas de versiones anteriores y 6 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
+En este commit, la línea tenía 23 archivos: 4 están en esta carpeta, 17 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
 
 ## Qué cambió respecto de la anterior
 

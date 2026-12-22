@@ -11,11 +11,11 @@
 
 ## Qué contiene esta carpeta
 
-- **19 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/README.md`, `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/img/aplicacion.png`, `informe/informe.js`, `informe/mapas.py`, `informe/mapas/mapa_1_el_proyecto_entero.png`, `informe/mapas/mapa_1_el_proyecto_entero.svg`, `informe/mapas/mapa_2_teoria_y_fuentes.png`, `informe/mapas/mapa_2_teoria_y_fuentes.svg`, `informe/mapas/mapa_3_la_obra_decision_por_decision.png`, `informe/mapas/mapa_3_la_obra_decision_por_decision.svg`, `informe/mapas/mapa_4_del_pie_a_los_55.png`, `informe/mapas/mapa_4_del_pie_a_los_55.svg` y 5 más.
+- **20 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/README.md`, `informe/armar.py`, `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/img/aplicacion.png`, `informe/informe.js`, `informe/mapas.py`, `informe/mapas/mapa_1_el_proyecto_entero.png`, `informe/mapas/mapa_1_el_proyecto_entero.svg`, `informe/mapas/mapa_2_teoria_y_fuentes.png`, `informe/mapas/mapa_2_teoria_y_fuentes.svg`, `informe/mapas/mapa_3_la_obra_decision_por_decision.png`, `informe/mapas/mapa_3_la_obra_decision_por_decision.svg`, `informe/mapas/mapa_4_del_pie_a_los_55.png` y 6 más.
 
 ## La versión completa
 
-En este commit, la línea tenía 21 archivos: 19 están en esta carpeta, 0 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `bb8ef8e`.
+En este commit, la línea tenía 21 archivos: 20 están en esta carpeta, 0 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `bb8ef8e`.
 
 ## Qué cambió respecto de la anterior
 
@@ -42,7 +42,7 @@ El mensaje del commit `bb8ef8e`:
 > informe.js arma el .docx con docx (npm) e incrusta Newsreader y Courier Prime
 > (SIL OFL); armar.py lo pasa a PDF, pagina el índice y lo vuelve a armar.
 
-Y el README de la línea en ese commit: [H-0582](informe/README.md).
+Y el README de la línea en ese commit: [H-0741](informe/README.md).
 
 ## Lo que deduce el archivo
 

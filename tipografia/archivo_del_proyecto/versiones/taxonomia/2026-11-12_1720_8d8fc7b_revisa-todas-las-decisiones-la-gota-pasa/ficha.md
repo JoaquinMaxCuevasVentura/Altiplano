@@ -5,17 +5,18 @@
 | Línea | [La taxonomía de las referencias](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/taxonomia/`](../../../../taxonomia/) |
 | La versión anterior | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](../2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) |
+| La versión siguiente | [2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los](../2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **1 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `taxonomia/generar_taxonomia.py`.
 
 ## La versión completa
 
-En este commit, la línea tenía 26 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 26 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 26 archivos: 1 están en esta carpeta, 22 en carpetas de versiones anteriores y 0 siguen vigentes en su lugar; 3 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -46,4 +47,4 @@ El mensaje del commit `8d8fc7b`:
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.

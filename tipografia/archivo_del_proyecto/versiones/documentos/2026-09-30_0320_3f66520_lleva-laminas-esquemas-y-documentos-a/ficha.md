@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **6 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `03_sistema_contenida.md`, `03c_gramatica.md`, `04_taller_analogico.md`, `05_migracion_digital.md`, `06_etica_fuentes_y_pendientes.md`, `README.md`.
+- **7 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `01_la_obra_decision_por_decision.md`, `03_sistema_contenida.md`, `03c_gramatica.md`, `04_taller_analogico.md`, `05_migracion_digital.md`, `06_etica_fuentes_y_pendientes.md`, `README.md`.
 - **2 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `esquemas/cadena_de_estados.png`, `esquemas/caja_8x7.png`.
 
 ## La versión completa
 
-En este commit, la línea tenía 11 archivos: 6 están en esta carpeta, 3 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `3f66520`.
+En este commit, la línea tenía 11 archivos: 7 están en esta carpeta, 3 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `3f66520`.
 
 ## Qué cambió respecto de la anterior
 
@@ -41,7 +41,7 @@ El mensaje del commit `3f66520`:
 > - 03, 03c, 05, 06 y README: el testigo de las formas y la altura de x de
 >   la foto; el violeta, del esténcil de tatuaje.
 
-Y el README de la línea en ese commit: [H-0032](README.md).
+Y el README de la línea en ese commit: [H-0033](README.md).
 
 ## Lo que deduce el archivo
 

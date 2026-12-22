@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **8 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `esquemas/cadena_de_estados.png`, `esquemas/celda_medida.json`, `esquemas/ficha_de_hallazgo.png`, `esquemas/ficha_de_hallazgo.svg`, `esquemas/generar_esquemas.py`, `esquemas/pauta_azulejo.png`, `esquemas/pauta_azulejo.svg`, `esquemas/plantillas_imprimibles.pdf`.
+- **11 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `esquemas/cadena_de_estados.png`, `esquemas/cadena_de_estados.svg`, `esquemas/celda_medida.json`, `esquemas/ficha_de_hallazgo.png`, `esquemas/ficha_de_hallazgo.svg`, `esquemas/generar_esquemas.py`, `esquemas/montajes_con_agua.png`, `esquemas/montajes_con_agua.svg`, `esquemas/pauta_azulejo.png`, `esquemas/pauta_azulejo.svg`, `esquemas/plantillas_imprimibles.pdf`.
 
 ## La versión completa
 
-En este commit, la línea tenía 14 archivos: 8 están en esta carpeta, 1 en carpetas de versiones anteriores y 5 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `3f66520`.
+En este commit, la línea tenía 14 archivos: 11 están en esta carpeta, 2 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `3f66520`.
 
 ## Qué cambió respecto de la anterior
 

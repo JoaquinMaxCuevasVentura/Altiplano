@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `editorial/contenida_libro.pdf`, `editorial/contenida_libro_imprenta.pdf`.
+- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `editorial/armar.py`, `editorial/contenida_libro.pdf`, `editorial/contenida_libro_imprenta.pdf`.
 
 ## La versión completa
 
-En este commit, la línea tenía 29 archivos: 2 están en esta carpeta, 15 en carpetas de versiones anteriores y 12 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
+En este commit, la línea tenía 29 archivos: 3 están en esta carpeta, 19 en carpetas de versiones anteriores y 7 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
 
 ## Qué cambió respecto de la anterior
 

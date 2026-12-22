@@ -6,13 +6,13 @@ No es una versión nueva del proyecto ni una selección: guarda también las pru
 
 ## Qué abarca
 
-- **Solo *Contenida*.** Es la carpeta `tipografia/` y sus 44 commits en la rama `claude/fervent-lovelace-exgqzl`, del 29.09 al 12.11.2026 (de `0cabb65` a `8d8fc7b`). El repositorio guarda también el artículo *Altiplano* (la raíz, `articulo/` y `analisis/`, con su propia rama): es otro proyecto y queda fuera. Por eso este archivo está dentro de `tipografia/` y no en la raíz.
-- **De git:** 836 versiones anteriores de archivos, copiadas tal cual, y los 646 archivos vigentes, registrados en su lugar.
+- **Solo *Contenida*.** Es la carpeta `tipografia/` y sus 46 commits en la rama `claude/fervent-lovelace-exgqzl`, del 29.09 al 22.12.2026 (de `0cabb65` a `0dce2b8`). El repositorio guarda también el artículo *Altiplano* (la raíz, `articulo/` y `analisis/`, con su propia rama): es otro proyecto y queda fuera. Por eso este archivo está dentro de `tipografia/` y no en la raíz.
+- **De git:** 1125 versiones anteriores de archivos, copiadas tal cual, y los 652 archivos vigentes, registrados en su lugar.
 - **De la conversación:** 139 piezas que no entraron en git como estaban: borradores, una propuesta descartada, pruebas y las imágenes de prueba que se vieron.
-- **En línea:** 9 registros de los artefactos del proyecto en claude.ai, con sus copias.
-- **Copias funcionales:** 345 dependencias copiadas al lado de las páginas y los SVG que las piden, para que abran.
-- **Lo que falta:** 35 registros de lo que no se archiva o no está, con el motivo. Están en [pendientes.md](pendientes.md).
-- **Peso de lo copiado:** 628 MB. Lo que viene de git no agranda el repositorio: git guarda una sola vez cada contenido.
+- **En línea:** 11 registros de los artefactos del proyecto en claude.ai, con sus copias.
+- **Copias funcionales:** 408 dependencias copiadas al lado de las páginas y los SVG que las piden, para que abran.
+- **Lo que falta:** 42 registros de lo que no se archiva o no está, con el motivo. Están en [pendientes.md](pendientes.md).
+- **Peso de lo copiado:** 772 MB. Lo que viene de git no agranda el repositorio: git guarda una sola vez cada contenido.
 
 ## Cómo está ordenado
 
@@ -39,19 +39,19 @@ archivo_del_proyecto/
 
 | Línea | Versiones | Lo vigente, en su lugar |
 |---|---|---|
-| [Los documentos](versiones/documentos/README.md) | 40 de git | [`tipografia/`](../) |
+| [Los documentos](versiones/documentos/README.md) | 42 de git | [`tipografia/`](../) |
 | [Los textos de partida](versiones/textos/README.md) | 1 de git | [`tipografia/textos/`](../textos/) |
-| [Los esquemas](versiones/esquemas/README.md) | 7 de git | [`tipografia/esquemas/`](../esquemas/) |
-| [La simulación del taller](versiones/simulacion/README.md) | 13 de git | [`tipografia/simulacion/`](../simulacion/) |
-| [Las láminas de exposición](versiones/laminas/README.md) | 9 de git | [`tipografia/laminas/`](../laminas/) |
-| [La aplicación de las decisiones de la letra](versiones/aplicacion/README.md) | 7 de git, 3 de la conversación, 4 en línea | [`tipografia/aplicacion/`](../aplicacion/) |
-| [El informe de decisiones](versiones/informe/README.md) | 14 de git, 1 de la conversación | [`tipografia/informe/`](../informe/) |
+| [Los esquemas](versiones/esquemas/README.md) | 9 de git | [`tipografia/esquemas/`](../esquemas/) |
+| [La simulación del taller](versiones/simulacion/README.md) | 15 de git | [`tipografia/simulacion/`](../simulacion/) |
+| [Las láminas de exposición](versiones/laminas/README.md) | 11 de git | [`tipografia/laminas/`](../laminas/) |
+| [La aplicación de las decisiones de la letra](versiones/aplicacion/README.md) | 9 de git, 3 de la conversación, 5 en línea | [`tipografia/aplicacion/`](../aplicacion/) |
+| [El informe de decisiones](versiones/informe/README.md) | 15 de git, 1 de la conversación | [`tipografia/informe/`](../informe/) |
 | [La póliza en OpenType](versiones/digital/README.md) | 3 de git | [`tipografia/digital/`](../digital/) |
-| [Los planos de la anatomía base](versiones/planos/README.md) | 5 de git | [`tipografia/planos/`](../planos/) |
-| [La taxonomía de las referencias](versiones/taxonomia/README.md) | 5 de git | [`tipografia/taxonomia/`](../taxonomia/) |
-| [El ensayo del repujado](versiones/repujado/README.md) | 3 de git, 3 en línea | [`tipografia/repujado/`](../repujado/) |
-| [El libro de Contenida](versiones/editorial/README.md) | 4 de git, 3 de la conversación, 1 en línea | [`tipografia/editorial/`](../editorial/) |
-| [El espécimen](versiones/especimen/README.md) | 2 de git | [`tipografia/especimen/`](../especimen/) |
+| [Los planos de la anatomía base](versiones/planos/README.md) | 7 de git | [`tipografia/planos/`](../planos/) |
+| [La taxonomía de las referencias](versiones/taxonomia/README.md) | 7 de git | [`tipografia/taxonomia/`](../taxonomia/) |
+| [El ensayo del repujado](versiones/repujado/README.md) | 3 de git, 4 en línea | [`tipografia/repujado/`](../repujado/) |
+| [El libro de Contenida](versiones/editorial/README.md) | 5 de git, 3 de la conversación, 1 en línea | [`tipografia/editorial/`](../editorial/) |
+| [El espécimen](versiones/especimen/README.md) | 4 de git | [`tipografia/especimen/`](../especimen/) |
 
 ## Cómo se lee
 
@@ -106,7 +106,7 @@ Las fichas separan lo que respalda cada versión (el mensaje del commit, un mens
 
 ## La versión vigente
 
-Está en su lugar, en [`tipografia/`](../), y no se copia. El inventario la registra con su número `V-`, su hash y el commit en que entró cada archivo. En línea, lo vigente son los artefactos «Gramática de Contenida» (versión 6) y «El repujado de Contenida» (versión 3), copiados en sus líneas.
+Está en su lugar, en [`tipografia/`](../), y no se copia. El inventario la registra con su número `V-`, su hash y el commit en que entró cada archivo. En línea, lo vigente son los artefactos «Gramática de Contenida» (versión 8) y «El repujado de Contenida» (versión 5), copiados en sus líneas.
 
 ## Cómo recuperar una versión
 
@@ -122,7 +122,7 @@ Está en su lugar, en [`tipografia/`](../), y no se copia. El inventario la regi
 python3 tipografia/archivo_del_proyecto/herramientas/verificar_archivo.py
 ```
 
-El armado se puede leer en `herramientas/armar_archivo.py`. Su parte de git se puede rehacer en cualquier copia del repositorio; la de la conversación necesita su registro, que no está en el repositorio.
+El armado se puede leer en `herramientas/armar_archivo.py`. Su parte de git se rehace desde git; la de la conversación y la de las páginas en línea se toman del archivo anterior, byte a byte. Así se puede poner al día en cualquier copia del repositorio.
 
 ## Asistencia de IA
 

@@ -17,7 +17,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 374 archivos: 3 están en esta carpeta, 29 en carpetas de versiones anteriores y 342 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `e5cca9f`.
+En este commit, la línea tenía 374 archivos: 3 están en esta carpeta, 31 en carpetas de versiones anteriores y 340 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `e5cca9f`.
 
 ## Qué cambió respecto de la anterior
 

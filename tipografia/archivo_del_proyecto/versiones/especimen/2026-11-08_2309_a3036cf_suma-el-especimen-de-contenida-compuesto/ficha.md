@@ -11,11 +11,11 @@
 
 ## Qué contiene esta carpeta
 
-- **10 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `especimen/README.md`, `especimen/armar.py`, `especimen/contenida_especimen.pdf`, `especimen/especimen.typ`, `especimen/paginas/05.png`, `especimen/paginas/06.png`, `especimen/paginas/08.png`, `especimen/paginas/09.png`, `especimen/paginas/10.png`, `especimen/paginas/11.png`.
+- **20 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `especimen/README.md`, `especimen/armar.py`, `especimen/contenida_especimen.pdf`, `especimen/especimen.typ`, `especimen/paginas/01.png`, `especimen/paginas/02.png`, `especimen/paginas/03.png`, `especimen/paginas/04.png`, `especimen/paginas/05.png`, `especimen/paginas/06.png`, `especimen/paginas/07.png`, `especimen/paginas/08.png`, `especimen/paginas/09.png`, `especimen/paginas/10.png` y 6 más.
 
 ## La versión completa
 
-En este commit, la línea tenía 21 archivos: 10 están en esta carpeta, 0 en carpetas de versiones anteriores y 11 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a3036cf`.
+En este commit, la línea tenía 21 archivos: 20 están en esta carpeta, 0 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `a3036cf`.
 
 ## Qué cambió respecto de la anterior
 
@@ -40,7 +40,7 @@ El mensaje del commit `a3036cf`:
 > TTF, recortes, datos) y compila especimen.typ; el PDF sale idéntico al
 > rehacerlo. El README del proyecto lo suma a sus entregables.
 
-Y el README de la línea en ese commit: [H-0827](especimen/README.md).
+Y el README de la línea en ese commit: [H-1093](especimen/README.md).
 
 ## Lo que deduce el archivo
 

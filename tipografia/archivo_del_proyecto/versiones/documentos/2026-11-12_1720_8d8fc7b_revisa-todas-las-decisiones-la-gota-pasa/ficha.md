@@ -5,17 +5,19 @@
 | Línea | [Los documentos](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/`](../../../../) |
 | La versión anterior | [2026-11-08_2309_a3036cf_suma-el-especimen-de-contenida-compuesto](../2026-11-08_2309_a3036cf_suma-el-especimen-de-contenida-compuesto/ficha.md) |
+| La versión siguiente | [2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los](../2026-12-22_2114_c00dd4c_corrige-la-letra-la-simulacion-los/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **7 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `03_sistema_contenida.md`, `03b_anatomia.md`, `03c_gramatica.md`, `05_migracion_digital.md`, `11_proyectos_afines.md`, `12_auditoria_de_decisiones.md`, `README.md`.
+- **2 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `esquemas/cadena_de_estados.png`, `esquemas/caja_8x7.png`.
 
 ## La versión completa
 
-En este commit, la línea tenía 16 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 16 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 16 archivos: 7 están en esta carpeta, 6 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -45,8 +47,9 @@ El mensaje del commit `8d8fc7b`:
 > - 11: proyectos afines, citados (Trajan, Beowolf, ATF 1912, Tinkuy);
 > - los generadores usan el Chromium que haya.
 
-Y el README de la línea en ese commit: [V-0016](../../../../README.md).
+Y el README de la línea en ese commit: [H-0116](README.md).
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.
+- Las dependencias son copias del estado de la rama en ese mismo commit; no cambian nada de lo que se archivó.

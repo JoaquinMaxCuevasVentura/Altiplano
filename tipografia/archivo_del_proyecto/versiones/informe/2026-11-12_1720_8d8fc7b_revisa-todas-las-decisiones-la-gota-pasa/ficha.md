@@ -5,17 +5,18 @@
 | Línea | [El informe de decisiones](../README.md) |
 | Origen | commit `8d8fc7b` de la rama `claude/fervent-lovelace-exgqzl` |
 | Fecha | 2026-11-12 17:20 UTC: la del commit, no la de creación de lo que contiene |
-| Estado de la versión | versión vigente |
+| Estado de la versión | versión anterior |
 | Lo vigente | [`tipografia/informe/`](../../../../informe/) |
 | La versión anterior | [2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la](../2026-11-08_2258_4f6c7c6_corrige-la-celda-0-90-medida-en-la/ficha.md) |
+| La versión siguiente | [2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas](../2026-12-22_2136_0dce2b8_corrige-el-informe-y-el-libro-84-paginas/ficha.md) |
 
 ## Qué contiene esta carpeta
 
-- **Ningún archivo propio:** todo lo que cambió en este commit sigue vigente, en su lugar.
+- **16 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/informe.js`, `informe/mapas.py`, `informe/mapas/mapa_1_el_proyecto_entero.png`, `informe/mapas/mapa_1_el_proyecto_entero.svg`, `informe/mapas/mapa_2_teoria_y_fuentes.png`, `informe/mapas/mapa_2_teoria_y_fuentes.svg`, `informe/mapas/mapa_3_la_obra_decision_por_decision.png`, `informe/mapas/mapa_3_la_obra_decision_por_decision.svg`, `informe/mapas/mapa_4_del_pie_a_los_55.png`, `informe/mapas/mapa_4_del_pie_a_los_55.svg`, `informe/mapas/mapa_5_la_cadena_de_estados.png`, `informe/mapas/mapa_5_la_cadena_de_estados.svg` y 2 más.
 
 ## La versión completa
 
-En este commit, la línea tenía 23 archivos: 0 están en esta carpeta, 0 en carpetas de versiones anteriores y 23 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
+En este commit, la línea tenía 23 archivos: 16 están en esta carpeta, 4 en carpetas de versiones anteriores y 3 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `8d8fc7b`.
 
 ## Qué cambió respecto de la anterior
 
@@ -46,4 +47,4 @@ El mensaje del commit `8d8fc7b`:
 
 ## Lo que deduce el archivo
 
-- «Versión vigente»: es la última versión de la línea en la rama. Que sea la más reciente no la vuelve aprobada; no consta una aprobación.
+- «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.

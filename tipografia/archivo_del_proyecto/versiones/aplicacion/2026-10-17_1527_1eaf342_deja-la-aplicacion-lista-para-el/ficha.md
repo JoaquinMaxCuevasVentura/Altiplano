@@ -33,7 +33,7 @@ El mensaje del commit `1eaf342`:
 > abre en claude.ai; si no está, el texto se copia y queda a la vista.
 > El título vuelve a ser «Gramática de Contenida», el del artefacto.
 
-Y el README de la línea en ese commit: [H-0576](aplicacion/README.md).
+Y el README de la línea en ese commit: [H-0727](aplicacion/README.md).
 
 ## Lo que deduce el archivo
 

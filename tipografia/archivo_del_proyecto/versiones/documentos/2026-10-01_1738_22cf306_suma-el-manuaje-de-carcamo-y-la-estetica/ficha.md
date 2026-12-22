@@ -14,10 +14,11 @@
 
 - **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `03_sistema_contenida.md`, `04_taller_analogico.md`, `README.md`.
 - **2 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `esquemas/cadena_de_estados.png`, `esquemas/caja_8x7.png`.
+- **No se copia:** `09_las_manos_no_tienen_lengua.md` (`N-001`). Resumía un texto inédito de Mauricio Cárcamo, que no se cita ni se resume en público sin su permiso. El resumen salió del documento el 22.12.2026. El historial de git todavía lo guarda, en el commit 22cf306.
 
 ## La versión completa
 
-En este commit, la línea tenía 13 archivos: 3 están en esta carpeta, 7 en carpetas de versiones anteriores y 3 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `22cf306`.
+En este commit, la línea tenía 13 archivos: 3 están en esta carpeta, 8 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `22cf306`.
 
 ## Qué cambió respecto de la anterior
 
@@ -44,7 +45,7 @@ El mensaje del commit `22cf306`:
 > pie de la lámina. El mapa 2 suma un lápiz (Cárcamo) y los anillos de un
 > tronco (Johnson); el informe, la sección 2.6 y cuatro referencias.
 
-Y el README de la línea en ese commit: [H-0040](README.md).
+Y el README de la línea en ese commit: [H-0041](README.md).
 
 ## Lo que deduce el archivo
 

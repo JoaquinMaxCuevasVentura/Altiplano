@@ -12,11 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **2 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `aplicacion/README.md`, `aplicacion/app.js`.
+- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `aplicacion/README.md`, `aplicacion/app.js`, `aplicacion/index.html`.
+- **9 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `aplicacion/clipper.js`, `aplicacion/datos.js`, `aplicacion/gramatica.js`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2` y 1 más.
 
 ## La versión completa
 
-En este commit, la línea tenía 7 archivos: 2 están en esta carpeta, 3 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
+En este commit, la línea tenía 7 archivos: 3 están en esta carpeta, 3 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `02dcb14`.
 
 ## Qué cambió respecto de la anterior
 
@@ -54,8 +55,9 @@ El mensaje del commit `02dcb14`:
 > imprenta), que cambian solo en esas páginas. El armado del libro encuentra
 > el Chromium de Playwright de cualquier versión.
 
-Y el README de la línea en ese commit: [H-0579](aplicacion/README.md).
+Y el README de la línea en ese commit: [H-0730](aplicacion/README.md).
 
 ## Lo que deduce el archivo
 
 - «Versión anterior»: la reemplazan las versiones siguientes de la línea. No consta que se haya aprobado.
+- Las dependencias son copias del estado de la rama en ese mismo commit; no cambian nada de lo que se archivó.

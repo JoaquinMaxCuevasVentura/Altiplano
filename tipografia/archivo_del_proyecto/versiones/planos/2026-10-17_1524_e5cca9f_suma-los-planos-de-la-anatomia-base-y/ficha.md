@@ -44,7 +44,7 @@ El mensaje del commit `e5cca9f`:
 > 3,5: queda anotado en 03c. Se corrige la descripción del quiebre y
 > el ángulo del gancho en 03c. Informe, documentos y README al día.
 
-Y el README de la línea en ese commit: [H-0692](planos/README.md).
+Y el README de la línea en ese commit: [H-0871](planos/README.md).
 
 ## Lo que deduce el archivo
 

@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **7 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `03_sistema_contenida.md`, `04_taller_analogico.md`, `05_migracion_digital.md`, `06_etica_fuentes_y_pendientes.md`, `07_posnansky.md`, `10_arena.md`, `README.md`.
+- **9 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `02_lo_que_se_toma_de_dos_tesis.md`, `03_sistema_contenida.md`, `04_taller_analogico.md`, `05_migracion_digital.md`, `06_etica_fuentes_y_pendientes.md`, `07_posnansky.md`, `08_nombres.md`, `10_arena.md`, `README.md`.
 - **2 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `esquemas/cadena_de_estados.png`, `esquemas/caja_8x7.png`.
 
 ## La versión completa
 
-En este commit, la línea tenía 14 archivos: 7 están en esta carpeta, 2 en carpetas de versiones anteriores y 5 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `d15525a`.
+En este commit, la línea tenía 14 archivos: 9 están en esta carpeta, 3 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar; 1 se registran sin copiar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `d15525a`.
 
 ## Qué cambió respecto de la anterior
 
@@ -43,7 +43,7 @@ El mensaje del commit `d15525a`:
 >   con HarfBuzz sigue sin repetir placas en los 42 versos.
 > - README de la raíz, de tipografia y del informe, al día.
 
-Y el README de la línea en ese commit: [H-0062](README.md).
+Y el README de la línea en ese commit: [H-0065](README.md).
 
 ## Lo que deduce el archivo
 

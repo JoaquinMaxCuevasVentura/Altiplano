@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **24 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `laminas/contenida_laminas.pdf`, `laminas/generar_laminas.py`, `laminas/html/11_placa.html`, `laminas/html/13_frotado.html`, `laminas/html/16_lo_que_aparecio.html`, `laminas/html/todas.html`, `laminas/img/03_calco_reticula.jpg`, `laminas/img/04_placa_reticula.jpg`, `laminas/img/04_placa_reverso_reticula.jpg`, `laminas/img/04b_placas_rotas.jpg`, `laminas/img/07_cinta_reticula.jpg`, `laminas/img/08_frotado_reticula.jpg`, `laminas/img/12_cadena_08.jpg`, `laminas/img/12_cadena_32.jpg` y 10 más.
+- **30 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `laminas/README.md`, `laminas/contenida_laminas.pdf`, `laminas/generar_laminas.py`, `laminas/html/05_56_celdas.html`, `laminas/html/06_la_celda.html`, `laminas/html/11_placa.html`, `laminas/html/13_frotado.html`, `laminas/html/16_lo_que_aparecio.html`, `laminas/html/todas.html`, `laminas/img/03_calco_reticula.jpg`, `laminas/img/04_placa_reticula.jpg`, `laminas/img/04_placa_reverso_reticula.jpg`, `laminas/img/04b_placas_rotas.jpg`, `laminas/img/07_cinta_reticula.jpg` y 16 más.
 - **22 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `laminas/fuentes/courier-prime-latin-400-italic.woff2`, `laminas/fuentes/courier-prime-latin-400-normal.woff2`, `laminas/fuentes/courier-prime-latin-700-normal.woff2`, `laminas/fuentes/newsreader-latin-300-italic.woff2`, `laminas/fuentes/newsreader-latin-300-normal.woff2`, `laminas/fuentes/newsreader-latin-400-italic.woff2`, `laminas/fuentes/newsreader-latin-400-normal.woff2`, `laminas/fuentes/newsreader-latin-500-normal.woff2` y 14 más.
 
 ## La versión completa
 
-En este commit, la línea tenía 78 archivos: 24 están en esta carpeta, 16 en carpetas de versiones anteriores y 38 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
+En este commit, la línea tenía 78 archivos: 30 están en esta carpeta, 25 en carpetas de versiones anteriores y 23 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
 
 ## Qué cambió respecto de la anterior
 
@@ -49,7 +49,7 @@ El mensaje del commit `4f6c7c6`:
 > proporciones_sobre_la_lamina.py, que arma P-11A con capturas de la lámina en
 > planos/privado/, fuera del repositorio: la foto no se sube (07, §3).
 
-Y el README de la línea en ese commit: [V-0442](../../../../laminas/README.md).
+Y el README de la línea en ese commit: [H-0628](laminas/README.md).
 
 ## Lo que deduce el archivo
 

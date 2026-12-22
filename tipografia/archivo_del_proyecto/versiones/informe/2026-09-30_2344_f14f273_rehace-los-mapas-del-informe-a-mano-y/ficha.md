@@ -16,7 +16,7 @@
 
 ## La versión completa
 
-En este commit, la línea tenía 22 archivos: 19 están en esta carpeta, 1 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `f14f273`.
+En este commit, la línea tenía 22 archivos: 19 están en esta carpeta, 2 en carpetas de versiones anteriores y 1 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `f14f273`.
 
 ## Qué cambió respecto de la anterior
 
@@ -48,7 +48,7 @@ El mensaje del commit `f14f273`:
 > Mojada, Tocada, Dicha). El informe suma la sección 6.3 y reescribe cómo
 > leer los mapas, sus pies y el colofón.
 
-Y el README de la línea en ese commit: [H-0601](informe/README.md).
+Y el README de la línea en ese commit: [H-0761](informe/README.md).
 
 ## Lo que deduce el archivo
 

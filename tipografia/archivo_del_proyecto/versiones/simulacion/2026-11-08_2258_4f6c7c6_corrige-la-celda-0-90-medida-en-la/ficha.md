@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **19 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/gramatica.py`, `simulacion/informe.md`, `simulacion/salida/03_calco.png`, `simulacion/salida/03c_anatomia.png`, `simulacion/salida/04_placa.jpg`, `simulacion/salida/04_placa_reverso.jpg`, `simulacion/salida/04b_placas_rotas.jpg`, `simulacion/salida/07_cinta.jpg`, `simulacion/salida/08_frotado.jpg`, `simulacion/salida/09_agua_quieta.jpg`, `simulacion/salida/09b_agua_tocada.jpg`, `simulacion/salida/10_voz.jpg`, `simulacion/salida/12_cadena_08.jpg`, `simulacion/salida/12_cadena_32.jpg` y 5 más.
+- **22 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/gramatica.py`, `simulacion/informe.md`, `simulacion/salida/03_calco.png`, `simulacion/salida/03c_anatomia.png`, `simulacion/salida/04_placa.jpg`, `simulacion/salida/04_placa_reverso.jpg`, `simulacion/salida/04b_placas_rotas.jpg`, `simulacion/salida/07_cinta.jpg`, `simulacion/salida/08_frotado.jpg`, `simulacion/salida/09_agua_quieta.jpg`, `simulacion/salida/09b_agua_tocada.jpg`, `simulacion/salida/10_voz.jpg`, `simulacion/salida/12_cadena_08.jpg`, `simulacion/salida/12_cadena_32.jpg` y 8 más.
 - **8 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `simulacion/salida/01_frotado_de_la_pared.jpg`, `simulacion/salida/02_el_pie.jpg`, `simulacion/salida/03b_notdef.png`, `simulacion/salida/03d_antes_y_despues.png`, `simulacion/salida/05_pulso.png`, `simulacion/salida/08b_frotadas_de_la_a.jpg`, `simulacion/salida/agua.gif`, `simulacion/salida/voz.gif`.
 
 ## La versión completa
 
-En este commit, la línea tenía 376 archivos: 19 están en esta carpeta, 5 en carpetas de versiones anteriores y 352 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
+En este commit, la línea tenía 376 archivos: 22 están en esta carpeta, 8 en carpetas de versiones anteriores y 346 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `4f6c7c6`.
 
 ## Qué cambió respecto de la anterior
 

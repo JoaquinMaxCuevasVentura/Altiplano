@@ -12,11 +12,11 @@
 
 ## Qué contiene esta carpeta
 
-- **3 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/informe.js`.
+- **5 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `informe/README.md`, `informe/contenida_informe_de_decisiones.docx`, `informe/contenida_informe_de_decisiones.pdf`, `informe/informe.js`, `informe/paginas.json`.
 
 ## La versión completa
 
-En este commit, la línea tenía 23 archivos: 3 están en esta carpeta, 15 en carpetas de versiones anteriores y 5 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `bbe9362`.
+En este commit, la línea tenía 23 archivos: 5 están en esta carpeta, 16 en carpetas de versiones anteriores y 2 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `bbe9362`.
 
 ## Qué cambió respecto de la anterior
 
@@ -39,7 +39,7 @@ El mensaje del commit `bbe9362`:
 > El documento 10 suma el §10.12; el informe, el §11.5 con dos láminas; y
 > la hoja de los planos acepta otra serie y otro pie en el cajetín.
 
-Y el README de la línea en ese commit: [V-0500](../../../../informe/README.md).
+Y el README de la línea en ese commit: [H-0828](informe/README.md).
 
 ## Lo que deduce el archivo
 

@@ -15,7 +15,7 @@ La versión 6 del artefacto «Gramática de Contenida»: la misma página, con e
 ## Qué contiene esta carpeta
 
 - [`L-003`](artefacto/index.html) · Gramática de Contenida, versión 6 en línea: la página · versión anterior.
-- Y 3 copias de dependencias, para que abra: `D-0331`, `D-0335`, `D-0334`.
+- Y 3 copias de dependencias, para que abra: `D-0391`, `D-0394`, `D-0395`.
 
 ## Lo que lo respalda
 

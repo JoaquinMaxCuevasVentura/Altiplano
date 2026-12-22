@@ -12,12 +12,12 @@
 
 ## Qué contiene esta carpeta
 
-- **24 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/desenterrar.py`, `simulacion/gramatica.py`, `simulacion/informe.md`, `simulacion/salida/03_calco.png`, `simulacion/salida/03b_notdef.png`, `simulacion/salida/03c_anatomia.png`, `simulacion/salida/03d_antes_y_despues.png`, `simulacion/salida/04_placa.jpg`, `simulacion/salida/04_placa_reverso.jpg`, `simulacion/salida/04b_placas_rotas.jpg`, `simulacion/salida/05_pulso.png`, `simulacion/salida/07_cinta.jpg`, `simulacion/salida/08_frotado.jpg`, `simulacion/salida/08b_frotadas_de_la_a.jpg` y 10 más.
+- **25 archivos de esta versión que ya no son los vigentes,** con su ruta original debajo de `tipografia/`: `simulacion/contener.py`, `simulacion/desenterrar.py`, `simulacion/gramatica.py`, `simulacion/informe.md`, `simulacion/salida/03_calco.png`, `simulacion/salida/03b_notdef.png`, `simulacion/salida/03c_anatomia.png`, `simulacion/salida/03d_antes_y_despues.png`, `simulacion/salida/04_placa.jpg`, `simulacion/salida/04_placa_reverso.jpg`, `simulacion/salida/04b_placas_rotas.jpg`, `simulacion/salida/05_pulso.png`, `simulacion/salida/07_cinta.jpg`, `simulacion/salida/08_frotado.jpg` y 11 más.
 - **3 copias de dependencias**, lo que piden sus HTML, CSS o SVG, para que abran como entonces: `simulacion/salida/01_frotado_de_la_pared.jpg`, `simulacion/salida/02_el_pie.jpg`, `simulacion/salida/21_gramatica_caja.png`.
 
 ## La versión completa
 
-En este commit, la línea tenía 376 archivos: 24 están en esta carpeta, 6 en carpetas de versiones anteriores y 346 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0cdccf1`.
+En este commit, la línea tenía 376 archivos: 25 están en esta carpeta, 8 en carpetas de versiones anteriores y 343 siguen vigentes en su lugar. Para ver cuáles, filtra `inventario.csv` por la columna `en_versiones` con `0cdccf1`.
 
 ## Qué cambió respecto de la anterior
 
