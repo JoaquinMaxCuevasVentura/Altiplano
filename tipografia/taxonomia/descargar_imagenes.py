@@ -43,7 +43,7 @@ sys.path.insert(0, str(AQUI))
 import taxonomia as T  # noqa: E402
 
 CARPETA = AQUI / "imagenes"
-AGENTE = "ContenidaAtlas/1.0 (+https://github.com/JoaquinMaxCuevasVentura/Altiplano; investigación)"
+AGENTE = "atlas-de-referencias/1.0"       # genérico: ni el nombre del autor ni el del proyecto salen en los pedidos
 MAXIMO = 1600
 
 ETIQUETA = re.compile(r"<meta\s[^>]*?(?:property|name)\s*=\s*[\"'](?:og:image(?::secure_url)?|twitter:image(?::src)?)"

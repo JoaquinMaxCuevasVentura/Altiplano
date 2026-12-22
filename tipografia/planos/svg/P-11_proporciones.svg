@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm">
 <title>Contenida · P-11 · Las proporciones</title>
-<defs><style>@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-500-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-700-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-italic.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}</style><pattern id="metal" patternUnits="userSpaceOnUse" width="1.1" height="1.1" patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#e2e0d9"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#a9a69d" stroke-width="0.16"/></pattern><pattern id="metal_r" patternUnits="userSpaceOnUse" width="1.1" height="1.1" patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#ebe6ef"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#b9a9c9" stroke-width="0.16"/></pattern><pattern id="blanda" patternUnits="userSpaceOnUse" width="2.2" height="2.2"><rect width="2.2" height="2.2" fill="#f6f4ee"/><circle cx="0.55" cy="0.55" r="0.22" fill="#9a968d"/><circle cx="1.65" cy="1.65" r="0.22" fill="#9a968d"/></pattern></defs>
+<defs><style>@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-500-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-700-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-italic.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}</style></defs>
 <rect width="420" height="297" fill="#f6f4ee"/>
 
 <line x1="47" y1="47" x2="47" y2="143.025" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -154,86 +154,86 @@
 <circle cx="141.571" cy="81.656" r="0.5" fill="#4a2470"/>
 <line x1="141.571" y1="81.656" x2="151.286" y2="78.656" fill="none" stroke="#4a2470" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="151.286" y1="78.656" x2="154.286" y2="78.656" fill="none" stroke="#4a2470" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="155.086" y="79.356" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">sin medir:</text>
-<text x="155.086" y="81.856" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">la línea no cierra</text>
+<text x="155.086" y="79.356" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">sin medir:</text>
+<text x="155.086" y="81.856" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">la línea no cierra</text>
 <line x1="52.881" y1="45.8" x2="52.881" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="64.641" y1="45.8" x2="64.641" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="51.381" y1="42.5" x2="66.141" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="51.962" y1="43.419" x2="53.801" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="63.722" y1="43.419" x2="65.561" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="58.761" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">42,0</text>
+<text x="58.761" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">42,0</text>
 <line x1="64.641" y1="45.8" x2="64.641" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="76.793" y1="45.8" x2="76.793" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="63.141" y1="42.5" x2="78.293" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="63.722" y1="43.419" x2="65.561" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="75.874" y1="43.419" x2="77.713" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="70.717" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">43,4</text>
+<text x="70.717" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">43,4</text>
 <line x1="76.793" y1="45.8" x2="76.793" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="89.421" y1="45.8" x2="89.421" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="75.293" y1="42.5" x2="90.921" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="75.874" y1="43.419" x2="77.713" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="88.502" y1="43.419" x2="90.341" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="83.107" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">45,1</text>
+<text x="83.107" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">45,1</text>
 <line x1="89.421" y1="45.8" x2="89.421" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="102.581" y1="45.8" x2="102.581" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="87.921" y1="42.5" x2="104.081" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="88.502" y1="43.419" x2="90.341" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="101.662" y1="43.419" x2="103.501" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="96.001" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">47,0</text>
+<text x="96.001" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">47,0</text>
 <line x1="102.581" y1="45.8" x2="102.581" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="115.181" y1="45.8" x2="115.181" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="101.081" y1="42.5" x2="116.681" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="101.662" y1="43.419" x2="103.501" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="114.262" y1="43.419" x2="116.101" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="108.881" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">45,0</text>
+<text x="108.881" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">45,0</text>
 <line x1="115.181" y1="45.8" x2="115.181" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="127.361" y1="45.8" x2="127.361" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="113.681" y1="42.5" x2="128.861" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="114.262" y1="43.419" x2="116.101" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="126.442" y1="43.419" x2="128.281" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="121.271" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">43,5</text>
+<text x="121.271" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">43,5</text>
 <line x1="127.361" y1="45.8" x2="127.361" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="139.317" y1="45.8" x2="139.317" y2="41.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="125.861" y1="42.5" x2="140.817" y2="42.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="126.442" y1="43.419" x2="128.281" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="138.398" y1="43.419" x2="140.237" y2="41.581" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="133.339" y="41.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">42,6</text>
+<text x="133.339" y="41.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">42,6</text>
 <line x1="45.8" y1="54.02" x2="41.5" y2="54.02" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="68.048" x2="41.5" y2="68.048" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="52.52" x2="42.5" y2="69.548" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="53.1" x2="43.419" y2="54.939" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="67.128" x2="43.419" y2="68.967" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="61.034" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 61.034)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">50,1</text>
+<text x="43.4" y="61.034" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 61.034)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">50,1</text>
 <line x1="45.8" y1="68.048" x2="41.5" y2="68.048" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="81.656" x2="41.5" y2="81.656" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="66.548" x2="42.5" y2="83.156" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="67.128" x2="43.419" y2="68.967" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="80.736" x2="43.419" y2="82.575" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="74.852" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 74.852)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">48,5</text>
+<text x="43.4" y="74.852" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 74.852)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">48,5</text>
 <line x1="45.8" y1="81.656" x2="41.5" y2="81.656" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="95.292" x2="41.5" y2="95.292" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="80.156" x2="42.5" y2="96.792" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="80.736" x2="43.419" y2="82.575" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="94.372" x2="43.419" y2="96.211" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="88.474" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 88.474)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">48,6</text>
+<text x="43.4" y="88.474" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 88.474)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">48,6</text>
 <line x1="45.8" y1="95.292" x2="41.5" y2="95.292" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="108.816" x2="41.5" y2="108.816" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="93.792" x2="42.5" y2="110.316" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="94.372" x2="43.419" y2="96.211" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="107.896" x2="43.419" y2="109.735" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="102.054" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 102.054)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">48,3</text>
+<text x="43.4" y="102.054" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 102.054)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">48,3</text>
 <line x1="45.8" y1="108.816" x2="41.5" y2="108.816" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="122.648" x2="41.5" y2="122.648" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="107.316" x2="42.5" y2="124.148" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="107.896" x2="43.419" y2="109.735" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="121.728" x2="43.419" y2="123.567" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="115.732" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 115.732)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">49,4</text>
+<text x="43.4" y="115.732" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 115.732)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">49,4</text>
 <line x1="45.8" y1="122.648" x2="41.5" y2="122.648" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="45.8" y1="136.228" x2="41.5" y2="136.228" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="42.5" y1="121.148" x2="42.5" y2="137.728" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="41.581" y1="121.728" x2="43.419" y2="123.567" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="41.581" y1="135.308" x2="43.419" y2="137.147" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="43.4" y="129.438" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 129.438)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">48,5</text>
+<text x="43.4" y="129.438" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(90 43.4 129.438)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">48,5</text>
 <circle cx="143" cy="153.625" r="0.45" fill="#4a2470"/>
 <line x1="143" y1="153.625" x2="146.5" y2="153.625" fill="none" stroke="#4a2470" stroke-width="0.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M149,151.125 L151.5,153.625 L149,156.125 L146.5,153.625 Z" fill="#f6f4ee" stroke="#4a2470" stroke-width="0.3"/>
@@ -248,53 +248,53 @@
 <line x1="178.636" y1="115.504" x2="190.468" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="179.217" y1="116.423" x2="181.055" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="188.048" y1="116.423" x2="189.887" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="184.552" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="184.552" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="188.968" y1="112.504" x2="188.968" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="198.401" y1="112.504" x2="198.401" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="187.468" y1="115.504" x2="199.901" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="188.048" y1="116.423" x2="189.887" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="197.482" y1="116.423" x2="199.32" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="193.684" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="193.684" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="198.401" y1="112.504" x2="198.401" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="208.247" y1="112.504" x2="208.247" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="196.901" y1="115.504" x2="209.747" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="197.482" y1="116.423" x2="199.32" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="207.328" y1="116.423" x2="209.166" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="203.324" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="203.324" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="208.247" y1="112.504" x2="208.247" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="218.309" y1="112.504" x2="218.309" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="206.747" y1="115.504" x2="219.809" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="207.328" y1="116.423" x2="209.166" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="217.39" y1="116.423" x2="219.228" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="213.278" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="213.278" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="218.309" y1="112.504" x2="218.309" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="228.385" y1="112.504" x2="228.385" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="216.809" y1="115.504" x2="229.885" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="217.39" y1="116.423" x2="219.228" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="227.465" y1="116.423" x2="229.304" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="223.347" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="223.347" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="228.385" y1="112.504" x2="228.385" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="238.272" y1="112.504" x2="238.272" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="226.885" y1="115.504" x2="239.772" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="227.465" y1="116.423" x2="229.304" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="237.353" y1="116.423" x2="239.191" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="233.328" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="233.328" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="238.272" y1="112.504" x2="238.272" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="247.773" y1="112.504" x2="247.773" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="236.772" y1="115.504" x2="249.273" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="237.353" y1="116.423" x2="239.191" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="246.854" y1="116.423" x2="248.693" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="243.023" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="243.023" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <line x1="247.773" y1="112.504" x2="247.773" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="256.698" y1="112.504" x2="256.698" y2="116.304" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="246.273" y1="115.504" x2="258.198" y2="115.504" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="246.854" y1="116.423" x2="248.693" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="255.779" y1="116.423" x2="257.617" y2="114.585" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="252.236" y="114.604" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round"></text>
+<text x="252.236" y="114.604" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round"></text>
 <path d="M218.71,61.946 L218.179,61.936 L217.649,61.917 L217.12,61.889 L216.591,61.851 L216.062,61.803 L215.535,61.747 L215.009,61.681 L214.484,61.605" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M218.71,61.946 L216.517,61.175 L216.503,62.675 Z" fill="#1d1c1a"/>
 <path d="M214.484,61.605 L216.546,62.678 L216.772,61.196 Z" fill="#1d1c1a"/>
-<text x="216.382" y="65.142" font-family="Courier Prime" font-size="2" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.64" stroke-linejoin="round">8,1°</text>
+<text x="216.382" y="65.142" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">8,1°</text>
 <line x1="43.867" y1="209.091" x2="148.133" y2="209.091" fill="none" stroke="#6d6a63" stroke-width="0.15" stroke-dasharray="0.8 0.9" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="43.867" y1="198.182" x2="148.133" y2="198.182" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="43.867" y1="190.017" x2="148.133" y2="190.017" fill="none" stroke="#6d6a63" stroke-width="0.25" stroke-dasharray="3 1.6" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -307,37 +307,37 @@
 <line x1="110.499" y1="281.558" x2="154.501" y2="281.558" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="111.08" y1="282.478" x2="112.918" y2="280.639" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="152.082" y1="282.478" x2="153.92" y2="280.639" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="132.5" y="280.658" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.608" stroke-linejoin="round">123,0 (900)</text>
+<text x="132.5" y="280.658" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">123,0 (900)</text>
 <line x1="113.365" y1="230.8" x2="113.365" y2="226.9" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="151.635" y1="230.8" x2="151.635" y2="226.9" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="111.865" y1="228.5" x2="153.135" y2="228.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="112.446" y1="229.419" x2="114.285" y2="227.581" stroke="#6d6a63" stroke-width="0.4"/>
 <line x1="150.715" y1="229.419" x2="152.554" y2="227.581" stroke="#6d6a63" stroke-width="0.4"/>
-<text x="132.5" y="227.6" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.576" stroke-linejoin="round">antes 114,8 (840)</text>
+<text x="132.5" y="227.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">antes 114,8 (840)</text>
 <line x1="154.2" y1="277.558" x2="158.1" y2="277.558" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="154.2" y1="232" x2="158.1" y2="232" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="156.5" y1="279.058" x2="156.5" y2="230.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="157.419" y1="278.478" x2="155.581" y2="276.639" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="157.419" y1="232.919" x2="155.581" y2="231.081" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="155.6" y="254.779" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 155.6 254.779)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.608" stroke-linejoin="round">136,7 (1000)</text>
+<text x="155.6" y="254.779" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 155.6 254.779)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">136,7 (1000)</text>
 <line x1="260.2" y1="220" x2="263.6" y2="220" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="260.2" y1="205.996" x2="263.6" y2="205.996" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="262" y1="221.5" x2="262" y2="204.496" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="262.919" y1="220.919" x2="261.081" y2="219.081" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="262.919" y1="206.915" x2="261.081" y2="205.077" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="261.1" y="212.998" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 261.1 212.998)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.608" stroke-linejoin="round">11,7</text>
+<text x="261.1" y="212.998" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 261.1 212.998)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">11,7</text>
 <line x1="260.2" y1="220" x2="270.1" y2="220" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="260.2" y1="196" x2="270.1" y2="196" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="268.5" y1="221.5" x2="268.5" y2="194.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="269.419" y1="220.919" x2="267.581" y2="219.081" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="269.419" y1="196.919" x2="267.581" y2="195.081" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="267.6" y="208" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 267.6 208)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.608" stroke-linejoin="round">20,0</text>
+<text x="267.6" y="208" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 267.6 208)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">20,0</text>
 <line x1="260.2" y1="226" x2="263.6" y2="226" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="260.2" y1="220" x2="263.6" y2="220" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="262" y1="227.5" x2="262" y2="218.5" fill="none" stroke="#1d1c1a" stroke-width="0.18" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="262.919" y1="226.919" x2="261.081" y2="225.081" stroke="#1d1c1a" stroke-width="0.4"/>
 <line x1="262.919" y1="220.919" x2="261.081" y2="219.081" stroke="#1d1c1a" stroke-width="0.4"/>
-<text x="261.1" y="223" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 261.1 223)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.608" stroke-linejoin="round">5,0</text>
+<text x="261.1" y="223" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" transform="rotate(-90 261.1 223)" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">5,0</text>
 <circle cx="196" cy="205.996" r="0.45" fill="#4a2470"/>
 <line x1="196" y1="205.996" x2="189.661" y2="198.865" fill="none" stroke="#4a2470" stroke-width="0.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M188,194.496 L190.5,196.996 L188,199.496 L185.5,196.996 Z" fill="#f6f4ee" stroke="#4a2470" stroke-width="0.3"/>
@@ -349,7 +349,7 @@
 <circle cx="32" cy="22" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.8" y1="22" x2="36.2" y2="22" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="32" y="21" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">1</text>
-<text x="32" y="25" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
+<text x="32" y="25" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
 <text x="38.7" y="21.4" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">LA RETÍCULA DE LA CABEZA, MEDIDA</text>
 <line x1="38.7" y1="22.8" x2="101.062" y2="22.8" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.7" y="26.2" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">en la lámina enderezada · 1 px = 0,28 mm</text>
@@ -383,7 +383,7 @@
 <text x="33.5" y="123.448" font-family="Courier Prime" font-size="2.3" font-weight="700" fill="#1d1c1a" text-anchor="middle">F</text>
 <circle cx="33.5" cy="136.228" r="2.3" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="33.5" y="137.028" font-family="Courier Prime" font-size="2.3" font-weight="700" fill="#1d1c1a" text-anchor="middle">G</text>
-<text x="45" y="148.625" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">ancho / alto</text>
+<text x="45" y="148.625" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">ancho / alto</text>
 <text x="58.761" y="148.625" font-family="Courier Prime" font-size="2.2" font-weight="700" fill="#1d1c1a" text-anchor="middle">0,86</text>
 <text x="70.717" y="148.625" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="middle">0,89</text>
 <text x="83.107" y="148.625" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="middle">0,93</text>
@@ -392,68 +392,68 @@
 <text x="121.271" y="148.625" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="middle">0,89</text>
 <text x="133.339" y="148.625" font-family="Courier Prime" font-size="2.2" font-weight="700" fill="#1d1c1a" text-anchor="middle">0,88</text>
 <text x="47" y="154.425" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#1d1c1a" text-anchor="start">la retícula entera: (308,7 / 7) / (293,6 / 6) = 0,901 ≈ 0,90</text>
-<text x="47" y="158.625" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="start">54 de 56 huecos: sus centros de masa, agrupados por columna y por fila</text>
-<text x="47" y="161.825" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="start">las filas bajan hacia la derecha 2,3° arriba y 0,7° abajo</text>
+<text x="47" y="158.625" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">54 de 56 huecos: sus centros de masa, agrupados por columna y por fila</text>
+<text x="47" y="161.825" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">las filas bajan hacia la derecha 2,3° arriba y 0,7° abajo</text>
 <circle cx="166" cy="22" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="161.8" y1="22" x2="170.2" y2="22" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="166" y="21" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">2</text>
-<text x="166" y="25" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
+<text x="166" y="25" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
 <text x="172.7" y="21.4" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">EL CILINDRO: LA CABEZA EN PLANTA</text>
 <line x1="172.7" y1="22.8" x2="235.062" y2="22.8" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="172.7" y="26.2" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">1 px = 0,22 mm · R = 324 px</text>
-<text x="219" y="125.904" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">el plano del dibujo: lo que la lámina muestra de la cabeza</text>
-<text x="222" y="30.5" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="start">eje del cilindro</text>
-<text x="184.552" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
-<text x="193.684" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
-<text x="203.324" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
-<text x="213.278" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
-<text x="223.347" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
-<text x="233.328" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
-<text x="243.023" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">7</text>
-<text x="252.236" y="121.704" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">8</text>
-<text x="219" y="71.448" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.672" stroke-linejoin="round">cada columna: 8,1° · las ocho: 65°</text>
-<text x="170" y="132.304" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">ancho de la columna del centro, en el dibujo</text>
+<text x="219" y="125.904" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">el plano del dibujo: lo que la lámina muestra de la cabeza</text>
+<text x="222" y="30.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">eje del cilindro</text>
+<text x="184.552" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
+<text x="193.684" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
+<text x="203.324" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
+<text x="213.278" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
+<text x="223.347" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
+<text x="233.328" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
+<text x="243.023" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">7</text>
+<text x="252.236" y="121.704" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">8</text>
+<text x="219" y="71.448" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle" paint-order="stroke" stroke="#f6f4ee" stroke-width="0.678" stroke-linejoin="round">cada columna: 8,1° · las ocho: 65°</text>
+<text x="170" y="132.304" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">ancho de la columna del centro, en el dibujo</text>
 <text x="276" y="132.304" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="end">47,0 px</text>
 <line x1="170" y1="133.904" x2="276" y2="133.904" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="137.304" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">ancho de las del borde, en el dibujo</text>
+<text x="170" y="137.304" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">ancho de las del borde, en el dibujo</text>
 <text x="276" y="137.304" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="end">42,0 · 42,6 px</text>
 <line x1="170" y1="138.904" x2="276" y2="138.904" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="142.304" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">una columna desenrollada (r · dθ)</text>
+<text x="170" y="142.304" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">una columna desenrollada (r · dθ)</text>
 <text x="276" y="142.304" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="end">45,9 px</text>
 <line x1="170" y1="143.904" x2="276" y2="143.904" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="147.304" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">celda desenrollada (sobre el alto de la fila)</text>
+<text x="170" y="147.304" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">celda desenrollada (sobre el alto de la fila)</text>
 <text x="276" y="147.304" font-family="Courier Prime" font-size="2.2" font-weight="400" fill="#1d1c1a" text-anchor="end">0,94</text>
 <line x1="170" y1="148.904" x2="276" y2="148.904" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="152.304" font-family="Newsreader" font-size="2.1" font-weight="500" fill="#1d1c1a" text-anchor="start">celda del dibujo (la retícula entera)</text>
+<text x="170" y="152.304" font-family="Newsreader" font-size="2.12" font-weight="500" fill="#1d1c1a" text-anchor="start">celda del dibujo (la retícula entera)</text>
 <text x="276" y="152.304" font-family="Courier Prime" font-size="2.2" font-weight="700" fill="#1d1c1a" text-anchor="end">0,90</text>
 <line x1="170" y1="153.904" x2="276" y2="153.904" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="32" cy="168" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.8" y1="168" x2="36.2" y2="168" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="32" y="167" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">3</text>
-<text x="32" y="171" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
+<text x="32" y="171" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
 <text x="38.7" y="167.4" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">LA CELDA, ANTES Y AHORA</text>
 <line x1="38.7" y1="168.8" x2="83.523" y2="168.8" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.7" y="172.2" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">ancho / alto del paso de cada columna</text>
-<text x="42.5" y="217.064" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">0,80</text>
-<text x="42.5" y="207.973" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">0,85</text>
-<text x="42.5" y="198.882" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">0,90</text>
-<text x="42.5" y="189.791" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">0,95</text>
-<text x="42.5" y="180.7" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">1,00</text>
-<text x="149.333" y="209.791" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="start">la celda de antes: 0,84</text>
-<text x="149.333" y="198.882" font-family="Courier Prime" font-size="1.9" font-weight="700" fill="#1d1c1a" text-anchor="start">la celda: 0,90</text>
-<text x="149.333" y="190.717" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="start">desenrollada: 0,94</text>
-<text x="50" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">1–2</text>
-<text x="65.333" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">2–3</text>
-<text x="80.667" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">3–4</text>
-<text x="96" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">4–5</text>
-<text x="111.333" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">5–6</text>
-<text x="126.667" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">6–7</text>
-<text x="142" y="224.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">7–8</text>
-<text x="96" y="228.2" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="middle">entre las columnas</text>
+<text x="42.5" y="217.064" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">0,80</text>
+<text x="42.5" y="207.973" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">0,85</text>
+<text x="42.5" y="198.882" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">0,90</text>
+<text x="42.5" y="189.791" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">0,95</text>
+<text x="42.5" y="180.7" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">1,00</text>
+<text x="149.333" y="209.791" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">la celda de antes: 0,84</text>
+<text x="149.333" y="198.882" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#1d1c1a" text-anchor="start">la celda: 0,90</text>
+<text x="149.333" y="190.717" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">desenrollada: 0,94</text>
+<text x="50" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1–2</text>
+<text x="65.333" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2–3</text>
+<text x="80.667" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3–4</text>
+<text x="96" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4–5</text>
+<text x="111.333" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5–6</text>
+<text x="126.667" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6–7</text>
+<text x="142" y="224.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">7–8</text>
+<text x="96" y="228.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">entre las columnas</text>
 <line x1="44" y1="175.5" x2="52" y2="175.5" fill="none" stroke="#1d1c1a" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="54" y="176.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#1d1c1a" text-anchor="start">la lámina enderezada (2026-11-08)</text>
+<text x="54" y="176.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la lámina enderezada (2026-11-08)</text>
 <line x1="106" y1="175.5" x2="114" y2="175.5" fill="none" stroke="#6d6a63" stroke-width="0.25" stroke-dasharray="1.6 1.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="116" y="176.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="start">la foto de cámara</text>
+<text x="116" y="176.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="start">la foto de cámara</text>
 <text x="44" y="234.4" font-family="Newsreader" font-size="2.25" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La celda en la placa, a 1:3.</tspan><tspan font-weight="300"> El alto no cambia: 136,7 mm, que son</tspan></text>
 <text x="44" y="237.505" font-family="Newsreader" font-size="2.25" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">1000 UPM. El ancho pasa de 114,8 a 123,0 mm, de 840 a 900</tspan></text>
 <text x="44" y="240.61" font-family="Newsreader" font-size="2.25" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">UPM: es el avance de la fuente. Las cifras, que viven en su celda, se</tspan></text>
@@ -461,46 +461,46 @@
 <circle cx="166" cy="168" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="161.8" y1="168" x2="170.2" y2="168" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="166" y="167" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">4</text>
-<text x="166" y="171" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
+<text x="166" y="171" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">P-11</text>
 <text x="172.7" y="167.4" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">EL PIE: LAS ASTAS A MEDIA OSCURIDAD</text>
 <line x1="172.7" y1="168.8" x2="240.909" y2="168.8" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="172.7" y="172.2" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">las letras de la foto · 1 px = 1,2 mm</text>
-<text x="182.5" y="196.8" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="end">afuera</text>
-<text x="182.5" y="206.796" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="end">borde</text>
-<text x="182.5" y="220.8" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="end">fondo</text>
-<text x="182.5" y="226.8" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="end">desagüe</text>
-<text x="196" y="231.2" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">n · erosionado</text>
-<text x="217" y="231.2" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">l · detalles</text>
-<text x="238" y="231.2" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="middle">p · presentado</text>
+<text x="182.5" y="196.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">afuera</text>
+<text x="182.5" y="206.796" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">borde</text>
+<text x="182.5" y="220.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">fondo</text>
+<text x="182.5" y="226.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">desagüe</text>
+<text x="196" y="231.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">n · erosionado</text>
+<text x="217" y="231.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">l · detalles</text>
+<text x="238" y="231.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">p · presentado</text>
 <circle cx="272" cy="172" r="3.6" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="272" y1="166.9" x2="272" y2="173.2" fill="none" stroke="#1d1c1a" stroke-width="0.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M272,176.8 L273.5,173.2 L270.5,173.2 Z" fill="#1d1c1a"/>
 <text x="272" y="165.8" font-family="Newsreader" font-size="2.6" font-weight="400" font-style="italic" fill="#1d1c1a" text-anchor="middle">g</text>
-<text x="272" y="180.2" font-family="Courier Prime" font-size="1.9" font-weight="400" letter-spacing="0.25" fill="#1d1c1a" text-anchor="middle">GRAVEDAD</text>
-<text x="228" y="239" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">x</text>
-<text x="249" y="239" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">ascendente</text>
-<text x="276" y="239" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#6d6a63" text-anchor="end">asc. / x</text>
-<text x="170" y="243.6" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">la foto de cámara</text>
-<text x="228" y="243.6" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">11,7</text>
-<text x="249" y="243.6" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">20,0</text>
-<text x="276" y="243.6" font-family="Courier Prime" font-size="2.1" font-weight="700" fill="#1d1c1a" text-anchor="end">1,71</text>
+<text x="272" y="180.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.25" fill="#1d1c1a" text-anchor="middle">GRAVEDAD</text>
+<text x="228" y="239" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">x</text>
+<text x="249" y="239" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">ascendente</text>
+<text x="276" y="239" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">asc. / x</text>
+<text x="170" y="243.6" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la foto de cámara</text>
+<text x="228" y="243.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">11,7</text>
+<text x="249" y="243.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">20,0</text>
+<text x="276" y="243.6" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#1d1c1a" text-anchor="end">1,71</text>
 <line x1="170" y1="245.1" x2="276" y2="245.1" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="248.2" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">la lámina enderezada</text>
-<text x="228" y="248.2" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">12,0</text>
-<text x="249" y="248.2" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">20,8</text>
-<text x="276" y="248.2" font-family="Courier Prime" font-size="2.1" font-weight="700" fill="#1d1c1a" text-anchor="end">1,74</text>
+<text x="170" y="248.2" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la lámina enderezada</text>
+<text x="228" y="248.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">12,0</text>
+<text x="249" y="248.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">20,8</text>
+<text x="276" y="248.2" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#1d1c1a" text-anchor="end">1,74</text>
 <line x1="170" y1="249.7" x2="276" y2="249.7" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="252.8" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">el paso de la medida</text>
-<text x="228" y="252.8" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">⅓ px</text>
-<text x="249" y="252.8" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">⅓ px</text>
-<text x="276" y="252.8" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">± 2,8 %</text>
+<text x="170" y="252.8" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">el paso de la medida</text>
+<text x="228" y="252.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">⅓ px</text>
+<text x="249" y="252.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">⅓ px</text>
+<text x="276" y="252.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">± 2,8 %</text>
 <line x1="170" y1="254.3" x2="276" y2="254.3" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="257.4" font-family="Newsreader" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">el borde en la placa (mm)</text>
-<text x="228" y="257.4" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">54,8</text>
-<text x="249" y="257.4" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">54,2</text>
-<text x="276" y="257.4" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="end">0,6 mm</text>
+<text x="170" y="257.4" font-family="Newsreader" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">el borde en la placa (mm)</text>
+<text x="228" y="257.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">54,8</text>
+<text x="249" y="257.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">54,2</text>
+<text x="276" y="257.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="end">0,6 mm</text>
 <line x1="170" y1="258.9" x2="276" y2="258.9" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="170" y="261" font-family="Courier Prime" font-size="2.1" font-weight="700" fill="#1d1c1a" text-anchor="start">el surco del punzón mide 3 mm: la razón se queda en 1,71</text>
+<text x="170" y="261" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#1d1c1a" text-anchor="start">el surco del punzón mide 3 mm: la razón se queda en 1,71</text>
 <text x="289" y="18.2" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">QUÉ SE DIBUJA</text>
 <line x1="289" y1="19.3" x2="405" y2="19.3" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="289" y="25.1" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">Cómo se midieron las dos proporciones que la letra toma del registro: </tspan><tspan font-weight="500">la celda</tspan><tspan font-weight="300">, de la retícula de la</tspan></text>
@@ -527,72 +527,73 @@
 <text x="295.6" y="94.145" font-family="Courier Prime" font-size="2.3" font-weight="700" letter-spacing="0.1" fill="#1d1c1a" text-anchor="start">LA ALTURA DE X: SE CONFIRMA</text>
 <text x="295.6" y="98.945" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La decisión.</tspan><tspan font-weight="300"> Las ascendentes siguen midiendo 1,71 veces la x. </tspan><tspan font-weight="500">Por qué.</tspan><tspan font-weight="300"> Con el mismo método,</tspan></text>
 <text x="295.6" y="102.74" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">la lámina enderezada da 1,74: la diferencia (1,3 %) es menor que el paso de la medida, un tercio</tspan></text>
-<text x="295.6" y="106.535" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">de píxel en una x de 12 px (2,8 %). En la placa son 0,6 mm; el surco del punzón mide 3.</tspan></text>
-<path d="M291.5,110.83 L294,113.33 L291.5,115.83 L289,113.33 Z" fill="#f6f4ee" stroke="#4a2470" stroke-width="0.3"/>
-<text x="291.5" y="114.18" font-family="Courier Prime" font-size="2.35" font-weight="700" fill="#4a2470" text-anchor="middle">4</text>
-<text x="295.6" y="114.13" font-family="Courier Prime" font-size="2.3" font-weight="700" letter-spacing="0.1" fill="#1d1c1a" text-anchor="start">LAS LETRAS SUELTAS: LAS DE LA FOTO</text>
-<text x="295.6" y="118.93" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La decisión.</tspan><tspan font-weight="300"> Los 336 testigos del pie siguen siendo los de la foto de cámara. </tspan><tspan font-weight="500">Por qué.</tspan><tspan font-weight="300"> La imagen</tspan></text>
-<text x="295.6" y="122.725" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">enderezada tiene la misma resolución, y su filtro de nitidez engorda la tinta y deja halos: sus</tspan></text>
-<text x="295.6" y="126.52" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">letras no son mejores y su trazo no se puede medir.</tspan></text>
-<text x="289" y="134.215" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">EL PROCESO</text>
-<line x1="289" y1="135.315" x2="405" y2="135.315" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="289" y="141.115" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">1.</tspan><tspan font-weight="300"> En la foto de cámara de la lámina, la retícula midió 0,86 y la celda se fijó en 0,84 (P-01). </tspan><tspan font-weight="500">2.</tspan><tspan font-weight="300"> La</tspan></text>
-<text x="289" y="144.91" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">lámina enderezada quita la perspectiva: es la misma imagen, recta.</tspan></text>
-<text x="289" y="150.205" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">3.</tspan><tspan font-weight="300"> En la cabeza, cada hueco que se deja medir da su centro de masa: 54 de 56. </tspan><tspan font-weight="500">4.</tspan><tspan font-weight="300"> Los centros se</tspan></text>
-<text x="289" y="154" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">agrupan en ocho columnas y siete filas; los pasos dan el ancho por alto de cada columna, y la retícula</tspan></text>
-<text x="289" y="157.795" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">entera, la celda (1). </tspan><tspan font-weight="500">5.</tspan><tspan font-weight="300"> Un cilindro explica por qué los bordes son más angostos (2).</tspan></text>
-<text x="289" y="163.09" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">6.</tspan><tspan font-weight="300"> En el pie, cada línea se endereza y cada palabra se corta en sus letras. </tspan><tspan font-weight="500">7.</tspan><tspan font-weight="300"> Cada asta se corta a la mitad</tspan></text>
-<text x="289" y="166.885" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">de su oscuridad: dan la altura de x y la de las ascendentes, en las dos imágenes (3, 4).</tspan></text>
-<text x="289" y="173.08" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">LO QUE FALTA</text>
-<line x1="289" y1="174.18" x2="405" y2="174.18" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="289" y="179.98" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">Medir con regla el impreso.</tspan><tspan font-weight="300"> El enderezado fija la proporción de la imagen; solo el impreso dice si la</tspan></text>
-<text x="289" y="183.775" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">cabeza mide 0,90. Si mide otra cosa, se cambia esquemas/celda_medida.json y se rehacen la gramática,</tspan></text>
-<text x="289" y="187.57" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">los planos y el libro.</tspan></text>
+<text x="295.6" y="106.535" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">de píxel en una x de 12 px (2,8 %). En la placa son 0,6 mm; el surco del punzón mide 3. La p de</tspan></text>
+<text x="295.6" y="110.33" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">la foto baja 0,43 de la x; la letra usa todavía el 0,55 del sustituto (P-01).</tspan></text>
+<path d="M291.5,114.625 L294,117.125 L291.5,119.625 L289,117.125 Z" fill="#f6f4ee" stroke="#4a2470" stroke-width="0.3"/>
+<text x="291.5" y="117.975" font-family="Courier Prime" font-size="2.35" font-weight="700" fill="#4a2470" text-anchor="middle">4</text>
+<text x="295.6" y="117.925" font-family="Courier Prime" font-size="2.3" font-weight="700" letter-spacing="0.1" fill="#1d1c1a" text-anchor="start">LAS LETRAS SUELTAS: LAS DE LA FOTO</text>
+<text x="295.6" y="122.725" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La decisión.</tspan><tspan font-weight="300"> Los 336 testigos del pie siguen siendo los de la foto de cámara. </tspan><tspan font-weight="500">Por qué.</tspan><tspan font-weight="300"> La imagen</tspan></text>
+<text x="295.6" y="126.52" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">enderezada tiene la misma resolución, y su filtro de nitidez engorda la tinta y deja halos: sus</tspan></text>
+<text x="295.6" y="130.315" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">letras no son mejores y su trazo no se puede medir.</tspan></text>
+<text x="289" y="138.01" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">EL PROCESO</text>
+<line x1="289" y1="139.11" x2="405" y2="139.11" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="289" y="144.91" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">1.</tspan><tspan font-weight="300"> En la foto de cámara de la lámina, la retícula midió 0,86 y la celda se fijó en 0,84 (P-01). </tspan><tspan font-weight="500">2.</tspan><tspan font-weight="300"> La</tspan></text>
+<text x="289" y="148.705" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">lámina enderezada quita la perspectiva: es la misma imagen, recta.</tspan></text>
+<text x="289" y="154" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">3.</tspan><tspan font-weight="300"> En la cabeza, cada hueco que se deja medir da su centro de masa: 54 de 56. </tspan><tspan font-weight="500">4.</tspan><tspan font-weight="300"> Los centros se</tspan></text>
+<text x="289" y="157.795" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">agrupan en ocho columnas y siete filas; los pasos dan el ancho por alto de cada columna, y la retícula</tspan></text>
+<text x="289" y="161.59" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">entera, la celda (1). </tspan><tspan font-weight="500">5.</tspan><tspan font-weight="300"> Un cilindro explica por qué los bordes son más angostos (2).</tspan></text>
+<text x="289" y="166.885" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">6.</tspan><tspan font-weight="300"> En el pie, cada línea se endereza y cada palabra se corta en sus letras. </tspan><tspan font-weight="500">7.</tspan><tspan font-weight="300"> Cada asta se corta a la mitad</tspan></text>
+<text x="289" y="170.68" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">de su oscuridad: dan la altura de x y la de las ascendentes, en las dos imágenes (3, 4).</tspan></text>
+<text x="289" y="176.875" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">LO QUE FALTA</text>
+<line x1="289" y1="177.975" x2="405" y2="177.975" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="289" y="183.775" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">Medir con regla el impreso.</tspan><tspan font-weight="300"> El enderezado fija la proporción de la imagen; solo el impreso dice si la</tspan></text>
+<text x="289" y="187.57" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">cabeza mide 0,90 y cuánto bajan las descendentes. Si mide otra cosa, se cambia</tspan></text>
+<text x="289" y="191.365" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">esquemas/celda_medida.json y se rehacen la gramática, los planos y el libro.</tspan></text>
 <rect x="20" y="10" width="390" height="277" fill="none" stroke="#1d1c1a" stroke-width="0.7" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="52.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
-<text x="52.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
+<text x="52.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
+<text x="52.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
 <line x1="85" y1="10" x2="85" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="85" y1="287" x2="85" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="117.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
-<text x="117.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
+<text x="117.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
+<text x="117.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
 <line x1="150" y1="10" x2="150" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="150" y1="287" x2="150" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="182.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
-<text x="182.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
+<text x="182.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
+<text x="182.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
 <line x1="215" y1="10" x2="215" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="215" y1="287" x2="215" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="247.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
-<text x="247.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
+<text x="247.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
+<text x="247.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
 <line x1="280" y1="10" x2="280" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="280" y1="287" x2="280" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="312.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
-<text x="312.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
+<text x="312.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
+<text x="312.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
 <line x1="345" y1="10" x2="345" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="345" y1="287" x2="345" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="377.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
-<text x="377.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
-<text x="15.5" y="38.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
-<text x="414.5" y="38.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
+<text x="377.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
+<text x="377.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
+<text x="15.5" y="38.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
+<text x="414.5" y="38.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
 <line x1="20" y1="65" x2="17" y2="65" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="65" x2="413" y2="65" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="93.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
-<text x="414.5" y="93.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
+<text x="15.5" y="93.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
+<text x="414.5" y="93.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
 <line x1="20" y1="120" x2="17" y2="120" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="120" x2="413" y2="120" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="148.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
-<text x="414.5" y="148.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
+<text x="15.5" y="148.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
+<text x="414.5" y="148.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
 <line x1="20" y1="175" x2="17" y2="175" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="175" x2="413" y2="175" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="203.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
-<text x="414.5" y="203.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
+<text x="15.5" y="203.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
+<text x="414.5" y="203.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
 <line x1="20" y1="230" x2="17" y2="230" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="230" x2="413" y2="230" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="258.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
-<text x="414.5" y="258.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
+<text x="15.5" y="258.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
+<text x="414.5" y="258.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
 <line x1="20" y1="285" x2="17" y2="285" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="285" x2="413" y2="285" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="313.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
-<text x="414.5" y="313.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
+<text x="15.5" y="313.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
+<text x="414.5" y="313.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
 <line x1="210" y1="0" x2="210" y2="10" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="210" y1="287" x2="210" y2="297" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="0" y1="148.5" x2="20" y2="148.5" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -611,20 +612,20 @@
 <text x="397" y="244.2" font-family="Courier Prime" font-size="7" font-weight="700" fill="#1d1c1a" text-anchor="middle">P-11</text>
 <text x="286.5" y="253.6" font-family="Newsreader" font-size="5" font-weight="400" fill="#1d1c1a" text-anchor="start">Las proporciones</text>
 <text x="286.5" y="258.6" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">la celda y la altura de x, medidas en la lámina</text>
-<text x="397" y="250" font-family="Courier Prime" font-size="1.8" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="middle">HOJA</text>
+<text x="397" y="250" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="middle">HOJA</text>
 <text x="397" y="256.8" font-family="Courier Prime" font-size="3.6" font-weight="400" fill="#1d1c1a" text-anchor="middle">12 / 12</text>
-<text x="285.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">ESCALA</text>
+<text x="285.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">ESCALA</text>
 <text x="285.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">S/E · 1:3</text>
-<text x="315.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">UNIDADES</text>
+<text x="315.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">UNIDADES</text>
 <text x="315.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">px · mm · (UPM)</text>
-<text x="349.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FECHA</text>
-<text x="349.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">08.11.2026</text>
-<text x="381.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FORMATO</text>
+<text x="349.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FECHA · REV.</text>
+<text x="349.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">08.11 · 22.12.2026</text>
+<text x="381.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FORMATO</text>
 <text x="381.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">A3 · 420 × 297</text>
-<text x="285.6" y="275.4" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">MIDIÓ</text>
-<text x="300" y="275.4" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">la máquina, en dos imágenes de la lámina (esquemas/*_medida.json)</text>
-<text x="285.6" y="279.6" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">DIBUJA</text>
-<text x="300" y="279.6" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">las medidas, redibujadas: las imágenes no se suben</text>
-<text x="285.6" y="283.8" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">NOTA</text>
-<text x="300" y="283.8" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">proporciones del registro: a confirmar con regla en el impreso</text>
+<text x="285.6" y="275.4" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">MIDIÓ</text>
+<text x="300" y="275.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la máquina, en dos imágenes de la lámina (esquemas/*_medida.json)</text>
+<text x="285.6" y="279.6" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">DIBUJA</text>
+<text x="300" y="279.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">las medidas, redibujadas: las imágenes no se suben</text>
+<text x="285.6" y="283.8" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">NOTA</text>
+<text x="300" y="283.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">proporciones del registro: a confirmar con regla en el impreso</text>
 </svg>

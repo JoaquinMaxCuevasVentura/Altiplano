@@ -185,7 +185,7 @@ Lo que se encontró el 14.10.2026 en dos búsquedas:
 
 ## 10.12. La taxonomía: las referencias por su mecanismo
 
-Las referencias de este documento están ordenadas en diez láminas A3, en `taxonomia/` ([PDF](taxonomia/contenida_taxonomia.pdf)). La última, R-09, es un atlas con la imagen de cada una, al modo del cuadro de materiales de Kengo Kuma. Las imágenes se bajan con `taxonomia/descargar_imagenes.py`, solo las de dominio público. El 17 y el 18.10.2026 se bajaron veinticuatro, cada una de su archivo. La de Bell es una foto de hoy y queda como enlace. La licencia del escaneo de Scott está por revisar.
+Las referencias de este documento están ordenadas en diez láminas A3, en `taxonomia/` ([PDF](taxonomia/contenida_taxonomia.pdf)). La última, R-09, es un atlas con la imagen de cada una, al modo del cuadro de materiales de Kengo Kuma. Las imágenes se bajan con `taxonomia/descargar_imagenes.py`, solo las de dominio público. Hay veintitrés, cada una de su archivo. La de Bell es una foto de hoy y queda como enlace; la de Scott también, porque su escaneo se publica con una licencia que no deja reducirlo (CC BY-ND).
 
 **El método** viene de un reel de Jason Murray, «A Taxonomy of Visuals» (Modern Art Direction, 2026). Ordena las imágenes por el mecanismo que activan, no por su estilo, en cuatro niveles: operación, dominio, técnica y ejecución. No se encontró una página que lo explique. Murray tiene un podcast, [*Modern Art Direction*](https://podcastrepublic.net/podcast/1788684591), y un directorio de herramientas, [*Art Director Toolbox*](https://toolbox.super.site/articles).
 

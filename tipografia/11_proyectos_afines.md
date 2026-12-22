@@ -24,7 +24,7 @@ Todo se cita; nada se sube (`06`, §6.4). Las páginas de libros en dominio púb
 
 La gota de la gramática se rehízo (`03c`, §4c). Las referencias:
 
-**Las letras de máquina de escribir.** El catálogo de American Type Founders de 1912 muestra las «Remington Typewriter»: trazo único, una letra por celda, y la a, la c, la f, la r y la y terminadas en una gota que es el propio trazo, engordado. La página presenta además una variante «printed through silk»: tipos de imprenta hechos para imitar la cinta de la máquina. Es un estado, en el sentido de este proyecto: la misma letra, pasada por un material.
+**Las letras de máquina de escribir.** El catálogo de American Type Founders de 1912 muestra la «New Model Remington» (p. 851): trazo único, una letra por celda, y la c, la f, la r y la y con el terminal engordado, que es el propio trazo. En la a no se aprecia. La página presenta además una variante «printed through silk»: tipos de imprenta hechos para imitar la cinta de la máquina. Es un estado, en el sentido de este proyecto: la misma letra, pasada por un material.
 
 - Fuente: American Type Founders Company, *American Specimen Book of Type Styles*, 1912. En Internet Archive: [`americanspecimen00amerrich`](https://archive.org/details/americanspecimen00amerrich), imagen n866.
 - **Qué se trae.** La estructura del terminal: el trazo engorda hacia su final. Y una medida, tomada en fuentes de licencia abierta: en Courier Prime, el terminal mide entre 1,1 y 1,25 trazos; en Newsreader, entre 1,3 y 1,6 astas.
@@ -69,7 +69,7 @@ La gota de la gramática se rehízo (`03c`, §4c). Las referencias:
 
 - Fuente: [iA, «In search of the perfect writing font»](https://ia.net/topics/in-search-of-the-perfect-writing-font).
 
-- **Qué tienen que ver.** Las dos responden al mismo problema: en una celda fija, la m se ahoga y la i flota. *Contenida* tiene el problema al revés. Su celda es la de la cabeza del ídolo, 0,90 de ancho por alto, mucho más ancha que la de una máquina de escribir (0,6). La m no se ahoga: ocupa el 67 %. Y una letra mediana ocupa el 39 %.
+- **Qué tienen que ver.** Las dos responden al mismo problema: en una celda fija, la m se ahoga y la i flota. *Contenida* tiene el problema al revés. Su celda es la de la cabeza del ídolo, 0,90 de ancho por alto, mucho más ancha que la de una máquina de escribir (0,6). La m no se ahoga: ocupa el 67 %. Y una letra mediana ocupa el 40 %.
 - **Qué se decide.** No se adapta la letra a la celda. Sus anchos son los del pie, y la mano calca del pie. Pero se corrige lo que el proyecto decía: la m no «llena su celda». Y se dice lo que eso implica: es una letra para versos y rótulos, de placas sueltas (`12`, §2).
 - **El camino que queda abierto.** Si al componer con las placas las palabras no se leen, hay dos salidas que no rompen la regla de una letra por celda: achicar la celda sin cambiar su proporción, o acercar las placas al componer, como se acercan sobre un cuerpo. Las dos son de la mano, no de la máquina.
 

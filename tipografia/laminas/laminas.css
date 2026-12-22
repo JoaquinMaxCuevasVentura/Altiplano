@@ -90,7 +90,8 @@ figcaption b { color: var(--tinta); font-weight: 700; margin-right: .4em; }
 .ficha dd { margin: 0; }
 
 .cifras { display: flex; gap: 70px; align-items: baseline; }
-.cifras.columna { flex-direction: column; align-items: flex-start; gap: 44px; }
+.cifras.columna { flex-direction: column; align-items: flex-start; gap: 60px; }
+.cifras.columna + .verso { margin-top: 70px; }
 .cifra span { display: block; font-weight: 300; font-size: 150px; line-height: .86; letter-spacing: -.02em; font-variant-numeric: oldstyle-nums; }
 .cifra small { display: block; margin-top: 12px; max-width: 300px; font-family: "Courier Prime", monospace; font-size: 19px; line-height: 1.35; color: var(--gris); }
 .cifra.total span { color: var(--violeta); }
@@ -141,6 +142,8 @@ figcaption b { color: var(--tinta); font-weight: 700; margin-right: .4em; }
 .par { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 
 /* lámina 12 */
+
+.duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 
 /* lámina 14 */

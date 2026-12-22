@@ -19,8 +19,8 @@ TEXTOS = {
         ("decision", (1, "Visto y no visto",
                       "**La decisión.** Lo que la máquina no vio va a puntos y en violeta; lo que miraste, en "
                       "línea continua. **Por qué.** Es la regla de lo hallado y lo reconstruido (03, §3.2, "
-                      "regla 2). La máquina buscó las imágenes y no pudo abrirlas: cada ficha está reconstruida "
-                      "desde lo que dice su archivo.",
+                      "regla 2). La máquina armó cada ficha desde lo que dice su archivo. Después bajó las imágenes "
+                      "de dominio público para el atlas y comprobó que fueran las obras: eso no es mirarlas.",
                       "No se salvó la piedra,\nsolo la opinión sobre ella.")),
         ("decision", (2, "El mecanismo, no la imagen",
                       "**La decisión.** Cada técnica se dibuja como un detalle de plano: en corte, en planta o "
@@ -91,7 +91,7 @@ TEXTOS = {
                       "oclusión se toma del reel, es la cinta de D12, pero ningún archivo trajo una.", None)),
         ("decision", (4, "La casilla de visto",
                       "**La decisión.** Cada fila tiene una casilla a puntos, para la mano. **Por qué.** La "
-                      "máquina buscó y no vio. Lo visto se marca a mano, con fecha, y la fila pasa a línea "
+                      "máquina busca y compara; mirar es de la mano. Se marca con fecha, y la fila pasa a línea "
                       "continua.",
                       "Tocas el agua y la diosa se deforma.\nTodos los archivos funcionan así.")),
     ],
@@ -237,9 +237,10 @@ TEXTOS = {
                       "**La decisión.** Lo que se buscó y no apareció ocupa una celda vacía, con la acción en la "
                       "que caería, a puntos. **Por qué.** Es el .notdef de la caja: la celda vacía de la lámina, "
                       "calcada a mano (Acción 5). Lo que falta también se ve.", None)),
-        ("decision", (3, "Nada se baja",
-                      "**La decisión.** De los archivos queda el enlace: nada se descarga ni se sube. "
-                      "**Por qué.** Lo ajeno se cita (06, §6.4). Como en la piscina, no se saca nada (03, §3.2, "
+        ("decision", (3, "Nada se sube",
+                      "**La decisión.** De los archivos queda el enlace. Para el atlas (R-09) se bajaron 23 imágenes "
+                      "de dominio público, a una carpeta que no se sube. Scott y Bell quedan como enlace: su licencia "
+                      "no deja otra cosa. **Por qué.** Lo ajeno se cita (06, §6.4). Como en la piscina, no se saca nada (03, §3.2, "
                       "regla 9).",
                       "Nos fuimos con las manos secas,\nque es como se sale de todas las ruinas.")),
     ],

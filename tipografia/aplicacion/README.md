@@ -17,7 +17,7 @@ No es un panel de deslizadores. En *Contenida*, la anatomía se discute en plano
 - la pared de la cuenca se tira de su tirador;
 - el asta se quiebra;
 - el hombro se tensa;
-- la gota se estira hacia abajo, por su peso;
+- la gota engorda hacia el final del trazo, del lado de abajo;
 - el radio del desgaste se acota desde su centro.
 
 Cada dibujo usa las fórmulas de la gramática (`gramatica.js`), así que lo que se mueve en él es lo que cambia en la letra.
@@ -35,11 +35,11 @@ La idea de hacer el control a la medida del proyecto viene de un reel de Aimeric
 | Dibujo | Plano | Qué se ve | Qué se mueve | La decisión y la obra |
 |---|---|---|---|---|
 | La celda y sus niveles | P-01 · 4 | La n y la l a su altura, las líneas de la celda y sus niveles en UPM | El nivel del borde, arriba y abajo | `razon_x`: 1,71 de las ascendentes (la foto del pie) |
-| El canal | P-02 · 1 | El corte A–A del aluminio y una tira en planta, ampliados 1,9 veces | El borde del surco, hacia los lados | `canal`: 8,9 mm, la media entre el grueso y el fino de la o del pie |
+| El canal | P-02 · 1 | El corte A–A del aluminio y una tira en planta, ampliados 1,9 veces | El borde del surco, hacia los lados | `canal`: 8,9 mm, la media geométrica entre el grueso y el fino de la o del pie |
 | La cuenca | P-03 · 2 | La o a la escala del plano, con su eje, el desagüe y el nivel del fondo | La esquina del fondo, hacia los lados; el tirador de la pared, arriba y abajo | `trapecio`: 0,70 del ancho mayor · `pared`: 0,55 |
 | El fuste | P-04 · 1 | La l en tres planos, con su corte y su asiento; los desvíos, × 10, como en el plano | El quiebre del primer plano | `quiebre`: 1,6° por plano |
 | El hombro | P-05 · 1 · 3 | La n, ampliada 1,1 veces, con los arcos de n = 2 y n = 5 en gris | El punto del arco a 45°; el arranque, en la pata | `hombro`: n = 3 · `hombro_caida`: 0,40, a ojo (falta medirlo) |
-| La gota | P-06 · 2 | El gancho de la a, su gota y la gravedad | El fondo de la gota, hacia abajo | `gota_masa`: 1,25 canal |
+| La gota | P-06 · 2 | El gancho de la a, su gota y la gravedad | El borde de abajo de la gota | `gota_masa`: 1,4 canales |
 | La intemperie | P-02 · 3 | La punta del fuste, ampliada 8 veces, con su línea de corte | El centro del radio, en diagonal | `intemperie`: 0,12 canal |
 
 **Lo que no se mueve** lo fija el material o una regla, y va en una lista aparte:

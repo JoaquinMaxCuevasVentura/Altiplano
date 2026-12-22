@@ -225,7 +225,7 @@ def main():
     from generar_planos import imprimir
     pdf = PRIVADO / "P-11A_proporciones_sobre_la_lamina.pdf"
     imprimir([h.svg("../laminas/fuentes")], pdf)
-    import fitz
+    import pymupdf as fitz
     doc = fitz.open(pdf)
     doc[0].get_pixmap(dpi=150).save(PRIVADO / "P-11A_proporciones_sobre_la_lamina.png")
     doc.close()

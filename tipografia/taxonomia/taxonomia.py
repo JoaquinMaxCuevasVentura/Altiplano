@@ -292,7 +292,7 @@ REFERENCIAS = {
     "impresion": dict(
         corto="Auer y Bradbury, 1852-1855", autor="Alois Auer y Andreas Worring; Henry Bradbury",
         obra="la impresión natural", anio="1852-1855",
-        medio="láminas impresas desde una huella en plomo", licencia="falta el archivo de la imagen",
+        medio="láminas impresas desde una huella en plomo", licencia="dominio público",
         tec=[10, 2, 4], destinos=["a4", "cadena", "colofon"], mirada=False,
         archivo=("ficha", "https://en.wikipedia.org/wiki/The_Ferns_of_Great_Britain_and_Ireland"), otros=[],
         toma="Un helecho hundido en plomo blando; la huella pasa al cobre y del cobre al papel.",
@@ -301,7 +301,7 @@ REFERENCIAS = {
     "scott": dict(
         corto="Scott, 1857-1860", autor="Édouard-Léon Scott de Martinville", obra="los fonautogramas",
         anio="1857-1860", medio="trazos de la voz sobre papel ahumado",
-        licencia="se citan los escaneos de First Sounds",
+        licencia="se cita, no se copia",
         tec=[11], destinos=["a10"], mirada=False,
         archivo=("First Sounds", "https://www.firstsounds.org/sounds/earlier-playback.php"),
         otros=[("Library of Congress",
@@ -501,10 +501,10 @@ IMAGENES = {
                              "960px-Polypodium_vulgare_Moore1.png",
                       licencia="dominio público, según Wikimedia Commons (Moore y Bradbury, 1857)"),
     "scott": dict(pagina="https://commons.wikimedia.org/wiki/File:Phonautogram_-_Scott_1859.jpg",
-                  imagen="https://upload.wikimedia.org/wikipedia/commons/e/e5/Phonautogram_-_Scott_1859.jpg",
-                  girar=90,         # la tira es vertical: girada, la voz avanza de izquierda a derecha
-                  licencia="dominio público en EE. UU., según Wikimedia Commons (patente de Scott, 1859, en el INPI); "
-                           "revisar: el escaneo es de First Sounds, que publica sus facsímiles con CC BY-ND"),
+                  licencia="licencia dudosa: Commons la da por de dominio público en EE. UU., pero el escaneo es de "
+                           "First Sounds, que publica sus facsímiles con CC BY-ND y no permite reducirlos ni "
+                           "recortarlos", descarga=False,
+                  motivo="su licencia (CC BY-ND) no deja reducirla"),
     "bell": dict(pagina="https://insider.si.edu/2013/04/hear-my-voice-smithsonian-identifies-130-year-old-"
                         "recording-as-alexander-graham-bells-voice/",
                  licencia="foto del Smithsonian de 2013: no es de dominio público", descarga=False),
@@ -545,9 +545,10 @@ IMAGENES = {
     "humano": dict(pagina="https://publicdomainreview.org/collection/the-human-alphabet", licencia=DP_PDR),
 }
 
-# lo que se usaría de cada archivo y no se baja: son fotos de hoy
+# lo que se usaría de cada archivo y no se baja: son fotos de hoy, o la licencia no lo permite
 SOLO_ENLACE = [
     ("Smithsonian", "la foto del disco de Bell (2013)"),
+    ("First Sounds", "la tira de Scott, que se publica con una licencia que no deja reducirla (CC BY-ND)"),
     ("Perkins y el museo de la APH", "las fotos del libro de Haüy: se baja el de la Wellcome Collection"),
     ("The Paris Review", "la imagen de Bonet: se baja la de la Wellcome Collection"),
 ]

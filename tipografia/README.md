@@ -28,8 +28,8 @@ Proyecto tipográfico en homenaje a *Contener una ruina: acciones para desenterr
 | `01_la_obra_decision_por_decision.md` | Las 16 decisiones de la obra, con su procedencia. Lo que muestran los videos y las fotos. Lo que se deja afuera |
 | `02_lo_que_se_toma_de_dos_tesis.md` | Qué se toma de *EthnoGraphemes* y de *Afrography*, con citas cotejadas, qué no y dónde el proyecto se aparta de las dos |
 | `03_sistema_contenida.md` | **El sistema.** Nombre, nueve reglas, el cuadro de correspondencias (cada decisión de la obra y su traducción), el pie, la caja, la pauta, la familia, la póliza, el color, el signo final y el colofón |
-| `03b_anatomia.md` | **La anatomía.** Del pie, el esqueleto; de la obra, el cuerpo: canal, desagüe, bandeja, lluvia, gotas, puntos-tesela, tildes-gota, onda, asta en la retícula, líneas con nombres de la piscina y cifras en celdas |
-| `03c_gramatica.md` | **La gramática.** Anatomía base → estados. Parámetros que salen de la obra (canal, cuenca, hombro, facetas, asiento, intemperie, alivio, gota, sifón, punto de cinta), los cuatro generadores (o, l, n, a), cómo se arman con ellos los 55 signos y un estado nuevo, *Cinta*. Reemplaza a `03b` |
+| `03b_anatomia.md` | **La primera anatomía** (histórico: no se calca con ella). Del pie, el esqueleto; de la obra, el cuerpo: canal, desagüe, bandeja, lluvia, gotas, puntos-tesela, tildes-gota, onda, asta en la retícula, líneas con nombres de la piscina y cifras en celdas |
+| `03c_gramatica.md` | **La gramática.** Anatomía base → estados. Parámetros que salen de la obra (canal, cuenca, hombro, facetas, asiento, intemperie, alivio, gota, sifón, punto de cinta), los cuatro generadores (o, l, n, a), cómo se arman con ellos los 55 signos un estado nuevo, *Cinta*, y cómo lo hace la mano. Reemplaza a `03b` |
 | `04_taller_analogico.md` | **El taller.** Trece acciones en tres cuadernos (*Desenterrar*, *Contener*, *Devolver*), con materiales, pasos, registro y seguridad; y tres en pausa |
 | `05_migracion_digital.md` | Cuándo es coherente migrar, cómo digitalizar, la especificación de la fuente, el espécimen web y cómo cierra el ciclo |
 | `06_etica_fuentes_y_pendientes.md` | Consentimiento, créditos, lo verificado y lo que falta verificar, y los pendientes en orden |
@@ -38,7 +38,8 @@ Proyecto tipográfico en homenaje a *Contener una ruina: acciones para desenterr
 | `inventario.py` | Recalcula el inventario desde los textos |
 | `esquemas/` | La caja, la pauta de calco 1:1, la ficha de hallazgo, la cadena de estados y los montajes con agua (SVG y PNG), y `plantillas_imprimibles.pdf` |
 | `esquemas/generar_esquemas.py` | Regenera los esquemas con las medidas reales de la piscina |
-| `simulacion/informe.md` | **La propuesta de la máquina:** el pie, la gramática y seis estados simulados con código (calco, placa, cinta, frotado, agua y voz), con sus láminas, 119 fichas y lo que apareció sin diseñarlo. Para confrontarla con la tuya |
+| `simulacion/informe.md` | **La propuesta de la máquina:** el pie, la gramática y seis estados simulados con código (calco, placa, cinta, frotado, agua y voz), con sus láminas, sus 119 fichas y hasta dónde llega cada supuesto. Para confrontarla con la tuya |
+| `simulacion/comprobar.py` | Mide las reglas de la letra sobre el cuerpo dibujado: que nada quede cerrado, que lo que se apoya toque el fondo, que el asiento mida lo que dice |
 | `simulacion/simular.py` | Corre la simulación (`comun.py`, `desenterrar.py`, `gramatica.py`, `contener.py`, `devolver.py`) |
 | `simulacion/pulso.py` | **El pulso:** las manos y la voz de la simulación son de una persona, no de una máquina. Levantan, retoman, dudan, cambian de velocidad, tienen direcciones cómodas y se cansan con la sesión. Es sutil: se ve de cerca. Son supuestos de la motricidad, para confrontar |
 | `simulacion/extraer_testigos.py`, `simulacion/testigos/` | El pie en la foto de la lámina: 336 letras recortadas y enderezadas, y lo que la foto deja medir (sin la foto) |
@@ -47,7 +48,7 @@ Proyecto tipográfico en homenaje a *Contener una ruina: acciones para desenterr
 | `09_las_manos_no_tienen_lengua.md` | Lo que se toma de Cárcamo (el *manuaje*: las manos no tienen lengua) y de Johnson (la segunda vida de los árboles), y lo que cambia en el taller |
 | `10_imagenes_de_dominio_publico.md` | Imágenes y libros de dominio público, con su ficha y su enlace: el primer libro en relieve para ciegos (Haüy, 1786), el fonógrafo y el fonautógrafo (la voz que repuja y la voz escrita), las manos de Bulwer y Bonet, las gotas de Worthington, alfabetos vecinos y dónde seguir buscando. Para mirar, no para calcar |
 | `11_proyectos_afines.md` | Trabajos parecidos (Trajan, las convenciones de Leiden, Beowolf, las letras de máquina de escribir, Tinkuy) y qué se trae de cada uno |
-| `12_auditoria_de_decisiones.md` | La revisión de todas las decisiones, con la obra de Rebeca como primer criterio: qué se sostiene, qué se mejoró y qué se cambió (la gota) |
+| `12_auditoria_de_decisiones.md` | La revisión de todas las decisiones, con la obra de Rebeca como primer criterio: qué se sostiene, qué se mejoró y qué se cambió, en noviembre (la gota) y en diciembre (la letra medida) |
 | `digital/poliza.py` | La póliza en OpenType: reparte las placas para que ninguna se repita dentro de un verso; la prueba con HarfBuzz |
 | `laminas/` | **Las láminas de exposición:** diecisiete láminas 4:3 (PNG y PDF), al modo de las dos tesis: la obra, el sistema, el taller simulado y lo que queda |
 | `informe/` | **El informe de decisiones** (.docx y PDF), con seis mapas dibujados a mano (con código) que conectan conceptos, teoría, retórica y poética en cada etapa |
@@ -71,10 +72,10 @@ Proyecto tipográfico en homenaje a *Contener una ruina: acciones para desenterr
   - el libro, que junta todo en un solo documento (`editorial/`);
   - el espécimen, que muestra la letra mientras se hace (`especimen/`);
   - las láminas para exponerlo (`laminas/`);
-  - la póliza en OpenType, probada con HarfBuzz (`digital/poliza.py`).
-  - la revisión de todas las decisiones (`12`), que cambió la gota de la gramática, y la de proyectos afines (`11`).
+  - la póliza en OpenType, probada con HarfBuzz (`digital/poliza.py`);
+  - la búsqueda de proyectos afines (`11`) y dos revisiones de todas las decisiones (`12`).
 - **Sin hacer:** las letras de la caja. Las hace la mano, desde la Acción 3.
-- **Lo primero:** la Acción 0, hablar con Rebeca (`04`).
+- **Lo primero:** la Acción 0, hablar con Rebeca (`04`). **Lo segundo:** tres placas de prueba (Acción 4).
 
 ## Regenerar
 
@@ -84,6 +85,7 @@ python3 tipografia/inventario.py                    # después de corregir texto
 python3 tipografia/simulacion/extraer_testigos.py \
   RUTA/A/LA/FOTO_DEL_PIE                            # solo si cambia la foto (necesita tesseract, spa)
 python3 tipografia/simulacion/gramatica.py          # la gramática: los 55 cuerpos base y la cinta
+python3 tipografia/simulacion/comprobar.py          # las reglas de la letra, medidas sobre el dibujo
 python3 tipografia/esquemas/generar_esquemas.py \
   --azulejo 150                                     # la placa, en mm; la pauta toma las líneas de la gramática
 python3 tipografia/simulacion/simular.py            # la propuesta de la máquina (unos dos minutos);

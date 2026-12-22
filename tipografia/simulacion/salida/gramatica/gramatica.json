@@ -200,7 +200,7 @@
   "canal": {
    "valor": 35.5,
    "unidad": "px",
-   "que": "Grosor único del trazo: la media entre el grueso y el fino de la o del pie.",
+   "que": "Grosor único del trazo: la media geométrica entre el grueso y el fino de la o del pie.",
    "de_donde": "El punzón y la cinta no modulan: no hay contraste de pluma (D2, D12)"
   },
   "radio_chapa": {
@@ -252,9 +252,9 @@
    "de_donde": "«Moverse como se mueve la piedra, es decir, apenas» (D11)"
   },
   "asiento_ancho": {
-   "valor": 71.0,
+   "valor": 47.9,
    "unidad": "px",
-   "que": "Ancho del pie de cada fuste sobre el fondo.",
+   "que": "Ancho del pie de cada fuste sobre el fondo, ya gastado.",
    "de_donde": "El peso se asienta en la tierra; la piedra en pie"
   },
   "asiento_alto": {
@@ -272,14 +272,14 @@
   "alivio": {
    "valor": 9.9,
    "unidad": "px",
-   "que": "Radio del rebaje en cada encuentro interior en ángulo agudo (k, v, w, x, y, z, 1, 2, 4, 7, « »). Donde el encuentro es tangente no hace falta.",
+   "que": "Radio del rebaje en cada encuentro interior en ángulo agudo (k, v, w, x, y, z, 1, 2, 4, 5, 7, « »). Donde el encuentro es tangente no hace falta.",
    "de_donde": "Para que el aluminio no se desgarre bajo el punzón (D2)"
   },
   "gancho_fin": {
    "valor": 105,
    "unidad": "°",
-   "que": "Dónde termina el gancho alto antes de dejar caer la gota.",
-   "de_donde": "Que la gota cuelgue libre, sin tocar la cuenca"
+   "que": "Dónde termina el gancho alto: ahí se junta la gota.",
+   "de_donde": "Solo gotea lo que mira abajo: a 105° el trazo ya mira al fondo"
   },
   "gota_masa": {
    "valor": 49.7,
@@ -308,7 +308,7 @@
   "sifon": {
    "valor": 0.6,
    "unidad": "",
-   "que": "Ancho del cuello que une dos cuencas (g, 8), sobre el canal: el único trazo más fino.",
+   "que": "Ancho del cuello que une dos cuencas (g, 8), sobre el canal: el trazo más fino de una letra.",
    "de_donde": "Vasos comunicantes: el agua que pasa de una cuenca a otra"
   },
   "cinta": {
@@ -340,16 +340,16 @@
     "corte: mira arriba",
     "gota"
    ],
-   "area_px": 18117,
+   "area_px": 18122,
    "alivios": 0
   },
   "e": {
-   "receta": "una cuenca abierta a la derecha, con barra; el ojo se abre en su desagüe, en la barra",
+   "receta": "una cuenca abierta a la derecha; la barra dobla y sube; el ojo se abre en su desagüe, en la barra",
    "partes": [
     "corte: mira arriba",
     "desagüe del ojo"
    ],
-   "area_px": 23701,
+   "area_px": 24194,
    "alivios": 0
   },
   "g": {
@@ -368,7 +368,7 @@
     "cuenca abierta",
     "tilde"
    ],
-   "area_px": 21224,
+   "area_px": 21318,
    "alivios": 0
   },
   "n": {
@@ -377,7 +377,7 @@
     "asiento",
     "hombro"
    ],
-   "area_px": 19251,
+   "area_px": 19477,
    "alivios": 0
   },
   "o": {
@@ -395,7 +395,7 @@
     "desagüe",
     "gota"
    ],
-   "area_px": 20904,
+   "area_px": 20923,
    "alivios": 0
   },
   "k": {
@@ -404,7 +404,7 @@
     "alivio",
     "asiento"
    ],
-   "area_px": 23885,
+   "area_px": 23950,
    "alivios": 2
   },
   "y": {
@@ -413,7 +413,7 @@
     "alivio",
     "gota"
    ],
-   "area_px": 20314,
+   "area_px": 20216,
    "alivios": 1
   },
   "p": {
@@ -421,7 +421,7 @@
    "partes": [
     "desagüe"
    ],
-   "area_px": 28043,
+   "area_px": 28108,
    "alivios": 0
   },
   "r": {
@@ -430,7 +430,7 @@
     "asiento",
     "gota"
    ],
-   "area_px": 10821,
+   "area_px": 10789,
    "alivios": 0
   },
   "t": {
@@ -447,7 +447,7 @@
     "asiento",
     "desagüe"
    ],
-   "area_px": 30675,
+   "area_px": 30648,
    "alivios": 0
   },
   "m": {
@@ -456,7 +456,7 @@
     "asiento",
     "hombro"
    ],
-   "area_px": 31344,
+   "area_px": 31487,
    "alivios": 0
   },
   "l": {
@@ -465,7 +465,7 @@
     "asiento",
     "corte"
    ],
-   "area_px": 14007,
+   "area_px": 14032,
    "alivios": 0
   },
   "i": {
@@ -474,7 +474,7 @@
     "asiento",
     "punto"
    ],
-   "area_px": 9611,
+   "area_px": 9636,
    "alivios": 0
   },
   "c": {
@@ -482,7 +482,7 @@
    "partes": [
     "gota"
    ],
-   "area_px": 16384,
+   "area_px": 17210,
    "alivios": 0
   },
   "u": {
@@ -491,7 +491,7 @@
     "asiento",
     "cuenca abierta"
    ],
-   "area_px": 19746,
+   "area_px": 19844,
    "alivios": 0
   },
   "v": {
@@ -499,7 +499,7 @@
    "partes": [
     "alivio"
    ],
-   "area_px": 14608,
+   "area_px": 16403,
    "alivios": 1
   },
   "j": {
@@ -517,7 +517,7 @@
     "asiento",
     "gota"
    ],
-   "area_px": 17777,
+   "area_px": 17891,
    "alivios": 0
   },
   "í": {
@@ -526,7 +526,7 @@
     "asiento",
     "tilde"
    ],
-   "area_px": 9741,
+   "area_px": 9801,
    "alivios": 0
   },
   "(": {
@@ -541,7 +541,7 @@
     "asiento",
     "hombro"
    ],
-   "area_px": 25507,
+   "area_px": 25568,
    "alivios": 0
   },
   "á": {
@@ -552,7 +552,7 @@
     "gota",
     "tilde"
    ],
-   "area_px": 22408,
+   "area_px": 22573,
    "alivios": 0
   },
   ")": {
@@ -575,7 +575,7 @@
     "asiento",
     "desagüe"
    ],
-   "area_px": 29358,
+   "area_px": 29381,
    "alivios": 0
   },
   "q": {
@@ -583,7 +583,7 @@
    "partes": [
     "desagüe"
    ],
-   "area_px": 27890,
+   "area_px": 27728,
    "alivios": 0
   },
   "ó": {
@@ -592,7 +592,7 @@
     "desagüe",
     "tilde"
    ],
-   "area_px": 24709,
+   "area_px": 24860,
    "alivios": 0
   },
   "z": {
@@ -604,12 +604,12 @@
    "alivios": 2
   },
   "?": {
-   "receta": "un gancho que gotea, un fuste corto y un punto de cinta",
+   "receta": "un gancho que gotea, dobla y baja, y un punto de cinta",
    "partes": [
     "gota",
     "punto"
    ],
-   "area_px": 17356,
+   "area_px": 17353,
    "alivios": 0
   },
   "é": {
@@ -619,7 +619,7 @@
     "desagüe del ojo",
     "tilde"
    ],
-   "area_px": 25233,
+   "area_px": 25859,
    "alivios": 0
   },
   ";": {
@@ -638,7 +638,7 @@
     "hombro",
     "onda"
    ],
-   "area_px": 25027,
+   "area_px": 25253,
    "alivios": 0
   },
   "w": {
@@ -646,7 +646,7 @@
    "partes": [
     "alivio"
    ],
-   "area_px": 22646,
+   "area_px": 25568,
    "alivios": 3
   },
   "x": {
@@ -654,7 +654,7 @@
    "partes": [
     "alivio"
    ],
-   "area_px": 19565,
+   "area_px": 18681,
    "alivios": 2
   },
   "ü": {
@@ -664,7 +664,7 @@
     "cuenca abierta",
     "punto"
    ],
-   "area_px": 22385,
+   "area_px": 22427,
    "alivios": 0
   },
   "0": {
@@ -673,7 +673,7 @@
     "celda",
     "desagüe"
    ],
-   "area_px": 67605,
+   "area_px": 43317,
    "alivios": 0
   },
   "1": {
@@ -683,7 +683,7 @@
     "asiento",
     "celda"
    ],
-   "area_px": 59197,
+   "area_px": 35114,
    "alivios": 1
   },
   "2": {
@@ -693,7 +693,7 @@
     "celda",
     "gota"
    ],
-   "area_px": 65391,
+   "area_px": 41399,
    "alivios": 1
   },
   "3": {
@@ -703,26 +703,28 @@
     "corte: mira arriba",
     "gota"
    ],
-   "area_px": 68360,
+   "area_px": 44842,
    "alivios": 0
   },
   "4": {
-   "receta": "una diagonal, una barra y un fuste que baja del fondo, con dos alivios; en su celda",
+   "receta": "una diagonal, una barra que se abre en su desagüe y un fuste que baja del fondo, con dos alivios; en su celda",
    "partes": [
     "alivio",
-    "celda"
+    "celda",
+    "desagüe"
    ],
-   "area_px": 68047,
+   "area_px": 44690,
    "alivios": 2
   },
   "5": {
-   "receta": "una barra, un fuste corto y un hombro que baja del fondo; en su celda",
+   "receta": "una barra que dobla, baja y sale en un hombro, con alivio; en su celda",
    "partes": [
+    "alivio",
     "celda",
     "corte: mira arriba"
    ],
-   "area_px": 71191,
-   "alivios": 0
+   "area_px": 46869,
+   "alivios": 1
   },
   "6": {
    "receta": "una cuenca y un hombro que sube y gotea; en su celda",
@@ -731,7 +733,7 @@
     "desagüe",
     "gota"
    ],
-   "area_px": 76670,
+   "area_px": 53297,
    "alivios": 0
   },
   "7": {
@@ -740,7 +742,7 @@
     "alivio",
     "celda"
    ],
-   "area_px": 63606,
+   "area_px": 40046,
    "alivios": 1
   },
   "8": {
@@ -750,7 +752,7 @@
     "desagüe",
     "sifón"
    ],
-   "area_px": 77817,
+   "area_px": 54974,
    "alivios": 0
   },
   "9": {
@@ -760,7 +762,7 @@
     "desagüe",
     "sin gota: la gravedad no se da vuelta"
    ],
-   "area_px": 73685,
+   "area_px": 50062,
    "alivios": 0
   },
   ":": {
@@ -777,7 +779,7 @@
     "punto",
     "sin gota: la gravedad no se da vuelta"
    ],
-   "area_px": 16551,
+   "area_px": 16534,
    "alivios": 0
   },
   "«": {

@@ -116,7 +116,7 @@
    "levantadas": 1,
    "dudas": 0,
    "lecturas": 0,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "01.03": {
@@ -156,7 +156,7 @@
    "levantadas": 1,
    "dudas": 0,
    "lecturas": 0,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "01.04": {
@@ -196,7 +196,7 @@
    "levantadas": 1,
    "dudas": 0,
    "lecturas": 0,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "02.01": {
@@ -218,23 +218,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.5,
+   "minutos": 5.9,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 5.7,
    "cansancio": 0.055,
-   "segundos_de_punzon": 61.7,
+   "segundos_de_punzon": 58.8,
    "levantadas": 7,
-   "dudas": 2,
+   "dudas": 0,
    "lecturas": 3,
    "sesion": 1
   },
@@ -268,7 +268,7 @@
     "fuerza": 0.97,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 4.1
+   "contraste_de_la_letra": 4.07
   },
   "voz": {
    "verso": "quedó el contenedor",
@@ -298,25 +298,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.3,
+   "minutos": 5.8,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 5.1,
    "cansancio": 0.05,
-   "segundos_de_punzon": 60.7,
+   "segundos_de_punzon": 62.7,
    "levantadas": 7,
-   "dudas": 0,
+   "dudas": 1,
    "lecturas": 2,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "02.03": {
@@ -338,25 +338,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 12.8,
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 5.6,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 4.2,
-   "cansancio": 0.105,
-   "segundos_de_punzon": 115.0,
-   "levantadas": 12,
-   "dudas": 3,
-   "lecturas": 3,
-   "sesion": 8
+   "cansancio": 0.041,
+   "segundos_de_punzon": 54.8,
+   "levantadas": 6,
+   "dudas": 1,
+   "lecturas": 1,
+   "sesion": 6
   }
  },
  "02.04": {
@@ -378,25 +378,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.2,
+   "minutos": 7.2,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 5.6,
    "cansancio": 0.054,
-   "segundos_de_punzon": 53.7,
+   "segundos_de_punzon": 52.9,
    "levantadas": 4,
-   "dudas": 3,
+   "dudas": 0,
    "lecturas": 0,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "02.05": {
@@ -418,25 +418,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.0,
+   "minutos": 5.9,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 62.0,
+   "segundos_de_punzon": 57.0,
    "levantadas": 6,
-   "dudas": 4,
+   "dudas": 2,
    "lecturas": 2,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "02.06": {
@@ -458,25 +458,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 2.1,
-   "segundos": 18.6,
+   "segundos": 18.0,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.8,
+   "minutos": 5.5,
    "recorrido_mm": 253
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 58.8,
+   "segundos_de_punzon": 58.4,
    "levantadas": 6,
-   "dudas": 5,
+   "dudas": 4,
    "lecturas": 1,
-   "sesion": 11
+   "sesion": 9
   }
  },
  "03.01": {
@@ -498,23 +498,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.1,
-   "recorrido_mm": 311
+   "minutos": 5.9,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 12.2,
-   "cansancio": 0.115,
-   "segundos_de_punzon": 80.7,
-   "levantadas": 9,
-   "dudas": 6,
+   "minuto": 11.6,
+   "cansancio": 0.11,
+   "segundos_de_punzon": 74.9,
+   "levantadas": 8,
+   "dudas": 3,
    "lecturas": 2,
    "sesion": 1
   },
@@ -528,7 +528,7 @@
   },
   "cinta": {
    "tramos": 9,
-   "pliegues": 6
+   "pliegues": 7
   },
   "frotado": {
    "legibles": 25,
@@ -548,7 +548,7 @@
     "fuerza": 0.98,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.99
+   "contraste_de_la_letra": 4.02
   },
   "voz": {
    "verso": "de lo que ya no está.",
@@ -578,25 +578,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.5,
-   "recorrido_mm": 311
+   "minutos": 6.0,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 12.4,
-   "cansancio": 0.117,
-   "segundos_de_punzon": 79.0,
+   "minuto": 10.9,
+   "cansancio": 0.103,
+   "segundos_de_punzon": 76.8,
    "levantadas": 10,
-   "dudas": 4,
+   "dudas": 1,
    "lecturas": 4,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "03.03": {
@@ -618,25 +618,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.7,
-   "recorrido_mm": 311
+   "minutos": 6.2,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 17.0,
-   "cansancio": 0.156,
-   "segundos_de_punzon": 91.9,
+   "minuto": 9.8,
+   "cansancio": 0.093,
+   "segundos_de_punzon": 89.8,
    "levantadas": 13,
    "dudas": 3,
-   "lecturas": 6,
-   "sesion": 8
+   "lecturas": 7,
+   "sesion": 6
   }
  },
  "03.04": {
@@ -658,25 +658,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.0,
-   "recorrido_mm": 311
+   "minutos": 6.4,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 11.8,
-   "cansancio": 0.111,
-   "segundos_de_punzon": 74.4,
+   "minuto": 12.8,
+   "cansancio": 0.12,
+   "segundos_de_punzon": 75.1,
    "levantadas": 8,
-   "dudas": 1,
+   "dudas": 6,
    "lecturas": 1,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "03.05": {
@@ -698,25 +698,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
-   "recorrido_mm": 311
+   "minutos": 6.3,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 7.0,
-   "cansancio": 0.068,
-   "segundos_de_punzon": 75.0,
+   "minuto": 5.9,
+   "cansancio": 0.057,
+   "segundos_de_punzon": 76.7,
    "levantadas": 9,
-   "dudas": 0,
+   "dudas": 2,
    "lecturas": 2,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "03.06": {
@@ -738,25 +738,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.0,
-   "recorrido_mm": 311
+   "minutos": 6.1,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 5.8,
-   "cansancio": 0.056,
-   "segundos_de_punzon": 77.1,
+   "minuto": 5.5,
+   "cansancio": 0.054,
+   "segundos_de_punzon": 77.5,
    "levantadas": 9,
-   "dudas": 4,
-   "lecturas": 4,
-   "sesion": 11
+   "dudas": 2,
+   "lecturas": 3,
+   "sesion": 9
   }
  },
  "03.07": {
@@ -778,25 +778,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.8,
-   "recorrido_mm": 311
+   "minutos": 5.9,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 81.4,
-   "levantadas": 10,
+   "segundos_de_punzon": 82.8,
+   "levantadas": 12,
    "dudas": 3,
-   "lecturas": 4,
-   "sesion": 12
+   "lecturas": 5,
+   "sesion": 10
   }
  },
  "03.08": {
@@ -818,25 +818,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 4.4,
-   "segundos": 22.3,
-   "levantadas": 5,
+   "segundos": 22.2,
+   "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.2,
-   "recorrido_mm": 311
+   "minutos": 6.0,
+   "recorrido_mm": 315
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 71.4,
+   "segundos_de_punzon": 70.7,
    "levantadas": 9,
-   "dudas": 2,
+   "dudas": 3,
    "lecturas": 1,
-   "sesion": 13
+   "sesion": 11
   }
  },
  "04.01": {
@@ -865,16 +865,16 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.5,
+   "minutos": 7.8,
    "recorrido_mm": 516
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 19.3,
-   "cansancio": 0.176,
-   "segundos_de_punzon": 128.4,
-   "levantadas": 14,
-   "dudas": 8,
+   "minuto": 17.5,
+   "cansancio": 0.161,
+   "segundos_de_punzon": 124.5,
+   "levantadas": 15,
+   "dudas": 7,
    "lecturas": 2,
    "sesion": 1
   },
@@ -908,7 +908,7 @@
     "fuerza": 0.8,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.76
+   "contraste_de_la_letra": 3.79
   },
   "voz": {
    "verso": "una piscina vacía,",
@@ -945,18 +945,18 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
+   "minutos": 7.7,
    "recorrido_mm": 516
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 19.9,
-   "cansancio": 0.18,
-   "segundos_de_punzon": 130.0,
-   "levantadas": 16,
-   "dudas": 5,
+   "minuto": 16.9,
+   "cansancio": 0.155,
+   "segundos_de_punzon": 128.1,
+   "levantadas": 15,
+   "dudas": 3,
    "lecturas": 3,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "05.01": {
@@ -978,24 +978,24 @@
    "desagues": 2,
    "sesion": 1,
    "minuto": 9.4,
-   "segundos": 23.1,
+   "segundos": 22.4,
    "levantadas": 5,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
-   "recorrido_mm": 279
+   "minutos": 6.5,
+   "recorrido_mm": 280
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 25.8,
-   "cansancio": 0.227,
-   "segundos_de_punzon": 69.4,
+   "minuto": 25.3,
+   "cansancio": 0.224,
+   "segundos_de_punzon": 68.9,
    "levantadas": 6,
-   "dudas": 1,
-   "lecturas": 3,
+   "dudas": 2,
+   "lecturas": 2,
    "sesion": 1
   },
   "gramatica": {
@@ -1029,7 +1029,7 @@
     "fuerza": 0.96,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.56
+   "contraste_de_la_letra": 3.58
   },
   "voz": {
    "verso": "donde una vez aprendí a flotar,",
@@ -1059,23 +1059,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 2,
    "roturas": 1,
-   "minutos": 12.4,
-   "recorrido_mm": 268
+   "minutos": 11.8,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 32.2,
-   "cansancio": 0.315,
-   "segundos_de_punzon": 139.6,
-   "levantadas": 16,
-   "dudas": 10,
+   "minuto": 31.8,
+   "cansancio": 0.318,
+   "segundos_de_punzon": 132.9,
+   "levantadas": 15,
+   "dudas": 4,
    "lecturas": 4,
    "sesion": 1
   },
@@ -1109,7 +1109,7 @@
     "fuerza": 1.08,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.67
+   "contraste_de_la_letra": 3.68
   },
   "voz": {
    "verso": "donde una vez aprendí a flotar,",
@@ -1139,25 +1139,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.0,
-   "recorrido_mm": 268
+   "minutos": 5.8,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 25.8,
-   "cansancio": 0.227,
-   "segundos_de_punzon": 62.1,
-   "levantadas": 6,
-   "dudas": 0,
-   "lecturas": 1,
-   "sesion": 6
+   "minuto": 24.6,
+   "cansancio": 0.218,
+   "segundos_de_punzon": 61.3,
+   "levantadas": 7,
+   "dudas": 3,
+   "lecturas": 0,
+   "sesion": 5
   }
  },
  "06.03": {
@@ -1179,25 +1179,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.6,
-   "recorrido_mm": 268
+   "minutos": 6.5,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 23.7,
-   "cansancio": 0.211,
-   "segundos_de_punzon": 65.0,
-   "levantadas": 7,
-   "dudas": 2,
+   "minuto": 16.0,
+   "cansancio": 0.148,
+   "segundos_de_punzon": 68.2,
+   "levantadas": 9,
+   "dudas": 3,
    "lecturas": 2,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "06.04": {
@@ -1219,25 +1219,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.7,
-   "recorrido_mm": 268
+   "minutos": 5.1,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 18.8,
-   "cansancio": 0.171,
-   "segundos_de_punzon": 59.1,
-   "levantadas": 5,
-   "dudas": 3,
-   "lecturas": 0,
-   "sesion": 9
+   "minuto": 19.2,
+   "cansancio": 0.175,
+   "segundos_de_punzon": 61.4,
+   "levantadas": 6,
+   "dudas": 2,
+   "lecturas": 1,
+   "sesion": 7
   }
  },
  "06.05": {
@@ -1259,25 +1259,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.3,
-   "recorrido_mm": 268
+   "minutos": 5.1,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 12.9,
-   "cansancio": 0.121,
-   "segundos_de_punzon": 66.0,
-   "levantadas": 8,
-   "dudas": 4,
+   "minuto": 12.2,
+   "cansancio": 0.115,
+   "segundos_de_punzon": 60.9,
+   "levantadas": 6,
+   "dudas": 1,
    "lecturas": 2,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "06.06": {
@@ -1299,25 +1299,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 4.9,
-   "recorrido_mm": 268
+   "minutos": 5.9,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 12.8,
-   "cansancio": 0.12,
-   "segundos_de_punzon": 65.2,
-   "levantadas": 8,
-   "dudas": 2,
+   "minuto": 11.6,
+   "cansancio": 0.11,
+   "segundos_de_punzon": 64.0,
+   "levantadas": 6,
+   "dudas": 3,
    "lecturas": 2,
-   "sesion": 11
+   "sesion": 9
   }
  },
  "06.07": {
@@ -1339,25 +1339,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
-   "recorrido_mm": 268
+   "minutos": 5.5,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 5.8,
-   "cansancio": 0.056,
-   "segundos_de_punzon": 57.0,
-   "levantadas": 6,
+   "minuto": 5.9,
+   "cansancio": 0.057,
+   "segundos_de_punzon": 53.9,
+   "levantadas": 4,
    "dudas": 1,
-   "lecturas": 0,
-   "sesion": 12
+   "lecturas": 1,
+   "sesion": 10
   }
  },
  "06.08": {
@@ -1379,25 +1379,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 11.8,
-   "segundos": 17.6,
-   "levantadas": 4,
-   "dudas": 0
+   "segundos": 20.0,
+   "levantadas": 3,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.8,
-   "recorrido_mm": 268
+   "minutos": 5.4,
+   "recorrido_mm": 265
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 5.2,
-   "cansancio": 0.051,
-   "segundos_de_punzon": 59.7,
+   "minuto": 6.0,
+   "cansancio": 0.058,
+   "segundos_de_punzon": 59.8,
    "levantadas": 6,
-   "dudas": 3,
-   "lecturas": 1,
-   "sesion": 13
+   "dudas": 2,
+   "lecturas": 2,
+   "sesion": 11
   }
  },
  "07.01": {
@@ -1419,21 +1419,21 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.5,
+   "minutos": 6.8,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 44.6,
-   "cansancio": 0.36,
-   "segundos_de_punzon": 79.7,
+   "minuto": 43.6,
+   "cansancio": 0.353,
+   "segundos_de_punzon": 80.9,
    "levantadas": 8,
    "dudas": 4,
    "lecturas": 2,
@@ -1468,7 +1468,7 @@
     "fuerza": 1.14,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.87
+   "contraste_de_la_letra": 3.85
   },
   "voz": {
    "verso": "ahora aprendo a mirar.",
@@ -1498,25 +1498,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.2,
+   "minutos": 6.5,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 32.8,
-   "cansancio": 0.28,
-   "segundos_de_punzon": 78.7,
+   "minuto": 30.4,
+   "cansancio": 0.262,
+   "segundos_de_punzon": 76.9,
    "levantadas": 10,
-   "dudas": 3,
+   "dudas": 2,
    "lecturas": 3,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "07.03": {
@@ -1538,25 +1538,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 4.8,
+   "minutos": 4.6,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 30.3,
-   "cansancio": 0.261,
-   "segundos_de_punzon": 69.9,
+   "minuto": 22.5,
+   "cansancio": 0.201,
+   "segundos_de_punzon": 70.1,
    "levantadas": 6,
-   "dudas": 3,
-   "lecturas": 0,
-   "sesion": 8
+   "dudas": 4,
+   "lecturas": 1,
+   "sesion": 6
   }
  },
  "07.04": {
@@ -1578,25 +1578,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.5,
+   "minutos": 6.7,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 26.5,
-   "cansancio": 0.233,
-   "segundos_de_punzon": 78.3,
+   "minuto": 24.3,
+   "cansancio": 0.216,
+   "segundos_de_punzon": 79.4,
    "levantadas": 9,
-   "dudas": 4,
+   "dudas": 5,
    "lecturas": 4,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "07.05": {
@@ -1618,25 +1618,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.8,
+   "minutos": 6.3,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 19.2,
-   "cansancio": 0.175,
-   "segundos_de_punzon": 76.1,
+   "minuto": 17.3,
+   "cansancio": 0.159,
+   "segundos_de_punzon": 78.2,
    "levantadas": 9,
    "dudas": 2,
    "lecturas": 3,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "07.06": {
@@ -1658,25 +1658,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 14.1,
-   "segundos": 25.6,
+   "segundos": 25.9,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.1,
+   "minutos": 6.9,
    "recorrido_mm": 311
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 17.7,
-   "cansancio": 0.162,
-   "segundos_de_punzon": 80.2,
+   "minuto": 17.5,
+   "cansancio": 0.161,
+   "segundos_de_punzon": 79.6,
    "levantadas": 10,
-   "dudas": 4,
+   "dudas": 3,
    "lecturas": 4,
-   "sesion": 11
+   "sesion": 9
   }
  },
  "08.01": {
@@ -1698,24 +1698,24 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.5,
-   "recorrido_mm": 273
+   "minutos": 4.7,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 51.1,
-   "cansancio": 0.4,
-   "segundos_de_punzon": 80.5,
+   "minuto": 50.4,
+   "cansancio": 0.396,
+   "segundos_de_punzon": 72.6,
    "levantadas": 7,
-   "dudas": 9,
-   "lecturas": 2,
+   "dudas": 2,
+   "lecturas": 3,
    "sesion": 1
   },
   "gramatica": {
@@ -1729,7 +1729,7 @@
   },
   "cinta": {
    "tramos": 9,
-   "pliegues": 5
+   "pliegues": 6
   },
   "frotado": {
    "legibles": 22,
@@ -1779,25 +1779,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.6,
-   "recorrido_mm": 273
+   "minutos": 5.8,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 40.0,
-   "cansancio": 0.33,
-   "segundos_de_punzon": 71.1,
-   "levantadas": 8,
-   "dudas": 2,
+   "minuto": 36.9,
+   "cansancio": 0.309,
+   "segundos_de_punzon": 75.5,
+   "levantadas": 9,
+   "dudas": 3,
    "lecturas": 4,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "08.03": {
@@ -1819,25 +1819,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
-   "recorrido_mm": 273
+   "minutos": 6.7,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 35.1,
-   "cansancio": 0.296,
-   "segundos_de_punzon": 69.5,
-   "levantadas": 8,
+   "minuto": 27.1,
+   "cansancio": 0.237,
+   "segundos_de_punzon": 68.5,
+   "levantadas": 7,
    "dudas": 1,
-   "lecturas": 3,
-   "sesion": 8
+   "lecturas": 2,
+   "sesion": 6
   }
  },
  "08.04": {
@@ -1859,25 +1859,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.0,
-   "recorrido_mm": 273
+   "minutos": 6.7,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 32.0,
-   "cansancio": 0.274,
-   "segundos_de_punzon": 65.4,
-   "levantadas": 5,
-   "dudas": 4,
+   "minuto": 31.0,
+   "cansancio": 0.267,
+   "segundos_de_punzon": 65.6,
+   "levantadas": 7,
+   "dudas": 1,
    "lecturas": 1,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "08.05": {
@@ -1899,25 +1899,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.5,
-   "recorrido_mm": 273
+   "minutos": 8.3,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 25.0,
-   "cansancio": 0.221,
-   "segundos_de_punzon": 72.9,
-   "levantadas": 8,
-   "dudas": 3,
+   "minuto": 23.6,
+   "cansancio": 0.21,
+   "segundos_de_punzon": 68.2,
+   "levantadas": 7,
+   "dudas": 4,
    "lecturas": 1,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "08.06": {
@@ -1939,25 +1939,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 8.0,
-   "recorrido_mm": 273
+   "minutos": 7.8,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 23.8,
-   "cansancio": 0.212,
-   "segundos_de_punzon": 69.9,
-   "levantadas": 6,
-   "dudas": 5,
+   "minuto": 24.4,
+   "cansancio": 0.217,
+   "segundos_de_punzon": 69.8,
+   "levantadas": 7,
+   "dudas": 3,
    "lecturas": 3,
-   "sesion": 11
+   "sesion": 9
   }
  },
  "08.07": {
@@ -1979,25 +1979,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 4.9,
-   "recorrido_mm": 273
+   "minutos": 6.6,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 11.7,
-   "cansancio": 0.11,
-   "segundos_de_punzon": 62.2,
-   "levantadas": 5,
+   "minuto": 11.4,
+   "cansancio": 0.108,
+   "segundos_de_punzon": 64.0,
+   "levantadas": 6,
    "dudas": 4,
    "lecturas": 1,
-   "sesion": 12
+   "sesion": 10
   }
  },
  "08.08": {
@@ -2019,25 +2019,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.3,
-   "recorrido_mm": 273
+   "minutos": 5.5,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 12.0,
-   "cansancio": 0.113,
-   "segundos_de_punzon": 60.7,
-   "levantadas": 5,
+   "minuto": 11.4,
+   "cansancio": 0.108,
+   "segundos_de_punzon": 62.2,
+   "levantadas": 6,
    "dudas": 1,
    "lecturas": 1,
-   "sesion": 13
+   "sesion": 11
   }
  },
  "08.09": {
@@ -2059,25 +2059,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 16.5,
-   "segundos": 25.3,
+   "segundos": 24.5,
    "levantadas": 4,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
-   "recorrido_mm": 273
+   "minutos": 6.3,
+   "recorrido_mm": 274
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 68.9,
+   "segundos_de_punzon": 68.1,
    "levantadas": 7,
    "dudas": 1,
    "lecturas": 3,
-   "sesion": 14
+   "sesion": 12
   }
  },
  "09.01": {
@@ -2099,23 +2099,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 18.9,
-   "segundos": 25.3,
+   "segundos": 25.1,
    "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.2,
-   "recorrido_mm": 350
+   "minutos": 6.4,
+   "recorrido_mm": 351
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 56.6,
-   "cansancio": 0.432,
-   "segundos_de_punzon": 99.5,
-   "levantadas": 12,
-   "dudas": 2,
+   "minuto": 55.1,
+   "cansancio": 0.424,
+   "segundos_de_punzon": 104.2,
+   "levantadas": 13,
+   "dudas": 7,
    "lecturas": 5,
    "sesion": 1
   },
@@ -2149,7 +2149,7 @@
     "fuerza": 1.25,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.62
+   "contraste_de_la_letra": 3.61
   },
   "voz": {
    "verso": "es decir, apenas, es decir, temblor,",
@@ -2178,24 +2178,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 21.3,
-   "segundos": 20.7,
-   "levantadas": 3,
-   "dudas": 0
+   "minuto": 21.4,
+   "segundos": 24.2,
+   "levantadas": 4,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.4,
-   "recorrido_mm": 288
+   "minutos": 6.3,
+   "recorrido_mm": 289
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 61.8,
-   "cansancio": 0.461,
-   "segundos_de_punzon": 72.1,
-   "levantadas": 7,
-   "dudas": 1,
+   "minuto": 61.5,
+   "cansancio": 0.459,
+   "segundos_de_punzon": 77.1,
+   "levantadas": 9,
+   "dudas": 3,
    "lecturas": 2,
    "sesion": 1
   },
@@ -2229,7 +2229,7 @@
     "fuerza": 1.08,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.42
+   "contraste_de_la_letra": 3.41
   },
   "voz": {
    "verso": "es decir, apenas, es decir, temblor,",
@@ -2258,24 +2258,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 23.7,
-   "segundos": 30.6,
+   "minuto": 23.8,
+   "segundos": 30.7,
    "levantadas": 6,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.8,
-   "recorrido_mm": 386
+   "minutos": 6.0,
+   "recorrido_mm": 387
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 69.2,
-   "cansancio": 0.499,
-   "segundos_de_punzon": 104.3,
+   "minuto": 67.8,
+   "cansancio": 0.492,
+   "segundos_de_punzon": 103.7,
    "levantadas": 11,
-   "dudas": 5,
+   "dudas": 1,
    "lecturas": 3,
    "sesion": 1
   },
@@ -2308,7 +2308,7 @@
     "fuerza": 0.98,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.61
+   "contraste_de_la_letra": 3.62
   },
   "voz": {
    "verso": "es decir, un presente continuo.",
@@ -2337,26 +2337,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 23.7,
-   "segundos": 30.6,
+   "minuto": 23.8,
+   "segundos": 30.7,
    "levantadas": 6,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.9,
-   "recorrido_mm": 386
+   "minutos": 6.8,
+   "recorrido_mm": 387
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 45.6,
-   "cansancio": 0.366,
-   "segundos_de_punzon": 93.5,
-   "levantadas": 10,
-   "dudas": 3,
-   "lecturas": 2,
-   "sesion": 6
+   "minuto": 42.7,
+   "cansancio": 0.348,
+   "segundos_de_punzon": 96.4,
+   "levantadas": 9,
+   "dudas": 6,
+   "lecturas": 1,
+   "sesion": 5
   }
  },
  "12.01": {
@@ -2377,24 +2377,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 26.2,
-   "segundos": 11.4,
-   "levantadas": 2,
-   "dudas": 0
+   "minuto": 26.3,
+   "segundos": 10.3,
+   "levantadas": 1,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.1,
-   "recorrido_mm": 144
+   "minutos": 5.3,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 75.0,
-   "cansancio": 0.528,
-   "segundos_de_punzon": 41.9,
+   "minuto": 73.8,
+   "cansancio": 0.522,
+   "segundos_de_punzon": 37.9,
    "levantadas": 3,
-   "dudas": 4,
+   "dudas": 2,
    "lecturas": 1,
    "sesion": 1
   },
@@ -2428,7 +2428,7 @@
     "fuerza": 1.03,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.78
+   "contraste_de_la_letra": 3.79
   },
   "voz": {
    "verso": "tocas el agua y la diosa se deforma.",
@@ -2457,26 +2457,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 26.2,
-   "segundos": 11.4,
-   "levantadas": 2,
-   "dudas": 0
+   "minuto": 26.3,
+   "segundos": 10.3,
+   "levantadas": 1,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.3,
-   "recorrido_mm": 144
+   "minutos": 5.4,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 52.5,
-   "cansancio": 0.408,
-   "segundos_de_punzon": 33.7,
+   "minuto": 49.5,
+   "cansancio": 0.39,
+   "segundos_de_punzon": 32.9,
    "levantadas": 2,
    "dudas": 1,
    "lecturas": 0,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "12.03": {
@@ -2497,26 +2497,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 26.2,
-   "segundos": 11.4,
-   "levantadas": 2,
-   "dudas": 0
+   "minuto": 26.3,
+   "segundos": 10.3,
+   "levantadas": 1,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.2,
-   "recorrido_mm": 144
+   "minutos": 5.6,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 41.5,
-   "cansancio": 0.34,
-   "segundos_de_punzon": 39.3,
-   "levantadas": 4,
+   "minuto": 33.8,
+   "cansancio": 0.287,
+   "segundos_de_punzon": 32.4,
+   "levantadas": 2,
    "dudas": 2,
    "lecturas": 0,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "12.04": {
@@ -2537,26 +2537,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 26.2,
-   "segundos": 11.4,
-   "levantadas": 2,
-   "dudas": 0
+   "minuto": 26.3,
+   "segundos": 10.3,
+   "levantadas": 1,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.3,
-   "recorrido_mm": 144
+   "minutos": 5.1,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 38.0,
-   "cansancio": 0.316,
-   "segundos_de_punzon": 42.8,
+   "minuto": 37.7,
+   "cansancio": 0.314,
+   "segundos_de_punzon": 40.2,
    "levantadas": 4,
-   "dudas": 3,
+   "dudas": 1,
    "lecturas": 3,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "12.05": {
@@ -2577,26 +2577,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 26.2,
-   "segundos": 11.4,
-   "levantadas": 2,
-   "dudas": 0
+   "minuto": 26.3,
+   "segundos": 10.3,
+   "levantadas": 1,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 4.2,
-   "recorrido_mm": 144
+   "minutos": 4.4,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 30.5,
-   "cansancio": 0.263,
-   "segundos_de_punzon": 35.7,
+   "minuto": 31.9,
+   "cansancio": 0.273,
+   "segundos_de_punzon": 37.5,
    "levantadas": 3,
-   "dudas": 1,
+   "dudas": 2,
    "lecturas": 2,
-   "sesion": 10
+   "sesion": 8
   }
  },
  "13.01": {
@@ -2623,19 +2623,19 @@
    "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 11.9,
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 4.7,
    "recorrido_mm": 179
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 81.1,
-   "cansancio": 0.578,
-   "segundos_de_punzon": 101.9,
-   "levantadas": 11,
-   "dudas": 4,
-   "lecturas": 3,
+   "minuto": 79.1,
+   "cansancio": 0.547,
+   "segundos_de_punzon": 51.5,
+   "levantadas": 6,
+   "dudas": 2,
+   "lecturas": 1,
    "sesion": 1
   },
   "gramatica": {
@@ -2667,7 +2667,7 @@
     "fuerza": 0.98,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.99
+   "contraste_de_la_letra": 3.92
   },
   "voz": {
    "verso": "todos los archivos funcionan así.",
@@ -2709,13 +2709,13 @@
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 58.8,
-   "cansancio": 0.445,
-   "segundos_de_punzon": 49.2,
-   "levantadas": 5,
-   "dudas": 2,
-   "lecturas": 1,
-   "sesion": 6
+   "minuto": 54.9,
+   "cansancio": 0.422,
+   "segundos_de_punzon": 48.9,
+   "levantadas": 4,
+   "dudas": 1,
+   "lecturas": 2,
+   "sesion": 5
   }
  },
  "13.03": {
@@ -2744,18 +2744,18 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.7,
+   "minutos": 6.5,
    "recorrido_mm": 179
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 46.7,
-   "cansancio": 0.373,
-   "segundos_de_punzon": 42.3,
-   "levantadas": 3,
-   "dudas": 4,
+   "minuto": 39.4,
+   "cansancio": 0.326,
+   "segundos_de_punzon": 42.7,
+   "levantadas": 4,
+   "dudas": 2,
    "lecturas": 0,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "14.01": {
@@ -2776,24 +2776,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 30.6,
-   "segundos": 29.2,
+   "minuto": 30.7,
+   "segundos": 30.2,
    "levantadas": 7,
-   "dudas": 0
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.8,
-   "recorrido_mm": 412
+   "minutos": 6.8,
+   "recorrido_mm": 413
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 93.0,
-   "cansancio": 0.605,
-   "segundos_de_punzon": 106.0,
-   "levantadas": 11,
-   "dudas": 7,
+   "minuto": 83.8,
+   "cansancio": 0.567,
+   "segundos_de_punzon": 107.9,
+   "levantadas": 12,
+   "dudas": 5,
    "lecturas": 1,
    "sesion": 1
   },
@@ -2827,7 +2827,7 @@
     "fuerza": 0.99,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.62
+   "contraste_de_la_letra": 3.64
   },
   "voz": {
    "verso": "todos los archivos funcionan así.",
@@ -2856,26 +2856,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 30.6,
-   "segundos": 29.2,
+   "minuto": 30.7,
+   "segundos": 30.2,
    "levantadas": 7,
-   "dudas": 0
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.9,
-   "recorrido_mm": 412
+   "minutos": 7.0,
+   "recorrido_mm": 413
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 64.5,
-   "cansancio": 0.475,
-   "segundos_de_punzon": 112.1,
-   "levantadas": 13,
+   "minuto": 60.6,
+   "cansancio": 0.454,
+   "segundos_de_punzon": 111.7,
+   "levantadas": 14,
    "dudas": 3,
-   "lecturas": 6,
-   "sesion": 6
+   "lecturas": 5,
+   "sesion": 5
   }
  },
  "14.03": {
@@ -2896,26 +2896,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 30.6,
-   "segundos": 29.2,
+   "minuto": 30.7,
+   "segundos": 30.2,
    "levantadas": 7,
-   "dudas": 0
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.8,
-   "recorrido_mm": 412
+   "minutos": 6.0,
+   "recorrido_mm": 413
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 52.4,
-   "cansancio": 0.408,
-   "segundos_de_punzon": 114.5,
-   "levantadas": 12,
-   "dudas": 8,
+   "minuto": 45.9,
+   "cansancio": 0.368,
+   "segundos_de_punzon": 111.2,
+   "levantadas": 13,
+   "dudas": 3,
    "lecturas": 5,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "15.01": {
@@ -2936,25 +2936,25 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 33.1,
-   "segundos": 36.8,
+   "minuto": 33.2,
+   "segundos": 35.1,
    "levantadas": 7,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.8,
-   "recorrido_mm": 428
+   "minutos": 6.3,
+   "recorrido_mm": 429
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 98.8,
-   "cansancio": 0.628,
-   "segundos_de_punzon": 138.5,
-   "levantadas": 17,
-   "dudas": 3,
-   "lecturas": 7,
+   "minuto": 90.6,
+   "cansancio": 0.596,
+   "segundos_de_punzon": 129.8,
+   "levantadas": 15,
+   "dudas": 6,
+   "lecturas": 6,
    "sesion": 1
   },
   "gramatica": {
@@ -2987,7 +2987,7 @@
     "fuerza": 0.91,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.56
+   "contraste_de_la_letra": 3.61
   },
   "voz": {
    "verso": "a la ídolo la desenterraron,",
@@ -3016,26 +3016,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 33.1,
-   "segundos": 36.8,
+   "minuto": 33.2,
+   "segundos": 35.1,
    "levantadas": 7,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.2,
-   "recorrido_mm": 428
+   "minutos": 6.7,
+   "recorrido_mm": 429
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 71.4,
-   "cansancio": 0.51,
-   "segundos_de_punzon": 116.7,
-   "levantadas": 12,
-   "dudas": 11,
-   "lecturas": 3,
-   "sesion": 6
+   "minuto": 67.6,
+   "cansancio": 0.491,
+   "segundos_de_punzon": 112.7,
+   "levantadas": 11,
+   "dudas": 8,
+   "lecturas": 2,
+   "sesion": 5
   }
  },
  "15.03": {
@@ -3056,26 +3056,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 33.1,
-   "segundos": 36.8,
+   "minuto": 33.2,
+   "segundos": 35.1,
    "levantadas": 7,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.3,
-   "recorrido_mm": 428
+   "minutos": 5.2,
+   "recorrido_mm": 429
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 59.2,
-   "cansancio": 0.447,
-   "segundos_de_punzon": 120.8,
+   "minuto": 51.9,
+   "cansancio": 0.405,
+   "segundos_de_punzon": 117.8,
    "levantadas": 14,
-   "dudas": 4,
-   "lecturas": 6,
-   "sesion": 8
+   "dudas": 3,
+   "lecturas": 5,
+   "sesion": 6
   }
  },
  "16.01": {
@@ -3097,23 +3097,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 35.7,
-   "segundos": 13.3,
+   "segundos": 13.4,
    "levantadas": 2,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.1,
-   "recorrido_mm": 195
+   "minutos": 5.5,
+   "recorrido_mm": 196
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 105.6,
-   "cansancio": 0.652,
-   "segundos_de_punzon": 49.5,
+   "minuto": 96.9,
+   "cansancio": 0.621,
+   "segundos_de_punzon": 48.6,
    "levantadas": 4,
-   "dudas": 3,
+   "dudas": 2,
    "lecturas": 0,
    "sesion": 1
   },
@@ -3147,7 +3147,7 @@
     "fuerza": 1.34,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.74
+   "contraste_de_la_letra": 3.73
   },
   "voz": {
    "verso": "le pusieron nombre,",
@@ -3177,25 +3177,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 35.7,
-   "segundos": 13.3,
+   "segundos": 13.4,
    "levantadas": 2,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
-   "recorrido_mm": 195
+   "minutos": 6.2,
+   "recorrido_mm": 196
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 78.6,
-   "cansancio": 0.544,
-   "segundos_de_punzon": 52.7,
+   "minuto": 74.3,
+   "cansancio": 0.524,
+   "segundos_de_punzon": 52.0,
    "levantadas": 5,
-   "dudas": 5,
+   "dudas": 3,
    "lecturas": 1,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "16.03": {
@@ -3217,25 +3217,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 35.7,
-   "segundos": 13.3,
+   "segundos": 13.4,
    "levantadas": 2,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
-   "recorrido_mm": 195
+   "minutos": 6.6,
+   "recorrido_mm": 196
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 66.5,
-   "cansancio": 0.486,
-   "segundos_de_punzon": 47.7,
+   "minuto": 57.1,
+   "cansancio": 0.435,
+   "segundos_de_punzon": 46.4,
    "levantadas": 4,
-   "dudas": 0,
+   "dudas": 1,
    "lecturas": 1,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "16.04": {
@@ -3257,25 +3257,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 35.7,
-   "segundos": 13.3,
+   "segundos": 13.4,
    "levantadas": 2,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
-   "recorrido_mm": 195
+   "minutos": 7.0,
+   "recorrido_mm": 196
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 45.3,
-   "cansancio": 0.364,
-   "segundos_de_punzon": 46.3,
-   "levantadas": 3,
-   "dudas": 2,
+   "minuto": 42.8,
+   "cansancio": 0.348,
+   "segundos_de_punzon": 48.6,
+   "levantadas": 4,
+   "dudas": 3,
    "lecturas": 1,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "17.01": {
@@ -3296,24 +3296,24 @@
    "linea": "continua",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 37.9,
-   "segundos": 14.2,
-   "levantadas": 3,
+   "minuto": 38.0,
+   "segundos": 12.3,
+   "levantadas": 1,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.6,
-   "recorrido_mm": 144
+   "minutos": 4.5,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 110.7,
-   "cansancio": 0.669,
-   "segundos_de_punzon": 48.7,
-   "levantadas": 6,
-   "dudas": 3,
+   "minuto": 102.4,
+   "cansancio": 0.641,
+   "segundos_de_punzon": 45.2,
+   "levantadas": 5,
+   "dudas": 0,
    "lecturas": 1,
    "sesion": 1
   },
@@ -3347,7 +3347,7 @@
     "fuerza": 1.0,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.85
+   "contraste_de_la_letra": 3.81
   },
   "voz": {
    "verso": "otra manera de enterrar.",
@@ -3376,26 +3376,26 @@
    "linea": "continua",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 37.9,
-   "segundos": 14.2,
-   "levantadas": 3,
+   "minuto": 38.0,
+   "segundos": 12.3,
+   "levantadas": 1,
    "dudas": 1
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 13.9,
-   "recorrido_mm": 144
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 5.7,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 85.0,
-   "cansancio": 0.606,
-   "segundos_de_punzon": 96.3,
-   "levantadas": 9,
-   "dudas": 6,
-   "lecturas": 3,
-   "sesion": 6
+   "minuto": 80.5,
+   "cansancio": 0.553,
+   "segundos_de_punzon": 39.3,
+   "levantadas": 3,
+   "dudas": 1,
+   "lecturas": 0,
+   "sesion": 5
   }
  },
  "17.03": {
@@ -3416,26 +3416,26 @@
    "linea": "continua",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 37.9,
-   "segundos": 14.2,
-   "levantadas": 3,
+   "minuto": 38.0,
+   "segundos": 12.3,
+   "levantadas": 1,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.6,
-   "recorrido_mm": 144
+   "minutos": 6.3,
+   "recorrido_mm": 143
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 72.4,
-   "cansancio": 0.515,
-   "segundos_de_punzon": 46.0,
+   "minuto": 63.7,
+   "cansancio": 0.471,
+   "segundos_de_punzon": 44.5,
    "levantadas": 4,
-   "dudas": 3,
-   "lecturas": 2,
-   "sesion": 8
+   "dudas": 5,
+   "lecturas": 1,
+   "sesion": 6
   }
  },
  "18.01": {
@@ -3457,24 +3457,24 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 40.2,
-   "segundos": 15.5,
-   "levantadas": 2,
+   "segundos": 15.6,
+   "levantadas": 3,
    "dudas": 1
   },
   "placa_": {
-   "intentos": 1,
-   "roturas": 0,
-   "minutos": 5.3,
-   "recorrido_mm": 205
+   "intentos": 3,
+   "roturas": 2,
+   "minutos": 19.7,
+   "recorrido_mm": 215
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 116.3,
-   "cansancio": 0.687,
-   "segundos_de_punzon": 56.5,
-   "levantadas": 4,
-   "dudas": 3,
-   "lecturas": 1,
+   "minuto": 106.9,
+   "cansancio": 0.699,
+   "segundos_de_punzon": 186.6,
+   "levantadas": 17,
+   "dudas": 8,
+   "lecturas": 4,
    "sesion": 1
   },
   "gramatica": {
@@ -3506,7 +3506,7 @@
     "fuerza": 1.23,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.83
+   "contraste_de_la_letra": 3.73
   },
   "voz": {
    "verso": "otra manera de enterrar.",
@@ -3536,25 +3536,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 40.2,
-   "segundos": 15.5,
-   "levantadas": 2,
+   "segundos": 15.6,
+   "levantadas": 3,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 4.8,
-   "recorrido_mm": 205
+   "minutos": 7.9,
+   "recorrido_mm": 215
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 98.9,
-   "cansancio": 0.628,
-   "segundos_de_punzon": 62.3,
-   "levantadas": 6,
-   "dudas": 1,
-   "lecturas": 2,
-   "sesion": 6
+   "minuto": 86.2,
+   "cansancio": 0.578,
+   "segundos_de_punzon": 65.6,
+   "levantadas": 7,
+   "dudas": 3,
+   "lecturas": 3,
+   "sesion": 5
   }
  },
  "18.03": {
@@ -3576,25 +3576,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 40.2,
-   "segundos": 15.5,
-   "levantadas": 2,
+   "segundos": 15.6,
+   "levantadas": 3,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
-   "recorrido_mm": 205
+   "minutos": 6.1,
+   "recorrido_mm": 215
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 78.0,
-   "cansancio": 0.542,
-   "segundos_de_punzon": 55.4,
-   "levantadas": 3,
-   "dudas": 4,
+   "minuto": 70.0,
+   "cansancio": 0.503,
+   "segundos_de_punzon": 58.7,
+   "levantadas": 5,
+   "dudas": 6,
    "lecturas": 1,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "19.01": {
@@ -3616,22 +3616,22 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 42.4,
-   "segundos": 17.8,
+   "segundos": 18.3,
    "levantadas": 4,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.8,
-   "recorrido_mm": 244
+   "minutos": 6.4,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
    "minuto": 0.0,
    "cansancio": 0.0,
-   "segundos_de_punzon": 51.9,
-   "levantadas": 6,
+   "segundos_de_punzon": 50.4,
+   "levantadas": 4,
    "dudas": 0,
    "lecturas": 0,
    "sesion": 2
@@ -3666,7 +3666,7 @@
     "fuerza": 1.05,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.78
+   "contraste_de_la_letra": 3.79
   },
   "voz": {
    "verso": "es lo que hacemos con todo, no?",
@@ -3696,25 +3696,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 42.4,
-   "segundos": 17.8,
+   "segundos": 18.3,
    "levantadas": 4,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.5,
-   "recorrido_mm": 244
+   "minutos": 4.4,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 103.7,
-   "cansancio": 0.645,
-   "segundos_de_punzon": 71.0,
+   "minuto": 94.1,
+   "cansancio": 0.61,
+   "segundos_de_punzon": 70.5,
    "levantadas": 7,
-   "dudas": 6,
+   "dudas": 3,
    "lecturas": 3,
-   "sesion": 6
+   "sesion": 5
   }
  },
  "19.03": {
@@ -3736,25 +3736,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 42.4,
-   "segundos": 17.8,
+   "segundos": 18.3,
    "levantadas": 4,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.9,
-   "recorrido_mm": 244
+   "minutos": 6.6,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 84.4,
-   "cansancio": 0.57,
-   "segundos_de_punzon": 71.2,
+   "minuto": 76.1,
+   "cansancio": 0.533,
+   "segundos_de_punzon": 73.7,
    "levantadas": 8,
-   "dudas": 6,
+   "dudas": 3,
    "lecturas": 3,
-   "sesion": 8
+   "sesion": 6
   }
  },
  "19.04": {
@@ -3776,25 +3776,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 42.4,
-   "segundos": 17.8,
+   "segundos": 18.3,
    "levantadas": 4,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 12.2,
-   "recorrido_mm": 244
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 7.6,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 51.7,
-   "cansancio": 0.438,
-   "segundos_de_punzon": 131.3,
-   "levantadas": 14,
+   "minuto": 49.8,
+   "cansancio": 0.392,
+   "segundos_de_punzon": 72.5,
+   "levantadas": 8,
    "dudas": 3,
-   "lecturas": 6,
-   "sesion": 9
+   "lecturas": 4,
+   "sesion": 7
   }
  },
  "20.01": {
@@ -3816,23 +3816,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 44.7,
-   "segundos": 20.3,
+   "segundos": 21.1,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.6,
-   "recorrido_mm": 221
+   "minutos": 7.3,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 6.8,
-   "cansancio": 0.066,
-   "segundos_de_punzon": 60.7,
+   "minuto": 6.4,
+   "cansancio": 0.062,
+   "segundos_de_punzon": 61.5,
    "levantadas": 7,
-   "dudas": 3,
+   "dudas": 2,
    "lecturas": 3,
    "sesion": 2
   },
@@ -3865,7 +3865,7 @@
     "fuerza": 0.84,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.82
+   "contraste_de_la_letra": 3.79
   },
   "voz": {
    "verso": "primero enterramos,",
@@ -3895,25 +3895,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 44.7,
-   "segundos": 20.3,
+   "segundos": 21.1,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 11.1,
-   "recorrido_mm": 221
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 4.8,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 110.2,
-   "cansancio": 0.686,
-   "segundos_de_punzon": 140.6,
-   "levantadas": 15,
-   "dudas": 9,
-   "lecturas": 6,
-   "sesion": 6
+   "minuto": 98.5,
+   "cansancio": 0.627,
+   "segundos_de_punzon": 64.5,
+   "levantadas": 6,
+   "dudas": 5,
+   "lecturas": 1,
+   "sesion": 5
   }
  },
  "20.03": {
@@ -3935,25 +3935,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 44.7,
-   "segundos": 20.3,
+   "segundos": 21.1,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.8,
-   "recorrido_mm": 221
+   "minutos": 5.4,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 90.3,
-   "cansancio": 0.595,
-   "segundos_de_punzon": 68.5,
-   "levantadas": 8,
-   "dudas": 3,
-   "lecturas": 3,
-   "sesion": 8
+   "minuto": 82.7,
+   "cansancio": 0.563,
+   "segundos_de_punzon": 73.8,
+   "levantadas": 9,
+   "dudas": 1,
+   "lecturas": 4,
+   "sesion": 6
   }
  },
  "20.04": {
@@ -3975,25 +3975,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 44.7,
-   "segundos": 20.3,
+   "segundos": 21.1,
    "levantadas": 3,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.1,
-   "recorrido_mm": 221
+   "minutos": 4.2,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 63.9,
-   "cansancio": 0.472,
-   "segundos_de_punzon": 55.4,
+   "minuto": 57.4,
+   "cansancio": 0.437,
+   "segundos_de_punzon": 58.2,
    "levantadas": 5,
-   "dudas": 2,
+   "dudas": 3,
    "lecturas": 0,
-   "sesion": 9
+   "sesion": 7
   }
  },
  "21.01": {
@@ -4027,11 +4027,11 @@
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 13.4,
-   "cansancio": 0.125,
-   "segundos_de_punzon": 52.6,
-   "levantadas": 5,
-   "dudas": 3,
+   "minuto": 13.7,
+   "cansancio": 0.128,
+   "segundos_de_punzon": 56.6,
+   "levantadas": 6,
+   "dudas": 1,
    "lecturas": 1,
    "sesion": 2
   },
@@ -4065,7 +4065,7 @@
     "fuerza": 1.17,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.53
+   "contraste_de_la_letra": 3.49
   },
   "voz": {
    "verso": "después nos emocionamos.",
@@ -4094,24 +4094,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 49.4,
-   "segundos": 19.0,
-   "levantadas": 3,
-   "dudas": 0
+   "minuto": 49.5,
+   "segundos": 16.5,
+   "levantadas": 2,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.7,
-   "recorrido_mm": 247
+   "minutos": 5.9,
+   "recorrido_mm": 239
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 19.8,
-   "cansancio": 0.18,
-   "segundos_de_punzon": 67.0,
-   "levantadas": 8,
-   "dudas": 0,
+   "minuto": 20.1,
+   "cansancio": 0.182,
+   "segundos_de_punzon": 59.4,
+   "levantadas": 6,
+   "dudas": 2,
    "lecturas": 3,
    "sesion": 2
   },
@@ -4124,7 +4124,7 @@
    ]
   },
   "cinta": {
-   "tramos": 5,
+   "tramos": 4,
    "pliegues": 2
   },
   "frotado": {
@@ -4145,7 +4145,7 @@
     "fuerza": 0.9,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.93
+   "contraste_de_la_letra": 3.98
   },
   "voz": {
    "verso": "después nos emocionamos.",
@@ -4175,24 +4175,24 @@
    "desagues": 2,
    "sesion": 1,
    "minuto": 51.7,
-   "segundos": 18.9,
-   "levantadas": 5,
-   "dudas": 1
+   "segundos": 16.8,
+   "levantadas": 4,
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
+   "minutos": 5.8,
    "recorrido_mm": 156
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 26.5,
-   "cansancio": 0.233,
-   "segundos_de_punzon": 41.9,
-   "levantadas": 3,
+   "minuto": 26.0,
+   "cansancio": 0.229,
+   "segundos_de_punzon": 47.4,
+   "levantadas": 4,
    "dudas": 2,
-   "lecturas": 1,
+   "lecturas": 3,
    "sesion": 2
   },
   "gramatica": {
@@ -4208,10 +4208,10 @@
    "pliegues": 0
   },
   "frotado": {
-   "legibles": 24,
+   "legibles": 23,
    "sesion": 5,
    "minuto": 25.7,
-   "minutos": 23.4
+   "minutos": 22.3
   },
   "agua": {
    "quieta": true,
@@ -4225,7 +4225,7 @@
     "fuerza": 1.29,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.47
+   "contraste_de_la_letra": 3.51
   },
   "voz": {
    "verso": "no se salvó la piedra,",
@@ -4254,7 +4254,7 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 54.1,
+   "minuto": 54.0,
    "segundos": 14.4,
    "levantadas": 3,
    "dudas": 0
@@ -4262,13 +4262,13 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.4,
+   "minutos": 6.3,
    "recorrido_mm": 202
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 32.9,
-   "cansancio": 0.28,
+   "minuto": 31.8,
+   "cansancio": 0.272,
    "segundos_de_punzon": 51.8,
    "levantadas": 5,
    "dudas": 2,
@@ -4287,7 +4287,7 @@
   "frotado": {
    "legibles": 26,
    "sesion": 5,
-   "minuto": 49.1,
+   "minuto": 48.1,
    "minutos": 25.8
   },
   "agua": {
@@ -4302,7 +4302,7 @@
     "fuerza": 1.17,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.89
+   "contraste_de_la_letra": 3.92
   },
   "voz": {
    "verso": "solo la opinión sobre ella.",
@@ -4332,23 +4332,23 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 56.3,
-   "segundos": 26.8,
-   "levantadas": 6,
+   "segundos": 26.1,
+   "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.9,
-   "recorrido_mm": 348
+   "minutos": 6.4,
+   "recorrido_mm": 349
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 39.3,
-   "cansancio": 0.325,
-   "segundos_de_punzon": 85.8,
+   "minuto": 38.1,
+   "cansancio": 0.317,
+   "segundos_de_punzon": 89.1,
    "levantadas": 8,
-   "dudas": 3,
+   "dudas": 6,
    "lecturas": 2,
    "sesion": 2
   },
@@ -4367,7 +4367,7 @@
   "frotado": {
    "legibles": 26,
    "sesion": 5,
-   "minuto": 74.9,
+   "minuto": 73.9,
    "minutos": 25.7
   },
   "agua": {
@@ -4382,7 +4382,7 @@
     "fuerza": 1.06,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.67
+   "contraste_de_la_letra": 3.69
   },
   "voz": {
    "verso": "la tierra se dio de beber a sí misma",
@@ -4412,25 +4412,25 @@
    "desagues": 1,
    "sesion": 1,
    "minuto": 56.3,
-   "segundos": 26.8,
-   "levantadas": 6,
+   "segundos": 26.1,
+   "levantadas": 5,
    "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.1,
-   "recorrido_mm": 348
+   "minutos": 6.0,
+   "recorrido_mm": 349
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 0.0,
-   "cansancio": 0.0,
-   "segundos_de_punzon": 77.7,
-   "levantadas": 9,
-   "dudas": 1,
-   "lecturas": 0,
-   "sesion": 7
+   "minuto": 103.3,
+   "cansancio": 0.644,
+   "segundos_de_punzon": 95.4,
+   "levantadas": 11,
+   "dudas": 4,
+   "lecturas": 1,
+   "sesion": 5
   }
  },
  "26.01": {
@@ -4452,24 +4452,24 @@
    "desagues": 2,
    "sesion": 1,
    "minuto": 58.7,
-   "segundos": 26.4,
-   "levantadas": 5,
-   "dudas": 0
+   "segundos": 24.5,
+   "levantadas": 3,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.9,
-   "recorrido_mm": 318
+   "minutos": 8.6,
+   "recorrido_mm": 313
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 47.2,
-   "cansancio": 0.376,
-   "segundos_de_punzon": 89.4,
-   "levantadas": 10,
-   "dudas": 5,
-   "lecturas": 2,
+   "minuto": 44.5,
+   "cansancio": 0.359,
+   "segundos_de_punzon": 87.2,
+   "levantadas": 9,
+   "dudas": 2,
+   "lecturas": 3,
    "sesion": 2
   },
   "gramatica": {
@@ -4484,12 +4484,12 @@
   },
   "cinta": {
    "tramos": 10,
-   "pliegues": 5
+   "pliegues": 6
   },
   "frotado": {
    "legibles": 23,
    "sesion": 5,
-   "minuto": 100.6,
+   "minuto": 99.5,
    "minutos": 22.8
   },
   "agua": {
@@ -4504,7 +4504,7 @@
     "fuerza": 0.99,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.66
+   "contraste_de_la_letra": 3.69
   },
   "voz": {
    "verso": "la tierra se dio de beber a sí misma",
@@ -4533,7 +4533,7 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 61.2,
+   "minuto": 61.1,
    "segundos": 13.9,
    "levantadas": 2,
    "dudas": 0
@@ -4541,16 +4541,16 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.1,
+   "minutos": 5.0,
    "recorrido_mm": 200
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 54.1,
-   "cansancio": 0.418,
-   "segundos_de_punzon": 49.3,
+   "minuto": 53.1,
+   "cansancio": 0.412,
+   "segundos_de_punzon": 48.5,
    "levantadas": 4,
-   "dudas": 5,
+   "dudas": 2,
    "lecturas": 1,
    "sesion": 2
   },
@@ -4581,7 +4581,7 @@
     "fuerza": 0.88,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.57
+   "contraste_de_la_letra": 3.56
   },
   "voz": {
    "verso": "y ningún contenedor aguanta lo que contiene.",
@@ -4610,7 +4610,7 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 63.4,
+   "minuto": 63.3,
    "segundos": 2.7,
    "levantadas": 0,
    "dudas": 0
@@ -4618,14 +4618,14 @@
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.7,
+   "minutos": 4.4,
    "recorrido_mm": 25
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 59.2,
-   "cansancio": 0.447,
-   "segundos_de_punzon": 8.5,
+   "minuto": 58.1,
+   "cansancio": 0.441,
+   "segundos_de_punzon": 8.4,
    "levantadas": 0,
    "dudas": 0,
    "lecturas": 0,
@@ -4660,7 +4660,7 @@
     "fuerza": 1.12,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.66
+   "contraste_de_la_letra": 3.67
   },
   "voz": {
    "verso": "vuelve sin que la llames.",
@@ -4689,24 +4689,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 65.5,
-   "segundos": 38.0,
+   "minuto": 65.4,
+   "segundos": 35.5,
    "levantadas": 9,
-   "dudas": 3
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.1,
-   "recorrido_mm": 393
+   "minutos": 6.4,
+   "recorrido_mm": 392
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 64.9,
-   "cansancio": 0.477,
-   "segundos_de_punzon": 108.9,
-   "levantadas": 12,
-   "dudas": 6,
+   "minuto": 62.5,
+   "cansancio": 0.465,
+   "segundos_de_punzon": 100.6,
+   "levantadas": 10,
+   "dudas": 5,
    "lecturas": 3,
    "sesion": 2
   },
@@ -4740,7 +4740,7 @@
     "fuerza": 0.93,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 3.75
+   "contraste_de_la_letra": 3.74
   },
   "voz": {
    "verso": "termina y empieza,",
@@ -4769,26 +4769,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 65.5,
-   "segundos": 38.0,
+   "minuto": 65.4,
+   "segundos": 35.5,
    "levantadas": 9,
-   "dudas": 3
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 5.4,
-   "recorrido_mm": 393
+   "minutos": 7.4,
+   "recorrido_mm": 392
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 6.1,
-   "cansancio": 0.059,
-   "segundos_de_punzon": 105.5,
-   "levantadas": 11,
+   "minuto": 109.3,
+   "cansancio": 0.665,
+   "segundos_de_punzon": 120.2,
+   "levantadas": 13,
    "dudas": 3,
    "lecturas": 6,
-   "sesion": 7
+   "sesion": 5
   }
  },
  "30.01": {
@@ -4809,24 +4809,24 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 68.1,
-   "segundos": 35.5,
+   "minuto": 68.0,
+   "segundos": 35.2,
    "levantadas": 9,
-   "dudas": 2
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.0,
+   "minutos": 9.5,
    "recorrido_mm": 382
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 72.0,
-   "cansancio": 0.513,
-   "segundos_de_punzon": 97.2,
-   "levantadas": 9,
-   "dudas": 2,
+   "minuto": 68.9,
+   "cansancio": 0.498,
+   "segundos_de_punzon": 102.1,
+   "levantadas": 10,
+   "dudas": 7,
    "lecturas": 2,
    "sesion": 2
   },
@@ -4859,7 +4859,7 @@
     "fuerza": 0.86,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 3.59
+   "contraste_de_la_letra": 3.63
   },
   "voz": {
    "verso": "termina y empieza,",
@@ -4888,26 +4888,26 @@
    "linea": "continua",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 68.1,
-   "segundos": 35.5,
+   "minuto": 68.0,
+   "segundos": 35.2,
    "levantadas": 9,
-   "dudas": 2
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.0,
+   "minutos": 7.8,
    "recorrido_mm": 382
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 11.5,
-   "cansancio": 0.109,
-   "segundos_de_punzon": 89.8,
-   "levantadas": 8,
-   "dudas": 6,
-   "lecturas": 2,
-   "sesion": 7
+   "minuto": 116.7,
+   "cansancio": 0.689,
+   "segundos_de_punzon": 117.7,
+   "levantadas": 13,
+   "dudas": 4,
+   "lecturas": 4,
+   "sesion": 5
   }
  },
  "31.01": {
@@ -4922,25 +4922,25 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 70.7,
-   "segundos": 31.6,
+   "minuto": 70.6,
+   "segundos": 31.5,
    "levantadas": 6,
    "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 15.9,
-   "recorrido_mm": 348
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 7.9,
+   "recorrido_mm": 350
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 78.0,
-   "cansancio": 0.576,
-   "segundos_de_punzon": 352.9,
-   "levantadas": 26,
-   "dudas": 19,
-   "lecturas": 11,
+   "minuto": 78.4,
+   "cansancio": 0.543,
+   "segundos_de_punzon": 166.1,
+   "levantadas": 10,
+   "dudas": 12,
+   "lecturas": 2,
    "sesion": 2
   },
   "gramatica": {
@@ -4973,7 +4973,7 @@
     "fuerza": 0.88,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 1.23
+   "contraste_de_la_letra": 1.27
   },
   "voz": {
    "verso": "termina y empieza.",
@@ -4996,25 +4996,25 @@
    "linea": "punteada",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 73.2,
+   "minuto": 73.1,
    "segundos": 24.3,
    "levantadas": 5,
    "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 13.4,
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 7.2,
    "recorrido_mm": 262
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 93.9,
-   "cansancio": 0.633,
-   "segundos_de_punzon": 247.4,
-   "levantadas": 16,
-   "dudas": 20,
-   "lecturas": 3,
+   "minuto": 86.3,
+   "cansancio": 0.578,
+   "segundos_de_punzon": 118.7,
+   "levantadas": 8,
+   "dudas": 13,
+   "lecturas": 0,
    "sesion": 2
   },
   "gramatica": {
@@ -5029,10 +5029,10 @@
    "pliegues": 4
   },
   "frotado": {
-   "legibles": 14,
+   "legibles": 15,
    "sesion": 6,
    "minuto": 114.1,
-   "minutos": 14.3
+   "minutos": 15.3
   },
   "agua": {
    "quieta": true,
@@ -5046,7 +5046,7 @@
     "fuerza": 1.05,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.29
+   "contraste_de_la_letra": 1.36
   },
   "voz": {
    "verso": "cada vuelta pasa por el agua",
@@ -5064,30 +5064,30 @@
   "variante": 1,
   "estado": "reconstruida",
   "mano": "simulación (semilla fija): las dos; el punzón en la derecha y la izquierda lee el anverso",
-  "reconstruccion": "un gancho que gotea, un fuste corto y un punto de cinta",
+  "reconstruccion": "un gancho que gotea, dobla y baja, y un punto de cinta",
   "calco": {
    "linea": "punteada",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 75.6,
-   "segundos": 24.6,
-   "levantadas": 6,
+   "minuto": 75.5,
+   "segundos": 22.7,
+   "levantadas": 4,
    "dudas": 1
   },
   "placa_": {
-   "intentos": 1,
-   "roturas": 0,
-   "minutos": 6.6,
-   "recorrido_mm": 251
+   "intentos": 2,
+   "roturas": 1,
+   "minutos": 15.6,
+   "recorrido_mm": 246
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 107.3,
-   "cansancio": 0.658,
-   "segundos_de_punzon": 136.0,
-   "levantadas": 8,
-   "dudas": 16,
-   "lecturas": 2,
+   "minuto": 93.5,
+   "cansancio": 0.639,
+   "segundos_de_punzon": 251.7,
+   "levantadas": 14,
+   "dudas": 21,
+   "lecturas": 4,
    "sesion": 2
   },
   "gramatica": {
@@ -5099,7 +5099,7 @@
    ]
   },
   "cinta": {
-   "tramos": 9,
+   "tramos": 8,
    "pliegues": 6
   },
   "frotado": {
@@ -5120,7 +5120,7 @@
     "fuerza": 1.12,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.29
+   "contraste_de_la_letra": 1.33
   },
   "voz": {
    "verso": "y el agua no repite,",
@@ -5143,24 +5143,24 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 78.0,
-   "segundos": 34.1,
-   "levantadas": 9,
-   "dudas": 0
+   "minuto": 77.9,
+   "segundos": 35.3,
+   "levantadas": 8,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 8.7,
-   "recorrido_mm": 350
+   "minutos": 6.7,
+   "recorrido_mm": 354
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 113.9,
-   "cansancio": 0.68,
-   "segundos_de_punzon": 184.7,
-   "levantadas": 12,
-   "dudas": 17,
+   "minuto": 109.1,
+   "cansancio": 0.664,
+   "segundos_de_punzon": 185.1,
+   "levantadas": 14,
+   "dudas": 14,
    "lecturas": 2,
    "sesion": 2
   },
@@ -5175,7 +5175,7 @@
   },
   "cinta": {
    "tramos": 10,
-   "pliegues": 6
+   "pliegues": 7
   },
   "frotado": {
    "legibles": 14,
@@ -5195,7 +5195,7 @@
     "fuerza": 1.08,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.34
+   "contraste_de_la_letra": 1.38
   },
   "voz": {
    "verso": "y el agua no repite,",
@@ -5218,26 +5218,26 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 80.6,
-   "segundos": 10.4,
+   "minuto": 80.4,
+   "segundos": 10.2,
    "levantadas": 2,
    "dudas": 0
   },
   "placa_": {
-   "intentos": 3,
-   "roturas": 3,
-   "minutos": 15.4,
-   "recorrido_mm": 89
+   "intentos": 2,
+   "roturas": 1,
+   "minutos": 12.4,
+   "recorrido_mm": 90
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 0.0,
-   "cansancio": 0.099,
-   "segundos_de_punzon": 134.0,
-   "levantadas": 8,
-   "dudas": 2,
-   "lecturas": 2,
-   "sesion": 3
+   "minuto": 115.8,
+   "cansancio": 0.703,
+   "segundos_de_punzon": 102.8,
+   "levantadas": 4,
+   "dudas": 5,
+   "lecturas": 1,
+   "sesion": 2
   },
   "gramatica": {
    "desagues": 2,
@@ -5252,10 +5252,10 @@
    "pliegues": 0
   },
   "frotado": {
-   "legibles": 19,
+   "legibles": 15,
    "sesion": 7,
    "minuto": 28.8,
-   "minutos": 19.2
+   "minutos": 15.6
   },
   "agua": {
    "quieta": true,
@@ -5269,7 +5269,7 @@
     "fuerza": 1.03,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.53
+   "contraste_de_la_letra": 1.43
   },
   "voz": {
    "verso": "la misma diosa dos veces",
@@ -5292,25 +5292,25 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 1,
-   "minuto": 82.8,
-   "segundos": 28.2,
+   "minuto": 82.6,
+   "segundos": 29.1,
    "levantadas": 5,
-   "dudas": 0
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.2,
-   "recorrido_mm": 359
+   "minutos": 8.4,
+   "recorrido_mm": 358
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 15.4,
-   "cansancio": 0.143,
-   "segundos_de_punzon": 163.2,
+   "minuto": 0.0,
+   "cansancio": 0.0,
+   "segundos_de_punzon": 157.3,
    "levantadas": 12,
-   "dudas": 9,
-   "lecturas": 5,
+   "dudas": 12,
+   "lecturas": 6,
    "sesion": 3
   },
   "gramatica": {
@@ -5329,7 +5329,7 @@
   "frotado": {
    "legibles": 17,
    "sesion": 7,
-   "minuto": 48.0,
+   "minuto": 44.4,
    "minutos": 17.2
   },
   "agua": {
@@ -5344,7 +5344,7 @@
     "fuerza": 1.01,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 1.38
+   "contraste_de_la_letra": 1.37
   },
   "voz": {
    "verso": "y ninguna igual.",
@@ -5367,24 +5367,24 @@
    "linea": "punteada",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 85.2,
-   "segundos": 25.7,
-   "levantadas": 5,
+   "minuto": 85.1,
+   "segundos": 29.4,
+   "levantadas": 6,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
    "minutos": 8.4,
-   "recorrido_mm": 351
+   "recorrido_mm": 393
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 22.6,
-   "cansancio": 0.202,
-   "segundos_de_punzon": 142.5,
-   "levantadas": 10,
-   "dudas": 10,
+   "minuto": 8.4,
+   "cansancio": 0.081,
+   "segundos_de_punzon": 147.0,
+   "levantadas": 9,
+   "dudas": 8,
    "lecturas": 1,
    "sesion": 3
   },
@@ -5396,14 +5396,14 @@
    ]
   },
   "cinta": {
-   "tramos": 6,
-   "pliegues": 5
+   "tramos": 7,
+   "pliegues": 6
   },
   "frotado": {
-   "legibles": 15,
+   "legibles": 17,
    "sesion": 7,
-   "minuto": 65.2,
-   "minutos": 15.1
+   "minuto": 61.6,
+   "minutos": 17.0
   },
   "agua": {
    "quieta": true,
@@ -5417,7 +5417,7 @@
     "fuerza": 1.09,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.37
+   "contraste_de_la_letra": 1.36
   },
   "voz": {
    "verso": "es lo más parecido a estar viva",
@@ -5440,25 +5440,25 @@
    "linea": "punteada",
    "desagues": 1,
    "sesion": 1,
-   "minuto": 87.7,
-   "segundos": 23.5,
+   "minuto": 87.6,
+   "segundos": 23.2,
    "levantadas": 6,
    "dudas": 1
   },
   "placa_": {
    "intentos": 2,
    "roturas": 1,
-   "minutos": 14.4,
-   "recorrido_mm": 274
+   "minutos": 15.3,
+   "recorrido_mm": 261
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 31.0,
-   "cansancio": 0.312,
-   "segundos_de_punzon": 239.4,
+   "minuto": 16.8,
+   "cansancio": 0.217,
+   "segundos_de_punzon": 221.0,
    "levantadas": 15,
-   "dudas": 19,
-   "lecturas": 4,
+   "dudas": 9,
+   "lecturas": 3,
    "sesion": 3
   },
   "gramatica": {
@@ -5475,7 +5475,7 @@
   "frotado": {
    "legibles": 16,
    "sesion": 7,
-   "minuto": 80.3,
+   "minuto": 78.6,
    "minutos": 16.1
   },
   "agua": {
@@ -5490,7 +5490,7 @@
     "fuerza": 1.01,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.47
+   "contraste_de_la_letra": 1.5
   },
   "voz": {
    "verso": "es lo más parecido a estar viva",
@@ -5513,25 +5513,25 @@
    "linea": "punteada",
    "desagues": 3,
    "sesion": 1,
-   "minuto": 90.1,
-   "segundos": 27.2,
-   "levantadas": 5,
-   "dudas": 2
+   "minuto": 90.0,
+   "segundos": 24.8,
+   "levantadas": 3,
+   "dudas": 1
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 7.1,
-   "recorrido_mm": 295
+   "minutos": 8.4,
+   "recorrido_mm": 294
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 45.4,
-   "cansancio": 0.365,
-   "segundos_de_punzon": 141.0,
-   "levantadas": 8,
-   "dudas": 10,
-   "lecturas": 3,
+   "minuto": 32.1,
+   "cansancio": 0.275,
+   "segundos_de_punzon": 134.3,
+   "levantadas": 9,
+   "dudas": 5,
+   "lecturas": 2,
    "sesion": 3
   },
   "gramatica": {
@@ -5550,7 +5550,7 @@
   "frotado": {
    "legibles": 14,
    "sesion": 7,
-   "minuto": 96.4,
+   "minuto": 94.8,
    "minutos": 14.4
   },
   "agua": {
@@ -5565,7 +5565,7 @@
     "fuerza": 1.03,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.27
+   "contraste_de_la_letra": 1.28
   },
   "voz": {
    "verso": "que puede hacer una imagen.",
@@ -5586,31 +5586,31 @@
   "reconstruccion": "una cuenca más angosta que la o; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 92.5,
-   "segundos": 146.7,
-   "levantadas": 28,
-   "dudas": 5
+   "minuto": 92.4,
+   "segundos": 81.0,
+   "levantadas": 15,
+   "dudas": 3
   },
   "placa_": {
    "intentos": 2,
    "roturas": 1,
-   "minutos": 37.8,
-   "recorrido_mm": 1986
+   "minutos": 25.2,
+   "recorrido_mm": 1093
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 52.5,
-   "cansancio": 0.51,
-   "segundos_de_punzon": 1764.1,
-   "levantadas": 129,
-   "dudas": 125,
-   "lecturas": 33,
+   "minuto": 40.5,
+   "cansancio": 0.414,
+   "segundos_de_punzon": 921.9,
+   "levantadas": 64,
+   "dudas": 56,
+   "lecturas": 13,
    "sesion": 3
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 0,
    "partes": [
     "celda",
@@ -5618,14 +5618,14 @@
    ]
   },
   "cinta": {
-   "tramos": 18,
-   "pliegues": 15
+   "tramos": 13,
+   "pliegues": 11
   },
   "frotado": {
-   "legibles": 16,
+   "legibles": 14,
    "sesion": 7,
-   "minuto": 110.8,
-   "minutos": 16.1
+   "minuto": 109.2,
+   "minutos": 14.3
   },
   "agua": {
    "quieta": true,
@@ -5639,7 +5639,7 @@
     "fuerza": 1.21,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.22
+   "contraste_de_la_letra": 1.14
   },
   "voz": {
    "verso": "al final del ciclo,",
@@ -5660,31 +5660,31 @@
   "reconstruccion": "un fuste con asiento y una bandera, con alivio; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 97.0,
-   "segundos": 139.9,
-   "levantadas": 30,
-   "dudas": 1
+   "minuto": 95.7,
+   "segundos": 77.1,
+   "levantadas": 16,
+   "dudas": 4
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 19.7,
-   "recorrido_mm": 1884
+   "minutos": 12.4,
+   "recorrido_mm": 994
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 90.3,
-   "cansancio": 0.595,
-   "segundos_de_punzon": 885.5,
-   "levantadas": 63,
-   "dudas": 62,
-   "lecturas": 19,
+   "minuto": 65.7,
+   "cansancio": 0.482,
+   "segundos_de_punzon": 453.4,
+   "levantadas": 33,
+   "dudas": 30,
+   "lecturas": 9,
    "sesion": 3
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 1,
    "partes": [
     "alivio",
@@ -5693,14 +5693,14 @@
    ]
   },
   "cinta": {
-   "tramos": 12,
-   "pliegues": 8
+   "tramos": 7,
+   "pliegues": 4
   },
   "frotado": {
-   "legibles": 15,
+   "legibles": 16,
    "sesion": 8,
    "minuto": 0.0,
-   "minutos": 15.0
+   "minutos": 16.0
   },
   "agua": {
    "quieta": true,
@@ -5714,7 +5714,7 @@
     "fuerza": 0.91,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.2
+   "contraste_de_la_letra": 1.16
   },
   "voz": {
    "verso": "de la boca sale un signo",
@@ -5735,31 +5735,31 @@
   "reconstruccion": "un gancho que gotea, una diagonal y una barra de fondo, con alivio; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 101.3,
-   "segundos": 149.5,
-   "levantadas": 31,
-   "dudas": 3
+   "minuto": 99.0,
+   "segundos": 85.4,
+   "levantadas": 18,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 21.9,
-   "recorrido_mm": 1958
+   "minutos": 13.1,
+   "recorrido_mm": 1060
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 110.0,
-   "cansancio": 0.667,
-   "segundos_de_punzon": 939.3,
-   "levantadas": 72,
-   "dudas": 54,
-   "lecturas": 22,
+   "minuto": 78.1,
+   "cansancio": 0.542,
+   "segundos_de_punzon": 487.2,
+   "levantadas": 35,
+   "dudas": 28,
+   "lecturas": 13,
    "sesion": 3
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 1,
    "partes": [
     "alivio",
@@ -5768,13 +5768,13 @@
    ]
   },
   "cinta": {
-   "tramos": 16,
-   "pliegues": 13
+   "tramos": 11,
+   "pliegues": 9
   },
   "frotado": {
    "legibles": 14,
    "sesion": 8,
-   "minuto": 15.0,
+   "minuto": 16.0,
    "minutos": 13.9
   },
   "agua": {
@@ -5789,7 +5789,7 @@
     "fuerza": 0.98,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 1.11
+   "contraste_de_la_letra": 1.12
   },
   "voz": {
    "verso": "de la boca sale un signo",
@@ -5810,31 +5810,31 @@
   "reconstruccion": "dos hombros apilados que bajan del fondo; el de arriba gotea, el de abajo mira arriba y no; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 105.8,
-   "segundos": 154.9,
-   "levantadas": 32,
-   "dudas": 5
+   "minuto": 102.5,
+   "segundos": 82.8,
+   "levantadas": 17,
+   "dudas": 2
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 36.5,
-   "recorrido_mm": 2001
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 13.1,
+   "recorrido_mm": 1116
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 0.0,
-   "cansancio": 0.162,
-   "segundos_de_punzon": 1543.2,
-   "levantadas": 116,
-   "dudas": 65,
-   "lecturas": 29,
-   "sesion": 4
+   "minuto": 91.2,
+   "cansancio": 0.598,
+   "segundos_de_punzon": 513.0,
+   "levantadas": 36,
+   "dudas": 31,
+   "lecturas": 9,
+   "sesion": 3
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 0,
    "partes": [
     "celda",
@@ -5843,13 +5843,13 @@
    ]
   },
   "cinta": {
-   "tramos": 20,
-   "pliegues": 17
+   "tramos": 15,
+   "pliegues": 13
   },
   "frotado": {
    "legibles": 16,
    "sesion": 8,
-   "minuto": 28.9,
+   "minuto": 29.8,
    "minutos": 16.2
   },
   "agua": {
@@ -5864,7 +5864,7 @@
     "fuerza": 1.01,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.14
+   "contraste_de_la_letra": 1.12
   },
   "voz": {
    "verso": "hecho con las manos,",
@@ -5882,49 +5882,50 @@
   "variante": 1,
   "estado": "reconstruida",
   "mano": "simulación (semilla fija): las dos; el punzón en la derecha y la izquierda lee el anverso",
-  "reconstruccion": "una diagonal, una barra y un fuste que baja del fondo, con dos alivios; en su celda",
+  "reconstruccion": "una diagonal, una barra que se abre en su desagüe y un fuste que baja del fondo, con dos alivios; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 4,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 110.4,
-   "segundos": 150.4,
-   "levantadas": 29,
-   "dudas": 3
+   "minuto": 105.8,
+   "segundos": 90.4,
+   "levantadas": 19,
+   "dudas": 6
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 19.8,
-   "recorrido_mm": 2000
+   "minutos": 14.4,
+   "recorrido_mm": 1126
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 36.5,
-   "cansancio": 0.306,
-   "segundos_de_punzon": 835.1,
-   "levantadas": 60,
-   "dudas": 48,
-   "lecturas": 15,
-   "sesion": 4
+   "minuto": 104.3,
+   "cansancio": 0.648,
+   "segundos_de_punzon": 533.8,
+   "levantadas": 40,
+   "dudas": 35,
+   "lecturas": 6,
+   "sesion": 3
   },
   "gramatica": {
-   "desagues": 4,
+   "desagues": 2,
    "alivios": 2,
    "partes": [
     "alivio",
-    "celda"
+    "celda",
+    "desagüe"
    ]
   },
   "cinta": {
-   "tramos": 13,
-   "pliegues": 8
+   "tramos": 10,
+   "pliegues": 6
   },
   "frotado": {
-   "legibles": 16,
+   "legibles": 14,
    "sesion": 8,
-   "minuto": 45.1,
-   "minutos": 16.0
+   "minuto": 46.1,
+   "minutos": 14.4
   },
   "agua": {
    "quieta": true,
@@ -5938,7 +5939,7 @@
     "fuerza": 0.86,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.21
+   "contraste_de_la_letra": 1.12
   },
   "voz": {
    "verso": "ninguna palabra,",
@@ -5956,49 +5957,50 @@
   "variante": 1,
   "estado": "reconstruida",
   "mano": "simulación (semilla fija): las dos; el punzón en la derecha y la izquierda lee el anverso",
-  "reconstruccion": "una barra, un fuste corto y un hombro que baja del fondo; en su celda",
+  "reconstruccion": "una barra que dobla, baja y sale en un hombro, con alivio; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 114.9,
-   "segundos": 161.6,
-   "levantadas": 35,
-   "dudas": 3
+   "minuto": 109.3,
+   "segundos": 91.8,
+   "levantadas": 19,
+   "dudas": 4
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 20.0,
-   "recorrido_mm": 2050
+   "minutos": 14.6,
+   "recorrido_mm": 1161
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 56.3,
-   "cansancio": 0.431,
-   "segundos_de_punzon": 902.4,
-   "levantadas": 70,
-   "dudas": 45,
-   "lecturas": 20,
-   "sesion": 4
+   "minuto": 118.7,
+   "cansancio": 0.695,
+   "segundos_de_punzon": 587.0,
+   "levantadas": 45,
+   "dudas": 39,
+   "lecturas": 18,
+   "sesion": 3
   },
   "gramatica": {
-   "desagues": 3,
-   "alivios": 0,
+   "desagues": 2,
+   "alivios": 1,
    "partes": [
+    "alivio",
     "celda",
     "corte: mira arriba"
    ]
   },
   "cinta": {
-   "tramos": 20,
-   "pliegues": 15
+   "tramos": 15,
+   "pliegues": 13
   },
   "frotado": {
-   "legibles": 17,
+   "legibles": 15,
    "sesion": 8,
-   "minuto": 61.1,
-   "minutos": 17.5
+   "minuto": 60.4,
+   "minutos": 15.7
   },
   "agua": {
    "quieta": true,
@@ -6012,7 +6014,7 @@
     "fuerza": 1.1,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.17
+   "contraste_de_la_letra": 1.14
   },
   "voz": {
    "verso": "acciones del cuerpo.",
@@ -6033,31 +6035,31 @@
   "reconstruccion": "una cuenca y un hombro que sube y gotea; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
+   "desagues": 2,
    "sesion": 1,
-   "minuto": 119.6,
-   "segundos": 166.5,
-   "levantadas": 35,
-   "dudas": 6
+   "minuto": 112.9,
+   "segundos": 99.9,
+   "levantadas": 21,
+   "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 21.5,
-   "recorrido_mm": 2094
+   "minutos": 13.3,
+   "recorrido_mm": 1211
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 76.3,
-   "cansancio": 0.534,
-   "segundos_de_punzon": 967.9,
-   "levantadas": 71,
-   "dudas": 73,
-   "lecturas": 22,
+   "minuto": 0.0,
+   "cansancio": 0.0,
+   "segundos_de_punzon": 448.4,
+   "levantadas": 32,
+   "dudas": 17,
+   "lecturas": 7,
    "sesion": 4
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 0,
    "partes": [
     "celda",
@@ -6066,14 +6068,14 @@
    ]
   },
   "cinta": {
-   "tramos": 21,
-   "pliegues": 17
+   "tramos": 16,
+   "pliegues": 13
   },
   "frotado": {
-   "legibles": 14,
+   "legibles": 15,
    "sesion": 8,
-   "minuto": 78.6,
-   "minutos": 14.2
+   "minuto": 76.1,
+   "minutos": 15.1
   },
   "agua": {
    "quieta": true,
@@ -6087,7 +6089,7 @@
     "fuerza": 0.88,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.03
+   "contraste_de_la_letra": 1.13
   },
   "voz": {
    "verso": "acciones del cuerpo.",
@@ -6108,31 +6110,31 @@
   "reconstruccion": "una barra y una diagonal que baja del fondo, con alivio; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
-   "sesion": 2,
-   "minuto": 0.0,
-   "segundos": 116.7,
-   "levantadas": 26,
-   "dudas": 3
+   "desagues": 2,
+   "sesion": 1,
+   "minuto": 116.5,
+   "segundos": 76.9,
+   "levantadas": 16,
+   "dudas": 2
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 35.7,
-   "recorrido_mm": 1884
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 11.0,
+   "recorrido_mm": 999
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 97.8,
-   "cansancio": 0.685,
-   "segundos_de_punzon": 1691.2,
-   "levantadas": 130,
-   "dudas": 126,
-   "lecturas": 34,
+   "minuto": 13.3,
+   "cansancio": 0.125,
+   "segundos_de_punzon": 393.8,
+   "levantadas": 27,
+   "dudas": 18,
+   "lecturas": 8,
    "sesion": 4
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 1,
    "partes": [
     "alivio",
@@ -6140,14 +6142,14 @@
    ]
   },
   "cinta": {
-   "tramos": 13,
-   "pliegues": 10
+   "tramos": 8,
+   "pliegues": 6
   },
   "frotado": {
-   "legibles": 12,
+   "legibles": 15,
    "sesion": 8,
-   "minuto": 92.7,
-   "minutos": 12.2
+   "minuto": 91.2,
+   "minutos": 14.9
   },
   "agua": {
    "quieta": true,
@@ -6161,7 +6163,7 @@
     "fuerza": 0.81,
     "dos_toques": true
    },
-   "contraste_de_la_letra": 1.12
+   "contraste_de_la_letra": 1.24
   },
   "voz": {
    "verso": "y es que lo que vuelve, vuelve escrito;",
@@ -6182,31 +6184,31 @@
   "reconstruccion": "dos cuencas apiladas y comunicadas: un sifón; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 3,
-   "sesion": 2,
-   "minuto": 3.9,
-   "segundos": 137.6,
-   "levantadas": 28,
-   "dudas": 1
+   "desagues": 2,
+   "sesion": 1,
+   "minuto": 119.8,
+   "segundos": 96.7,
+   "levantadas": 19,
+   "dudas": 4
   },
   "placa_": {
-   "intentos": 1,
-   "roturas": 0,
-   "minutos": 17.0,
-   "recorrido_mm": 2117
+   "intentos": 2,
+   "roturas": 1,
+   "minutos": 27.7,
+   "recorrido_mm": 1247
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 0.0,
-   "cansancio": 0.0,
-   "segundos_de_punzon": 758.2,
-   "levantadas": 59,
-   "dudas": 40,
-   "lecturas": 10,
-   "sesion": 5
+   "minuto": 24.3,
+   "cansancio": 0.32,
+   "segundos_de_punzon": 1045.7,
+   "levantadas": 80,
+   "dudas": 56,
+   "lecturas": 17,
+   "sesion": 4
   },
   "gramatica": {
-   "desagues": 3,
+   "desagues": 2,
    "alivios": 0,
    "partes": [
     "celda",
@@ -6215,13 +6217,13 @@
    ]
   },
   "cinta": {
-   "tramos": 26,
-   "pliegues": 21
+   "tramos": 21,
+   "pliegues": 17
   },
   "frotado": {
    "legibles": 15,
    "sesion": 8,
-   "minuto": 105.0,
+   "minuto": 106.1,
    "minutos": 15.2
   },
   "agua": {
@@ -6236,7 +6238,7 @@
     "fuerza": 1.1,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.05
+   "contraste_de_la_letra": 1.06
   },
   "voz": {
    "verso": "pocas veces vuelve hablado.",
@@ -6257,31 +6259,31 @@
   "reconstruccion": "el doble opuesto del 6, con variación: la cuenca y un trazo que baja; no gotea, porque la gravedad no se da vuelta; en su celda",
   "calco": {
    "linea": "punteada",
-   "desagues": 4,
+   "desagues": 2,
    "sesion": 2,
-   "minuto": 8.2,
-   "segundos": 140.9,
-   "levantadas": 29,
-   "dudas": 5
+   "minuto": 0.0,
+   "segundos": 74.4,
+   "levantadas": 16,
+   "dudas": 2
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 36.1,
-   "recorrido_mm": 2068
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 14.5,
+   "recorrido_mm": 1193
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 17.0,
-   "cansancio": 0.294,
-   "segundos_de_punzon": 1615.3,
-   "levantadas": 125,
-   "dudas": 98,
-   "lecturas": 26,
-   "sesion": 5
+   "minuto": 52.0,
+   "cansancio": 0.405,
+   "segundos_de_punzon": 483.1,
+   "levantadas": 38,
+   "dudas": 27,
+   "lecturas": 5,
+   "sesion": 4
   },
   "gramatica": {
-   "desagues": 4,
+   "desagues": 2,
    "alivios": 0,
    "partes": [
     "celda",
@@ -6290,8 +6292,8 @@
    ]
   },
   "cinta": {
-   "tramos": 22,
-   "pliegues": 18
+   "tramos": 17,
+   "pliegues": 14
   },
   "frotado": {
    "legibles": 15,
@@ -6334,26 +6336,26 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 2,
-   "minuto": 12.6,
-   "segundos": 5.1,
+   "minuto": 3.2,
+   "segundos": 5.2,
    "levantadas": 0,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.7,
-   "recorrido_mm": 50
+   "minutos": 6.9,
+   "recorrido_mm": 51
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 53.1,
-   "cansancio": 0.412,
-   "segundos_de_punzon": 29.7,
-   "levantadas": 0,
-   "dudas": 4,
+   "minuto": 66.5,
+   "cansancio": 0.486,
+   "segundos_de_punzon": 31.2,
+   "levantadas": 1,
+   "dudas": 2,
    "lecturas": 0,
-   "sesion": 5
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 2,
@@ -6367,10 +6369,10 @@
    "pliegues": 0
   },
   "frotado": {
-   "legibles": 12,
+   "legibles": 15,
    "sesion": 9,
    "minuto": 14.8,
-   "minutos": 12.3
+   "minutos": 15.2
   },
   "agua": {
    "quieta": true,
@@ -6384,7 +6386,7 @@
     "fuerza": 1.09,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.46
+   "contraste_de_la_letra": 1.51
   },
   "voz": {
    "verso": "desenterrar una voz",
@@ -6407,26 +6409,26 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 2,
-   "minuto": 14.7,
-   "segundos": 26.5,
-   "levantadas": 8,
+   "minuto": 5.3,
+   "segundos": 24.4,
+   "levantadas": 6,
    "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.2,
-   "recorrido_mm": 247
+   "minutos": 7.3,
+   "recorrido_mm": 245
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 59.8,
-   "cansancio": 0.45,
-   "segundos_de_punzon": 119.4,
+   "minuto": 73.4,
+   "cansancio": 0.52,
+   "segundos_de_punzon": 121.1,
    "levantadas": 8,
    "dudas": 8,
-   "lecturas": 2,
-   "sesion": 5
+   "lecturas": 5,
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 2,
@@ -6437,14 +6439,14 @@
    ]
   },
   "cinta": {
-   "tramos": 10,
-   "pliegues": 7
+   "tramos": 8,
+   "pliegues": 6
   },
   "frotado": {
-   "legibles": 17,
+   "legibles": 16,
    "sesion": 9,
-   "minuto": 27.2,
-   "minutos": 17.0
+   "minuto": 30.1,
+   "minutos": 16.0
   },
   "agua": {
    "quieta": true,
@@ -6458,7 +6460,7 @@
     "fuerza": 1.15,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.33
+   "contraste_de_la_letra": 1.29
   },
   "voz": {
    "verso": "es desenterrar la mano del que la escribió.",
@@ -6481,26 +6483,26 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 2,
-   "minuto": 17.1,
-   "segundos": 16.8,
+   "minuto": 7.7,
+   "segundos": 15.0,
    "levantadas": 2,
    "dudas": 2
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.7,
+   "minutos": 7.3,
    "recorrido_mm": 157
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 66.0,
-   "cansancio": 0.483,
-   "segundos_de_punzon": 78.3,
-   "levantadas": 3,
-   "dudas": 9,
+   "minuto": 80.7,
+   "cansancio": 0.554,
+   "segundos_de_punzon": 81.7,
+   "levantadas": 4,
+   "dudas": 7,
    "lecturas": 0,
-   "sesion": 5
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 2,
@@ -6516,7 +6518,7 @@
   "frotado": {
    "legibles": 14,
    "sesion": 9,
-   "minuto": 44.2,
+   "minuto": 46.1,
    "minutos": 14.5
   },
   "agua": {
@@ -6531,7 +6533,7 @@
     "fuerza": 0.96,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.47
+   "contraste_de_la_letra": 1.41
   },
   "voz": {
    "verso": "nos fuimos con las manos secas,",
@@ -6554,26 +6556,26 @@
    "linea": "punteada",
    "desagues": 2,
    "sesion": 2,
-   "minuto": 19.4,
-   "segundos": 16.3,
-   "levantadas": 3,
-   "dudas": 0
+   "minuto": 10.0,
+   "segundos": 18.2,
+   "levantadas": 4,
+   "dudas": 1
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 11.6,
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 6.1,
    "recorrido_mm": 157
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 72.7,
-   "cansancio": 0.542,
-   "segundos_de_punzon": 163.4,
-   "levantadas": 9,
-   "dudas": 13,
-   "lecturas": 3,
-   "sesion": 5
+   "minuto": 88.0,
+   "cansancio": 0.585,
+   "segundos_de_punzon": 78.7,
+   "levantadas": 5,
+   "dudas": 1,
+   "lecturas": 1,
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 2,
@@ -6589,7 +6591,7 @@
   "frotado": {
    "legibles": 14,
    "sesion": 9,
-   "minuto": 58.7,
+   "minuto": 60.6,
    "minutos": 14.3
   },
   "agua": {
@@ -6604,7 +6606,7 @@
     "fuerza": 1.12,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.42
+   "contraste_de_la_letra": 1.37
   },
   "voz": {
    "verso": "que es como se sale de todas las ruinas.",
@@ -6627,26 +6629,26 @@
    "linea": "punteada",
    "desagues": 1,
    "sesion": 2,
-   "minuto": 21.7,
-   "segundos": 9.5,
+   "minuto": 12.3,
+   "segundos": 9.0,
    "levantadas": 2,
-   "dudas": 1
+   "dudas": 0
   },
   "placa_": {
    "intentos": 1,
    "roturas": 0,
-   "minutos": 6.2,
-   "recorrido_mm": 111
+   "minutos": 5.6,
+   "recorrido_mm": 112
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 84.3,
-   "cansancio": 0.57,
-   "segundos_de_punzon": 53.7,
-   "levantadas": 3,
-   "dudas": 3,
+   "minuto": 94.1,
+   "cansancio": 0.61,
+   "segundos_de_punzon": 59.5,
+   "levantadas": 4,
+   "dudas": 8,
    "lecturas": 2,
-   "sesion": 5
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 1,
@@ -6660,7 +6662,7 @@
   "frotado": {
    "legibles": 16,
    "sesion": 9,
-   "minuto": 73.0,
+   "minuto": 74.9,
    "minutos": 16.1
   },
   "agua": {
@@ -6675,7 +6677,7 @@
     "fuerza": 1.12,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.43
+   "contraste_de_la_letra": 1.37
   },
   "voz": {
    "verso": "que es como se sale de todas las ruinas.",
@@ -6698,26 +6700,26 @@
    "linea": "punteada",
    "desagues": 3,
    "sesion": 2,
-   "minuto": 23.8,
-   "segundos": 12.0,
-   "levantadas": 3,
-   "dudas": 1
+   "minuto": 14.4,
+   "segundos": 9.6,
+   "levantadas": 1,
+   "dudas": 0
   },
   "placa_": {
-   "intentos": 2,
-   "roturas": 1,
-   "minutos": 11.5,
+   "intentos": 1,
+   "roturas": 0,
+   "minutos": 6.0,
    "recorrido_mm": 76
   },
   "pulso": {
    "lado": "las dos",
-   "minuto": 90.5,
-   "cansancio": 0.622,
-   "segundos_de_punzon": 100.2,
+   "minuto": 99.7,
+   "cansancio": 0.631,
+   "segundos_de_punzon": 53.4,
    "levantadas": 2,
-   "dudas": 7,
+   "dudas": 3,
    "lecturas": 1,
-   "sesion": 5
+   "sesion": 4
   },
   "gramatica": {
    "desagues": 3,
@@ -6731,10 +6733,10 @@
    "pliegues": 0
   },
   "frotado": {
-   "legibles": 17,
+   "legibles": 13,
    "sesion": 9,
-   "minuto": 89.1,
-   "minutos": 16.5
+   "minuto": 91.0,
+   "minutos": 13.0
   },
   "agua": {
    "quieta": true,
@@ -6748,7 +6750,7 @@
     "fuerza": 1.0,
     "dos_toques": false
    },
-   "contraste_de_la_letra": 1.35
+   "contraste_de_la_letra": 1.46
   },
   "voz": {
    "verso": "a la boca la taparon, a las manos no,",
@@ -6776,13 +6778,13 @@
   "pulso": {
    "lado": "derecha",
    "presiones": 2,
-   "sesion": 5,
-   "minuto": 102.0
+   "sesion": 4,
+   "minuto": 105.7
   },
   "frotado": {
    "legibles": 0,
    "sesion": 9,
-   "minuto": 105.6,
+   "minuto": 103.9,
    "minutos": 1.0
   },
   "agua": {

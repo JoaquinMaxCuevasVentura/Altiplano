@@ -1,6 +1,6 @@
 # 03b. La anatomía de *Contenida*
 
-> **Actualización:** `03c_gramatica.md` lleva estas reglas a una gramática paramétrica en vectores, aplicada **antes** de los estados. Lo que cambia está en su §6.
+> **Documento histórico.** Es la primera anatomía, con la tesela del piso como medida. La reemplazó `03c_gramatica.md`: lo que cambió está en su §6, y cómo se calca hoy, en su §9. **No se calca con las medidas de este documento.**
 
 `03` decidió de dónde salen las letras (el pie), dónde viven (la caja), sobre qué se dibujan (la piscina) y por qué estados pasan. Faltaba el cuerpo de cada letra: sus astas, sus ojos, sus remates, sus puntos. Este documento lo resuelve.
 
@@ -30,7 +30,7 @@ Es lo que hizo Rebeca con la lámina: no copió los relieves, los llevó a otro 
 | 9 | **La virgulilla de la ñ** | Es una **onda**: la del agua tocada | Tocar el agua (D15) |
 | 10 | **El asta** | La letra se corre hasta que su asta principal cae en una **línea de media tesela**. Las letras sin asta quedan centradas | Contenida: la letra se acomoda a su contenedor. *The Great Stone* (`02`) |
 | 11 | **Las líneas** | Base y altura de x caen en líneas de media tesela, y se llaman como la piscina: **desagüe** (descendentes), **fondo** (base), **borde** (altura de x), **afuera** (ascendentes) | La piscina como pauta (D6, D9). El público, dentro y fuera de la piscina |
-| 12 | **Las cifras** | Cada una vive en una **celda**: un rectángulo dentro de otro, la celda de la cabeza del ídolo. Es el único lugar del juego donde se ve la retícula del calendario | El calendario que nadie ha leído. Todas las cifras son reconstruidas (`03`, §3.4) |
+| 12 | **Las cifras** | Cada una vive en una **celda**: un rectángulo dentro de otro, la celda de la cabeza del ídolo. Hoy es un solo marco (`03c`) | La celda de la lámina. Todas las cifras son reconstruidas (`03`, §3.4) |
 
 Siguen valiendo las reglas de `03`:
 
@@ -44,18 +44,7 @@ Siguen valiendo las reglas de `03`:
 
 ## Cómo lo hace la mano
 
-Se aplica en el calco (Acción 3), en este orden, sobre la ampliación del pie:
-
-1. **Calcar el esqueleto:** el contorno de la letra hallada, con la base y el borde de la pauta.
-2. **Gastar los remates.** Los de arriba no se calcan; los de abajo, a la mitad y redondeados. Las esquinas, redondeadas.
-3. **Rehacer la mitad baja de cada ojo** como bandeja. Poner la regla desde el punto más ancho del ojo, cerrar hacia abajo hasta dejar el fondo en siete décimas de ese ancho y redondear las esquinas. Por fuera, asentar plana la panza.
-4. **Hacer las gotas** en los terminales que miran hacia abajo: el trazo no se corta, engorda en su último tramo, del lado de abajo. Si la gota tapa el ojo de la letra, se achica.
-5. **Cambiar puntos y tildes.** Los puntos, por cuadrados de 12,5 mm; las tildes, por gotas.
-6. **Correr la letra** hasta que su asta caiga en una línea de media tesela de la pauta.
-7. **Enmarcar las cifras.** Dibujar la celda alrededor de cada una.
-8. **Abrir el desagüe.** En el punto más bajo de cada contorno, borrar 3 mm de línea.
-
-En el repujado (Acción 4), el punzón se detiene 3 mm antes de cerrar cada contorno.
+Esta sección se reescribió con las medidas vigentes: está en `03c_gramatica.md`, §9.
 
 ## Lo que la anatomía no hace
 

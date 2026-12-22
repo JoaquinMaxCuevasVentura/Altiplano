@@ -27,7 +27,7 @@ Diecisiete láminas 4:3 para mostrar *Contenida*: la obra de la que sale, el sis
 | 13 | frotado | 3 · el taller simulado |
 | 14 | agua y voz | 3 · el taller simulado |
 | 15 | una letra de punta a punta | 3 · el taller simulado |
-| 16 | lo que apareció sin buscarlo | 4 · lo que queda |
+| 16 | lo que se supuso, hasta el final | 4 · lo que queda |
 | 17 | lo que sigue (y colofón) | 4 · lo que queda |
 
 ## Decisiones
@@ -38,6 +38,8 @@ Diecisiete láminas 4:3 para mostrar *Contenida*: la obra de la que sale, el sis
 - **Las cifras son elzevirianas**, como las de *Contenida*.
 - **Los títulos van en caja baja.**
 - **Los textos dicen hechos.** Los versos del poema hacen el resto.
+- **La portada no compone el nombre con la letra.** Muestra sus nueve celdas vacías, con el número de cada una en la caja: la letra la hace la mano.
+- **Para imprimir, hasta A2.** Las fotos simuladas tienen entre 700 y 1600 píxeles de ancho; más grandes se ven los píxeles.
 - **Los números no se escriben a mano:** salen de las fichas de la simulación (`../simulacion/salida/fichas_simuladas.json`).
 - **Cada lámina con imágenes simuladas lo dice al pie.** Ninguna de esas formas entra en la caja ni en la fuente.
 - **No hay fotos de la obra ni del cuerpo de Rebeca.** El montaje de la lámina 02 es un esquema dibujado a partir de los videos.
@@ -59,4 +61,4 @@ python3 tipografia/laminas/imagenes.py          # recortes y las pocas imágenes
 python3 tipografia/laminas/generar_laminas.py   # HTML → PNG y PDF; necesita Chromium (variable CHROME)
 ```
 
-`imagenes.py` repite con la misma semilla las placas que la portada y la lámina 14 muestran grandes: la palabra «contenida» en el agua y la «a» quieta, tocada y con voz. También guarda el pie en la foto y el pie impreso con la letra sustituta, para la lámina 10.
+`imagenes.py` repite con la misma semilla las placas que la lámina 14 muestra grandes: la «a» quieta, tocada y con voz. También guarda el pie en la foto y el pie impreso con la letra sustituta, para la lámina 10.

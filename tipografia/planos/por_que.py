@@ -48,7 +48,7 @@ TEXTOS["P-00"] = [
 
 TEXTOS["P-01"] = [
     ("titulo", "Qué se dibuja"),
-    ("p", "La celda de la cabeza de la ídolo dentro de la placa de 150 mm, con las cuatro líneas que da el pie. "
+    ("p", "La celda de la cabeza de la ídolo dentro de la placa de 150 mm, con sus cuatro líneas. "
           "Abajo, a 1:3, tres signos en su celda y la celda vacía."),
     ("titulo", "Decisiones"),
     ("decision", (1, "El cuerpo: la celda de la cabeza", "**La decisión.** El cuerpo del tipo es una celda de "
@@ -69,26 +69,27 @@ TEXTOS["P-01"] = [
                   "mide como un vaso. Son además las partes de la piscina, con el público adentro y afuera (D6, "
                   "D9). _Retórica:_ metáfora; la letra es un vaso.", None)),
     ("decision", (4, "La altura de x: {razon}", "**La decisión.** Las ascendentes miden {razon} veces la altura de x: "
-                  "una x baja, con ascendentes largas y descendentes cortas. Ninguna altura se redondea a una "
-                  "retícula. **Por qué.** Es la única proporción que se toma de la foto del pie real (07, §3), y la "
-                  "lámina enderezada la confirma (P-11); el testigo sustituto daba 1,52. Las alturas las da el "
-                  "registro, no una norma.", None)),
+                  "una x baja, con ascendentes largas. Ninguna altura se redondea a una retícula. **Por "
+                  "qué.** Es la única proporción que se toma de la foto del pie real (07, §3), y la lámina "
+                  "enderezada la confirma (P-11); el testigo sustituto daba 1,52. Las descendentes todavía son las "
+                  "del sustituto (0,55 de la x); en la foto son más cortas (0,43). Se cambian una sola vez, cuando se "
+                  "mida el impreso.", None)),
     ("titulo", "Para la mano"),
-    ("p", "La pauta a 1:1 está en esquemas/pauta_azulejo.svg. Se calca con el fondo de la pauta sobre la base del "
+    ("p", "La pauta a 1:1 está en esquemas/pauta_de_calco.svg. Se calca con el fondo de la pauta sobre la base del "
           "pie ampliado (Acción 3). Si algo se sale de la celda, se deja salir y se anota."),
 ]
 
 TEXTOS["P-02"] = [
     ("titulo", "Qué se dibuja"),
-    ("p", "El trazo como un canal: su ancho, su curva mínima, lo que pasa si se dobla más, cómo queda en la placa "
+    ("p", "El trazo como un canal entre dos orillas: su ancho, su curva mínima, lo que pasa si se dobla más, cómo queda en la placa "
           "y cómo lo gasta la intemperie."),
     ("titulo", "Decisiones"),
     ("decision", (1, "Contraste: ninguno", "**La decisión.** Un solo grosor, {canal_mm} mm ({canal_upm} UPM), en todo "
                   "el recorrido y en todas las letras: no hay finos y gruesos ni eje de modulación. **Por qué.** El "
                   "contraste de una romana es la huella de una pluma que cambia de ancho con la dirección. El "
                   "punzón y la cinta no modulan (D2, D12). Del pie se toma la medida, no el contraste: el canal es "
-                  "la media entre el grueso y el fino de su o. _Retórica:_ silepsis; _canal_ es a la vez el trazo, el "
-                  "surco del punzón y el cauce del agua.",
+                  "la media geométrica entre el grueso y el fino de su o. _Retórica:_ silepsis; _canal_ es a la vez el "
+                  "trazo y el cauce del agua.",
                   "Desenterrar una voz\nes desenterrar la mano del que la escribió.")),
     ("decision", (2, "La curva mínima: {radio_mm} mm", "**La decisión.** Ninguna curva del eje tiene un radio menor "
                   "que 0,6 canal: no hay vértices agudos. **Por qué.** Con un radio menor que medio canal, el "
@@ -101,10 +102,12 @@ TEXTOS["P-02"] = [
     ("decision", (4, "El desagüe: 3 mm", "**La decisión.** Ningún contorno cierra: se abre 3 mm. **Por qué.** Es el "
                   "surco del punzón con sus lomas, el hueco más chico que queda abierto. El punzón se detiene 3 mm "
                   "antes de cerrar (Acción 4).", None)),
-    ("decision", (5, "El relieve: 2,5D", "**La decisión.** El canal se hunde por el reverso y sale en relieve por el "
-                  "anverso; su profundidad no se fija. **Por qué.** Se repuja por el reverso y en espejo, como el "
-                  "primer libro en relieve para ciegos (Haüy, 1786). La profundidad la decide la mano y se mide en "
-                  "las placas.", None)),
+    ("decision", (5, "La placa: dos orillas", "**La decisión.** El punzón no llena el trazo: repasa su contorno por el "
+                  "reverso. Quedan dos surcos, las orillas, y el canal es lo que hay entre ellas. Por el anverso "
+                  "salen en relieve; su profundidad no se fija. **Por qué.** La bola mide 1 mm y el trazo, "
+                  "{canal_mm}. Se repuja por el reverso y en espejo, como el primer libro en relieve para ciegos "
+                  "(Haüy, 1786). Hundir el canal entero es la otra manera: se prueba con una o antes de repujar la "
+                  "caja (Acción 4).", None)),
     ("titulo", "Para la mano"),
     ("p", "En el calco se dibuja el contorno, no el eje. Los radios no se miden: si la mano dobla más que la "
           "chapa, la chapa avisa. Una placa rota no se corrige: va a su ficha y a la caja (Acción 4, paso 7)."),
@@ -154,14 +157,14 @@ TEXTOS["P-04"] = [
     ("decision", (2, "Arriba: un corte", "**La decisión.** Arriba no hay serifa ni gota: un corte recto, gastado. "
                   "**Por qué.** La intemperie gasta desde arriba (el pie: «muy erosionado»), y lo que mira arriba no "
                   "gotea: la gravedad no se da vuelta.", None)),
-    ("decision", (3, "Abajo: el asiento", "**La decisión.** El asta se ensancha de un canal a dos ({asiento_ancho_mm} "
-                  "mm) en una curva cóncava de {asiento_alto_mm} mm, sin serifa. **Por qué.** El peso se asienta en "
+    ("decision", (3, "Abajo: el asiento", "**La decisión.** El asta se ensancha de {canal_mm} a "
+                  "{asiento_ancho_mm} mm (1,35 canales) en una curva cóncava de {asiento_alto_mm} mm, sin serifa. **Por qué.** El peso se asienta en "
                   "la tierra: la piedra en pie. En arquitectura, la curva que une el fuste con la basa es la apófige; "
                   "la tipografía usa el mismo nombre para la que une el asta con su remate. Aquí hay apófige y no "
                   "hay remate. _Retórica:_ antítesis; arriba se pierde, abajo pesa.", None)),
     ("titulo", "Para la mano"),
     ("p", "Los planos no se miden con transportador: aparecen solos en la placa, donde la chapa se apoya. Arriba "
-          "no se calca el remate del pie; abajo, el asiento se dibuja a mano alzada, de un canal a dos. El "
+          "no se calca el remate del pie; abajo, el asiento se dibuja a mano alzada, apenas más ancho que el asta. El "
           "laboratorio de discrepancias mide después cómo cambian los planos con el cansancio de la mano (05, "
           "§5.6)."),
 ]
@@ -176,8 +179,9 @@ TEXTOS["P-05"] = [
                   "doblada a la fuerza sobre un hombro o una clavícula (D3): el metal no se curva como el giro de una "
                   "pluma. _Retórica:_ metáfora literalizada; _hombro_ es una palabra de la tipografía que aquí "
                   "recupera su cuerpo.", "Es lo más parecido a estar viva\nque puede hacer una imagen.")),
-    ("decision", (2, "El arranque: tangente", "**La decisión.** El arco sale del fuste en su misma dirección, sin "
-                  "muesca ni adelgazamiento en la unión. **Por qué.** Sin contraste no hay nada que adelgazar, y un "
+    ("decision", (2, "El arranque: tangente", "**La decisión.** El arco sale del fuste en su misma dirección, siguiendo "
+                  "su quiebre, y el lomo va derecho de la esquina del fuste a lo alto del arco: sin muesca ni "
+                  "adelgazamiento. **Por qué.** Sin contraste no hay nada que adelgazar, y un "
                   "encuentro tangente no tiene rincón: el aluminio no se rasga y no hace falta alivio (D2).", None)),
     ("decision", (3, "La altura del arranque: 0,40", "**La decisión.** El arco se vuelve vertical al 0,40 de la "
                   "distancia del borde al fondo ({n_caida} mm bajo el tope del arco). **Por qué.** Se tomó a ojo del "
@@ -227,11 +231,12 @@ TEXTOS["P-07"] = [
     ("p", "El cuadro de las partes, como el cuadro de aberturas de un plano: cada parte, marcada en un signo; de "
           "dónde viene, en qué signos está y qué la mide."),
     ("titulo", "Las reglas de la derivación"),
-    ("decision", (1, "Todo lo cerrado se abre abajo", "Las contraformas de b, d, p, q, a, e, g, 0, 6, 8 y 9 son "
-                  "cuencas con desagüe. El ojo de la e se abre en su barra; el del 8, en el ojo de abajo (D16).", None)),
+    ("decision", (1, "Todo lo cerrado se abre abajo", "Las contraformas de b, d, p, q, a, e, g, 0, 4, 6, 8 y 9 son "
+                  "cuencas con desagüe. La e y el 4 se abren en su barra; el 8, en el ojo de abajo; la cola del 9 no "
+                  "llega a cerrar (D16).", None)),
     ("decision", (2, "Solo gotea lo que mira abajo", "Los terminales que miran abajo llevan gota: a, c, f, r, s, y, 2, "
                   "3, 6, ? y la coma. La gota es el trazo mismo, que engorda hacia abajo; si no tiene lugar para caer, "
-                  "se achica o no se forma. Los que miran arriba terminan en un corte: e, j, la s abajo, 3, 5, 9 y ¿. "
+                  "se achica o no se forma. Los que miran arriba terminan en un corte: e, c y s abajo, j, 3, 5, 9 y ¿. "
                   "La gravedad no se da vuelta.", None)),
     ("decision", (3, "La coma: un punto que gotea", "Un punto de cinta del que cae una gota: la puntuación también "
                   "obedece a la gravedad.", None)),
@@ -261,15 +266,16 @@ TEXTOS["P-08"] = [
     ("decision", (3, "La virgulilla: una onda", "**La decisión.** Un período de onda, de 0,7 canal de alto. **Por "
                   "qué.** Es el agua tocada (D15).", "Tocas el agua y la diosa se deforma.")),
     ("decision", (4, "El enlace de la g: un sifón", "**La decisión.** Las dos cuencas de la g y del 8 se comunican "
-                  "por un cuello de 0,6 canal ({sifon_mm} mm), el único trazo más fino. **Por qué.** Vasos "
+                  "por un cuello de 0,6 canal ({sifon_mm} mm), el trazo más fino de una letra. **Por qué.** Vasos "
                   "comunicantes. Se queda la física; la lectura ritual no entra (01, §1.6).", None)),
     ("decision", (5, "El alivio: una trampa al revés", "**La decisión.** En cada rincón agudo, un rebaje de "
                   "{alivio_mm} mm sobre la bisectriz. **Por qué.** Las trampas de tinta de la Bell Centennial "
                   "(Matthew Carter, 1978) dejaban lugar a la tinta que sobraba; este alivio deja lugar al metal, "
                   "para que no se desgarre bajo el punzón (D2).", None)),
-    ("decision", (6, "La cifra: dentro de su celda", "**La decisión.** Un rectángulo dentro de otro, con desagüe; "
-                  "las cifras son elzevirianas. **Por qué.** Es la celda de la cabeza: el único lugar del juego donde "
-                  "se ve la retícula del calendario.", None)),
+    ("decision", (6, "La cifra: dentro de su celda", "**La decisión.** Un marco con desagüe, a un canal del borde; "
+                  "las cifras son elzevirianas. **Por qué.** Es la celda de la cabeza del ídolo. En la lámina es un "
+                  "rectángulo dentro de otro, vacío; aquí la cifra ocupa el lugar del de adentro. **Lo que se "
+                  "cambió.** Antes eran dos marcos: pesaban más que la cifra.", None)),
 ]
 
 TEXTOS["P-09"] = [
@@ -281,8 +287,8 @@ TEXTOS["P-09"] = [
                   "mira arriba.", None)),
     ("decision", (2, "9 no es 6 dado vuelta", "El 6 sube y gotea; el 9 baja del fondo y termina en un corte.", None)),
     ("decision", (3, "» no es « en espejo", "Las dos se arman con su propio azar: cada ángulo es otro.", None)),
-    ("p", "**Por qué.** En la litoescultura de Tiwanaku, las figuras enfrentadas casi nunca son idénticas (Agüero, "
-          "Uribe y Berenguer 2003). Aquí la asimetría la decide la gravedad: un signo dado vuelta no puede gotear "
+    ("p", "**Por qué.** En la litoescultura de Tiwanaku, las figuras enfrentadas a veces son idénticas y a veces varían (Agüero, "
+          "Uribe y Berenguer 2003). Aquí se toma la variación, y la decide la gravedad: un signo dado vuelta no puede gotear "
           "hacia arriba. _Retórica:_ quiasmo imperfecto; A B, B A′: el cruce nunca cierra."),
     ("verso", "la misma diosa dos veces\ny ninguna igual."),
     ("titulo", "Para la mano"),
@@ -333,7 +339,8 @@ TEXTOS["P-11"] = [
     ("decision", (3, "La altura de x: se confirma", "**La decisión.** Las ascendentes siguen midiendo {razon} veces "
                   "la x. **Por qué.** Con el mismo método, la lámina enderezada da 1,74: la diferencia (1,3 %) es "
                   "menor que el paso de la medida, un tercio de píxel en una x de 12 px (2,8 %). En la placa son "
-                  "0,6 mm; el surco del punzón mide 3.", None)),
+                  "0,6 mm; el surco del punzón mide 3. La p de la foto baja 0,43 de la x; la letra usa todavía el 0,55 del "
+                  "sustituto (P-01).", None)),
     ("decision", (4, "Las letras sueltas: las de la foto", "**La decisión.** Los 336 testigos del pie siguen siendo "
                   "los de la foto de cámara. **Por qué.** La imagen enderezada tiene la misma resolución, y su filtro "
                   "de nitidez engorda la tinta y deja halos: sus letras no son mejores y su trazo no se puede medir.",
@@ -348,7 +355,7 @@ TEXTOS["P-11"] = [
           "a la mitad de su oscuridad: dan la altura de x y la de las ascendentes, en las dos imágenes (3, 4)."),
     ("titulo", "Lo que falta"),
     ("p", "**Medir con regla el impreso.** El enderezado fija la proporción de la imagen; solo el impreso dice si la "
-          "cabeza mide 0,90. Si mide otra cosa, se cambia esquemas/celda_medida.json y se rehacen la gramática, los "
+          "cabeza mide 0,90 y cuánto bajan las descendentes. Si mide otra cosa, se cambia esquemas/celda_medida.json y se rehacen la gramática, los "
           "planos y el libro."),
 ]
 

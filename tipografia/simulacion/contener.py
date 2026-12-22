@@ -6,8 +6,8 @@ blanda. La mano que repuja sigue la línea de grafito del calco, no el contorno 
 con su propio pulso (pulso.py): en tramos, más despacio en las curvas, con dudas, y
 con las dos manos (la otra lee el anverso cada tanto). Donde arranca, donde duda y
 donde termina, el punzón descansa y hunde más; donde dos tramos se montan, el surco
-se repasa. Por el reverso queda un surco: la letra al revés, hundida, un canal que
-podría contener agua. Por el anverso, un relieve que se lee. Lo hallado es un surco
+se repasa. Por el reverso queda la letra al revés, entre dos surcos: el canal es lo que
+queda entre dos orillas. Por el anverso, un relieve que se lee. Lo hallado es un surco
 continuo; lo reconstruido, puntos, cada uno una presión. El punteado perfora: las
 placas reconstruidas se rompen más, y se rompen donde la mano más apretó. Si una
 placa se rompe, se guarda y se hace otra. El tiempo de cada placa sale de la mano.
@@ -27,6 +27,13 @@ ESTILETE_PX = 4            # punzón de bola de 1 mm
 PREPARAR = 4.0             # minutos: cortar la hoja, dar vuelta el calco y pegarlo con cinta
 RETIRAR = 1.0              # minutos: retirar el calco y dar vuelta la placa
 LADO_MM = (T - 1) / PX_MM
+ROTURA = {True: 0.16, False: 0.06}      # supuesto: con qué probabilidad se rompe un intento, a puntos o en surco
+
+
+def prob_rotura(punteado, minutos):
+    """Un supuesto, no una medida: no depende de la forma ni del largo del trazo, solo de cómo se repuja y
+    del cansancio. Por eso la simulación no puede decir si el alivio de la gramática sirve."""
+    return ROTURA[bool(punteado)] * (1 + 0.4 * cansancio(minutos))
 
 
 # ---------------------------------------------------------------- la hoja
@@ -212,7 +219,7 @@ def repujar(trazos, punteado, rng, minutos=0.0, lado="las dos"):
     relieve = 2.6 * cresta - 1.1 * np.clip(ancho - cresta, 0, None)
     alisado = np.clip(cv2.GaussianBlur(surco, (0, 0), 10) * 6, 0, 0.65)
     h = h * (1 - alisado) + relieve
-    rota = rng.random() < (0.16 if punteado else 0.06) * (1 + 0.4 * cansancio(minutos))
+    rota = rng.random() < prob_rotura(punteado, minutos)
     if rota:
         peso = (cresta.ravel().astype(np.float64) ** 6)
         i = rng.choice(peso.size, p=peso / peso.sum())          # donde más apretó
@@ -231,8 +238,9 @@ def repujar(trazos, punteado, rng, minutos=0.0, lado="las dos"):
 
 
 def repujar_placa(trazos, punteado, celda, variante, minuto=0.0, lado="las dos"):
-    """Hasta tres intentos: la placa rota no se tira, se cuenta y se hace otra. minuto es el de la
-    sesión en que empieza la placa: cada intento la encuentra más cansada."""
+    """Se repuja hasta que sale: la placa rota no se tira, se cuenta y se hace otra. minuto es el de la
+    sesión en que empieza la placa: cada intento la encuentra más cansada. (Antes se paraba al tercer
+    intento, y una placa, la del «;», quedaba rota y contada como hecha.)"""
     intentos, minutos, rotas, manos = 0, 0.0, [], []
     while True:
         intentos += 1
@@ -242,7 +250,7 @@ def repujar_placa(trazos, punteado, celda, variante, minuto=0.0, lado="las dos")
         manos.append(p["mano"])
         if p["rota"]:
             rotas.append(p)
-        if not p["rota"] or intentos == 3:
+        if not p["rota"]:
             break
     pulso = dict(lado=lado, minuto=round(minuto, 1), cansancio=p["mano"]["cansancio"],
                  segundos_de_punzon=round(sum(m["segundos"] for m in manos), 1),
@@ -293,3 +301,17 @@ def signo_final(rng):
     return dict(altura=h.astype(np.float32), relieve=domo.astype(np.float32), mascara=mascara, largo_mm=0.0, rota=False,
                 intentos=1, roturas=0, minutos=round(2.0 + 0.5 * n, 1), rotas=[],
                 pulso=dict(lado="derecha", presiones=n))
+
+
+def roturas_esperables(placas, corridas=20000):
+    """Cuántos intentos rotos son normales. Una corrida es un solo tiro de dados: esto repite solo los
+    dados de la rotura, con las mismas placas y el mismo cansancio, y da la media y entre qué números
+    caen nueve de cada diez corridas. placas: [(punteado, minuto)]."""
+    rng = azar("roturas esperables")
+    por = {}
+    for clase in (False, True):
+        p = np.array([prob_rotura(*q) for q in placas if q[0] == clase])
+        por[clase] = (rng.geometric(1 - p, size=(corridas, len(p))) - 1).sum(axis=1)      # intentos rotos hasta que sale
+    total = por[False] + por[True]
+    resumen = lambda v: dict(media=round(float(v.mean()), 1), de=int(np.percentile(v, 5)), a=int(np.percentile(v, 95)))
+    return dict(corridas=corridas, halladas=resumen(por[False]), reconstruidas=resumen(por[True]), total=resumen(total))

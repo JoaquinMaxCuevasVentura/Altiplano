@@ -37,7 +37,7 @@ Antes de repujar la primera letra:
    - cuánto dura el bucle del video.
 2. **CreaciónxAcuerpamiento.** Lo mismo: acuerdo y forma de crédito.
 3. **Artefacto Tatuajes y la administración del edificio.** Permiso para medir, frotar y fotografiar la piscina y, más adelante, para componer y proyectar en ella.
-4. **El estudio.** Preguntar si puede hacer los esténciles hectográficos (Acción 8) y en qué condiciones.
+4. **El estudio.** Preguntar si puede hacer esténciles y en qué condiciones. No hacen falta para empezar: sirven para hectografiar (en pausa) y para la vuelta de lo digital (`05`).
 
 **Registro:** las respuestas, con fecha, al principio del cuaderno 1. Si Rebeca no está de acuerdo, el proyecto se detiene o cambia; no sigue igual.
 
@@ -62,10 +62,10 @@ Antes de repujar la primera letra:
    - el ancho de la junta;
    - el lado de diez teselas del piso;
    - el largo y el alto de cada pared, contados en azulejos.
-2. **Frotar** un paño de **8 × 7 azulejos** de la pared: papel encima, sujeto con cinta al esmalte, y el grafito pasado de plano, en una sola dirección. Salen las juntas, las grietas y los bordes gastados. Es la pauta definitiva.
-3. **Frotar** también un paño del piso: es la pauta del cuerpo tesela.
+2. **Frotar** un paño de **8 × 7 azulejos** de la pared: papel encima, sujeto con cinta al esmalte, y el grafito pasado de plano, en una sola dirección. Salen las juntas, las grietas y los bordes gastados. Es el papel sobre el que se calca. No es la pauta: la pauta es la celda (`03`, §3.6).
+3. **Frotar** también un paño del piso, para el registro.
 4. **Fotografiar** los paños frotados antes de levantar el papel, con la regla metálica en cuadro.
-5. **Regenerar** la pauta con las medidas reales:
+5. **Regenerar** la pauta con el lado real de la placa, que es el del azulejo:
 
    ```bash
    python3 tipografia/esquemas/generar_esquemas.py --azulejo 152 --teselas 6 --junta 3
@@ -95,8 +95,8 @@ Antes de repujar la primera letra:
 2. **Fotografiar el pie con luz rasante.** La lámpara casi a ras del papel (10 a 15 grados), de un solo lado. La regla va en cuadro. Con esa luz se ve la huella del tipo en el papel, como se leen las inscripciones gastadas.
 3. **Transcribir el pie letra por letra**, tildes incluidas, y corregir `textos/pie_de_lamina.txt`.
 4. **Recontar:** `python3 tipografia/inventario.py`. Si cambian los números, cambian la caja y los esquemas: vuelve a correr también `generar_esquemas.py`.
-5. **Ampliar.** Imprimir la foto y ampliarla en fotocopiadora, en generaciones sucesivas, hasta que la letra más alta y la más baja del pie quepan en el azulejo con media tesela de aire (`03`, §3.6). Con azulejos de 15 cm, la altura de x queda en unos 6 cm.
-   - Corregir las líneas de la pauta con lo que resulte y regenerarla.
+5. **Ampliar.** Imprimir la foto y ampliarla en fotocopiadora, en generaciones sucesivas, hasta que la altura de x llene la pauta, del fondo al borde: 5,5 cm en una placa de 15 (`03`, §3.6).
+   - Las ascendentes tendrían que llegar a la línea de afuera. Las descendentes van a quedar cortas: en la foto, el pie baja menos que la pauta. Medir las dos, corregir la pauta y regenerarla. Es el momento de cambiar el desagüe.
    - Numerar cada generación.
    - Cada una pierde detalle: es el «según viejas fotografías» del pie, repetido a propósito.
 6. **Elegir un testigo por signo.** Donde hay varios (la «e» aparece 41 veces), elegir el mejor conservado y anotar la palabra y la línea. Donde hay uno solo («j», «k», «q», los paréntesis), ese es.
@@ -109,11 +109,11 @@ Antes de repujar la primera letra:
 
 **Rima con:** el dibujo reconstructivo de Posnansky, hecho desde fotos viejas.
 
-**La anatomía.** Del pie se calca el esqueleto; el cuerpo de la letra lo dicta la obra. Las reglas y el orden en que se aplican están en `03b_anatomia.md` («Cómo lo hace la mano»): gastar los remates, rehacer la mitad baja de los ojos como bandeja, colgar las gotas, cambiar puntos y tildes, correr la letra hasta la retícula, enmarcar las cifras y abrir el desagüe. Las medidas de cada regla y su porqué están dibujadas en `planos/` (doce láminas A3, con un apartado «Para la mano» en cada una de las de la forma). Los planos son la regla, no la pauta: no se calca de ellos.
+**La anatomía.** Del pie se calca el esqueleto; el cuerpo de la letra lo dicta la obra. Las reglas y el orden en que se aplican están en `03c_gramatica.md`, §9 («Cómo lo hace la mano»). Las medidas de cada regla y su porqué están dibujadas en `planos/` (doce láminas A3, con un apartado «Para la mano» en cada una de las de la forma). Los planos son la regla, no la pauta: no se calca de ellos.
 
 **Materiales:**
 
-- la pauta impresa o el frotado;
+- la pauta impresa (`esquemas/plantillas_imprimibles.pdf`) y el frotado, que va debajo;
 - papel de calco;
 - lápiz HB y 2B;
 - las ampliaciones.
@@ -125,7 +125,7 @@ Antes de repujar la primera letra:
    - Donde la tinta del pie se corrió, hay que decidir dónde está el borde. Esa decisión es la «opinión»: anótala si fue difícil.
 3. **Lo hallado va en línea continua. Lo reconstruido, en punteado**, armado por analogía (lista en `03`, §3.4).
    - En la ficha se anota de qué letras sale cada parte.
-4. **Si algo se sale del azulejo**, se deja salir y se anota (`03`, §3.6).
+4. **Si algo se sale de la celda**, se deja salir y se anota (`03`, §3.6).
 5. **Escanear** los 56 calcos (primer estilo: *Calco*).
 
 **Registro:** en la ficha, *Calco* y, si corresponde, *Reconstrucción*.
@@ -149,9 +149,19 @@ Antes de repujar la primera letra:
 
 Se toma el procedimiento, no las formas.
 
+**Antes de la caja, tres placas de prueba.** Casi todo lo que el proyecto supone del aluminio, del frotado y del agua lo contestan estas tres. No van a la caja: van al cuaderno.
+
+| Placa | Qué pregunta | Qué se anota |
+|---|---|---|
+| La **o**, de dos maneras: una con el contorno (dos orillas) y otra con el canal entero hundido, con la yema o con el lado redondo del punzón | Qué es el canal en la placa. El proyecto trabaja con el contorno; si el canal hundido se lee mejor y contiene agua, se discute | Cuál se lee al tacto, cuál a la luz, cuál en el agua |
+| La **a** | Si la hoja aguanta: es la que tiene más curvas, un rincón y una gota | Si se rasga y dónde, cuánto se hunde (con un calibre o apilando papeles), cuántas frotadas se leen |
+| El **;** | Si el punteado perfora. En la simulación fue la placa más difícil | Cuántos intentos hicieron falta |
+
+El papel de aluminio de cocina se estira muy poco antes de romperse, y un surco angosto y hondo le pide mucho. Si la hoja simple se rasga, se prueba doble, con una base más blanda o hundiendo menos. Si el rincón de la «k» o de la «v» no se rasga sin alivio, el alivio sobra.
+
 **Materiales:**
 
-- papel de aluminio de cocina, el mismo material de Rebeca, en hoja simple; si se rompe demasiado, doble;
+- papel de aluminio de cocina, el mismo material de Rebeca, en hoja simple; si se rompe demasiado, doble. **Dos rollos** de 30 cm × 10 m: de cada uno salen 132 placas, y hay que contar las pruebas y las que se rompen;
 - punzón de bola, o un bolígrafo sin tinta, o un palito de brocheta con la punta redondeada;
 - base blanda: fieltro, goma eva, una pila de periódico o una alfombrilla de ratón;
 - cinta de papel.
@@ -163,8 +173,8 @@ Se toma el procedimiento, no las formas.
 3. **Repasar el contorno con el punzón.** El punzón se detiene 3 mm antes de cerrar cada contorno: es el desagüe.
    - Lo hallado, con un trazo continuo.
    - Lo reconstruido, a puntos: el punteado queda en relieve para siempre.
-   - **Con las dos manos.** La mano del punzón hunde el canal por el reverso. La otra, debajo de la base, toca el frente a ciegas cada tanto y lee el relieve que va saliendo. Es la «doble información» de Cárcamo: tocar por fuera y mirar por dentro (`09`).
-4. **Retirar el calco y dar vuelta la placa.** Por el frente, la letra está al derecho y en relieve. Por el reverso queda al revés y hundida: un canal. La placa no es dibujo ni bulto: es un 2,5D.
+   - **Con las dos manos.** La mano del punzón repasa las orillas por el reverso. La otra, debajo de la base, toca el frente a ciegas cada tanto y lee el relieve que va saliendo. Es la «doble información» de Cárcamo: tocar por fuera y mirar por dentro (`09`).
+4. **Retirar el calco y dar vuelta la placa.** Por el frente, la letra está al derecho y en relieve. Por el reverso queda al revés, entre dos surcos: el canal es lo que hay entre ellos. La placa no es dibujo ni bulto: es un 2,5D.
 5. **Rellenar solo si hace falta.** Si una letra pide más cuerpo, se sube desde el reverso con el lado redondo del punzón, y se anota.
 6. **El orden de trabajo:**
    - primero una placa por celda: 56;
@@ -289,7 +299,7 @@ Es un registro hecho con agua y sin grafito, a medio camino entre *Frotada* y *M
 **Pasos:**
 
 1. **Preparar el reflejo.** En un cuarto oscuro, poner la placa en el fondo de la bandeja con un dedo de agua (1,5 cm). Pasan por el agua las 56 placas de la primera tanda, una por vez; las demás, si se puede.
-2. **Iluminar.** La lámpara, a unos 30 grados, apunta a la placa. El reflejo sube hacia los azulejos y la letra llega temblando y al revés.
+2. **Iluminar.** La lámpara, a unos 30 grados, apunta a la placa. El reflejo sube hacia los azulejos y la letra llega temblando y cabeza abajo.
    - Puede llegar legible o como pura luz: las dos cosas se registran.
 3. **Fotografiar con el agua quieta**: *Agua quieta*.
 4. **Tocar el agua con un dedo, en una esquina**, y hacer varias fotos seguidas. Ninguna sale igual: *Agua tocada*.
@@ -321,8 +331,10 @@ Se toma el procedimiento, no sus figuras ni la máquina.
 
 **Pasos:**
 
-1. **Poner la bandeja sobre el parlante**, con el volumen bajo.
+1. **Poner la bandeja sobre el parlante** y empezar con el volumen bajo.
 2. **Reproducir tu lectura.** El agua vibra y la letra reflejada se deshace en ondas.
+   - **Si el agua no responde**, es lo esperable con un parlante chico y una bandeja pesada: las ondas aparecen recién cuando la bandeja se sacude lo bastante. Cambiar una cosa por vez: menos agua (medio centímetro), una bandeja más liviana, la bandeja pegada al parlante y no apoyada, una lectura más grave, y por último más volumen.
+   - Si no alcanza, un excitador de contacto (un parlante sin cono, que se pega a la superficie) mueve la bandeja en lugar del aire.
 3. **Fotografiar** y anotar qué verso sonaba en cada foto: *Voz*.
 
 **La grabación no se publica ni entra en el espécimen.** Solo queda lo que la voz le hizo al agua: «no tiene lengua pero igual dice». Es la única acción del proyecto que hace la boca; todas las demás las hacen las manos (`09`).
@@ -341,7 +353,7 @@ En la piscina, con permiso:
    - en el fondo, con las placas apoyadas sin nada que las pegue;
    - o en la pared, con cinta de pintor sobre el esmalte, nunca sobre la junta.
 
-   Una placa por azulejo, un azulejo vacío entre palabras. Si la pared no alcanza (el verso más largo ocupa 44 azulejos, contando los espacios), el verso dobla la esquina.
+   Una placa por azulejo, un azulejo vacío entre palabras. Probar también el mismo verso con las placas montadas un cuarto de celda, como escamas (sobre la m, la w, la raya y las cifras no se monta: se les taparía un trazo): en la primera manera se leen placas; en la segunda, la palabra (`03`, regla 5). Fotografiar las dos y decidir. Si la pared no alcanza (el verso más largo ocupa 44 azulejos, contando los espacios), el verso dobla la esquina.
 2. **Fotografiar** el verso compuesto.
 3. **Distribuir.** Devolver cada placa a su celda: en la imprenta, *distribuir* es devolver los tipos a la caja.
 4. **Siguiente verso.** Componer, registrar y distribuir: «termina y empieza».
@@ -441,7 +453,7 @@ Al atardecer, montar la Acción 9 frente a la pared de la piscina. La letra cae 
 
 | Material | Para qué | Dónde |
 |---|---|---|
-| Papel de aluminio de cocina (unos 3 m²) | Placas | Mercado o supermercado |
+| Papel de aluminio de cocina (dos rollos de 30 cm × 10 m) | Placas, pruebas y roturas | Mercado o supermercado |
 | Punzón de bola o bolígrafo sin tinta | Repujado | Librería o bazar |
 | Fieltro o goma eva | Base del repujado | Librería |
 | Papel de calco, papel de seda o manteca | Calcos y frotados | Librería |
@@ -452,7 +464,7 @@ Al atardecer, montar la Acción 9 frente a la pared de la piscina. La letra cae 
 | Una bandeja baja | Agua | Bazar |
 | Vidrio o terciado | Base dura para frotar | Vidriería o barraca |
 | Lámpara LED a pilas y celofán verde | Luz rasante y reflejo | Ferretería y librería |
-| Parlante a pilas y bolsa plástica | Voz | — |
+| Parlante a pilas y bolsa plástica; si no alcanza, un excitador de contacto | Voz | Electrónica |
 | Cinta métrica y regla metálica | Medir | Ferretería |
 
 ## Seguridad, todo junto

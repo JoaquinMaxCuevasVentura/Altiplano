@@ -34,22 +34,22 @@ Lo propio sale del proyecto:
 
 | Pág. | Sección | Qué muestra |
 |---|---|---|
-| 1 | Portada | La caja de 8 × 7, vacía: la letra no está, está su caja. En la celda 1, la coma de «KOCHAMAMA,» |
+| 1 | Portada | La caja de 8 × 7, vacía: la letra no está, está su caja. En la celda 1, a máquina, la coma que sigue a «KOCHAMAMA,» |
 | 2 | Qué es | La letra en cuatro párrafos, lo que hay y lo que no; abajo, el pie a máquina con lo hallado |
 | 3 | Ficha técnica | Familia, estados, signos, caja, celda, líneas, trazo, placas, proporciones, formatos, uso, diseño |
 | 4 | La celda · 1:1 | La placa de 150 mm a tamaño real, con la celda (0,90) y sus cuatro líneas: aquí va la placa de la mano |
 | 5 | Estados, no pesos | La «a» en cada estado: la de la máquina, ya hecha; la de la mano, por hacer. Con el nombre propuesto de cada estilo |
-| 6 | El peso: frotadas | La «a» frotada una y otra vez; cuántas frotadas resisten las halladas y las reconstruidas |
+| 6 | El peso: frotadas | La «a» frotada una y otra vez; cuántas frotadas aguanta cada signo, hallado o reconstruido |
 | 7 | La caja: lo hallado | Las 30 letras halladas en su celda, recortadas de la foto; a puntos, las 25 que faltan; el ¶ |
 | 8 | La propuesta de la máquina | Los 55 cuerpos base de la gramática, en vectores y cada uno en su celda, rotulados: no es la letra |
 | 9 | Anatomía | Los cuatro generadores y las 24 decisiones |
 | 10 | De punta a punta | La «a» y la «z» por todos sus estados |
-| 11 | Componer con placas | Tres versos del poema, celda por celda, con la placa que le toca a cada signo. Lo reconstruido, en violeta y con un punto debajo |
-| 12 | La póliza | Las 119 placas: cuántas tiene cada signo |
-| 13 | Las proporciones | La celda (0,90) y la altura de x (1,71): la foto de cámara y la lámina enderezada (plano P-11) |
-| 14 | Las reglas | Lo que la letra no hace |
-| 15 | Lo que falta | De la Acción 0 a rehacer este espécimen con las placas |
-| 16 | Colofón | Cómo se hizo |
+| 11 | Componer con placas | Cuatro versos del poema, celda por celda, con la placa que le toca a cada signo. Lo reconstruido, en violeta y con un punto debajo |
+| 12 | Acercar las placas | El mismo verso de dos maneras: una placa por celda, y montadas un cuarto de celda. A escala, con bandas del ancho de cada letra: no es la letra |
+| 13 | La póliza | Las 119 placas: cuántas tiene cada signo |
+| 14 | Las proporciones | La celda (0,90) y la altura de x (1,71): la foto de cámara y la lámina enderezada (plano P-11) |
+| 15 | Las reglas y lo que falta | Lo que la letra no hace; de la Acción 0 a rehacer este espécimen con las placas |
+| 16 | Colofón | Cómo se hizo, sobre la retícula de la página |
 
 ## Cómo se arma
 

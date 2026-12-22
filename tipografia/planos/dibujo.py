@@ -9,6 +9,7 @@ cada lámina lleva la gravedad.
 
 import html
 import math
+import re
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -61,6 +62,56 @@ def estilo(tipo, **extra):
         s += f' stroke-dasharray="{L["dash"]}"'
     s += f' stroke-linecap="{L.get("cap", "butt")}" stroke-linejoin="round"'
     return s
+
+
+# ---------------------------------------------------------------- el rayado, en líneas
+# El metal (y la base blanda) se rayan con líneas de verdad, recortadas al contorno. Con un <pattern>, Chromium lo
+# pasa al PDF como una imagen de 72 puntos por pulgada, y a 1:1 se ve la escalera.
+
+RAYADO = re.compile(r'<path d="([^"]+)" fill="url\(#(metal|metal_r|blanda)\)"([^>]*)/>|'
+                    r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)" '
+                    r'fill="url\(#(metal|metal_r|blanda)\)"([^>]*)/>')
+RAYAS = {"metal": (PLATA, "#a9a69d"), "metal_r": ("#ebe6ef", "#b9a9c9"), "blanda": (PAPEL, GRIS2)}
+
+
+def rayar(m, codigo, defs):
+    """Un relleno rayado: el color de fondo, las rayas recortadas al contorno y, encima, su línea."""
+    if m.group(1):
+        d, clase, resto = m.group(1), m.group(2), m.group(3)
+    else:
+        x, y, w, h = (float(v) for v in m.group(4, 5, 6, 7))
+        d, clase, resto = f"M{f(x)},{f(y)} h{f(w)} v{f(h)} h{f(-w)} Z", m.group(8), m.group(9)
+        esquinas = [(x, y), (x + w, y + h)]
+    if m.group(1):
+        esquinas = [tuple(float(v) for v in q.split(",")) for q in re.findall(r"-?[\d.]+,-?[\d.]+", d)]
+    x0, x1 = min(q[0] for q in esquinas), max(q[0] for q in esquinas)
+    y0, y1 = min(q[1] for q in esquinas), max(q[1] for q in esquinas)
+    fondo, tinta = RAYAS[clase]
+    cid = f"m{codigo}_{len(defs) + 1}"
+    defs.append(f'<clipPath id="{cid}"><path d="{d}" clip-rule="evenodd"/></clipPath>')
+    if clase == "blanda":
+        puntos, p = [], 2.2
+        for i in range(int(x0 / p) - 1, int(x1 / p) + 2):
+            for j in range(int(y0 / p) - 1, int(y1 / p) + 2):
+                for a, b in ((0.55, 0.55), (1.65, 1.65)):
+                    cx, cy = i * p + a, j * p + b
+                    if x0 <= cx <= x1 and y0 <= cy <= y1:
+                        puntos.append(f"M{f(cx - 0.22)},{f(cy)} a0.22,0.22 0 1,0 0.44,0 a0.22,0.22 0 1,0 -0.44,0")
+        dentro = f'<path d="{" ".join(puntos)}" fill="{tinta}"/>'
+    else:
+        p = 1.1 * math.sqrt(2)              # las rayas van a 45°, cada 1,1 mm
+        rayas = []
+        for k in range(int((x0 + y0) / p), int((x1 + y1) / p) + 2):
+            s = k * p
+            xa, xb = max(x0, s - y1), min(x1, s - y0)
+            if xb > xa:
+                rayas.append(f"M{f(xa)},{f(s - xa)} L{f(xb)},{f(s - xb)}")
+        dentro = f'<path d="{" ".join(rayas)}" fill="none" stroke="{tinta}" stroke-width="0.16"/>'
+    regla = "" if "fill-rule" in resto else ' fill-rule="evenodd"'
+    base = re.sub(r' stroke(-[a-z]+)?="[^"]*"', "", resto)
+    linea = f'<path d="{d}" fill="none"{resto}/>' if re.search(r'stroke="(?!none)', resto) else ""
+    return (f'<path d="{d}" fill="{fondo}"{regla}{base} stroke="none"/>'
+            f'<g clip-path="url(#{cid})">{dentro}</g>{linea}')
 
 
 # ---------------------------------------------------------------- medir texto
@@ -178,8 +229,11 @@ class Hoja:
     def relleno(self, d, color, capa="cuerpo", regla="evenodd", opacidad=1.0):
         self.add(capa, f'<path d="{d}" fill="{color}" fill-rule="{regla}" fill-opacity="{f(opacidad)}" stroke="none"/>')
 
+    TAM_MIN = 2.12                  # mm: 6 puntos, lo más chico que se lee en una lámina impresa
+
     def texto(self, x, y, s, tam=2.5, ancla="start", familia=MONO, peso=400, cursiva=False, color=TINTA,
               rot=0, capa="textos", espaciado=0.0, fondo=False):
+        tam = max(tam, self.TAM_MIN)
         tr = f' transform="rotate({f(rot)} {f(x)} {f(y)})"' if rot else ""
         st = ' font-style="italic"' if cursiva else ""
         es = f' letter-spacing="{f(espaciado)}"' if espaciado else ""
@@ -192,6 +246,7 @@ class Hoja:
     def parrafo(self, x, y, ancho, texto, tam=2.9, inter=1.38, familia=SERIF, peso=300, cursiva=False,
                 color=TINTA, sangria=0.0, capa="textos"):
         """Un párrafo con **negrita** y _cursiva_, cortado al ancho. Devuelve la y de la línea siguiente."""
+        tam = max(tam, self.TAM_MIN)
         palabras = _palabras(texto)
         lineas, linea, w = [], [], sangria
         for p, neg, cur in palabras:
@@ -419,7 +474,7 @@ class Hoja:
         xs = [x0] + cols
         for (k, v), x in zip(campos, xs):
             if k == "FECHA" and self.revision:          # la fecha del dibujo y, al lado, la de su revisión
-                k = f"FECHA · REV. {self.revision}"
+                k, v = "FECHA · REV.", f"{self.fecha[:5]} · {self.revision}"
             T(x + 1.6, filas[1] + 3.2, k, 1.7, capa=c, color=GRIS, espaciado=0.2)
             T(x + 1.6, filas[1] + 8.4, v, 2.5, capa=c)
         for i, (k, v) in enumerate(self.pie):
@@ -497,19 +552,12 @@ class Hoja:
                 (MONO, "courier-prime-latin-400-normal", 400, "normal"),
                 (MONO, "courier-prime-latin-700-normal", 700, "normal"),
                 (MONO, "courier-prime-latin-400-italic", 400, "italic")))
-        patron = (f'<pattern id="metal" patternUnits="userSpaceOnUse" width="1.1" height="1.1" '
-                  f'patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="{PLATA}"/>'
-                  f'<line x1="0" y1="0" x2="0" y2="1.1" stroke="#a9a69d" stroke-width="0.16"/></pattern>'
-                  f'<pattern id="metal_r" patternUnits="userSpaceOnUse" width="1.1" height="1.1" '
-                  f'patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#ebe6ef"/>'
-                  f'<line x1="0" y1="0" x2="0" y2="1.1" stroke="#b9a9c9" stroke-width="0.16"/></pattern>'
-                  f'<pattern id="blanda" patternUnits="userSpaceOnUse" width="2.2" height="2.2">'
-                  f'<rect width="2.2" height="2.2" fill="{PAPEL}"/><circle cx="0.55" cy="0.55" r="0.22" fill="{GRIS2}"/>'
-                  f'<circle cx="1.65" cy="1.65" r="0.22" fill="{GRIS2}"/></pattern>')
+        rayas = []
         cuerpo = "\n".join("\n".join(self.capas[c]) for c in self.CAPAS)
+        cuerpo = RAYADO.sub(lambda m: rayar(m, self.codigo, rayas), cuerpo)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(ANCHO)} {f(ALTO)}" width="{f(ANCHO)}mm" '
                 f'height="{f(ALTO)}mm">\n<title>Contenida · {self.codigo} · {html.escape(self.titulo)}</title>\n'
-                f'<defs><style>{caras}</style>{patron}{"".join(self.defs)}</defs>\n'
+                f'<defs><style>{caras}</style>{"".join(rayas)}{"".join(self.defs)}</defs>\n'
                 f'<rect width="{f(ANCHO)}" height="{f(ALTO)}" fill="{PAPEL}"/>\n{cuerpo}\n</svg>\n')
 
 

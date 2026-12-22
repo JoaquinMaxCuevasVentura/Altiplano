@@ -9,7 +9,7 @@ se imprime a escala 1:1.
 
 Escribe en tipografia/esquemas/:
   caja_8x7.svg          la caja: qué signo va en cada celda
-  pauta_azulejo.svg     la pauta de calco, un azulejo a escala 1:1 (A4)
+  pauta_de_calco.svg     la pauta de calco, un azulejo a escala 1:1 (A4)
   ficha_de_hallazgo.svg dos fichas por hoja (A4)
   cadena_de_estados.svg la familia como cadena de estados
   montajes_con_agua.svg agua, voz, pliego de agua y frotado
@@ -44,7 +44,14 @@ def _chrome():
 
 
 CHROME = _chrome()
-MONO = "'Courier New', Courier, 'Liberation Mono', monospace"
+MONO = "'Courier Prime', 'Courier New', monospace"
+LETRAS = Path(__file__).resolve().parent.parent / "laminas" / "fuentes"
+
+
+def caras(base="../laminas/fuentes"):
+    """La letra del proyecto, para que las plantillas no caigan en la que tenga la máquina."""
+    return "".join(f"@font-face{{font-family:'Courier Prime';src:url({base}/courier-prime-latin-{p}-normal.woff2) "
+                   f"format('woff2');font-weight:{p}}}" for p in (400, 700))
 
 # Paleta de la obra: el aluminio, la piel, la luz verde (solo luz, nunca tinta),
 # el líquido negro, el azulejo, la junta y la tinta hectográfica.
@@ -130,7 +137,7 @@ def coma(x, d=2):
 # ---------------------------------------------------------------- pauta de calco (mm, A4)
 
 def pauta(azulejo, teselas, junta):
-    """La pauta de calco: la placa, la celda de la cabeza del ídolo (0,90) y las cuatro líneas del pie.
+    """La pauta de calco: la placa, la celda de la cabeza del ídolo (0,90) y las cuatro líneas.
 
     Las líneas salen de la gramática (simulacion/salida/gramatica/gramatica.json) si existe;
     si no, de la pauta provisional. La placa mide lo que el azulejo: 150 mm hasta medir.
@@ -145,7 +152,7 @@ def pauta(azulejo, teselas, junta):
                   (e["afuera"] * k, "afuera")]
         alto = (e["desague"] - e["afuera"]) * 1.1 * k
         cy = (e["desague"] + e["afuera"]) / 2 * k
-        origen = "del pie (testigo sustituto)"
+        origen = "la altura de x, de la foto del pie; las otras, de la letra sustituta"
     else:
         tes = azulejo / 6
         lineas = [(azulejo - v * tes, n) for v, n in ((0.5, "desagüe"), (1.5, "fondo"), (4.0, "borde"), (5.5, "afuera"))]
@@ -155,8 +162,9 @@ def pauta(azulejo, teselas, junta):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}" font-family="{MONO}">',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          t(x0, 14, "Contenida · pauta de calco", 5.2, peso="bold"),
-         t(x0, 21, f"1 placa = {azulejo:g} mm = 1 letra · la celda: {coma(CELDA)} de ancho por alto · líneas: {origen}", 3.1, GRIS),
-         t(x0, 26.5, "Imprimir al 100 %. Comprobar la barra de 100 mm.", 3.1, GRIS),
+         t(x0, 20.4, f"Una placa de {azulejo:g} mm, una letra. La celda: {coma(CELDA)} de ancho por alto.", 3.1, GRIS),
+         t(x0, 25.2, f"Las líneas: {origen}.", 3.1, GRIS),
+         t(x0, 30, "Imprimir al 100 % y comprobar la barra de 100 mm.", 3.1, GRIS),
          f'<rect x="{x0}" y="{y0}" width="{azulejo}" height="{azulejo}" fill="#ffffff" stroke="{JUNTA}" stroke-width="0.3"/>',
          f'<rect x="{x0 + (azulejo - ancho) / 2:.2f}" y="{y0 + cy - alto / 2:.2f}" width="{ancho:.2f}" height="{alto:.2f}" '
          f'fill="none" stroke="{JUNTA}" stroke-width="0.6"/>']
@@ -211,7 +219,7 @@ def ficha():
         oy = k * H / 2
         o.append(f'<rect x="8" y="{oy + 8}" width="{W - 16}" height="{H / 2 - 16}" fill="none" stroke="{JUNTA}" stroke-width="0.4"/>')
         o.append(t(16, oy + 19, "Ficha de hallazgo · Contenida", 4.4, peso="bold"))
-        o.append(t(16, oy + 25, "Una por signo. Acompaña a la placa en su celda.", 2.9, GRIS))
+        o.append(t(16, oy + 25, "Una por placa. La acompaña en su celda.", 2.9, GRIS))
         # recuadro para el signo y la celda
         o.append(f'<rect x="{W - 62}" y="{oy + 14}" width="46" height="46" fill="{AZULEJO}" stroke="{JUNTA}" stroke-width="0.4"/>')
         o.append(t(W - 39, oy + 65, "signo (dibujo)", 2.6, GRIS, "middle"))
@@ -250,14 +258,14 @@ def cadena():
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{MONO}">',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          '<defs><linearGradient id="ml" x1="0" x2="1"><stop offset="0" stop-color="#4b4b4b"/>'
-         f'<stop offset="0.55" stop-color="{PLATA}"/><stop offset="1" stop-color="{VERDE}"/></linearGradient>'
+         f'<stop offset="0.55" stop-color="{PLATA}"/><stop offset="1" stop-color="#ffffff"/></linearGradient>'
          '<marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
          f'<path d="M0,0 L10,5 L0,10 z" fill="{GRIS}"/></marker>'
          '<marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
-         f'<path d="M0,0 L10,5 L0,10 z" fill="{VERDE}"/></marker></defs>',
+         f'<path d="M0,0 L10,5 L0,10 z" fill="{GRIS}"/></marker></defs>',
          t(x0, 40, "La familia es una cadena de estados", 24, peso="bold"),
          t(x0, 66, "Cada estado sale del anterior por una operación física. No hay Regular: ninguno es la cara neutra.", 13, GRIS),
-         f'<rect x="{x0}" y="92" width="{(n - 2) * paso + lado}" height="12" fill="url(#ml)"/>',
+         f'<rect x="{x0}" y="92" width="{(n - 2) * paso + lado}" height="12" fill="url(#ml)" stroke="{JUNTA}" stroke-width="0.8"/>',
          t(x0, 124, "materia", 12, GRIS),
          t(x0 + (n - 2) * paso + lado, 124, "luz", 12, GRIS, "end")]
     for i, (nombre, verbo, material, verso, pierde, gana) in enumerate(ESTADOS):
@@ -290,7 +298,7 @@ def cadena():
     xp = x0 + 2 * paso + lado / 2
     yb = y0 + lado + 140
     o.append(f'<path d="M{xd},{yb} C{xd},{yb + 110} {xp},{yb + 110} {xp},{yb}" '
-             f'fill="none" stroke="{VERDE}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fv)"/>')
+             f'fill="none" stroke="{GRIS}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fv)"/>')
     o.append(t((xd + xp) / 2, yb + 104, "vuelve: se proyecta a través del agua y se imprime como esténcil para placas nuevas", 12, TEXTO, "middle"))
     o.append("</svg>")
     return "\n".join(o), W, H
@@ -396,10 +404,10 @@ def montajes():
 def a_png(svg, w, h, destino, escala=2):
     with tempfile.TemporaryDirectory() as tmp:
         html = Path(tmp) / "v.html"
-        html.write_text("<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#fff}"
+        html.write_text(f"<!doctype html><meta charset='utf-8'><style>{caras(LETRAS.as_uri())}</style><style>html,body{{margin:0;background:#fff}}"
                         f"svg{{display:block;width:{w}px;height:{h}px}}</style>{svg}", encoding="utf8")
         captura = Path(tmp) / "v.png"
-        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                         f"--force-device-scale-factor={escala}", f"--window-size={w},{h + 120}",
                         f"--screenshot={captura}", html.as_uri()], check=True, capture_output=True)
         Image.open(captura).convert("RGB").crop((0, 0, w * escala, h * escala)).save(destino)
@@ -409,10 +417,11 @@ def a_pdf(paginas, destino):
     cuerpo = "".join(f'<div class="p">{s}</div>' for s in paginas)
     with tempfile.TemporaryDirectory() as tmp:
         html = Path(tmp) / "p.html"
-        html.write_text("<!doctype html><meta charset='utf-8'><style>@page{size:A4;margin:0}"
+        html.write_text("<!doctype html><html lang='es'><meta charset='utf-8'><title>Contenida · plantillas</title>"
+                        f"<style>{caras(LETRAS.as_uri())}</style><style>@page{{size:A4;margin:0}}"
                         "html,body{margin:0}.p{width:210mm;height:297mm;page-break-after:always;overflow:hidden}"
                         ".p>svg{display:block;width:210mm;height:297mm}</style>" + cuerpo, encoding="utf8")
-        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
                         f"--print-to-pdf={destino}", html.as_uri()], check=True, capture_output=True)
 
 
@@ -429,9 +438,9 @@ def main():
     svg_ficha = ficha()
     svg_cadena, dw, dh = cadena()
     svg_montajes, mw, mh = montajes()
-    for nombre, svg in [("caja_8x7", svg_caja), ("pauta_azulejo", svg_pauta), ("ficha_de_hallazgo", svg_ficha),
+    for nombre, svg in [("caja_8x7", svg_caja), ("pauta_de_calco", svg_pauta), ("ficha_de_hallazgo", svg_ficha),
                         ("cadena_de_estados", svg_cadena), ("montajes_con_agua", svg_montajes)]:
-        (AQUI / f"{nombre}.svg").write_text(svg + "\n", encoding="utf8")
+        (AQUI / f"{nombre}.svg").write_text(svg.replace(">", f"><style>{caras()}</style>", 1) + "\n", encoding="utf8")
         print(f"{nombre}.svg")
 
     if not Path(CHROME).exists():
@@ -441,9 +450,9 @@ def main():
                               ("montajes_con_agua", svg_montajes, mw, mh)]:
         a_png(svg, w, h, AQUI / f"{nombre}.png")
         print(f"{nombre}.png")
-    a_png(svg_pauta.replace('width="210mm" height="297mm" ', ""), 794, 1123, AQUI / "pauta_azulejo.png", 1)
+    a_png(svg_pauta.replace('width="210mm" height="297mm" ', ""), 794, 1123, AQUI / "pauta_de_calco.png", 1)
     a_png(svg_ficha.replace('width="210mm" height="297mm" ', ""), 794, 1123, AQUI / "ficha_de_hallazgo.png", 1)
-    print("pauta_azulejo.png · ficha_de_hallazgo.png")
+    print("pauta_de_calco.png · ficha_de_hallazgo.png")
     caja_a4 = svg_caja.replace("<svg ", '<svg width="210mm" height="297mm" preserveAspectRatio="xMidYMin meet" ', 1)
     a_pdf([svg_pauta, svg_ficha, caja_a4], AQUI / "plantillas_imprimibles.pdf")
     print("plantillas_imprimibles.pdf")

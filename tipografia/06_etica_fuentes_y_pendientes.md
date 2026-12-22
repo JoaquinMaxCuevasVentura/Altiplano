@@ -27,7 +27,7 @@ Si Rebeca lo autoriza, se puede agregar una carpeta `referencias/`.
 
 ## 6.3. Asistencia de inteligencia artificial
 
-Los textos de esta carpeta, el recuento de `inventario.py`, los esquemas de `esquemas/`, el código de `simulacion/`, la aplicación, los planos de la anatomía base (`planos/`: los dibujó la máquina desde la gramática y redactó su porqué desde estos documentos), las láminas de la taxonomía (`taxonomia/`: las dibujó la máquina desde las fichas de `10`, sin ver las imágenes), la póliza en OpenType (`digital/poliza.py`), el ensayo del repujado (`repujado/`: la máquina vio cuadro por cuadro el reel de una herramienta de dibujo y escribió el motor sin ver su código), las láminas, el informe y sus mapas, y el libro que junta todo (`editorial/`: su sistema editorial, la maqueta y el código que lo arma los propuso la máquina desde estos documentos y cinco referencias visuales) se hicieron con asistencia de inteligencia artificial. También parte de la búsqueda de referencias: antecedentes del taller (`04`), registros de la ruina (`07`), referencias visuales (§6.4) y las imágenes de dominio público (`10`), que la máquina buscó sin poder verlas. Es la misma práctica de declaración del artículo de este repositorio.
+Los textos de esta carpeta, el recuento de `inventario.py`, los esquemas de `esquemas/`, el código de `simulacion/`, la aplicación, los planos de la anatomía base (`planos/`: los dibujó la máquina desde la gramática y redactó su porqué desde estos documentos), las láminas de la taxonomía (`taxonomia/`: las dibujó la máquina desde las fichas de `10`, sin ver las imágenes), la póliza en OpenType (`digital/poliza.py`), el ensayo del repujado (`repujado/`: la máquina vio cuadro por cuadro el reel de una herramienta de dibujo y escribió el motor sin ver su código), las láminas, el informe y sus mapas, el espécimen (`especimen/`), la búsqueda de proyectos afines (`11`), las revisiones de las decisiones (`12`) y el libro que junta todo (`editorial/`: su sistema editorial, la maqueta y el código que lo arma los propuso la máquina desde estos documentos y cinco referencias visuales) se hicieron con asistencia de inteligencia artificial. También parte de la búsqueda de referencias: antecedentes del taller (`04`), registros de la ruina (`07`), referencias visuales (§6.4) y las imágenes de dominio público (`10`), que la máquina buscó sin poder verlas. Es la misma práctica de declaración del artículo de este repositorio.
 
 **Las formas de letra que genera `simulacion/` son la propuesta de la máquina.** Están hechas para confrontarlas con las de la mano y no entran en la caja ni en la fuente. Sus formas salen de un testigo sustituto, Liberation Serif (licencia SIL OFL), porque el pie no se puede calcar desde la foto; de la foto se toma solo la altura de x. La foto no se sube al repositorio: solo las letras del pie, recortadas. Los esquemas son planos (caja, pauta, ficha, cadena, montajes), y las letras de la caja quedan para la mano. Si el proyecto se muestra o se publica, esto va en el colofón.
 
@@ -37,7 +37,7 @@ El 10.10.2026 decidiste incluir motivos tiwanacotas y tipografías «étnicas» 
 
 - **Se mira, no se calca.** Ningún motivo pasa a las letras, a la caja ni a la fuente.
 - **Cada referencia dice de dónde viene:** quién la registró, cuándo, con qué medio y con qué licencia.
-- **Lo ajeno se cita y no se sube.** Desde el 17.10.2026, las imágenes de dominio público de `10` se pueden bajar para el atlas de la taxonomía (`taxonomia/`, R-09), cada una con su licencia, a una carpeta que no entra en el repositorio. Las fotos de hoy no se bajan.
+- **Lo ajeno se cita y no se sube.** Desde el 17.10.2026, las imágenes de dominio público de `10` se pueden bajar para el atlas de la taxonomía (`taxonomia/`, R-09), cada una con su licencia, a una carpeta que no entra en el repositorio. Las fotos de hoy no se bajan. La lámina R-09 las muestra reducidas; si una licencia no está clara, la obra va solo con su enlace.
 - **Las tipografías con motivos sirven de contraste:** muestran lo que ya existe para no repetirlo, y se describen sin descalificar a quien las hizo.
 
 ## 6.5. Qué está verificado y qué no
@@ -85,5 +85,7 @@ El 10.10.2026 decidiste incluir motivos tiwanacotas y tipografías «étnicas» 
 - [ ] Confrontar la propuesta de la mano con la de la máquina (`simulacion/informe.md`, «Cómo confrontar»).
 - [ ] Probar el repujado a dos manos (Acción 4) y el estampado con papel mojado (variante de la Acción 8).
 - [ ] Decidir con Rebeca los nombres de los estilos (`08`).
-- [ ] Leer entero Villanueva Criales (2024) y anotar con página lo que se use (`07`, §4).
+- [ ] Leer entero Villanueva Criales (2024): está completo, en abierto, en el sitio de Cambridge. Anotar con página lo que se use (`07`, §4).
+- [ ] Pedirle permiso a Mauricio Cárcamo si se quiere usar su texto inédito (`09`).
+- [ ] Las tres placas de prueba (Acción 4): la o de dos maneras, la a y el punto y coma.
 - [ ] Mirar las imágenes y los libros de dominio público, que la máquina no pudo ver, y corregir sus fichas (`10`, §10.11).

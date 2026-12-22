@@ -45,15 +45,32 @@ from dibujo import (DIBUJO, FILETE, GRIS, GRIS2, LINEAS, MEDIR, MONO, PAPEL, PLA
 from por_que import TEXTOS  # noqa: E402
 
 X0, Y0, X1, Y1 = DIBUJO
+CHICO = Hoja.TAM_MIN          # 6 puntos: nada se escribe más chico, y se mide como se escribe
+
+
+class _Medir:
+    """El medidor de dibujo.py, con el mismo piso de 6 puntos que tiene Hoja.texto."""
+
+    def __init__(self, medidor):
+        self._m = medidor
+
+    def ancho(self, texto, tam, *a, **k):
+        return self._m.ancho(texto, max(tam, CHICO), *a, **k)
+
+    def __getattr__(self, nombre):
+        return getattr(self._m, nombre)
+
+
+MEDIR = _Medir(MEDIR)
 
 SERIE = "las referencias · una taxonomía tomada con cuidado"
-PIE = (("DIBUJÓ", "la máquina, desde las fichas de 10, sin ver las imágenes"),
+PIE = (("DIBUJÓ", "la máquina, desde las fichas de 10; las imágenes, en R-09"),
        ("MIRA", "la mano: cada imagen en su archivo (10, §10.11)"),
        ("NOTA", "se dibuja el mecanismo, no la imagen: nada pasa a la letra"))
 PIE_ATLAS = (("DIBUJÓ", "la máquina, desde las fichas de 10; las imágenes, de su archivo"),
              ("MIRA", "la mano: cada imagen en su archivo (10, §10.11)"),
              ("NOTA", "de dominio público: se miran, no se calcan; nada pasa a la letra"))
-FECHA = {"R-09": "18.10.2026"}          # el atlas se rehizo con sus imágenes
+FECHA, REVISION = "17.10.2026", "22.12.2026"          # las del cajetín, como en los planos
 
 LAMINAS = [
     ("R-00", "Índice y convenciones", "cómo se leen estas láminas", "indice"),
@@ -103,9 +120,25 @@ def cortar(texto, ancho, tam, familia=MONO, peso=400, cursiva=False):
     return lineas
 
 
+def acortar(texto, ancho, tam, familia=MONO, cursiva=False):
+    """Lo que entra de un texto, hasta el último corte con sentido (una pausa, un paréntesis o una palabra), sin
+    puntos suspensivos. El texto entero está en su ficha."""
+    if MEDIR.ancho(texto, tam, familia, 400, cursiva) <= ancho:
+        return texto
+    for corte in ("; ", " (", ": ", ", ", " and ", " "):
+        t = texto
+        while corte in t:
+            t = t.rsplit(corte, 1)[0]
+            listo = t.rstrip(" ,;:") + ("»" if "«" in t and "»" not in t else "")
+            if MEDIR.ancho(listo, tam, familia, 400, cursiva) <= ancho:
+                return listo
+    return texto
+
+
 def renglones(h, x, y, lineas, tam, familia=MONO, peso=400, cursiva=False, color=TINTA, inter=1.3, ancla="start",
               dibujar=True):
     """Escribe renglones desde la línea de base y; devuelve la base del renglón siguiente."""
+    tam = max(tam, CHICO)
     for i, ln in enumerate(lineas):
         if dibujar:
             h.texto(x, y + i * tam * inter, ln, tam, ancla, familia=familia, peso=peso, cursiva=cursiva, color=color)
@@ -265,26 +298,27 @@ def titulo_tecnica(h, x, y, n, ancho):
     h.texto(x + 8, y + 2.6, titulo, 2.75, peso=700, espaciado=0.12)
     wt = MEDIR.ancho(titulo, 2.75, MONO, 700) + len(titulo) * 0.12
     h.linea((x + 8, y + 3.6), (x + 8 + min(wt, ancho - 8), y + 3.6), "filete", "textos")
-    de = "se suma: el reel no la trae" if t["murray"] == "—" else f"del reel: {t['murray']}"
-    h.texto(x + 8, y + 6.6, f"{t['vista']} · {de} · {ESTADO[t['estado']]}", 1.95, color=GRIS)
+    de = "se suma: el reel no la trae" if t["murray"] == "—" else f"reel: {t['murray']} · {ESTADO[t['estado']]}"
+    h.texto(x + 8, y + 6.6, f"{t['vista']} · {de}", 1.95, color=GRIS)
     return y + 10
 
 
 # ---------------------------------------------------------------- la ficha de una referencia
 
-def ficha(h, x, y, w, k, alto=None, rima=True, dibujar=True, marcas=None):
+def ficha(h, x, y, w, k, alto=None, rima=True, dibujar=True, marcas=None, K=1.0):
     """La ficha de una referencia: quién, cuándo, con qué medio y licencia (06, §6.4), qué se toma, qué no,
-    dónde cae y la casilla de visto. A puntos y en violeta mientras nadie la miró. Devuelve el alto."""
+    dónde cae y la casilla de visto. A puntos y en violeta mientras nadie la miró. Devuelve el alto. K agranda la letra de la ficha."""
+    ch = CHICO * K                # lo chico: rótulos, medio, archivo y licencia
     R = T.REFERENCIAS[k]
     marcas = marcas if marcas is not None else {}
-    pad, lab = 2.1, 16.5
+    pad, lab = 2.1 * K, 20.5 * K
     tx, tw = x + pad + lab, w - 2 * pad - lab
     D = dibujar
     # las técnicas
-    cy = y + pad + 2.9
+    cy = y + pad + 2.9 * K
     xm = x + pad
     for i, n in enumerate(R["tec"]):
-        a = 5.4 if i == 0 else 4.0
+        a = (5.4 if i == 0 else 4.0) * K
         if D:
             wm = marca_tecnica(h, xm + a * 12 / 29, cy - (0 if i == 0 else 0.7), n, a, no=T.TECNICA[n]["estado"] == "no")
         else:
@@ -293,78 +327,78 @@ def ficha(h, x, y, w, k, alto=None, rima=True, dibujar=True, marcas=None):
     # quién, qué, cuándo, con qué medio
     xt = xm + 1.2
     wt = x + w - pad - xt
-    yy = y + pad + 2.6
+    yy = y + pad + 2.6 * K
     marcas["tecnicas"] = (x + w, cy)
     marcas["quien"] = (x + w, yy - 1.0)
-    yy = renglones(h, xt, yy, cortar(R["autor"], wt, 2.75, SERIF, 500), 2.75, SERIF, 500, dibujar=D, inter=1.18)
-    yy = renglones(h, xt, yy + 0.2, cortar(R["obra"], wt, 2.3, SERIF, 400, True), 2.3, SERIF, 400, True,
+    yy = renglones(h, xt, yy, cortar(R["autor"], wt, 2.75 * K, SERIF, 500), 2.75 * K, SERIF, 500, dibujar=D, inter=1.18)
+    yy = renglones(h, xt, yy + 0.2, cortar(R["obra"], wt, 2.3 * K, SERIF, 400, True), 2.3 * K, SERIF, 400, True,
                    dibujar=D, inter=1.22)
-    yy = renglones(h, xt, yy + 0.2, cortar(f"{R['anio']} · {R['medio']}", wt, 1.75), 1.75, color=GRIS,
+    yy = renglones(h, xt, yy + 0.2, cortar(f"{R['anio']} · {R['medio']}", wt, ch), ch, color=GRIS,
                    dibujar=D, inter=1.3)
-    yy = max(yy, cy + 4.6)
+    yy = max(yy, cy + 4.6 * K)
     if D:
         h.linea((x + pad, yy - 0.6), (x + w - pad, yy - 0.6), "fina", "textos")
-    yy += 2.6
+    yy += 2.6 * K
 
-    def fila(rotulo, estado, texto, tam=2.35, familia=SERIF, peso=300, color=TINTA, cursiva=False):
+    def fila(rotulo, estado, texto, tam=2.35 * K, familia=SERIF, peso=300, color=TINTA, cursiva=False):
         nonlocal yy
         marcas[rotulo] = (x + w, yy - 0.7)
         if D:
-            h.texto(x + pad, yy, rotulo, 1.75, color=GRIS)
+            h.texto(x + pad, yy, rotulo, ch, color=GRIS)
             if estado:
-                simbolo(h, x + pad + lab - 5.6, yy - 0.62, estado, 4.4)
+                simbolo(h, x + pad + lab - 5.2 * K, yy - 0.62 * K, estado, 4.4 * K)
         lineas = cortar(texto, tw, tam, familia, peso, cursiva)
         yy = renglones(h, tx, yy, lineas, tam, familia, peso, cursiva, color, inter=1.22, dibujar=D) + 0.75
 
     fila("se toma", "toma", R["toma"])
     if R["no_toma"]:
         fila("no se toma", "deja", R["no_toma"])
-    fila("cae en", None, " · ".join(CORTO_DESTINO[d] for d in R["destinos"]), 1.9, MONO, 400)
+    fila("cae en", None, " · ".join(CORTO_DESTINO[d] for d in R["destinos"]), ch, MONO, 400)
     # dónde: el archivo, con su enlace
     nombre, url = R["archivo"]
-    lineas = cortar(f"{nombre} · {R['licencia']}", tw, 1.85)
+    lineas = cortar(f"{nombre} · {R['licencia']}", tw, ch)
     marcas["dónde"] = (x + w, yy - 0.7)
     if D:
-        h.texto(x + pad, yy, "dónde", 1.75, color=GRIS)
+        h.texto(x + pad, yy, "dónde", ch, color=GRIS)
         primera = lineas[0]
         corte = primera.find(" · ")
         nom = primera[:corte] if corte >= 0 else primera
         resto = primera[len(nom):]
-        enlace(h, url, lambda: h.texto(tx, yy, nom, 1.85))
-        subrayado(h, tx, yy, MEDIR.ancho(nom, 1.85, MONO))
-        h.texto(tx + MEDIR.ancho(nom, 1.85, MONO), yy, resto, 1.85, color=GRIS)
+        enlace(h, url, lambda: h.texto(tx, yy, nom, ch))
+        subrayado(h, tx, yy, MEDIR.ancho(nom, ch, MONO))
+        h.texto(tx + MEDIR.ancho(nom, ch, MONO), yy, resto, ch, color=GRIS)
         for i, ln in enumerate(lineas[1:]):
-            h.texto(tx, yy + (i + 1) * 1.85 * 1.3, ln, 1.85, color=GRIS)
-    yy += len(lineas) * 1.85 * 1.3
+            h.texto(tx, yy + (i + 1) * ch * 1.3, ln, ch, color=GRIS)
+    yy += len(lineas) * ch * 1.3
     if R["otros"]:
         xo = tx
         if D:
-            h.texto(xo, yy, "y:", 1.7, color=GRIS)
-        xo += MEDIR.ancho("y: ", 1.7, MONO)
+            h.texto(xo, yy, "y:", ch, color=GRIS)
+        xo += MEDIR.ancho("y: ", ch, MONO)
         for i, (nom, url) in enumerate(R["otros"]):
             s = nom + (", " if i < len(R["otros"]) - 1 else "")
-            wn = MEDIR.ancho(nom, 1.7, MONO)
+            wn = MEDIR.ancho(nom, ch, MONO)
             if xo + wn > x + w - pad:
-                xo, yy = tx + MEDIR.ancho("y: ", 1.7, MONO), yy + 1.7 * 1.3
+                xo, yy = tx + MEDIR.ancho("y: ", ch, MONO), yy + ch * 1.3
             if D:
-                enlace(h, url, lambda xo=xo, nom=nom: h.texto(xo, yy, nom, 1.7))
+                enlace(h, url, lambda xo=xo, nom=nom: h.texto(xo, yy, nom, ch))
                 subrayado(h, xo, yy, wn, GRIS)
-                h.texto(xo + wn, yy, s[len(nom):], 1.7)
-            xo += MEDIR.ancho(s + " ", 1.7, MONO)
-        yy += 1.7 * 1.3
+                h.texto(xo + wn, yy, s[len(nom):], ch)
+            xo += MEDIR.ancho(s + " ", ch, MONO)
+        yy += ch * 1.3
     yy += 0.75
     if rima and R["rima"]:
-        lineas = cortar(R["rima"], tw, 2.2, SERIF, 400, True)
-        yy = renglones(h, tx, yy, lineas, 2.2, SERIF, 400, True, GRIS, inter=1.22, dibujar=D) + 0.75
+        lineas = cortar(R["rima"], tw, 2.2 * K, SERIF, 400, True)
+        yy = renglones(h, tx, yy, lineas, 2.2 * K, SERIF, 400, True, GRIS, inter=1.22, dibujar=D) + 0.75
     # visto: la casilla, para la mano
     marcas["visto"] = (x + w, yy - 1.0)
     if D:
-        h.texto(x + pad, yy, "visto", 1.75, color=GRIS)
+        h.texto(x + pad, yy, "visto", ch, color=GRIS)
         casilla(h, tx, yy - 2.3, R["mirada"])
-        libre = (x + w - pad - tx - 4.2) / MEDIR.ancho("_", 1.75, MONO)
+        libre = (x + w - pad - tx - 4.2 * K) / MEDIR.ancho("_", ch, MONO)
         n = max(4, int((libre - 16) * 0.6))
-        h.texto(tx + 4.2, yy, f"por {'_' * n}  el __.__.____", 1.75, color=GRIS)
-    yy += 2.2
+        h.texto(tx + 4.2 * K, yy, f"por {'_' * n}  el __.__.____", ch, color=GRIS)
+    yy += 2.2 * K
     alto_real = yy - y
     marcas["marco"] = (x + w, y + alto_real - 0.6)
     if D:
@@ -376,10 +410,10 @@ def ficha(h, x, y, w, k, alto=None, rima=True, dibujar=True, marcas=None):
     return alto_real
 
 
-def alto_rejilla(claves, x0, x1, columnas, sep=3.4, rima=True):
+def alto_rejilla(claves, x0, x1, columnas, sep=3.4, rima=True, K=1.0):
     w = (x1 - x0 - sep * (columnas - 1)) / columnas
     filas = [claves[i:i + columnas] for i in range(0, len(claves), columnas)]
-    return sum(max(ficha(None, 0, 0, w, k, rima=rima, dibujar=False) for k in fila) for fila in filas) + \
+    return sum(max(ficha(None, 0, 0, w, k, rima=rima, dibujar=False, K=K) for k in fila) for fila in filas) + \
         sep * (len(filas) - 1)
 
 
@@ -403,15 +437,15 @@ def cruces(op):
     return bloques
 
 
-def rejilla_fichas(h, claves, x0, y0, x1, columnas, sep=3.4, rima=True):
+def rejilla_fichas(h, claves, x0, y0, x1, columnas, sep=3.4, rima=True, K=1.0):
     """Las fichas en filas; cada fila, del alto de la más alta. Devuelve la y de abajo."""
     w = (x1 - x0 - sep * (columnas - 1)) / columnas
     y = y0
     for i in range(0, len(claves), columnas):
         fila = claves[i:i + columnas]
-        alto = max(ficha(h, 0, 0, w, k, rima=rima, dibujar=False) for k in fila)
+        alto = max(ficha(h, 0, 0, w, k, rima=rima, dibujar=False, K=K) for k in fila)
         for j, k in enumerate(fila):
-            ficha(h, x0 + j * (w + sep), y, w, k, alto=alto, rima=rima)
+            ficha(h, x0 + j * (w + sep), y, w, k, alto=alto, rima=rima, K=K)
         y += alto + sep
     return y - sep
 
@@ -499,7 +533,7 @@ def r00(h):
     h.texto(cx + 25, yy - 1.0, "en lugar del norte, la gravedad: lo que se", 2.3)
     h.texto(cx + 25, yy + 2.4, "toma cae en Contenida (R-07)", 2.3)
     # las diecisiete técnicas
-    yq = 184
+    yq = 187.5
     titulo_seccion(h, x, yq, "Las diecisiete técnicas", 244)
     mitad = 9
     for i, t in enumerate(T.TECNICAS):
@@ -568,7 +602,7 @@ def r01(h):
     h.llamada(x + 4.5, Y0 + 6.5, 1, "R-01", "EL MÉTODO, NIVEL POR NIVEL · CORTE", "lo que trae el reel y lo que "
                                                                                      "queda en Contenida")
     # la cabecera del corte
-    y = Y0 + 17.5
+    y = Y0 + 15.5
     cols = (x, x + 40, x + 106)
     for xx, t in zip(cols, ("NIVEL", "EN EL REEL", "EN CONTENIDA")):
         h.texto(xx, y, t, 1.8, color=GRIS, espaciado=0.25)
@@ -598,9 +632,9 @@ def r01(h):
             h.texto(xx + 6.2, yi, idea, 2.6, familia=SERIF, peso=400 if estado != "deja" else 300,
                     color=GRIS if estado in ("deja", "no") else TINTA)
             xx += wi
-        y = max(yi + 2.2, yr + 0.2, yb + (4.6 if F["n"] else 2.4))
+        y = max(yi + 1.6, yr - 1.2, yb + (3.9 if F["n"] else 2.0))
         h.linea((x, y), (X1 - 2, y), "fina", "textos")
-        y += 1.4
+        y += 0.4
     # la fuente, con sus enlaces
     yf = y + 2.6
     h.texto(x, yf, "FUENTE", 1.8, color=GRIS, espaciado=0.25)
@@ -617,10 +651,10 @@ def r01(h):
             h.texto(xx, yf, " · ", 1.95)
             xx += MEDIR.ancho(" · ", 1.95, MONO)
     # las técnicas por dominio: planta
-    yv = yf + 9
+    yv = yf + 7.5
     h.llamada(x + 4.5, yv, 2, "R-01", "LAS TÉCNICAS, POR DOMINIO · PLANTA",
               "41 del reel y 7 que se suman; lo que se deja cae por el desagüe")
-    tecnicas_por_dominio(h, x, yv + 9, X1 - 2)
+    tecnicas_por_dominio(h, x, yv + 7.5, X1 - 2)
     c = T.contar()
     sirven = c["toma"] + c["cambia"]
     h.columna(TEXTOS["R-01"] + [
@@ -642,10 +676,11 @@ def tecnicas_por_dominio(h, x0, y0, x1):
     sep = 2.6
     w = (x1 - x0 - sep * (n - 1)) / n
     tam_n, tam_d = 2.4, 1.6
-    pad = 1.3
+    pad = 1.0
 
     def alto_celda(nombre, nota, ancho, tn=tam_n, td=tam_d):
         ancho -= 1.4
+        tn, td = max(tn, CHICO), max(td, CHICO)
         ln = cortar(nombre, ancho, tn, SERIF, 400)
         ld = cortar(nota, ancho, td) if nota else []
         return ln, ld, pad + len(ln) * tn * 1.15 + len(ld) * td * 1.28 + pad * 0.6
@@ -699,7 +734,9 @@ def tecnicas_por_dominio(h, x0, y0, x1):
             yy += a + 1.2
     # el fondo y lo que cae
     h.linea((x0 - 1, yfondo), (x1 + 1, yfondo), "linea", "fondo")
-    h.texto(x1, yfondo + 3.1, "fondo ±0 · arriba, lo que se queda; abajo, lo que cae", 1.8, "end", color=GRIS)
+    xf_ = x0 + (len(columnas) - 1) * (w + sep)          # bajo la huella, de la que no cae nada
+    for j, t in enumerate(("fondo ±0:", "arriba, lo que se queda;", "abajo, lo que cae")):
+        h.texto(xf_, yfondo + 4.0 + j * 2.9, t, 1.8, color=GRIS)
     for i, v in enumerate(van):
         if not v:
             continue
@@ -729,7 +766,7 @@ def r02(h):
     x = X0 + 2
     h.llamada(x + 4.5, Y0 + 6.5, 1, "R-02", "CUADRO DE LAS REFERENCIAS",
               "cada fila, una referencia; cada columna, dónde cae en Contenida")
-    xs_tec, xs_ref, xs_arch, xs_visto, xs_col = x + 1, x + 15.5, x + 79, x + 117.5, x + 124.5
+    xs_tec, xs_ref, xs_arch, xs_visto, xs_col = x + 1, x + 15.5, x + 78, x + 117.5, x + 124.5
     xf = X1 - 1
     cols = T.COLUMNAS
     cw = (xf - xs_col) / len(cols)
@@ -747,13 +784,13 @@ def r02(h):
     for i, (c, nombre, cuad) in enumerate(cols):
         h.texto(cxs[i], ycod, c, 1.9 if len(c) < 4 else 1.6, "middle", peso=700)
         h.texto(cxs[i] + 0.65, ycod + 2.0, nombre, 1.75, "end", rot=-90, color=GRIS)
-    ytab = ycod + 19.5
+    ytab = ycod + 21.5
     for xx, t in ((xs_tec, "TÉCNICA"), (xs_ref, "REFERENCIA"), (xs_arch, "DÓNDE"), (xs_visto - 1.2, "VISTO")):
         h.texto(xx, ytab - 2.2, t, 1.75, color=GRIS, espaciado=0.2)
     h.linea((x, ytab - 0.8), (xf, ytab - 0.8), "filete", "textos", w=0.35)
     # las filas, por operación
     y = ytab
-    fila_h, cab_h = 6.55, 7.0
+    fila_h, cab_h = 6.5, 6.9
     for op, O in T.OPERACIONES.items():
         claves = T.de_la_operacion(op)
         yc = y + 4.9
@@ -773,17 +810,14 @@ def r02(h):
                                    no=T.TECNICA[n]["estado"] == "no")
                 xm += wm + 0.8
             h.texto(xs_ref, yb, R["corto"], 2.55, familia=SERIF, peso=400)
-            obra = R["obra"]
-            while MEDIR.ancho(obra, 1.95, SERIF, 400, True) > xs_arch - xs_ref - 3 and len(obra) > 4:
-                obra = obra[:-2].rstrip(" ,;") + "…"
+            obra = acortar(R["obra"], xs_arch - xs_ref - 3, 1.95, SERIF, True)
             h.texto(xs_ref, yb + 2.6, obra, 1.95, familia=SERIF, cursiva=True, color=GRIS)
             nom, url = R["archivo"]
-            nomc = nom if MEDIR.ancho(nom, 1.7, MONO) < xs_visto - xs_arch - 3 else nom[:22].rstrip() + "…"
+            nomc = acortar(nom, xs_visto - xs_arch - 3, 1.7, MONO)
             enlace(h, url, lambda nomc=nomc, yb=yb: h.texto(xs_arch, yb, nomc, 1.7))
             subrayado(h, xs_arch, yb, MEDIR.ancho(nomc, 1.7, MONO))
             lic = R["licencia"]
-            if MEDIR.ancho(lic, 1.45, MONO) > xs_visto - xs_arch - 3:
-                lic = cortar(lic, xs_visto - xs_arch - 3, 1.45)[0] + "…"
+            lic = acortar(lic, xs_visto - xs_arch - 2, 1.45, MONO)          # entera, en su ficha
             h.texto(xs_arch, yb + 2.4, lic, 1.45, color=GRIS)
             casilla(h, xs_visto, yb - 2.1, R["mirada"], 2.5)
             caen = T.columnas_de(k)
@@ -921,15 +955,15 @@ def mec_2(h, x0, y0, x1, y1):
     h.nota((xr - 4.0, yb - t / 2), (xr + 1.0, yb - 5.0), "metal blando", 2.1)
     h.nota((xr - 5.0, yb + 5.0), (xr + 1.0, yb + 7.5), "la base", 2.1)
     # quién aprieta y qué guarda la huella
-    xt = x0 + w * 0.61
+    xt = x0 + w * 0.585
     yt = y0 + 4.5
-    cols = (xt, xt + 17)
-    h.texto(cols[0], yt, "QUIÉN APRIETA", 1.7, color=GRIS, espaciado=0.2)
-    h.texto(cols[1], yt, "QUÉ GUARDA LA HUELLA", 1.7, color=GRIS, espaciado=0.2)
+    cols = (xt, xt + 15.5)
+    h.texto(cols[0], yt, "APRIETA", 1.7, color=GRIS, espaciado=0.2)
+    h.texto(cols[1], yt, "GUARDA LA HUELLA", 1.7, color=GRIS, espaciado=0.2)
     h.linea((xt, yt + 1.2), (x1, yt + 1.2), "filete", "textos")
     filas = [("la mano", "aluminio de cocina", "Contenida, Acción 4"),
              ("la voz", "una hoja de estaño", "el fonógrafo, 1877"),
-             ("un helecho", "una plancha de plomo", "Auer y Bradbury, 1852 (R-05)")]
+             ("un helecho", "una plancha de plomo", "Auer y Bradbury, 1852")]
     for i, (quien, que, donde) in enumerate(filas):
         yy = yt + 5.6 + i * 7.6
         h.texto(cols[0], yy, quien, 2.4, familia=SERIF, peso=500 if i == 0 else 400)
@@ -994,7 +1028,7 @@ def mec_5(h, x0, y0, x1, y1):
     cw, ch, sep = 6.4, 5.8, 1.4
     yb = min(y1 - 9, y0 + 14 + 4 * ch + 8)
     xb = x0 + 5
-    dedos = [("pulgar", 2), ("índice", 3), ("medio", 3), ("anular", 3), ("meñique", 3)]
+    dedos = [("pul.", 2), ("índ.", 3), ("med.", 3), ("anu.", 3), ("meñ.", 3)]
     for i, (nombre, art) in enumerate(dedos):
         xx = xb + i * (cw + sep)
         for j in range(art + 1):
@@ -1057,7 +1091,7 @@ def mec_6(h, x0, y0, x1, y1):
         if i:
             for u, v in ((0, 0), (W, 0), (W, D), (0, D)):
                 h.linea(p(u, v, i - 1), p(u, v, i), "aux", "aux")
-    xt = x0 + 6 + W + dx + 26
+    xt = x0 + 6 + W + dx + 31
     ancho = x1 - xt - 1
     yy = renglones(h, xt, y0 + 3.0, cortar("la misma letra, varias manos: los estados, uno sobre otro (10, §10.6)",
                                            ancho, 2.1), 2.1, inter=1.3)
@@ -1185,8 +1219,8 @@ def mec_9(h, x0, y0, x1, y1):
     h.texto(xt, gy0 + 2.6, "un verso, en el fondo de la piscina:", 2.0)
     h.texto(xt, gy0 + 5.4, "una placa por azulejo y un azulejo", 2.0)
     h.texto(xt, gy0 + 8.2, "vacío entre palabras (Acción 11)", 2.0)
-    h.texto(xt, gy0 + 13.0, "el recorrido: si la pared no alcanza,", 1.9, color=GRIS)
-    h.texto(xt, gy0 + 15.8, "el verso dobla la esquina", 1.9, color=GRIS)
+    h.texto(xt, gy0 + 13.0, "si la pared no alcanza, el verso", 1.9, color=GRIS)
+    h.texto(xt, gy0 + 15.8, "dobla la esquina", 1.9, color=GRIS)
     h.texto(xt, gy0 + 20.6, "Feuillet, 1701: la página escribe", 1.9, color=GRIS)
     h.texto(xt, gy0 + 23.4, "el recorrido de quien baila", 1.9, color=GRIS)
     h.texto(gx0, gy0 + nfil * t + 6.4, "termina y empieza: después de componer, se distribuye y se vuelve a empezar",
@@ -1365,8 +1399,8 @@ def mec_14(h, x0, y0, x1, y1):
     h.nota((cx0 + ancho * 0.62, cy0 + alto * 0.42), (xt, cy0 + 3.5), "no se dibuja: se hace", 2.0)
     yy = renglones(h, xt + 2.2, cy0 + 8.6, ["con los dedos, sin punzón", "(Acción 7); la forma la decide",
                                            "quien la hace"], 2.0, color=GRIS)
-    h.texto(xt + 2.2, yy + 1.6, "Bulwer, 1644: el gesto es un signo", 1.9)
-    h.texto(xt + 2.2, yy + 4.4, "Bonet, 1620: un alfabeto de una mano", 1.9)
+    h.texto(xt + 2.2, yy + 1.6, "Bulwer, 1644: es un signo", 1.9)
+    h.texto(xt + 2.2, yy + 4.4, "Bonet, 1620: un alfabeto", 1.9)
 
 
 def vasija(h, cx, ytop, ancho, alto, tipo="contorno", w=0.4, color=None):
@@ -1424,16 +1458,31 @@ def mec_16(h, x0, y0, x1, y1):
     yl = y0 + 27
     h.texto(x0 + 2, yl, "h. 1650: lo blando,", 1.9, color=GRIS)
     h.texto(x0 + 2, yl + 2.8, "como ornamento", 1.9, color=GRIS)
-    # el terminal que mira abajo, con su gota
-    xt0, xt1, yt = x0 + 36, x0 + 56, y0 + 8
-    h.add("cuerpo", f'<path d="M{f(xt0)},{f(yt)} H{f(xt1)} V{f(yt + 4.0)} H{f(xt0)}" fill="url(#metal)" '
-                    f'{estilo("contorno", w=0.4)[11:]}/>')
-    g = gota(xt1 - 2.4, yt + 4.0 + 2.2 * 1.9 - 0.1, 2.2)
+    # el terminal que mira abajo: el trazo mismo engorda y se cierra en gota (P-06), no lleva nada colgado
+    xt0, yt = x0 + 36, y0 + 11
+    eje = [(xt0 + 14 + 6.5 * math.cos(a), yt + 1.5 + 6.5 * math.sin(a)) for a in np.linspace(-math.pi / 2, 0.26, 40)]
+    eje = [(xt0, yt - 5.0)] + eje
+    lado_a, lado_b, largo = [], [], [0.0]
+    for p, q in zip(eje, eje[1:]):
+        largo.append(largo[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    for i, p in enumerate(eje):
+        q0, q1 = eje[max(0, i - 1)], eje[min(len(eje) - 1, i + 1)]
+        m = math.hypot(q1[0] - q0[0], q1[1] - q0[1])
+        nx, ny = -(q1[1] - q0[1]) / m, (q1[0] - q0[0]) / m
+        t = max(0.0, (largo[i] - 0.5 * largo[-1]) / (0.5 * largo[-1]))
+        t = t * t * (3 - 2 * t)
+        lado_a.append((p[0] - nx * 1.9, p[1] - ny * 1.9))                       # afuera: el trazo
+        lado_b.append((p[0] + nx * (1.9 + 1.5 * t), p[1] + ny * (1.9 + 1.5 * t)))  # adentro, abajo: lo que engorda
+    pa, pb = lado_a[-1], lado_b[-1]
+    c, rr = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2), math.hypot(pa[0] - pb[0], pa[1] - pb[1]) / 2
+    a0 = math.atan2(pa[1] - c[1], pa[0] - c[0])
+    tapa = [(c[0] + rr * math.cos(a0 + u), c[1] + rr * math.sin(a0 + u)) for u in np.linspace(0, math.pi, 24)]
+    g = lado_a + tapa + lado_b[::-1]
     h.relleno("M" + " L".join(f"{f(a)},{f(b)}" for a, b in g) + " Z", "url(#metal)", "cuerpo")
     h.poli(g, "contorno", "cuerpo", cerrado=True, w=0.4)
-    h.gravedad(xt1 + 9, yt + 9, 3.2)
-    h.texto(xt0, yl, "solo gotea lo que mira", 1.9)
-    h.texto(xt0, yl + 2.8, "abajo (P-07 · 2)", 1.9)
+    h.gravedad(xt0 + 34, yt + 0.5, 3.0)
+    h.texto(xt0, yl, "el trazo que mira abajo", 1.9)
+    h.texto(xt0, yl + 2.8, "engorda y gotea (P-06)", 1.9)
 
 
 def mec_17(h, x0, y0, x1, y1):
@@ -1477,9 +1526,10 @@ def r04(h):
     xm = (xa + xb) / 2
     claves = T.de_la_operacion("agrupar")
     tira = 27
-    hd = min(66, Y1 - 1 - y - alto_rejilla(claves, xa, xb, 3) - 4 - tira - 7)
+    K = 1.28
+    hd = min(66, Y1 - 1 - y - alto_rejilla(claves, xa, xb, 3, K=K) - 4 - tira - 7)
     detalles(h, [(5, xa, y, xm - 3, y + hd), (6, xm + 3, y, xb, y + hd), (7, xa, y + hd + 4, xb, y + hd + 4 + tira)])
-    rejilla_fichas(h, claves, xa, y + hd + tira + 11, xb, 3)
+    rejilla_fichas(h, claves, xa, y + hd + tira + 11, xb, 3, K=K)
     h.columna(TEXTOS["R-04"] + cruces("agrupar"))
 
 
@@ -1488,10 +1538,11 @@ def r05(h):
     xa, xb = X0 + 1, X1 - 1
     xm = (xa + xb) / 2
     claves = T.de_la_operacion("secuenciar")
-    hd = min(64, (Y1 - 1 - y - alto_rejilla(claves, xa, xb, 4) - 4 - 7) / 2)
+    K = 1.12
+    hd = min(64, (Y1 - 1 - y - alto_rejilla(claves, xa, xb, 2, K=K) - 4 - 7) / 2)
     detalles(h, [(8, xa, y, xm - 3, y + hd), (9, xm + 3, y, xb, y + hd),
                  (10, xa, y + hd + 4, xm - 3, y + 2 * hd + 4), (11, xm + 3, y + hd + 4, xb, y + 2 * hd + 4)])
-    rejilla_fichas(h, claves, xa, y + 2 * hd + 11, xb, 4)
+    rejilla_fichas(h, claves, xa, y + 2 * hd + 11, xb, 2, K=K)
     h.columna(TEXTOS["R-05"] + cruces("secuenciar"))
 
 
@@ -1629,7 +1680,7 @@ def r08(h):
         h.texto(cx - 1.0, yy + 1.8, f"→ {col}", 2.0, color=VIOLETA)
     y += ch + 22
     # dónde seguir buscando
-    h.llamada(x + 4.5, y, 3, "R-08", "DÓNDE SEGUIR BUSCANDO", "los archivos: queda el enlace, nada se baja")
+    h.llamada(x + 4.5, y, 3, "R-08", "DÓNDE SEGUIR BUSCANDO", "los archivos: queda el enlace, nada se sube")
     y += 9.5
     for nombre, que, url in T.ARCHIVOS:
         enlace(h, url, lambda nombre=nombre, y=y: h.texto(x, y, nombre, 2.7, familia=SERIF, peso=400))
@@ -1688,6 +1739,10 @@ ARCHIVO_DE = {"pdimagearchive.org": "Public Domain Image Archive", "publicdomain
               "www.firstsounds.org": "First Sounds", "insider.si.edu": "Smithsonian"}
 
 
+ARCHIVO_CORTO = {"Public Domain Image Archive": "PD Image Archive", "The Public Domain Review": "PD Review",
+                 "Wikipedia y Wikimedia Commons": "Wikimedia", "Wikimedia Commons": "Wikimedia"}
+
+
 def anio(k):
     m = re.search(r"\d{4}", T.REFERENCIAS[k]["anio"])
     return int(m.group(0)) if m else 0
@@ -1726,6 +1781,7 @@ def celda_atlas(h, k, x, y, w, alto):
     lineas = cortar(R["corto"], x + w - pad - xt, 2.2, SERIF, 400)[:2]
     yy = renglones(h, xt, y + pad + 2.5, lineas, 2.2, SERIF, 400, inter=1.12)
     archivo = ARCHIVO_DE.get(I["pagina"].split("/")[2], I["pagina"].split("/")[2])
+    archivo = ARCHIVO_CORTO.get(archivo, archivo)
     ya = max(yy, y + pad + 5.2) + 0.2
     enlace(h, I["pagina"], lambda: h.texto(xt, ya, archivo, 1.4, color=GRIS))
     subrayado(h, xt, ya, MEDIR.ancho(archivo, 1.4, MONO), GRIS)
@@ -1743,8 +1799,8 @@ def celda_atlas(h, k, x, y, w, alto):
             yr = arriba - 0.9 if arriba - iy0 > 3.0 else y + alto - pad - 0.8
             h.texto(x + w / 2, yr, "licencia por revisar", 1.3, "middle", color=VIOLETA, fondo=True)
     elif not I.get("descarga", True):
-        renglones(h, x + w / 2, iy0 + ih / 2 - 1.0, ["solo enlace:"] + cortar("es una foto de hoy, no de dominio "
-                                                                          "público", iw - 2, 1.4),
+        renglones(h, x + w / 2, iy0 + ih / 2 - 1.0, ["solo enlace:"] + cortar(I.get("motivo", "es una foto de hoy, "
+                                                                                "no de dominio público"), iw - 2, 1.4),
                   1.4, ancla="middle", color=GRIS, inter=1.3)
     else:
         h.texto(x + w / 2, iy0 + ih / 2, "imagen sin bajar", 1.5, "middle", color=VIOLETA)
@@ -1898,8 +1954,8 @@ def r09(h):
     xi = XA + 118
     titulo_seccion(h, xi, yl, "Las imágenes", 278 - xi)
     faltan = [k for k in T.REFERENCIAS if T.IMAGENES[k].get("descarga", True) and not archivo_imagen(k)]
-    textos = ["**Solo de dominio público,** cada una con su archivo, enlazado en su celda. Van en tinta sobre papel, "
-              "como el resto de las láminas: el color es material (03, §3.9). Las fotos de hoy quedan como enlace: "
+    textos = ["**Solo de dominio público,** cada una con su archivo (PD: Public Domain), enlazado en su celda. Van en tinta sobre papel, "
+              "como el resto de las láminas: el color es material (03, §3.9). Quedan como enlace: "
               + "; ".join(f"{a}, {q}" for a, q in T.SOLO_ENLACE) + "."]
     if faltan:
         textos.append(f"**Faltan {len(faltan)} imágenes.** Cada celda vacía espera la suya: las baja "
@@ -1980,7 +2036,7 @@ def main():
     for i, (cod, tit, sub, nombre) in enumerate(LAMINAS):
         if args.solo and cod != args.solo:
             continue
-        h = Hoja(cod, tit, sub, "sin escala", i + 1, len(LAMINAS), serie=SERIE, fecha=FECHA.get(cod, "17.10.2026"),
+        h = Hoja(cod, tit, sub, "sin escala", i + 1, len(LAMINAS), serie=SERIE, fecha=FECHA, revision=REVISION,
                  pie=PIE_ATLAS if cod == "R-09" else PIE, unidades="—", columna=cod != "R-09")
         FUNCIONES[cod](h)
         h.marco()

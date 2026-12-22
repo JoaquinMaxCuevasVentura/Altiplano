@@ -47,7 +47,7 @@ El objeto de origen es ilegible, su registro es una hipótesis y lo que codifica
 
 - en la Kochamama, el Personaje Frontal aparece dos veces: **uno en el pecho y otro en la espalda**. Rima con las puertas del pecho y la espalda (D4);
 - en sus personajes de perfil aparecen **cabezas de pez de perfil** (lo que tu texto llama el signo «pez», todavía sin verificar en Posnansky);
-- las figuras enfrentadas tienen **dobles opuestos con variaciones**: casi nunca son idénticas.
+- las figuras enfrentadas tienen un **doble opuesto**, que a veces es idéntico y a veces varía. En la Puerta del Sol son siempre idénticos; en la Kochamama y en el monolito Bennett aparecen también las variaciones.
 
 ## 1.3. Las decisiones
 

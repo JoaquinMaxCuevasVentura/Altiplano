@@ -1,6 +1,6 @@
 <svg text-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm">
 <title>Contenida · R-08 · Lo que queda afuera</title>
-<defs><style>@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-500-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-700-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-italic.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}</style><pattern id="metal" patternUnits="userSpaceOnUse" width="1.1" height="1.1" patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#e2e0d9"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#a9a69d" stroke-width="0.16"/></pattern><pattern id="metal_r" patternUnits="userSpaceOnUse" width="1.1" height="1.1" patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#ebe6ef"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#b9a9c9" stroke-width="0.16"/></pattern><pattern id="blanda" patternUnits="userSpaceOnUse" width="2.2" height="2.2"><rect width="2.2" height="2.2" fill="#f6f4ee"/><circle cx="0.55" cy="0.55" r="0.22" fill="#9a968d"/><circle cx="1.65" cy="1.65" r="0.22" fill="#9a968d"/></pattern></defs>
+<defs><style>@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-500-normal.woff2) format("woff2"),url(../fuentes/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-300-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic}@font-face{font-family:"Newsreader";src:url(../../laminas/fuentes/newsreader-latin-400-italic.woff2) format("woff2"),url(../fuentes/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-700-normal.woff2) format("woff2"),url(../fuentes/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal}@font-face{font-family:"Courier Prime";src:url(../../laminas/fuentes/courier-prime-latin-400-italic.woff2) format("woff2"),url(../fuentes/courier-prime-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}</style></defs>
 <rect width="420" height="297" fill="#f6f4ee"/>
 
 <path d="M39.968,93.807 H33.136 V75.4 H48.753 V93.807 H41.921" fill="none" stroke="#1d1c1a" stroke-width="0.35" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -34,7 +34,7 @@
 <circle cx="31.5" cy="21.5" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.3" y1="21.5" x2="35.7" y2="21.5" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="31.5" y="20.5" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">1</text>
-<text x="31.5" y="24.5" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
+<text x="31.5" y="24.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="38.2" y="20.9" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">LO QUE SE DEJÓ AFUERA, A PROPÓSITO</text>
 <line x1="38.2" y1="22.3" x2="104.46" y2="22.3" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.2" y="25.7" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">cada cosa con su corte y su razón</text>
@@ -61,135 +61,136 @@
 <circle cx="31.5" cy="66.4" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.3" y1="66.4" x2="35.7" y2="66.4" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="31.5" y="65.4" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">2</text>
-<text x="31.5" y="69.4" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
+<text x="31.5" y="69.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="38.2" y="65.8" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">LO QUE SE BUSCÓ Y NO APARECIÓ</text>
 <line x1="38.2" y1="67.2" x2="94.716" y2="67.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.2" y="70.6" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">una celda vacía cada uno; a puntos, dónde caería</text>
-<text x="40.944" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Visible Speech, de</text>
-<text x="40.944" y="100.244" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Melville Bell</text>
-<rect x="35.289" y="101.682" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M36.738,105.682 H35.289 V101.682 H38.6 V105.682 H37.151" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="36.944" y="104.286" font-family="Courier Prime" font-size="1.68" font-weight="700" fill="#4a2470" text-anchor="middle">11</text>
-<text x="39.944" y="104.482" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
-<text x="68.833" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">la imprenta de la</text>
-<text x="68.833" y="100.244" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Encyclopédie</text>
-<rect x="63.178" y="101.682" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M64.626,105.682 H63.178 V101.682 H66.489 V105.682 H65.04" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="64.833" y="104.402" font-family="Courier Prime" font-size="2" font-weight="700" fill="#4a2470" text-anchor="middle">5</text>
-<text x="67.833" y="104.482" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A5</text>
-<text x="96.722" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">los frotados de latón</text>
-<rect x="91.067" y="99.244" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M92.515,103.244 H91.067 V99.244 H94.377 V103.244 H92.929" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="92.722" y="101.964" font-family="Courier Prime" font-size="2" font-weight="700" fill="#4a2470" text-anchor="middle">1</text>
-<text x="95.722" y="102.044" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A1</text>
-<text x="124.611" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">el armonógrafo</text>
-<rect x="118.956" y="99.244" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M120.404,103.244 H118.956 V99.244 H122.266 V103.244 H120.818" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="120.611" y="101.849" font-family="Courier Prime" font-size="1.68" font-weight="700" fill="#4a2470" text-anchor="middle">12</text>
-<text x="123.611" y="102.044" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
-<text x="152.5" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">el fonodeik de Dayton</text>
-<text x="152.5" y="100.244" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Miller</text>
-<rect x="146.845" y="101.682" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M148.293,105.682 H146.845 V101.682 H150.155 V105.682 H148.707" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="148.5" y="104.286" font-family="Courier Prime" font-size="1.68" font-weight="700" fill="#4a2470" text-anchor="middle">12</text>
-<text x="151.5" y="104.482" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
-<text x="180.389" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">las sombras chinescas</text>
-<text x="180.389" y="100.244" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">de Bursill</text>
-<rect x="174.734" y="101.682" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M176.182,105.682 H174.734 V101.682 H178.044 V105.682 H176.596" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="176.389" y="104.286" font-family="Courier Prime" font-size="1.68" font-weight="700" fill="#4a2470" text-anchor="middle">14</text>
-<text x="179.389" y="104.482" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A7</text>
-<text x="208.278" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">la retícula del Romain</text>
-<text x="208.278" y="100.244" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">du roi</text>
-<rect x="202.623" y="101.682" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M204.071,105.682 H202.623 V101.682 H205.933 V105.682 H204.485" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="204.278" y="104.402" font-family="Courier Prime" font-size="2" font-weight="700" fill="#4a2470" text-anchor="middle">5</text>
-<text x="207.278" y="104.482" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
-<text x="236.167" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Geoffroy Tory</text>
-<rect x="230.511" y="99.244" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M231.96,103.244 H230.511 V99.244 H233.822 V103.244 H232.374" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="232.167" y="101.964" font-family="Courier Prime" font-size="2" font-weight="700" fill="#4a2470" text-anchor="middle">6</text>
-<text x="235.167" y="102.044" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
-<text x="264.056" y="97.807" font-family="Courier Prime" font-size="1.95" font-weight="400" fill="#1d1c1a" text-anchor="middle">Joseph Moxon</text>
-<rect x="258.4" y="99.244" width="3.31" height="4" fill="#f6f4ee"/>
-<path d="M259.849,103.244 H258.4 V99.244 H261.711 V103.244 H260.262" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="260.056" y="101.964" font-family="Courier Prime" font-size="2" font-weight="700" fill="#4a2470" text-anchor="middle">6</text>
-<text x="263.056" y="102.044" font-family="Courier Prime" font-size="2" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
+<text x="40.944" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Visible Speech, de</text>
+<text x="40.944" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Melville Bell</text>
+<rect x="35.289" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M36.738,106.107 H35.289 V102.107 H38.6 V106.107 H37.151" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36.944" y="104.711" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">11</text>
+<text x="39.944" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
+<text x="68.833" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">la imprenta de la</text>
+<text x="68.833" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Encyclopédie</text>
+<rect x="63.178" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M64.626,106.107 H63.178 V102.107 H66.489 V106.107 H65.04" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.833" y="104.827" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">5</text>
+<text x="67.833" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A5</text>
+<text x="96.722" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">los frotados de</text>
+<text x="96.722" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">latón</text>
+<rect x="91.067" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M92.515,106.107 H91.067 V102.107 H94.377 V106.107 H92.929" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92.722" y="104.827" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">1</text>
+<text x="95.722" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A1</text>
+<text x="124.611" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">el armonógrafo</text>
+<rect x="118.956" y="99.457" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M120.404,103.457 H118.956 V99.457 H122.266 V103.457 H120.818" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120.611" y="102.061" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">12</text>
+<text x="123.611" y="102.257" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
+<text x="152.5" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">el fonodeik de</text>
+<text x="152.5" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Dayton Miller</text>
+<rect x="146.845" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M148.293,106.107 H146.845 V102.107 H150.155 V106.107 H148.707" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="148.5" y="104.711" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">12</text>
+<text x="151.5" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A10</text>
+<text x="180.389" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">las sombras</text>
+<text x="180.389" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">chinescas de Bursill</text>
+<rect x="174.734" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M176.182,106.107 H174.734 V102.107 H178.044 V106.107 H176.596" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176.389" y="104.711" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">14</text>
+<text x="179.389" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A7</text>
+<text x="208.278" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">la retícula del</text>
+<text x="208.278" y="100.457" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Romain du roi</text>
+<rect x="202.623" y="102.107" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M204.071,106.107 H202.623 V102.107 H205.933 V106.107 H204.485" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204.278" y="104.827" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">5</text>
+<text x="207.278" y="104.907" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
+<text x="236.167" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Geoffroy Tory</text>
+<rect x="230.511" y="99.457" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M231.96,103.457 H230.511 V99.457 H233.822 V103.457 H232.374" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232.167" y="102.177" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">6</text>
+<text x="235.167" y="102.257" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
+<text x="264.056" y="97.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">Joseph Moxon</text>
+<rect x="258.4" y="99.457" width="3.31" height="4" fill="#f6f4ee"/>
+<path d="M259.849,103.457 H258.4 V99.457 H261.711 V103.457 H260.262" fill="none" stroke="#4a2470" stroke-width="0.28" stroke-dasharray="0.08 0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260.056" y="102.177" font-family="Courier Prime" font-size="2.12" font-weight="700" fill="#4a2470" text-anchor="middle">6</text>
+<text x="263.056" y="102.257" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#4a2470" text-anchor="start">→ A3</text>
 <circle cx="31.5" cy="115.807" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.3" y1="115.807" x2="35.7" y2="115.807" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="31.5" y="114.807" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">3</text>
-<text x="31.5" y="118.807" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
+<text x="31.5" y="118.807" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="38.2" y="115.207" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">DÓNDE SEGUIR BUSCANDO</text>
 <line x1="38.2" y1="116.607" x2="79.125" y2="116.607" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="38.2" y="120.007" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">los archivos: queda el enlace, nada se baja</text>
+<text x="38.2" y="120.007" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">los archivos: queda el enlace, nada se sube</text>
 <a href="https://publicdomainreview.org/" target="_blank">
 <text x="27" y="125.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">The Public Domain Review</text>
 </a>
-<text x="105" y="125.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">colecciones y ensayos; etiquetas alphabet, hand gestures, cymatics, recording</text>
+<text x="105" y="125.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">colecciones y ensayos; etiquetas alphabet, hand gestures, cymatics, recording</text>
 <a href="https://publicdomainreview.org/" target="_blank">
-<text x="278" y="125.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">publicdomainreview.org</text>
+<text x="278" y="125.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">publicdomainreview.org</text>
 </a>
 <line x1="27" y1="127.207" x2="278" y2="127.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://pdimagearchive.org/infinite-view/" target="_blank">
 <text x="27" y="131.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Public Domain Image Archive</text>
 </a>
-<text x="105" y="131.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">imágenes sueltas, con su libro y su año</text>
+<text x="105" y="131.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">imágenes sueltas, con su libro y su año</text>
 <a href="https://pdimagearchive.org/infinite-view/" target="_blank">
-<text x="278" y="131.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">pdimagearchive.org/infinite-view</text>
+<text x="278" y="131.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">pdimagearchive.org/infinite-view</text>
 </a>
 <line x1="27" y1="133.207" x2="278" y2="133.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://wellcomecollection.org/" target="_blank">
 <text x="27" y="137.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Wellcome Collection</text>
 </a>
-<text x="105" y="137.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">libros enteros de dominio público: Bonet, Haüy</text>
+<text x="105" y="137.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">libros enteros de dominio público: Bonet, Haüy</text>
 <a href="https://wellcomecollection.org/" target="_blank">
-<text x="278" y="137.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">wellcomecollection.org</text>
+<text x="278" y="137.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">wellcomecollection.org</text>
 </a>
 <line x1="27" y1="139.207" x2="278" y2="139.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://www.firstsounds.org/" target="_blank">
 <text x="27" y="143.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">First Sounds y Library of Congress</text>
 </a>
-<text x="105" y="143.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">los fonautogramas: la voz escrita antes de oírse</text>
+<text x="105" y="143.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">los fonautogramas: la voz escrita antes de oírse</text>
 <a href="https://www.firstsounds.org/" target="_blank">
-<text x="278" y="143.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">www.firstsounds.org</text>
+<text x="278" y="143.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">www.firstsounds.org</text>
 </a>
 <line x1="27" y1="145.207" x2="278" y2="145.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://insider.si.edu/" target="_blank">
 <text x="27" y="149.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Smithsonian</text>
 </a>
-<text x="105" y="149.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">las grabaciones del Volta Laboratory, leídas con luz</text>
+<text x="105" y="149.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">las grabaciones del Volta Laboratory, leídas con luz</text>
 <a href="https://insider.si.edu/" target="_blank">
-<text x="278" y="149.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">insider.si.edu</text>
+<text x="278" y="149.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">insider.si.edu</text>
 </a>
 <line x1="27" y1="151.207" x2="278" y2="151.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://aphmuseum.org/" target="_blank">
 <text x="27" y="155.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Perkins y APH Museum</text>
 </a>
-<text x="105" y="155.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">libros en relieve de 1786 a 1924</text>
+<text x="105" y="155.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">libros en relieve de 1786 a 1924</text>
 <a href="https://aphmuseum.org/" target="_blank">
-<text x="278" y="155.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">aphmuseum.org</text>
+<text x="278" y="155.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">aphmuseum.org</text>
 </a>
 <line x1="27" y1="157.207" x2="278" y2="157.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://www.rijksmuseum.nl/" target="_blank">
 <text x="27" y="161.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Rijksmuseum</text>
 </a>
-<text x="105" y="161.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">grabados con licencia CC0</text>
+<text x="105" y="161.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">grabados con licencia CC0</text>
 <a href="https://www.rijksmuseum.nl/" target="_blank">
-<text x="278" y="161.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">www.rijksmuseum.nl</text>
+<text x="278" y="161.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">www.rijksmuseum.nl</text>
 </a>
 <line x1="27" y1="163.207" x2="278" y2="163.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <a href="https://gutenberg.org/" target="_blank">
 <text x="27" y="167.307" font-family="Newsreader" font-size="2.7" font-weight="400" fill="#1d1c1a" text-anchor="start">Project Gutenberg</text>
 </a>
-<text x="105" y="167.307" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">textos de libros antiguos, como el de Haüy</text>
+<text x="105" y="167.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">textos de libros antiguos, como el de Haüy</text>
 <a href="https://gutenberg.org/" target="_blank">
-<text x="278" y="167.307" font-family="Courier Prime" font-size="1.8" font-weight="400" fill="#6d6a63" text-anchor="end">gutenberg.org</text>
+<text x="278" y="167.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="end">gutenberg.org</text>
 </a>
 <line x1="27" y1="169.207" x2="278" y2="169.207" fill="none" stroke="#9a968d" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="31.5" cy="179.307" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.3" y1="179.307" x2="35.7" y2="179.307" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="31.5" y="178.307" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">4</text>
-<text x="31.5" y="182.307" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
+<text x="31.5" y="182.307" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="38.2" y="178.707" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">PENDIENTES</text>
 <line x1="38.2" y1="180.107" x2="57.688" y2="180.107" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.2" y="183.507" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">para la mano: la casilla, con fecha</text>
@@ -208,7 +209,7 @@
 <circle cx="31.5" cy="222.117" r="4.2" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="27.3" y1="222.117" x2="35.7" y2="222.117" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="31.5" y="221.117" font-family="Courier Prime" font-size="3" font-weight="700" fill="#1d1c1a" text-anchor="middle">5</text>
-<text x="31.5" y="225.117" font-family="Courier Prime" font-size="1.9" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
+<text x="31.5" y="225.117" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="38.2" y="221.517" font-family="Courier Prime" font-size="3" font-weight="700" letter-spacing="0.15" fill="#1d1c1a" text-anchor="start">CÓMO ENTRA UNA REFERENCIA NUEVA</text>
 <line x1="38.2" y1="222.917" x2="98.614" y2="222.917" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="38.2" y="226.317" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">los pasos del reel, a la medida de Contenida</text>
@@ -264,61 +265,63 @@
 <text x="295.6" y="75.165" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">Lo que falta también se ve.</tspan></text>
 <path d="M291.5,79.46 L294,81.96 L291.5,84.46 L289,81.96 Z" fill="#f6f4ee" stroke="#4a2470" stroke-width="0.3"/>
 <text x="291.5" y="82.81" font-family="Courier Prime" font-size="2.35" font-weight="700" fill="#4a2470" text-anchor="middle">3</text>
-<text x="295.6" y="82.76" font-family="Courier Prime" font-size="2.3" font-weight="700" letter-spacing="0.1" fill="#1d1c1a" text-anchor="start">NADA SE BAJA</text>
-<text x="295.6" y="87.56" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La decisión.</tspan><tspan font-weight="300"> De los archivos queda el enlace: nada se descarga ni se sube. </tspan><tspan font-weight="500">Por qué.</tspan><tspan font-weight="300"> Lo ajeno se</tspan></text>
-<text x="295.6" y="91.355" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">cita (06, §6.4). Como en la piscina, no se saca nada (03, §3.2, regla 9).</tspan></text>
-<text x="299" y="96.35" font-family="Newsreader" font-size="2.86" font-weight="400" font-style="italic" fill="#1d1c1a" text-anchor="start">Nos fuimos con las manos secas,</text>
-<text x="299" y="100.068" font-family="Newsreader" font-size="2.86" font-weight="400" font-style="italic" fill="#1d1c1a" text-anchor="start">que es como se sale de todas las ruinas.</text>
-<text x="289" y="107.086" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">LO QUE DICE LO QUE FALTA</text>
-<line x1="289" y1="108.186" x2="405" y2="108.186" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="289" y="113.986" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">De las 9 búsquedas que no dieron nada, caerían 3 en A10 (dar voz), 3 en A3 (calcar), 1 en A5 (llenar la</tspan></text>
-<text x="289" y="117.781" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">caja), 1 en A1 (medir y frotar), 1 en A7 (el signo final). La voz y el calco son los que más esperan: ahí</tspan></text>
-<text x="289" y="121.576" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">conviene seguir buscando, y en la cinta, que no tiene ninguna.</tspan></text>
+<text x="295.6" y="82.76" font-family="Courier Prime" font-size="2.3" font-weight="700" letter-spacing="0.1" fill="#1d1c1a" text-anchor="start">NADA SE SUBE</text>
+<text x="295.6" y="87.56" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="500">La decisión.</tspan><tspan font-weight="300"> De los archivos queda el enlace. Para el atlas (R-09) se bajaron 23 imágenes de</tspan></text>
+<text x="295.6" y="91.355" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">dominio público, a una carpeta que no se sube. Scott y Bell quedan como enlace: su licencia no</tspan></text>
+<text x="295.6" y="95.15" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">deja otra cosa. </tspan><tspan font-weight="500">Por qué.</tspan><tspan font-weight="300"> Lo ajeno se cita (06, §6.4). Como en la piscina, no se saca nada (03, §3.2,</tspan></text>
+<text x="295.6" y="98.945" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">regla 9).</tspan></text>
+<text x="299" y="103.94" font-family="Newsreader" font-size="2.86" font-weight="400" font-style="italic" fill="#1d1c1a" text-anchor="start">Nos fuimos con las manos secas,</text>
+<text x="299" y="107.658" font-family="Newsreader" font-size="2.86" font-weight="400" font-style="italic" fill="#1d1c1a" text-anchor="start">que es como se sale de todas las ruinas.</text>
+<text x="289" y="114.676" font-family="Courier Prime" font-size="2.45" font-weight="700" letter-spacing="0.35" fill="#1d1c1a" text-anchor="start">LO QUE DICE LO QUE FALTA</text>
+<line x1="289" y1="115.776" x2="405" y2="115.776" fill="none" stroke="#1d1c1a" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="289" y="121.576" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">De las 9 búsquedas que no dieron nada, caerían 3 en A10 (dar voz), 3 en A3 (calcar), 1 en A5 (llenar la</tspan></text>
+<text x="289" y="125.371" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">caja), 1 en A1 (medir y frotar), 1 en A7 (el signo final). La voz y el calco son los que más esperan: ahí</tspan></text>
+<text x="289" y="129.166" font-family="Newsreader" font-size="2.75" fill="#1d1c1a" xml:space="preserve"><tspan font-weight="300">conviene seguir buscando, y en la cinta, que no tiene ninguna.</tspan></text>
 <rect x="20" y="10" width="390" height="277" fill="none" stroke="#1d1c1a" stroke-width="0.7" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="52.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
-<text x="52.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
+<text x="52.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
+<text x="52.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">1</text>
 <line x1="85" y1="10" x2="85" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="85" y1="287" x2="85" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="117.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
-<text x="117.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
+<text x="117.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
+<text x="117.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">2</text>
 <line x1="150" y1="10" x2="150" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="150" y1="287" x2="150" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="182.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
-<text x="182.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
+<text x="182.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
+<text x="182.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">3</text>
 <line x1="215" y1="10" x2="215" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="215" y1="287" x2="215" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="247.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
-<text x="247.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
+<text x="247.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
+<text x="247.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">4</text>
 <line x1="280" y1="10" x2="280" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="280" y1="287" x2="280" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="312.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
-<text x="312.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
+<text x="312.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
+<text x="312.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">5</text>
 <line x1="345" y1="10" x2="345" y2="7" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="345" y1="287" x2="345" y2="290" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="377.5" y="8.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
-<text x="377.5" y="291.5" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
-<text x="15.5" y="38.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
-<text x="414.5" y="38.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
+<text x="377.5" y="8.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
+<text x="377.5" y="291.5" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">6</text>
+<text x="15.5" y="38.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
+<text x="414.5" y="38.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">A</text>
 <line x1="20" y1="65" x2="17" y2="65" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="65" x2="413" y2="65" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="93.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
-<text x="414.5" y="93.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
+<text x="15.5" y="93.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
+<text x="414.5" y="93.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">B</text>
 <line x1="20" y1="120" x2="17" y2="120" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="120" x2="413" y2="120" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="148.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
-<text x="414.5" y="148.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
+<text x="15.5" y="148.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
+<text x="414.5" y="148.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">C</text>
 <line x1="20" y1="175" x2="17" y2="175" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="175" x2="413" y2="175" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="203.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
-<text x="414.5" y="203.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
+<text x="15.5" y="203.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
+<text x="414.5" y="203.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">D</text>
 <line x1="20" y1="230" x2="17" y2="230" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="230" x2="413" y2="230" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="258.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
-<text x="414.5" y="258.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
+<text x="15.5" y="258.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
+<text x="414.5" y="258.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">E</text>
 <line x1="20" y1="285" x2="17" y2="285" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="410" y1="285" x2="413" y2="285" fill="none" stroke="#1d1c1a" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="15.5" y="313.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
-<text x="414.5" y="313.2" font-family="Courier Prime" font-size="2" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
+<text x="15.5" y="313.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
+<text x="414.5" y="313.2" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#6d6a63" text-anchor="middle">F</text>
 <line x1="210" y1="0" x2="210" y2="10" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="210" y1="287" x2="210" y2="297" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <line x1="0" y1="148.5" x2="20" y2="148.5" fill="none" stroke="#1d1c1a" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -337,20 +340,20 @@
 <text x="397" y="244.2" font-family="Courier Prime" font-size="7" font-weight="700" fill="#1d1c1a" text-anchor="middle">R-08</text>
 <text x="286.5" y="253.6" font-family="Newsreader" font-size="5" font-weight="400" fill="#1d1c1a" text-anchor="start">Lo que queda afuera</text>
 <text x="286.5" y="258.6" font-family="Courier Prime" font-size="2.3" font-weight="400" fill="#6d6a63" text-anchor="start">lo dejado, lo no encontrado y lo pendiente</text>
-<text x="397" y="250" font-family="Courier Prime" font-size="1.8" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="middle">HOJA</text>
+<text x="397" y="250" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="middle">HOJA</text>
 <text x="397" y="256.8" font-family="Courier Prime" font-size="3.6" font-weight="400" fill="#1d1c1a" text-anchor="middle">9 / 10</text>
-<text x="285.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">ESCALA</text>
+<text x="285.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">ESCALA</text>
 <text x="285.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">sin escala</text>
-<text x="315.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">UNIDADES</text>
+<text x="315.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">UNIDADES</text>
 <text x="315.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">—</text>
-<text x="349.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FECHA</text>
-<text x="349.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">17.10.2026</text>
-<text x="381.6" y="264.2" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FORMATO</text>
+<text x="349.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FECHA · REV.</text>
+<text x="349.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">17.10 · 22.12.2026</text>
+<text x="381.6" y="264.2" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">FORMATO</text>
 <text x="381.6" y="269.4" font-family="Courier Prime" font-size="2.5" font-weight="400" fill="#1d1c1a" text-anchor="start">A3 · 420 × 297</text>
-<text x="285.6" y="275.4" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">DIBUJÓ</text>
-<text x="300" y="275.4" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">la máquina, desde las fichas de 10, sin ver las imágenes</text>
-<text x="285.6" y="279.6" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">MIRA</text>
-<text x="300" y="279.6" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">la mano: cada imagen en su archivo (10, §10.11)</text>
-<text x="285.6" y="283.8" font-family="Courier Prime" font-size="1.7" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">NOTA</text>
-<text x="300" y="283.8" font-family="Courier Prime" font-size="2.1" font-weight="400" fill="#1d1c1a" text-anchor="start">se dibuja el mecanismo, no la imagen: nada pasa a la letra</text>
+<text x="285.6" y="275.4" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">DIBUJÓ</text>
+<text x="300" y="275.4" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la máquina, desde las fichas de 10; las imágenes, en R-09</text>
+<text x="285.6" y="279.6" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">MIRA</text>
+<text x="300" y="279.6" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">la mano: cada imagen en su archivo (10, §10.11)</text>
+<text x="285.6" y="283.8" font-family="Courier Prime" font-size="2.12" font-weight="400" letter-spacing="0.2" fill="#6d6a63" text-anchor="start">NOTA</text>
+<text x="300" y="283.8" font-family="Courier Prime" font-size="2.12" font-weight="400" fill="#1d1c1a" text-anchor="start">se dibuja el mecanismo, no la imagen: nada pasa a la letra</text>
 </svg>

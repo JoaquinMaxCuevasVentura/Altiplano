@@ -49,7 +49,7 @@
 | Estilos | Un archivo por estado: Calco, Placa, Cinta, Frotado 01 … *n*, Agua, Voz | No hay pesos interpolados: si falta el frotado 17, no hay estilo 17 |
 | Superposición | Todos los estilos miden la misma celda: al cambiar de estado el texto no se mueve, y dos estados se pueden superponer (el *Calco* sobre el *Frotado*) | Es lo que hace *History*, de Typotheque, con sus capas (`11`, §11.3). Aquí sale sola de la regla de una letra por celda |
 | Nodos por signo | Se fija un tope antes de dibujar, y se prueba con una sola placa escaneada | Una placa tiene miles de irregularidades. *Trixie*, hecha desde una máquina de escribir, tuvo ese problema (`11`, §11.3) |
-| Nombres | Familia tipográfica *Contenida* y subfamilia con el nombre del estado (campos 16 y 17 de la tabla `name`). El campo 2 dice *Regular* porque los sistemas lo exigen | Es el único lugar donde aparece esa palabra: un campo técnico que nadie lee |
+| Nombres | Familia tipográfica *Contenida* y subfamilia con el nombre del estado (campos 16 y 17 de la tabla `name`). El campo 2 de *Calcada* dice *Regular*, porque los sistemas piden uno para agrupar la familia (`08`, §8.4) | Es el único lugar donde aparece esa palabra: un campo técnico. En los menús se lee «Calcada» |
 | Descripción | El colofón de manos completo (campo 10) | La procedencia viaja dentro del archivo |
 | Diseño | Todas las manos de la cadena (campo 9) | — |
 | Fichas | `contenida_fichas.json`, junto a la fuente, y una nota de procedencia en cada glifo | — |

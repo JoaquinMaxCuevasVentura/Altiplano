@@ -37,7 +37,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import binary_fill_holes
 from shapely import affinity
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 
 from comun import (AJUSTES, CELDAS, PX_MM, SALIDA, T, a8, argumento_parametros, azar, caja_tinta, componentes,
@@ -87,7 +87,7 @@ def parametros(e):
     vale el ajuste; el canal se ajusta primero, porque los demás se miden en canales."""
     c = AJUSTES.get("canal", e["canal"])
     P = {
-        "canal": (round(c, 1), "px", "Grosor único del trazo: la media entre el grueso y el fino de la o del pie.",
+        "canal": (round(c, 1), "px", "Grosor único del trazo: la media geométrica entre el grueso y el fino de la o del pie.",
                   "El punzón y la cinta no modulan: no hay contraste de pluma (D2, D12)"),
         "radio_chapa": (round(0.6 * c, 1), "px", "Radio mínimo de toda curva del eje. Mayor que medio canal: "
                         "así el contorno interior nunca se cruza.", "El aluminio se rasga en un ángulo agudo (D2)"),
@@ -104,17 +104,17 @@ def parametros(e):
         "facetas": (3, "", "Planos de cada fuste.", "La placa cambia de plano al apoyarse en el cuerpo (D3, D11)"),
         "quiebre": (1.6, "°", "Cuánto se aparta cada plano del eje: apenas.", "«Moverse como se mueve la piedra, es decir, "
                     "apenas» (D11)"),
-        "asiento_ancho": (round(2.0 * c, 1), "px", "Ancho del pie de cada fuste sobre el fondo.",
+        "asiento_ancho": (round(1.35 * c, 1), "px", "Ancho del pie de cada fuste sobre el fondo, ya gastado.",
                           "El peso se asienta en la tierra; la piedra en pie"),
         "asiento_alto": (round(0.9 * c, 1), "px", "Altura de la curva cóncava con que el fuste se ensancha.", "Ídem"),
         "intemperie": (round(0.12 * c, 1), "px", "Radio con que se gastan todas las esquinas. Arriba no hay remates: "
                        "el fuste termina en un corte.", "«Hoy está muy erosionado y casi no se ven esos detalles» "
                        "(el pie)"),
         "alivio": (round(0.28 * c, 1), "px", "Radio del rebaje en cada encuentro interior en ángulo agudo "
-                   "(k, v, w, x, y, z, 1, 2, 4, 7, « »). Donde el encuentro es tangente no hace falta.",
+                   "(k, v, w, x, y, z, 1, 2, 4, 5, 7, « »). Donde el encuentro es tangente no hace falta.",
                    "Para que el aluminio no se desgarre bajo el punzón (D2)"),
-        "gancho_fin": (105, "°", "Dónde termina el gancho alto antes de dejar caer la gota.",
-                       "Que la gota cuelgue libre, sin tocar la cuenca"),
+        "gancho_fin": (105, "°", "Dónde termina el gancho alto: ahí se junta la gota.",
+                       "Solo gotea lo que mira abajo: a 105° el trazo ya mira al fondo"),
         "gota_masa": (round(1.4 * c, 1), "px", "El ancho al que llega el trazo en un terminal que mira abajo: la gota. "
                       "Un terminal que mira arriba termina en un corte: la gravedad no se da vuelta.",
                       "El líquido que se vierte en la boca y chorrea: corre por el cuerpo y se junta abajo (D16)"),
@@ -125,7 +125,7 @@ def parametros(e):
                       "se achica.", "Lo que chorrea necesita por dónde correr. Tapar es cosa de la cinta (D12), no de la gota"),
         "gota_min": (0.5, "×", "Hasta cuánto se achica la gota antes de no formarse. Sin lugar para caer, "
                      "el terminal queda en un corte.", "Una gota necesita caída"),
-        "sifon": (0.6, "", "Ancho del cuello que une dos cuencas (g, 8), sobre el canal: el único trazo más fino.",
+        "sifon": (0.6, "", "Ancho del cuello que une dos cuencas (g, 8), sobre el canal: el trazo más fino de una letra.",
                   "Vasos comunicantes: el agua que pasa de una cuenca a otra"),
         "cinta": (round(c, 1), "px", "Ancho de la cinta, a la escala en que iguala al canal. Masking blanca, "
                   "tirando a hueso claro.", "La cinta que tapó ojos y boca (D12)"),
@@ -194,14 +194,23 @@ def facetar(p0, p1, n, quiebre, rng):
     return np.array(pts)
 
 
-def asiento(x, fondo, c, ancho, alto, pasos=18):
-    """El pie del fuste: se ensancha hacia el fondo en una curva cóncava."""
+def asiento(x, fondo, c, ancho, alto, gasto, pasos=18):
+    """El pie del fuste: se ensancha hacia el fondo en una curva cóncava, que termina en un canto de
+    dos radios de `gasto`: así la intemperie redondea la punta y no se la come, y el asiento mide lo
+    que dice su parámetro."""
     t = np.linspace(0, 1, pasos)[:, None]
-    P0, P1, P2 = np.array([x - c / 2, fondo - alto]), np.array([x - c / 2, fondo]), np.array([x - ancho / 2, fondo])
-    izq = (1 - t) ** 2 * P0 + 2 * (1 - t) * t * P1 + t ** 2 * P2
+    canto = fondo - 2 * gasto
+    P0, P1, P2 = np.array([x - c / 2, fondo - alto]), np.array([x - c / 2, fondo - 0.45 * alto]), np.array([x - ancho / 2, canto])
+    izq = np.vstack([(1 - t) ** 2 * P0 + 2 * (1 - t) * t * P1 + t ** 2 * P2, [(x - ancho / 2, fondo)]])
     der = izq.copy()
     der[:, 0] = 2 * x - der[:, 0]
     return Polygon(np.vstack([izq, der[::-1]]))
+
+
+def en_eje(eje, y):
+    """La x de un eje que baja, a la altura y."""
+    e = np.asarray(eje, float)
+    return float(np.interp(y, e[:, 1], e[:, 0]))
 
 
 def _aire(contorno, p, c, trazos, propio):
@@ -236,6 +245,10 @@ def gota_que_cae(p, c, P):
     cuello_p = Polygon([(p[0] - c / 2, p[1]), (p[0] + c / 2, p[1]), (centro[0] + cuello / 2, centro[1]),
                         (centro[0] - cuello / 2, centro[1])])
     return unary_union([cuerpo, cuello_p]), (centro[0], centro[1] - masa / 2 + 1.15 * masa)
+
+
+def _largos(pts):
+    return np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
 
 
 def _por_largo(pts, largos):
@@ -364,22 +377,31 @@ class Taller:
         return _astas(self.A[s], y)
 
     # -- el fuste: tres planos; si llega al fondo, se asienta; si no, termina en un corte
-    def fuste(self, G, rng, x, arriba, abajo=None):
+    # antes: el arco del que baja; van en un solo trazo, para que no quede junta
+    def fuste(self, G, rng, x, arriba, abajo=None, antes=None):
         abajo = self.F if abajo is None else abajo
         asienta = abs(abajo - self.F) < 1
         fin = abajo - self.v("asiento_alto") + 2 if asienta else abajo
         eje = facetar((x, arriba), (x, fin), int(self.v("facetas")), self.v("quiebre"), rng)
-        G.trazo(eje)
+        G.trazo(eje if antes is None else np.vstack([antes, eje[1:]]))
         G.nodos += [tuple(p) for p in eje]
         if asienta:
-            G.mas.append(asiento(x, self.F, self.c, self.v("asiento_ancho"), self.v("asiento_alto")))
+            self.asentar(G, x)
             G.marca("asiento", (x, self.F))
         return eje
 
+    def asentar(self, G, x):
+        G.mas.append(asiento(x, self.F, self.c, self.v("asiento_ancho"), self.v("asiento_alto"), self.v("intemperie")))
+
     # -- la cuenca: arriba, el ojo del pie; abajo, pared, fondo plano y desagüe
+    # eje: el del fuste al que se pega; la cuenca sale de donde el fuste está a esa altura, y no deja escalón
     def cuenca(self, G, x_izq, x_der, y_arriba, y_abajo, fuste=None, huecos_arriba=(), ancho_arriba=None,
-               exp=2.0):
+               exp=2.0, eje=None):
         c, k, d, pared = self.c, self.v("trapecio"), self.v("desague"), self.v("pared")
+        if eje is not None and fuste == "der":
+            x_der = en_eje(eje, (y_arriba + y_abajo) / 2)
+        elif eje is not None and fuste == "izq":
+            x_izq = en_eje(eje, (y_arriba + y_abajo) / 2)
         cx, rx = (x_izq + x_der) / 2, (x_der - x_izq) / 2
         cy = (y_arriba + y_abajo) / 2
         arriba = superelipse(cx, cy, rx, cy - y_arriba, exp, 0, 180)
@@ -402,17 +424,36 @@ class Taller:
         return dict(cx=cx, cy=cy, rx=rx, ry=cy - y_arriba, xd=xd)
 
     # -- el hombro: un arco tenso que sale del fuste en su misma dirección y baja como otro fuste
-    def hombro(self, G, rng, x_izq, x_der, y_tope, pie=True):
+    # y: el eje del fuste del que sale (para que el arco siga su quiebre); a ras: el fuste no asoma sobre el arco
+    def hombro(self, G, rng, x_izq, x_der, y_tope, pie=True, eje=None, a_ras=False):
         yt = y_tope + self.c / 2
         ya = yt + self.v("hombro_caida") * (self.F - yt)
+        if eje is not None:
+            x_izq = en_eje(eje, ya)
         arco = superelipse((x_izq + x_der) / 2, ya, (x_der - x_izq) / 2, ya - yt, self.v("hombro"), 180, 0)
+        if eje is not None:
+            self.seguir(arco, eje, x_izq)
         fin = self.F - self.v("asiento_alto") + 2 if pie else self.F
         bajada = facetar((x_der, ya), (x_der, fin), int(self.v("facetas")), self.v("quiebre"), rng)
         G.trazo(np.vstack([arco, bajada[1:]]))
         if pie:
-            G.mas.append(asiento(x_der, self.F, self.c, self.v("asiento_ancho"), self.v("asiento_alto")))
+            self.asentar(G, x_der)
+        if a_ras:
+            self.a_ras(G, eje, arco)
         G.marca("hombro", arco[60])
         return ya
+
+    def seguir(self, arco, eje, x):
+        """El principio de un arco sigue el quiebre de su fuste, y lo suelta en el primer medio canal."""
+        suelta = np.clip(1 - (arco[:, 0] - x) / (self.c / 2), 0, 1)
+        arco[:, 0] += suelta * (np.interp(arco[:, 1], np.asarray(eje)[:, 1], np.asarray(eje)[:, 0]) - x)
+
+    def a_ras(self, G, eje, arco):
+        """La chapa que dobla del fuste al arco sin dejar muesca: el lomo va derecho de la esquina del
+        fuste a lo más alto del arco."""
+        c, alto = self.c, arco[arco[:, 1].argmin()]
+        G.mas.append(Polygon([(eje[0][0], eje[0][1]), (eje[0][0] + c / 2, eje[0][1]), (alto[0], alto[1] - c / 2),
+                              (alto[0], alto[1]), (eje[0][0], alto[1])]))
 
     # -- el gancho: un arco alto que termina mirando abajo; de ahí cuelga la gota
     def gota(self, G, p):
@@ -431,11 +472,15 @@ class Taller:
         else:
             G.marca("sin gota: no tiene dónde caer", p)
             return (float(p[0]), float(p[1]))
-        total = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(eje, axis=0).T))])
+        total = _largos(eje)
         hasta, _ = _por_largo(eje, np.array([total[-1] - corta]))
         eje = np.vstack([eje[total < total[-1] - corta], hasta])   # el trazo llega hasta el centro de la masa
         G.trazos[i] = (eje[::-1] if alreves else eje, ancho)
-        G.mas.append(Polygon(contorno))
+        # la gota y el trazo del que viene se funden: el rincón entre los dos se llena con un radio de 0,35 canales
+        desde = max(total[-1] - self.v("gota_largo") - c, 0)
+        cola = np.vstack([_por_largo(eje, np.array([desde]))[0], eje[1:][_largos(eje)[1:] > desde]])
+        cola = LineString(cola).buffer(c / 2, cap_style="flat")
+        G.mas.append(unary_union([Polygon(contorno).buffer(0), cola]).buffer(0.35 * c).buffer(-0.35 * c))
         G.marca("gota" if k > 0.95 else "gota achicada", fin)
         G.gotas.append(round(float(k), 1))
         return fin
@@ -459,9 +504,8 @@ class Taller:
     def tilde(self, G, x, y):
         """Una gota: la punta arriba, el peso abajo."""
         c = self.c
-        cuerpo = Point(x, y + 0.35 * c).buffer(0.5 * c, 32)
-        punta = Polygon([(x - 0.42 * c, y + 0.2 * c), (x + 0.42 * c, y + 0.5 * c), (x + 0.7 * c, y - 1.2 * c)])
-        G.mas.append(unary_union([cuerpo, punta]))
+        masa = Point(x, y + 0.35 * c).buffer(0.5 * c, 32)
+        G.mas.append(unary_union([masa, Point(x + 0.7 * c, y - 1.2 * c)]).convex_hull)      # de la masa a la punta, sin hombros
         G.trazo([(x, y + 0.35 * c), (x + 0.6 * c, y - 1.0 * c)], 0.001)    # para la cinta: un tramo corto
         G.marca("tilde", (x + 0.7 * c, y - 1.2 * c))
 
@@ -482,6 +526,38 @@ class Taller:
         G.trazo(eje)
         return eje
 
+    def apoyar(self, pts, vertices):
+        """Baja los vértices hasta que la curva redondeada toque el fondo: el radio de la chapa recorta la
+        punta, y sin esto la v y la w quedaban flotando."""
+        pts, fondo = np.array(pts, float), self.F - self.c / 2
+        for _ in range(12):
+            pts[vertices, 1] += fondo - filetear(pts, self.v("radio_chapa"))[:, 1].max()
+        return pts
+
+    def de_esquina(self, xs, fin):
+        """Una recta que sale de la esquina de arriba de un fuste, sin asomar: su lomo pasa por la esquina.
+        Devuelve su encuentro con el eje del fuste y el punto donde empieza el trazo."""
+        c, top, esquina = self.c, np.array([xs, self.B + self.c / 2]), np.array([xs - self.c / 2, self.B])
+        for _ in range(12):
+            d = u(top, fin)
+            n = np.array([-d[1], d[0]])
+            top[1] += ((esquina - top) @ n - c / 2) / n[1]
+        return top, esquina - n * c / 2
+
+    def doblar(self, arco, fin):
+        """Un arco que sigue en su dirección hasta la vertical de fin, dobla con el radio de la chapa y va a fin."""
+        d = arco[-1] - arco[-2]
+        codo = arco[-1] + d * (fin[0] - arco[-1][0]) / d[0]
+        return np.vstack([arco[:-1], filetear([arco[-1], codo, fin], self.v("radio_chapa"))])
+
+    def arco_hacia(self, cx, cy, rx, ry, a0, p, exp, desde=-1, hasta=-88):
+        """Un arco que sale de a0 y termina donde ya apunta a p: de ahí sigue derecho, sin quiebre."""
+        q = superelipse(cx, cy, rx, ry, exp, desde, hasta, pasos=desde - hasta + 1)
+        d = np.diff(q, axis=0)
+        h = np.asarray(p, float) - q[:-1]
+        i = int(((d * h).sum(1) / np.maximum(np.hypot(*d.T) * np.hypot(*h.T), 1e-9)).argmax())
+        return superelipse(cx, cy, rx, ry, exp, a0, desde - i)
+
     def alivio(self, G, v, d1, d2, r=0.0):
         """El rebaje en un rincón agudo: en la bisectriz, donde se encuentran los bordes.
 
@@ -498,16 +574,18 @@ class Taller:
         G.marca("alivio", esquina)
 
     def celda_cifra(self, G):
-        """Cada cifra vive en una celda de la cabeza del ídolo: un rectángulo dentro de otro, con desagüe."""
+        """Cada cifra vive en una celda de la cabeza del ídolo: un marco con desagüe, a un canal del borde.
+        En la lámina la celda es un rectángulo dentro de otro, vacía; aquí la cifra ocupa el lugar del de
+        adentro. (Antes eran dos marcos: pesaban más que la cifra.)"""
         x0, y0, x1, y1 = celda(self.e)
         c = self.c
-        for m in (0.3 * c, 1.3 * c):
-            anillo = np.array([(x0 + m, y1 - m), (x0 + m, y0 + m), (x1 - m, y0 + m), (x1 - m, y1 - m)])
-            anillo = np.vstack([[((x0 + x1) / 2, y1 - m)], anillo, [((x0 + x1) / 2, y1 - m)]])
-            for t in cortar(anillo, [((x0 + x1) / 2, y1 - m, self.v("desague"))]):
-                G.trazo(t, 0.35 * c)
-        G.marca("celda", (x1 - 0.3 * c, (y0 + y1) / 2))
-        return (x0 + 1.3 * c, y0 + 1.3 * c, x1 - 1.3 * c, y1 - 1.3 * c)
+        m = c
+        anillo = np.array([(x0 + m, y1 - m), (x0 + m, y0 + m), (x1 - m, y0 + m), (x1 - m, y1 - m)])
+        anillo = np.vstack([[((x0 + x1) / 2, y1 - m)], anillo, [((x0 + x1) / 2, y1 - m)]])
+        for t in cortar(anillo, [((x0 + x1) / 2, y1 - m, self.v("desague"))]):
+            G.trazo(t, 0.35 * c)
+        G.marca("celda", (x1 - m, (y0 + y1) / 2))
+        return (x0 + m, y0 + m, x1 - m, y1 - m)
 
 
 def u(a, b):
@@ -543,16 +621,16 @@ def r_l(t, G, rng):
 def r_n(t, G, rng, s="n"):
     x0, y0, x1, y1 = t.caja(s)
     a = t.astas(s, t.F - 0.3 * t.xh)
-    t.fuste(G, rng, a[0], t.B)
-    t.hombro(G, rng, a[0], a[-1], y0)
+    eje = t.fuste(G, rng, a[0], t.B)
+    t.hombro(G, rng, a[0], a[-1], y0, eje=eje, a_ras=True)
     return a[0], a[-1]
 
 
 def r_h(t, G, rng):
     x0, y0, x1, y1 = t.caja("h")
     a = t.astas("h", t.F - 0.3 * t.xh)
-    t.fuste(G, rng, a[0], y0)
-    t.hombro(G, rng, a[0], a[-1], t.B - 3)
+    eje = t.fuste(G, rng, a[0], y0)
+    t.hombro(G, rng, a[0], a[-1], t.B - 3, eje=eje)
 
 
 def r_m(t, G, rng):
@@ -560,8 +638,8 @@ def r_m(t, G, rng):
     a = t.astas("m", t.F - 0.3 * t.xh)
     xi, xd = a[0], a[-1]
     xm = a[len(a) // 2] if len(a) >= 3 else (xi + xd) / 2
-    t.fuste(G, rng, xi, t.B)
-    t.hombro(G, rng, xi, xm, y0)
+    eje = t.fuste(G, rng, xi, t.B)
+    t.hombro(G, rng, xi, xm, y0, eje=eje, a_ras=True)
     t.hombro(G, rng, xm, xd, y0)
 
 
@@ -573,10 +651,9 @@ def r_a(t, G, rng):
     yt = y0 + c / 2
     yh = yt + t.v("hombro_caida") * (t.F - yt)
     gancho = t.arco((xg + xs) / 2, yh, (xs - xg) / 2, yh - yt, t.v("gancho_fin"), 0)
-    G.trazo(gancho)
-    t.fuste(G, rng, xs, yh)
+    eje = t.fuste(G, rng, xs, yh, antes=gancho)
     hx0, hy0, hx1, hy1 = e["ojo_a"]
-    t.cuenca(G, hx0 - c / 2, xs, hy0 - c / 2, t.F - c / 2, fuste="der")   # el ojo es el del pie: no se corre
+    t.cuenca(G, hx0 - c / 2, xs, hy0 - c / 2, t.F - c / 2, fuste="der", eje=eje)   # el ojo es el del pie: no se corre
     t.gota(G, gancho[0])                                     # la gota es la que se adapta al lugar
     return (xg + xs) / 2
 
@@ -588,11 +665,11 @@ def _u(t, G, rng, s="u"):
     xi, xd = a[0], a[-1]
     ym, yb = t.B + 0.5 * t.xh, t.F - c / 2
     cx, rx = (xi + xd) / 2, (xd - xi) / 2
+    eje = t.fuste(G, rng, xd, t.B)
     izq = cuenca_lado(xi, ym, cx - k * rx, yb, pared)
-    der = cuenca_lado(xd, ym, cx + k * rx, yb, pared)
+    der = cuenca_lado(en_eje(eje, ym), ym, cx + k * rx, yb, pared)      # sale del fuste, siguiendo su quiebre
     G.trazo(np.vstack([[(xi, t.B)], izq, der[::-1]]))
     G.marca("cuenca abierta", (cx, yb + c / 2))
-    t.fuste(G, rng, xd, t.B)
     return cx, xd - xi
 
 
@@ -643,9 +720,8 @@ def r_f(t, G, rng):
     ya = yt + 0.85 * (t.B - yt)
     rx = (x1 - c / 2 - xs) / 2
     gancho = t.arco(xs + rx, ya, rx, ya - yt, 180, 40)
-    G.trazo(gancho)
+    t.fuste(G, rng, xs, ya, antes=gancho[::-1])
     t.gota(G, gancho[-1])
-    t.fuste(G, rng, xs, ya)
     t.recta(G, rng, (x0 + c / 2, t.B + c / 2), (xs + 0.55 * (x1 - xs), t.B + c / 2))
 
 
@@ -664,12 +740,15 @@ def r_r(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("r")
     xs = t.astas("r", t.F - 0.3 * t.xh)[0]
-    t.fuste(G, rng, xs, t.B)
+    eje = t.fuste(G, rng, xs, t.B)
     yt = y0 + c / 2
     ya = yt + 0.3 * (t.F - yt)
+    xs = en_eje(eje, ya)
     rx = (x1 - c / 2 - xs) / 2
     brazo = t.arco(xs + rx, ya, rx, ya - yt, 180, 55)
+    t.seguir(brazo, eje, xs)
     G.trazo(brazo)
+    t.a_ras(G, eje, brazo)
     t.gota(G, brazo[-1])
 
 
@@ -691,7 +770,7 @@ def r_k(t, G, rng):
 def _v(t, G, x0, x1):
     c = t.c
     cx = (x0 + x1) / 2
-    pts = np.array([(x0 + c / 2 + 2, t.B + 0.1 * c), (cx, t.F - c / 2), (x1 - c / 2 - 2, t.B + 0.1 * c)])
+    pts = t.apoyar([(x0 + c / 2 + 2, t.B + 0.1 * c), (cx, t.F - c / 2), (x1 - c / 2 - 2, t.B + 0.1 * c)], [1])
     t.quebrada(G, pts)
     _alivios(t, G, pts, [1])
 
@@ -711,7 +790,7 @@ def r_y(t, G, rng):
     d = u(P2, V)
     cola = V + d * ((y1 - 0.75 * c - V[1]) / d[1])          # la gota ya no cuelga: la cola llega al desagüe
     t.recta(G, rng, P0, V, 1)
-    t.recta(G, rng, P2, cola, 2)
+    t.recta(G, rng, P2, cola, 1)                            # el brazo y la cola son la misma recta: sin quiebre en la junta
     t.gota(G, cola)
     t.alivio(G, V, u(V, P0), u(V, P2))
 
@@ -720,32 +799,32 @@ def r_p(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("p")
     xs = t.astas("p", (t.F + t.D) / 2)[0]
-    t.fuste(G, rng, xs, t.B, abajo=y1)
-    t.cuenca(G, xs, x1 - c / 2, y0 + c / 2, t.F - c / 2, fuste="izq")
+    eje = t.fuste(G, rng, xs, t.B, abajo=y1)
+    t.cuenca(G, xs, x1 - c / 2, y0 + c / 2, t.F - c / 2, fuste="izq", eje=eje)
 
 
 def r_q(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("q")
     xs = t.astas("q", (t.F + t.D) / 2)[-1]
-    t.fuste(G, rng, xs, t.B, abajo=y1)
-    t.cuenca(G, x0 + c / 2, xs, y0 + c / 2, t.F - c / 2, fuste="der")
+    eje = t.fuste(G, rng, xs, t.B, abajo=y1)
+    t.cuenca(G, x0 + c / 2, xs, y0 + c / 2, t.F - c / 2, fuste="der", eje=eje)
 
 
 def r_b(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("b")
     xs = t.astas("b", (t.Af + t.B) / 2)[0]
-    t.fuste(G, rng, xs, y0)
-    t.cuenca(G, xs, x1 - c / 2, t.B + c / 2 - 3, t.F - c / 2, fuste="izq")
+    eje = t.fuste(G, rng, xs, y0)
+    t.cuenca(G, xs, x1 - c / 2, t.B + c / 2 - 3, t.F - c / 2, fuste="izq", eje=eje)
 
 
 def r_d(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("d")
     xs = t.astas("d", (t.Af + t.B) / 2)[-1]
-    t.fuste(G, rng, xs, y0)
-    t.cuenca(G, x0 + c / 2, xs, t.B + c / 2 - 3, t.F - c / 2, fuste="der")
+    eje = t.fuste(G, rng, xs, y0)
+    t.cuenca(G, x0 + c / 2, xs, t.B + c / 2 - 3, t.F - c / 2, fuste="der", eje=eje)
 
 
 def _e(t, G, s="e"):
@@ -757,10 +836,13 @@ def _e(t, G, s="e"):
     arriba = t.arco(cx, yb_, rx, yb_ - yt, 0, 180, exp=2)
     izq = cuenca_lado(cx - rx, yb_, cx - k * rx, yb, pared)
     der = cuenca_lado(cx + rx, yb_, cx + k * rx, yb, pared)[::-1]
-    remate = der[: int(0.45 * len(der))]
-    G.trazo(np.vstack([arriba, izq[1:], remate]))
+    remate = der[: int(0.6 * len(der))]
+    # la barra dobla y sube como el lomo del ojo: una sola chapa
+    r = t.v("radio_chapa")
+    sube = arriba[(yb_ - arriba[:, 1] > r) | (arriba[:, 0] < cx)]
+    dobla = filetear([(cx + d / 2, yb_), (sube[0][0], yb_), (sube[0][0], yb_ - 2.2 * r)], r)[:-1]
+    G.trazo(np.vstack([dobla, sube, izq, remate]))
     G.trazo([(cx - rx, yb_), (cx - d / 2, yb_)])
-    G.trazo([(cx + d / 2, yb_), (cx + rx, yb_)])
     G.marca("desagüe del ojo", (cx, yb_ + c / 2))
     G.marca("corte: mira arriba", remate[-1])
     return cx
@@ -779,7 +861,7 @@ def r_c(t, G, rng):
     arriba = t.arco(cx, cy, rx, cy - yt, 40, 180, exp=2)
     izq = cuenca_lado(cx - rx, cy, cx - k * rx, yb, pared)
     der = cuenca_lado(cx + rx, cy, cx + k * rx, yb, pared)[::-1]
-    G.trazo(np.vstack([arriba, izq[1:], der[: int(0.4 * len(der))]]))
+    G.trazo(np.vstack([arriba, izq[1:], der[: int(0.62 * len(der))]]))
     t.gota(G, arriba[0])
 
 
@@ -878,8 +960,8 @@ def r_w(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("m")
     W, cx = x1 - x0, (x0 + x1) / 2
-    pts = np.array([(x0 + c / 2, t.B + 0.1 * c), (x0 + 0.27 * W, t.F - c / 2), (cx, t.B + 0.32 * t.xh),
-                    (x1 - 0.27 * W, t.F - c / 2), (x1 - c / 2, t.B + 0.1 * c)])
+    pts = t.apoyar([(x0 + c / 2, t.B + 0.1 * c), (x0 + 0.27 * W, t.F - c / 2), (cx, t.B + 0.32 * t.xh),
+                    (x1 - 0.27 * W, t.F - c / 2), (x1 - c / 2, t.B + 0.1 * c)], [1, 3])
     t.quebrada(G, pts)
     _alivios(t, G, pts, [1, 2, 3])
 
@@ -887,8 +969,9 @@ def r_w(t, G, rng):
 def r_x(t, G, rng):
     c = t.c
     x0, y0, x1, y1 = t.caja("v")
-    a, b = np.array([x0 + c / 2, t.B + 0.1 * c]), np.array([x1 - c / 2, t.F - 0.1 * c])
-    a2, b2 = np.array([x1 - c / 2, t.B + 0.1 * c]), np.array([x0 + c / 2, t.F - 0.1 * c])
+    s = c / 2 * abs(u((x0 + c / 2, t.B + 0.36 * c), (x1 - c / 2, t.F - 0.36 * c))[0])     # la esquina del corte toca la línea
+    a, b = np.array([x0 + c / 2, t.B + s]), np.array([x1 - c / 2, t.F - s])
+    a2, b2 = np.array([x1 - c / 2, t.B + s]), np.array([x0 + c / 2, t.F - s])
     t.recta(G, rng, a, b, 2)
     t.recta(G, rng, a2, b2, 2)
     C = (a + b) / 2
@@ -908,10 +991,9 @@ def r_pregunta(t, G, rng):
     yt = t.Af + 0.3 * (t.B - t.Af) + c / 2
     ry = 0.27 * (t.F - yt)
     yc = yt + ry
-    arco = t.arco(cx, yc, rx, ry, 165, -90, exp=2.2)
-    G.trazo(arco)
+    arco = t.arco(cx, yc, rx, ry, 165, -68, exp=2.2)
+    G.trazo(t.doblar(arco, (cx, t.F - 1.9 * c)))
     t.gota(G, arco[0])
-    t.recta(G, rng, (cx, yc + ry), (cx, t.F - 1.9 * c), 1)
     t.punto(G, cx, t.F - t.v("punto") / 2)
 
 
@@ -924,9 +1006,8 @@ def r_abre_pregunta(t, G, rng):
     abajo = t.D - 0.2 * (t.D - t.F)
     ys = abajo - c / 2 - 2 * ry
     t.punto(G, cx, t.B + t.v("punto") / 2)
-    t.recta(G, rng, (cx, t.B + 1.9 * c), (cx, ys), 1)
-    arco = t.arco(cx, ys + ry, rx, ry, 90, 345, exp=2.2)
-    G.trazo(arco)
+    arco = t.arco(cx, ys + ry, rx, ry, 112, 345, exp=2.2)
+    G.trazo(t.doblar(arco[::-1], (cx, t.B + 1.9 * c))[::-1])
     G.marca("sin gota: la gravedad no se da vuelta", arco[-1])
 
 
@@ -977,7 +1058,7 @@ def _cifra(t, G):
     ix0, iy0, ix1, iy1 = t.celda_cifra(G)
     c = t.c
     w = 0.78 * _ancho_o(t)
-    return dict(cx=T / 2, rx=w / 2 - c / 2, w=w, sube=iy0 + 1.1 * c, baja=iy1 - 1.1 * c)
+    return dict(cx=T / 2, rx=w / 2 - c / 2, w=w, sube=iy0 + 0.8 * c, baja=iy1 - 0.8 * c)
 
 
 def r_0(t, G, rng):
@@ -990,8 +1071,9 @@ def r_1(t, G, rng):
     c = t.c
     xs = k["cx"] + 0.05 * k["w"]
     t.fuste(G, rng, xs, t.B)
-    top, fin = np.array([xs, t.B + c / 2]), np.array([xs - 0.34 * k["w"], t.B + 0.32 * t.xh])
-    t.recta(G, rng, top, fin, 1)
+    fin = np.array([xs - 0.34 * k["w"], t.B + 0.32 * t.xh])
+    top, inicio = t.de_esquina(xs, fin)
+    t.recta(G, rng, inicio, fin, 1)
     t.alivio(G, top, u(top, fin), (0, 1))
 
 
@@ -1000,8 +1082,8 @@ def r_2(t, G, rng):
     c, cx, rx = t.c, k["cx"], k["rx"]
     yt = t.B + c / 2
     ry = 0.3 * t.xh
-    arco = t.arco(cx, yt + ry, rx, ry, 160, -25, exp=2.2)
     esquina = np.array([cx - rx, t.F - c / 2])
+    arco = t.arco_hacia(cx, yt + ry, rx, ry, 160, esquina, 2.2)
     base = filetear([arco[-1], esquina, (cx + rx, t.F - c / 2)], t.v("radio_chapa"))
     G.trazo(np.vstack([arco, base[1:]]))
     t.gota(G, arco[0])
@@ -1026,11 +1108,15 @@ def r_4(t, G, rng):
     xs = cx + 0.22 * k["w"]
     yb = t.F - 0.2 * t.xh
     t.fuste(G, rng, xs, t.B, abajo=k["baja"])
-    top, esq = np.array([xs, t.B + c / 2]), np.array([cx - rx - 0.1 * c, yb])
-    t.recta(G, rng, top, esq, 1)
-    t.recta(G, rng, esq, (cx + rx + 0.1 * c, yb), 1)
+    esq = np.array([cx - rx - 0.1 * c, yb])
+    top, inicio = t.de_esquina(xs, esq)
+    xd = (esq[0] + xs - c / 2) / 2 + 0.25 * c               # el desagüe: la barra se abre dentro del triángulo
+    pts = np.array([inicio, esq, (xd - t.v("desague") / 2, yb)])
+    t.quebrada(G, pts)
+    t.recta(G, rng, (xd + t.v("desague") / 2, yb), (cx + rx + 0.1 * c, yb), 1)
+    G.marca("desagüe", (xd, yb + c / 2))
     t.alivio(G, top, u(top, esq), (0, 1))
-    t.alivio(G, esq, u(esq, top), (1, 0))
+    _alivios(t, G, pts, [1])
 
 
 def r_5(t, G, rng):
@@ -1038,11 +1124,12 @@ def r_5(t, G, rng):
     c, cx, rx = t.c, k["cx"], k["rx"]
     yt, yb = t.B + c / 2, k["baja"] - c / 2
     ym = yt + 0.36 * (yb - yt)
-    panza = t.arco(cx, (ym + yb) / 2, rx, (yb - ym) / 2, 145, -150, exp=2.2)
-    xs = panza[0][0]
-    t.recta(G, rng, (xs, yt), (cx + rx, yt), 1)
-    t.recta(G, rng, (xs, yt), panza[0], 1)
-    G.trazo(panza)
+    panza = t.arco(cx, (ym + yb) / 2, rx, (yb - ym) / 2, 108, -150, exp=2.2)
+    xs = cx - 0.8 * rx
+    d = panza[0] - panza[1]
+    codo = panza[0] + d * (xs - panza[0][0]) / d[0]           # la barra dobla, baja y vuelve a doblar: una sola chapa
+    G.trazo(np.vstack([filetear([(cx + rx, yt), (xs, yt), codo, panza[0]], t.v("radio_chapa")), panza[1:]]))
+    t.alivio(G, codo, (0, -1), u(codo, panza[0]), r=t.v("radio_chapa"))
     G.marca("corte: mira arriba", panza[-1])
 
 
@@ -1078,7 +1165,7 @@ def r_9(t, G, rng):
     k = _cifra(t, G)
     c, cx, rx = t.c, k["cx"], k["rx"]
     m = t.cuenca(G, cx - rx, cx + rx, t.B + c / 2, t.F - c / 2)
-    baja = t.arco(cx, m["cy"], rx, k["baja"] - c / 2 - m["cy"], 0, -140, exp=2.2)
+    baja = t.arco(cx, m["cy"], rx, k["baja"] - c / 2 - m["cy"], 0, -122, exp=2.2)   # no se cierra: la cuenca desagua
     G.trazo(baja)
     G.marca("sin gota: la gravedad no se da vuelta", baja[-1])
 
@@ -1105,7 +1192,7 @@ RECETAS = {
     "q": (r_q, "una cuenca y un fuste que baja del fondo"),
     "b": (r_b, "un fuste alto y una cuenca a su derecha"),
     "d": (r_d, "una cuenca y un fuste alto"),
-    "e": (r_e, "una cuenca abierta a la derecha, con barra; el ojo se abre en su desagüe, en la barra"),
+    "e": (r_e, "una cuenca abierta a la derecha; la barra dobla y sube; el ojo se abre en su desagüe, en la barra"),
     "c": (r_c, "una cuenca abierta a la derecha; arriba gotea"),
     "s": (r_s, "dos hombros encontrados; arriba gotea"),
     "g": (r_g, "dos cuencas unidas por un cuello angosto: un sifón; y una oreja"),
@@ -1121,7 +1208,7 @@ RECETAS = {
     "w": (r_w, "dos v: cuatro rectas y tres alivios"),
     "x": (r_x, "dos rectas que se cruzan, con alivio arriba y abajo del cruce"),
     "ü": (r_ü, "la u y dos puntos de cinta"),
-    "?": (r_pregunta, "un gancho que gotea, un fuste corto y un punto de cinta"),
+    "?": (r_pregunta, "un gancho que gotea, dobla y baja, y un punto de cinta"),
     "¿": (r_abre_pregunta, "el doble opuesto de la ?, con variación: el punto arriba y el gancho abajo, "
                            "que no gotea porque la gravedad no se da vuelta"),
     ";": (r_punto_y_coma, "un punto de cinta sobre la coma: un punto del que cae una gota"),
@@ -1134,8 +1221,8 @@ RECETAS = {
     "1": (r_1, "un fuste con asiento y una bandera, con alivio"),
     "2": (r_2, "un gancho que gotea, una diagonal y una barra de fondo, con alivio"),
     "3": (r_3, "dos hombros apilados que bajan del fondo; el de arriba gotea, el de abajo mira arriba y no"),
-    "4": (r_4, "una diagonal, una barra y un fuste que baja del fondo, con dos alivios"),
-    "5": (r_5, "una barra, un fuste corto y un hombro que baja del fondo"),
+    "4": (r_4, "una diagonal, una barra que se abre en su desagüe y un fuste que baja del fondo, con dos alivios"),
+    "5": (r_5, "una barra que dobla, baja y sale en un hombro, con alivio"),
     "6": (r_6, "una cuenca y un hombro que sube y gotea"),
     "7": (r_7, "una barra y una diagonal que baja del fondo, con alivio"),
     "8": (r_8, "dos cuencas apiladas y comunicadas: un sifón"),
@@ -1179,7 +1266,13 @@ def cuerpo(G, P, c):
     for m in G.menos:
         geo = geo.difference(m)
     r = V(P, "intemperie")
-    return geo.buffer(-r, quad_segs=16).buffer(r, quad_segs=16)
+    return sin_poros(geo.buffer(-r, quad_segs=16).buffer(r, quad_segs=16))
+
+
+def sin_poros(geo, menor=4.0):
+    """Quita los agujeros de menos de 0,25 mm²: restos de la unión de los trazos, no contraformas."""
+    limpios = [Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area >= menor]) for p in poligonos(geo)]
+    return limpios[0] if len(limpios) == 1 else MultiPolygon(limpios)
 
 
 def poligonos(geo):

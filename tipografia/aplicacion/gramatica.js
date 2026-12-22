@@ -238,13 +238,41 @@
     return pts;
   }
 
-  function asiento(x, fondo, c, ancho, alto, pasos = 18) {
-    const P0 = [x - c / 2, fondo - alto], P1 = [x - c / 2, fondo], P2 = [x - ancho / 2, fondo];
+  /* El pie del fuste: una curva cóncava que termina en un canto de dos radios de `gasto` (como asiento() en gramatica.py). */
+  function asiento(x, fondo, c, ancho, alto, gasto, pasos = 18) {
+    const canto = fondo - 2 * gasto;
+    const P0 = [x - c / 2, fondo - alto], P1 = [x - c / 2, fondo - 0.45 * alto], P2 = [x - ancho / 2, canto];
     const izq = linspace(0, 1, pasos).map((t) => [
       (1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0],
       (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]]);
+    izq.push([x - ancho / 2, fondo]);
     const der = izq.map((p) => [2 * x - p[0], p[1]]).reverse();
     return izq.concat(der);
+  }
+
+  /* La x de un eje que baja, a la altura y (como np.interp). */
+  function enEje(eje, y) {
+    if (y <= eje[0][1]) return eje[0][0];
+    for (let i = 1; i < eje.length; i++) {
+      if (y <= eje[i][1]) {
+        const [xa, ya] = eje[i - 1], [xb, yb] = eje[i];
+        return xa + (xb - xa) * (y - ya) / Math.max(yb - ya, 1e-12);
+      }
+    }
+    return eje[eje.length - 1][0];
+  }
+
+  /* La envolvente convexa (Andrew): la tilde es la de su masa y su punta. */
+  function envolvente(pts) {
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const gira = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const media = (v) => {
+      const h = [];
+      for (const q of v) { while (h.length > 1 && gira(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); }
+      h.pop();
+      return h;
+    };
+    return media(p).concat(media(p.slice().reverse()));
   }
 
   function circulo(cx, cy, r, lados) {
@@ -409,21 +437,27 @@
       return corridas(fila(this.A[s], this.T, Math.trunc(y))).filter(([a, b]) => b - a > 6).map(([a, b]) => (a + b) / 2);
     }
 
-    fuste(G, rng, x, arriba, abajo = null) {
+    fuste(G, rng, x, arriba, abajo = null, antes = null) {
       abajo = abajo === null ? this.F : abajo;
       const asienta = Math.abs(abajo - this.F) < 1;
       const fin = asienta ? abajo - this.v("asiento_alto") + 2 : abajo;
       const eje = facetar([x, arriba], [x, fin], Math.trunc(this.v("facetas")), this.v("quiebre"), rng);
-      G.trazo(eje);
+      G.trazo(antes === null ? eje : antes.concat(eje.slice(1)));       // antes: el arco del que baja, en un solo trazo
       G.nodos.push(...copia(eje));
       if (asienta) {
-        G.mas.push(asiento(x, this.F, this.c, this.v("asiento_ancho"), this.v("asiento_alto")));
+        this.asentar(G, x);
         G.marca("asiento", [x, this.F]);
       }
       return eje;
     }
 
+    asentar(G, x) {
+      G.mas.push(asiento(x, this.F, this.c, this.v("asiento_ancho"), this.v("asiento_alto"), this.v("intemperie")));
+    }
+
     cuenca(G, xIzq, xDer, yArriba, yAbajo, o = {}) {
+      if (o.eje && o.fuste === "der") xDer = enEje(o.eje, (yArriba + yAbajo) / 2);        // sale de donde está el fuste
+      else if (o.eje && o.fuste === "izq") xIzq = enEje(o.eje, (yArriba + yAbajo) / 2);
       const fuste = o.fuste || null, huecosArriba = o.huecos_arriba || [], anchoArriba = o.ancho_arriba || null;
       const exp = o.exp || 2.0;
       const c = this.c, k = this.v("trapecio"), d = this.v("desague"), pared = this.v("pared");
@@ -449,16 +483,36 @@
       return { cx, cy, rx, ry: cy - yArriba, xd };
     }
 
-    hombro(G, rng, xIzq, xDer, yTope, pie = true) {
+    hombro(G, rng, xIzq, xDer, yTope, { pie = true, eje = null, aRas = false } = {}) {
       const yt = yTope + this.c / 2;
       const ya = yt + this.v("hombro_caida") * (this.F - yt);
+      if (eje) xIzq = enEje(eje, ya);
       const arco = superelipse((xIzq + xDer) / 2, ya, (xDer - xIzq) / 2, ya - yt, this.v("hombro"), 180, 0);
+      if (eje) this.seguir(arco, eje, xIzq);
       const fin = pie ? this.F - this.v("asiento_alto") + 2 : this.F;
       const bajada = facetar([xDer, ya], [xDer, fin], Math.trunc(this.v("facetas")), this.v("quiebre"), rng);
       G.trazo(arco.concat(bajada.slice(1)));
-      if (pie) G.mas.push(asiento(xDer, this.F, this.c, this.v("asiento_ancho"), this.v("asiento_alto")));
+      if (pie) this.asentar(G, xDer);
+      if (aRas) this.aRas(G, eje, arco);
       G.marca("hombro", arco[60]);
       return ya;
+    }
+
+    /* El principio de un arco sigue el quiebre de su fuste, y lo suelta en el primer medio canal. */
+    seguir(arco, eje, x) {
+      for (const p of arco) {
+        const suelta = clamp(1 - (p[0] - x) / (this.c / 2), 0, 1);
+        p[0] += suelta * (enEje(eje, p[1]) - x);
+      }
+    }
+
+    /* La chapa dobla del fuste al arco sin dejar muesca. */
+    aRas(G, eje, arco) {
+      const c = this.c;
+      let alto = arco[0];
+      for (const p of arco) if (p[1] < alto[1]) alto = p;
+      const [x, y] = eje[0];
+      G.mas.push([[x, y], [x + c / 2, y], [alto[0], alto[1] - c / 2], [alto[0], alto[1]], [x, alto[1]]]);
     }
 
     /* El terminal en gota del trazo que termina en p; se adapta al lugar (como Taller.gota en gramatica.py). */
@@ -482,8 +536,10 @@
       if (!hecha) { G.marca("sin gota: no tiene dónde caer", p); return [p[0], p[1]]; }
       const acum = largos(eje), tope = ultimo(acum) - hecha.corta;
       eje = [...eje.filter((_, j) => acum[j] < tope), porLargo(eje, acum, tope).p];
-      G.trazos[i] = [alreves ? eje.reverse() : eje, ancho];
-      G.mas.push(hecha.contorno);
+      const desde = Math.max(ultimo(acum) - this.v("gota_largo") - c, 0), aqui = largos(eje);
+      const cola = [porLargo(eje, aqui, desde).p, ...eje.filter((_, j) => j > 0 && aqui[j] > desde)];
+      G.trazos[i] = [alreves ? eje.slice().reverse() : eje, ancho];
+      G.mas.push(...fundir(hecha.contorno, cola, c));
       G.marca(k > 0.95 ? "gota" : "gota achicada", hecha.fin);
       return hecha.fin;
     }
@@ -507,8 +563,7 @@
 
     tilde(G, x, y) {
       const c = this.c;
-      G.mas.push(circulo(x, y + 0.35 * c, 0.5 * c, 128));
-      G.mas.push([[x - 0.42 * c, y + 0.2 * c], [x + 0.42 * c, y + 0.5 * c], [x + 0.7 * c, y - 1.2 * c]]);
+      G.mas.push(envolvente([...circulo(x, y + 0.35 * c, 0.5 * c, 128), [x + 0.7 * c, y - 1.2 * c]]));
       G.trazo([[x, y + 0.35 * c], [x + 0.6 * c, y - 1.0 * c]], 0.001);
       G.marca("tilde", [x + 0.7 * c, y - 1.2 * c]);
     }
@@ -530,6 +585,48 @@
       return eje;
     }
 
+    /* Baja los vértices hasta que la curva redondeada toque el fondo. */
+    apoyar(pts, vertices) {
+      const fondo = this.F - this.c / 2, r = this.v("radio_chapa");
+      pts = copia(pts);
+      for (let k = 0; k < 12; k++) {
+        const falta = fondo - Math.max(...filetear(pts, r).map((p) => p[1]));
+        for (const i of vertices) pts[i][1] += falta;
+      }
+      return pts;
+    }
+
+    /* Una recta que sale de la esquina de arriba de un fuste, sin asomar (como de_esquina en gramatica.py). */
+    deEsquina(xs, fin) {
+      const c = this.c, top = [xs, this.B + c / 2], esquina = [xs - c / 2, this.B];
+      let n = [0, 0];
+      for (let i = 0; i < 12; i++) {
+        const d = u(top, fin);
+        n = [-d[1], d[0]];
+        top[1] += (dot(sub(esquina, top), n) - c / 2) / n[1];
+      }
+      return [top, sub(esquina, mul(n, c / 2))];
+    }
+
+    /* Un arco que sigue en su dirección hasta la vertical de fin, dobla y va a fin. */
+    doblar(arco, fin) {
+      const a = arco[arco.length - 1], d = sub(a, arco[arco.length - 2]);
+      const codo = add(a, mul(d, (fin[0] - a[0]) / d[0]));
+      return arco.slice(0, -1).concat(filetear([a, codo, fin], this.v("radio_chapa")));
+    }
+
+    /* Un arco que termina donde ya apunta a p. */
+    arcoHacia(cx, cy, rx, ry, a0, p, exp, desde = -1, hasta = -88) {
+      const q = superelipse(cx, cy, rx, ry, exp, desde, hasta, desde - hasta + 1);
+      let mejor = 0, max = -Infinity;
+      for (let i = 0; i < q.length - 1; i++) {
+        const d = sub(q[i + 1], q[i]), h = sub(p, q[i]);
+        const cos = dot(d, h) / Math.max(len(d) * len(h), 1e-9);
+        if (cos > max) { max = cos; mejor = i; }
+      }
+      return superelipse(cx, cy, rx, ry, exp, a0, desde - mejor);
+    }
+
     alivio(G, v, d1, d2, r = 0.0) {
       d1 = unit(d1); d2 = unit(d2);
       const ang = Math.acos(clamp(dot(d1, d2), -1, 1));
@@ -543,13 +640,11 @@
 
     celdaCifra(G) {
       const [x0, y0, x1, y1] = celda(this.e, this.T);
-      const c = this.c, xm = (x0 + x1) / 2;
-      for (const m of [0.3 * c, 1.3 * c]) {
-        const anillo = [[xm, y1 - m], [x0 + m, y1 - m], [x0 + m, y0 + m], [x1 - m, y0 + m], [x1 - m, y1 - m], [xm, y1 - m]];
-        for (const t of cortar(anillo, [[xm, y1 - m, this.v("desague")]])) G.trazo(t, 0.35 * c);
-      }
-      G.marca("celda", [x1 - 0.3 * c, (y0 + y1) / 2]);
-      return [x0 + 1.3 * c, y0 + 1.3 * c, x1 - 1.3 * c, y1 - 1.3 * c];
+      const c = this.c, xm = (x0 + x1) / 2, m = c;                       // un marco, a un canal del borde
+      const anillo = [[xm, y1 - m], [x0 + m, y1 - m], [x0 + m, y0 + m], [x1 - m, y0 + m], [x1 - m, y1 - m], [xm, y1 - m]];
+      for (const t of cortar(anillo, [[xm, y1 - m, this.v("desague")]])) G.trazo(t, 0.35 * c);
+      G.marca("celda", [x1 - m, (y0 + y1) / 2]);
+      return [x0 + m, y0 + m, x1 - m, y1 - m];
     }
   }
 
@@ -573,23 +668,23 @@
   function r_n(t, G, rng, s = "n") {
     const [, y0] = t.caja(s);
     const a = t.astas(s, t.F - 0.3 * t.xh);
-    t.fuste(G, rng, a[0], t.B);
-    t.hombro(G, rng, a[0], ultimo(a), y0);
+    const eje = t.fuste(G, rng, a[0], t.B);
+    t.hombro(G, rng, a[0], ultimo(a), y0, { eje, aRas: true });
     return [a[0], ultimo(a)];
   }
   function r_h(t, G, rng) {
     const [, y0] = t.caja("h");
     const a = t.astas("h", t.F - 0.3 * t.xh);
-    t.fuste(G, rng, a[0], y0);
-    t.hombro(G, rng, a[0], ultimo(a), t.B - 3);
+    const eje = t.fuste(G, rng, a[0], y0);
+    t.hombro(G, rng, a[0], ultimo(a), t.B - 3, { eje });
   }
   function r_m(t, G, rng) {
     const [, y0] = t.caja("m");
     const a = t.astas("m", t.F - 0.3 * t.xh);
     const xi = a[0], xd = ultimo(a);
     const xm = a.length >= 3 ? a[Math.floor(a.length / 2)] : (xi + xd) / 2;
-    t.fuste(G, rng, xi, t.B);
-    t.hombro(G, rng, xi, xm, y0);
+    const eje = t.fuste(G, rng, xi, t.B);
+    t.hombro(G, rng, xi, xm, y0, { eje, aRas: true });
     t.hombro(G, rng, xm, xd, y0);
   }
   function r_a(t, G, rng) {
@@ -600,10 +695,9 @@
     const yt = y0 + c / 2;
     const yh = yt + t.v("hombro_caida") * (t.F - yt);
     const gancho = t.arco((xg + xs) / 2, yh, (xs - xg) / 2, yh - yt, t.v("gancho_fin"), 0);
-    G.trazo(gancho);
-    t.fuste(G, rng, xs, yh);
+    const eje = t.fuste(G, rng, xs, yh, null, gancho);
     const [hx0, hy0] = e.ojo_a;
-    t.cuenca(G, hx0 - c / 2, xs, hy0 - c / 2, t.F - c / 2, { fuste: "der" });   // el ojo es el del pie: no se corre
+    t.cuenca(G, hx0 - c / 2, xs, hy0 - c / 2, t.F - c / 2, { fuste: "der", eje });   // el ojo es el del pie: no se corre
     t.gota(G, gancho[0]);                                                         // la gota es la que se adapta
     return (xg + xs) / 2;
   }
@@ -613,11 +707,11 @@
     const xi = a[0], xd = ultimo(a);
     const ym = t.B + 0.5 * t.xh, yb = t.F - c / 2;
     const cx = (xi + xd) / 2, rx = (xd - xi) / 2;
+    const eje = t.fuste(G, rng, xd, t.B);
     const izq = cuencaLado(xi, ym, cx - k * rx, yb, pared);
-    const der = cuencaLado(xd, ym, cx + k * rx, yb, pared);
+    const der = cuencaLado(enEje(eje, ym), ym, cx + k * rx, yb, pared);
     G.trazo([[xi, t.B]].concat(izq, der.slice().reverse()));
     G.marca("cuenca abierta", [cx, yb + c / 2]);
-    t.fuste(G, rng, xd, t.B);
     return [cx, xd - xi];
   }
   function r_u(t, G, rng) { _u(t, G, rng); }
@@ -654,9 +748,8 @@
     const yt = y0 + c / 2, ya = yt + 0.85 * (t.B - yt);
     const rx = (x1 - c / 2 - xs) / 2;
     const gancho = t.arco(xs + rx, ya, rx, ya - yt, 180, 40);
-    G.trazo(gancho);
+    t.fuste(G, rng, xs, ya, null, gancho.slice().reverse());
     t.gota(G, ultimo(gancho));
-    t.fuste(G, rng, xs, ya);
     t.recta(G, rng, [x0 + c / 2, t.B + c / 2], [xs + 0.55 * (x1 - xs), t.B + c / 2]);
   }
   function r_t(t, G, rng) {
@@ -672,12 +765,15 @@
   function r_r(t, G, rng) {
     const c = t.c;
     const [, y0, x1] = t.caja("r");
-    const xs = t.astas("r", t.F - 0.3 * t.xh)[0];
-    t.fuste(G, rng, xs, t.B);
+    let xs = t.astas("r", t.F - 0.3 * t.xh)[0];
+    const eje = t.fuste(G, rng, xs, t.B);
     const yt = y0 + c / 2, ya = yt + 0.3 * (t.F - yt);
+    xs = enEje(eje, ya);
     const rx = (x1 - c / 2 - xs) / 2;
     const brazo = t.arco(xs + rx, ya, rx, ya - yt, 180, 55);
+    t.seguir(brazo, eje, xs);
     G.trazo(brazo);
+    t.aRas(G, eje, brazo);
     t.gota(G, ultimo(brazo));
   }
   function r_k(t, G, rng) {
@@ -696,7 +792,7 @@
   }
   function _v(t, G, x0, x1) {
     const c = t.c, cx = (x0 + x1) / 2;
-    const pts = [[x0 + c / 2 + 2, t.B + 0.1 * c], [cx, t.F - c / 2], [x1 - c / 2 - 2, t.B + 0.1 * c]];
+    const pts = t.apoyar([[x0 + c / 2 + 2, t.B + 0.1 * c], [cx, t.F - c / 2], [x1 - c / 2 - 2, t.B + 0.1 * c]], [1]);
     t.quebrada(G, pts);
     alivios(t, G, pts, [1]);
   }
@@ -709,7 +805,7 @@
     const d = u(P2, Vv);
     const cola = add(Vv, mul(d, (y1 - 0.75 * c - Vv[1]) / d[1]));
     t.recta(G, rng, P0, Vv, 1);
-    t.recta(G, rng, P2, cola, 2);
+    t.recta(G, rng, P2, cola, 1);
     t.gota(G, cola);
     t.alivio(G, Vv, u(Vv, P0), u(Vv, P2));
   }
@@ -717,29 +813,29 @@
     const c = t.c;
     const [, y0, x1, y1] = t.caja("p");
     const xs = t.astas("p", (t.F + t.D) / 2)[0];
-    t.fuste(G, rng, xs, t.B, y1);
-    t.cuenca(G, xs, x1 - c / 2, y0 + c / 2, t.F - c / 2, { fuste: "izq" });
+    const eje = t.fuste(G, rng, xs, t.B, y1);
+    t.cuenca(G, xs, x1 - c / 2, y0 + c / 2, t.F - c / 2, { fuste: "izq", eje });
   }
   function r_q(t, G, rng) {
     const c = t.c;
     const [x0, y0, , y1] = t.caja("q");
     const xs = ultimo(t.astas("q", (t.F + t.D) / 2));
-    t.fuste(G, rng, xs, t.B, y1);
-    t.cuenca(G, x0 + c / 2, xs, y0 + c / 2, t.F - c / 2, { fuste: "der" });
+    const eje = t.fuste(G, rng, xs, t.B, y1);
+    t.cuenca(G, x0 + c / 2, xs, y0 + c / 2, t.F - c / 2, { fuste: "der", eje });
   }
   function r_b(t, G, rng) {
     const c = t.c;
     const [, y0, x1] = t.caja("b");
     const xs = t.astas("b", (t.Af + t.B) / 2)[0];
-    t.fuste(G, rng, xs, y0);
-    t.cuenca(G, xs, x1 - c / 2, t.B + c / 2 - 3, t.F - c / 2, { fuste: "izq" });
+    const eje = t.fuste(G, rng, xs, y0);
+    t.cuenca(G, xs, x1 - c / 2, t.B + c / 2 - 3, t.F - c / 2, { fuste: "izq", eje });
   }
   function r_d(t, G, rng) {
     const c = t.c;
     const [x0, y0] = t.caja("d");
     const xs = ultimo(t.astas("d", (t.Af + t.B) / 2));
-    t.fuste(G, rng, xs, y0);
-    t.cuenca(G, x0 + c / 2, xs, t.B + c / 2 - 3, t.F - c / 2, { fuste: "der" });
+    const eje = t.fuste(G, rng, xs, y0);
+    t.cuenca(G, x0 + c / 2, xs, t.B + c / 2 - 3, t.F - c / 2, { fuste: "der", eje });
   }
   function _e(t, G, s = "e") {
     const c = t.c, k = t.v("trapecio"), pared = t.v("pared"), d = t.v("desague");
@@ -750,10 +846,11 @@
     const arriba = t.arco(cx, yb_, rx, yb_ - yt, 0, 180, 2);
     const izq = cuencaLado(cx - rx, yb_, cx - k * rx, yb, pared);
     const der = cuencaLado(cx + rx, yb_, cx + k * rx, yb, pared).reverse();
-    const remate = der.slice(0, Math.trunc(0.45 * der.length));
-    G.trazo(arriba.concat(izq.slice(1), remate));
+    const remate = der.slice(0, Math.trunc(0.6 * der.length));
+    const r = t.v("radio_chapa"), sube = arriba.filter((p) => yb_ - p[1] > r || p[0] < cx);      // la barra dobla y sube: una sola chapa
+    const dobla = filetear([[cx + d / 2, yb_], [sube[0][0], yb_], [sube[0][0], yb_ - 2.2 * r]], r).slice(0, -1);
+    G.trazo(dobla.concat(sube, izq, remate));
     G.trazo([[cx - rx, yb_], [cx - d / 2, yb_]]);
-    G.trazo([[cx + d / 2, yb_], [cx + rx, yb_]]);
     G.marca("desagüe del ojo", [cx, yb_ + c / 2]);
     G.marca("corte: mira arriba", ultimo(remate));
     return cx;
@@ -767,7 +864,7 @@
     const arriba = t.arco(cx, cy, rx, cy - yt, 40, 180, 2);
     const izq = cuencaLado(cx - rx, cy, cx - k * rx, yb, pared);
     const der = cuencaLado(cx + rx, cy, cx + k * rx, yb, pared).reverse();
-    G.trazo(arriba.concat(izq.slice(1), der.slice(0, Math.trunc(0.4 * der.length))));
+    G.trazo(arriba.concat(izq.slice(1), der.slice(0, Math.trunc(0.62 * der.length))));
     t.gota(G, arriba[0]);
   }
   function r_s(t, G) {
@@ -828,16 +925,17 @@
     const c = t.c;
     const [x0, , x1] = t.caja("m");
     const W = x1 - x0, cx = (x0 + x1) / 2;
-    const pts = [[x0 + c / 2, t.B + 0.1 * c], [x0 + 0.27 * W, t.F - c / 2], [cx, t.B + 0.32 * t.xh],
-      [x1 - 0.27 * W, t.F - c / 2], [x1 - c / 2, t.B + 0.1 * c]];
+    const pts = t.apoyar([[x0 + c / 2, t.B + 0.1 * c], [x0 + 0.27 * W, t.F - c / 2], [cx, t.B + 0.32 * t.xh],
+      [x1 - 0.27 * W, t.F - c / 2], [x1 - c / 2, t.B + 0.1 * c]], [1, 3]);
     t.quebrada(G, pts);
     alivios(t, G, pts, [1, 2, 3]);
   }
   function r_x(t, G, rng) {
     const c = t.c;
     const [x0, , x1] = t.caja("v");
-    const a = [x0 + c / 2, t.B + 0.1 * c], b = [x1 - c / 2, t.F - 0.1 * c];
-    const a2 = [x1 - c / 2, t.B + 0.1 * c], b2 = [x0 + c / 2, t.F - 0.1 * c];
+    const s = c / 2 * Math.abs(u([x0 + c / 2, t.B + 0.36 * c], [x1 - c / 2, t.F - 0.36 * c])[0]);
+    const a = [x0 + c / 2, t.B + s], b = [x1 - c / 2, t.F - s];
+    const a2 = [x1 - c / 2, t.B + s], b2 = [x0 + c / 2, t.F - s];
     t.recta(G, rng, a, b, 2);
     t.recta(G, rng, a2, b2, 2);
     const C = mul(add(a, b), 0.5);
@@ -850,10 +948,9 @@
     const rx = 0.8 * (anchoO(t) / 2 - c / 2);
     const yt = t.Af + 0.3 * (t.B - t.Af) + c / 2;
     const ry = 0.27 * (t.F - yt), yc = yt + ry;
-    const arco = t.arco(cx, yc, rx, ry, 165, -90, 2.2);
-    G.trazo(arco);
+    const arco = t.arco(cx, yc, rx, ry, 165, -68, 2.2);
+    G.trazo(t.doblar(arco, [cx, t.F - 1.9 * c]));
     t.gota(G, arco[0]);
-    t.recta(G, rng, [cx, yc + ry], [cx, t.F - 1.9 * c], 1);
     t.punto(G, cx, t.F - t.v("punto") / 2);
   }
   function r_abre_pregunta(t, G, rng) {
@@ -864,9 +961,8 @@
     const abajo = t.D - 0.2 * (t.D - t.F);
     const ys = abajo - c / 2 - 2 * ry;
     t.punto(G, cx, t.B + t.v("punto") / 2);
-    t.recta(G, rng, [cx, t.B + 1.9 * c], [cx, ys], 1);
-    const arco = t.arco(cx, ys + ry, rx, ry, 90, 345, 2.2);
-    G.trazo(arco);
+    const arco = t.arco(cx, ys + ry, rx, ry, 112, 345, 2.2);
+    G.trazo(t.doblar(arco.slice().reverse(), [cx, t.B + 1.9 * c]).reverse());
     G.marca("sin gota: la gravedad no se da vuelta", ultimo(arco));
   }
   function r_punto_y_coma(t, G, rng) { t.punto(G, t.T / 2, t.B + 0.9 * t.c); r_coma(t, G, rng, t.T / 2); }
@@ -896,7 +992,7 @@
   function _cifra(t, G) {
     const [, iy0, , iy1] = t.celdaCifra(G);
     const c = t.c, w = 0.78 * anchoO(t);
-    return { cx: t.T / 2, rx: w / 2 - c / 2, w, sube: iy0 + 1.1 * c, baja: iy1 - 1.1 * c };
+    return { cx: t.T / 2, rx: w / 2 - c / 2, w, sube: iy0 + 0.8 * c, baja: iy1 - 0.8 * c };
   }
   function r_0(t, G) {
     const k = _cifra(t, G);
@@ -906,15 +1002,16 @@
     const k = _cifra(t, G), c = t.c;
     const xs = k.cx + 0.05 * k.w;
     t.fuste(G, rng, xs, t.B);
-    const top = [xs, t.B + c / 2], fin = [xs - 0.34 * k.w, t.B + 0.32 * t.xh];
-    t.recta(G, rng, top, fin, 1);
+    const fin = [xs - 0.34 * k.w, t.B + 0.32 * t.xh];
+    const [top, inicio] = t.deEsquina(xs, fin);
+    t.recta(G, rng, inicio, fin, 1);
     t.alivio(G, top, u(top, fin), [0, 1]);
   }
   function r_2(t, G) {
     const k = _cifra(t, G), c = t.c, cx = k.cx, rx = k.rx;
     const yt = t.B + c / 2, ry = 0.3 * t.xh;
-    const arco = t.arco(cx, yt + ry, rx, ry, 160, -25, 2.2);
     const esquina = [cx - rx, t.F - c / 2];
+    const arco = t.arcoHacia(cx, yt + ry, rx, ry, 160, esquina, 2.2);
     const base = filetear([ultimo(arco), esquina, [cx + rx, t.F - c / 2]], t.v("radio_chapa"));
     G.trazo(arco.concat(base.slice(1)));
     t.gota(G, arco[0]);
@@ -933,20 +1030,24 @@
     const k = _cifra(t, G), c = t.c, cx = k.cx, rx = k.rx;
     const xs = cx + 0.22 * k.w, yb = t.F - 0.2 * t.xh;
     t.fuste(G, rng, xs, t.B, k.baja);
-    const top = [xs, t.B + c / 2], esq = [cx - rx - 0.1 * c, yb];
-    t.recta(G, rng, top, esq, 1);
-    t.recta(G, rng, esq, [cx + rx + 0.1 * c, yb], 1);
+    const esq = [cx - rx - 0.1 * c, yb];
+    const [top, inicio] = t.deEsquina(xs, esq);
+    const xd = (esq[0] + xs - c / 2) / 2 + 0.25 * c, dd = t.v("desague");      // la barra se abre dentro del triángulo
+    const pts = [inicio, esq, [xd - dd / 2, yb]];
+    t.quebrada(G, pts);
+    t.recta(G, rng, [xd + dd / 2, yb], [cx + rx + 0.1 * c, yb], 1);
+    G.marca("desagüe", [xd, yb + c / 2]);
     t.alivio(G, top, u(top, esq), [0, 1]);
-    t.alivio(G, esq, u(esq, top), [1, 0]);
+    alivios(t, G, pts, [1]);
   }
   function r_5(t, G, rng) {
     const k = _cifra(t, G), c = t.c, cx = k.cx, rx = k.rx;
     const yt = t.B + c / 2, yb = k.baja - c / 2, ym = yt + 0.36 * (yb - yt);
-    const panza = t.arco(cx, (ym + yb) / 2, rx, (yb - ym) / 2, 145, -150, 2.2);
-    const xs = panza[0][0];
-    t.recta(G, rng, [xs, yt], [cx + rx, yt], 1);
-    t.recta(G, rng, [xs, yt], panza[0], 1);
-    G.trazo(panza);
+    const panza = t.arco(cx, (ym + yb) / 2, rx, (yb - ym) / 2, 108, -150, 2.2);
+    const xs = cx - 0.8 * rx, d = sub(panza[0], panza[1]);
+    const codo = add(panza[0], mul(d, (xs - panza[0][0]) / d[0]));       // la barra dobla, baja y vuelve a doblar
+    G.trazo(filetear([[cx + rx, yt], [xs, yt], codo, panza[0]], t.v("radio_chapa")).concat(panza.slice(1)));
+    t.alivio(G, codo, [0, -1], u(codo, panza[0]), t.v("radio_chapa"));
     G.marca("corte: mira arriba", ultimo(panza));
   }
   function r_6(t, G) {
@@ -973,7 +1074,7 @@
   function r_9(t, G) {
     const k = _cifra(t, G), c = t.c, cx = k.cx, rx = k.rx;
     const m = t.cuenca(G, cx - rx, cx + rx, t.B + c / 2, t.F - c / 2);
-    const baja = t.arco(cx, m.cy, rx, k.baja - c / 2 - m.cy, 0, -140, 2.2);
+    const baja = t.arco(cx, m.cy, rx, k.baja - c / 2 - m.cy, 0, -122, 2.2);      // no se cierra: la cuenca desagua
     G.trazo(baja);
     G.marca("sin gota: la gravedad no se da vuelta", ultimo(baja));
   }
@@ -1045,6 +1146,13 @@
     return sol;
   }
 
+  /* La gota y el trazo del que viene, fundidos: el rincón entre los dos se llena con un radio de 0,35 canales. */
+  function fundir(contorno, cola, c) {
+    const partes = [positiva(aRuta(contorno))].concat(ensanchar([aRuta(simplificar(cola, 0.1))], c / 2 * S, true));
+    const junto = operar(CL.ClipType.ctUnion, partes, [], CL.PolyFillType.pftPositive);
+    return ensanchar(ensanchar(junto, 0.35 * c * S, false), -0.35 * c * S, false).map(deRuta);
+  }
+
   /* Trazos del ancho del canal (o del suyo), más asientos, gotas y tildes, menos alivios; gastado.
    * Devuelve anillos en píxeles (exteriores positivos, huecos al revés). */
   function cuerpo(G, P, c) {
@@ -1065,7 +1173,7 @@
     }
     const r = V(P, "intemperie");
     if (r > 0) geo = ensanchar(ensanchar(geo, -r * S, false), r * S, false);
-    return geo.map(deRuta);
+    return geo.filter((a) => Math.abs(CL.Clipper.Area(a)) >= 4 * S * S).map(deRuta);      // sin poros de menos de 0,25 mm²
   }
 
   function limites(anillos) {

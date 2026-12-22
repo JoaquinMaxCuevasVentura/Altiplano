@@ -59,7 +59,7 @@ El colofón ya los nombra: «calcada, repujada, tapada, frotada, mojada y dicha 
 
 ## 8.4. Detalles prácticos
 
-- **No hay Regular, pero los programas piden uno** para agrupar la familia en el menú. En el archivo digital, *Calcada* ocupa ese lugar técnico: se marca como regular en la tabla `OS/2` y su nombre de estilo es «Calcada». No se llama Regular en ningún menú.
+- **No hay Regular, pero los programas piden uno** para agrupar la familia en el menú. En el archivo digital, *Calcada* ocupa ese lugar técnico: se marca como regular en la tabla `OS/2` y en el campo 2 de `name`, y su nombre de estilo (campo 17) es «Calcada». No se llama Regular en ningún menú.
 - **Nombres de archivo y nombres PostScript, sin tildes ni espacios:** `Contenida-Calcada`, `Contenida-Repujada`, `Contenida-Tapada`, `Contenida-Frotada01`… `Contenida-Apenas`, `Contenida-Mojada`, `Contenida-Tocada`, `Contenida-Dicha`. Ninguno de los nombres propuestos lleva tilde.
 - **En el espécimen, todo en caja baja:** «contenida calcada».
 - **Si se aprueba**, hay que cambiar los nombres en `03` (§3.7), en el informe (§6), en las láminas y en la aplicación. Por ahora siguen los de siempre.

@@ -39,6 +39,7 @@ def textos_y_lineas(ruta):
         tag = e.tag.replace(NS, "")
         if tag in ("defs", "clipPath", "pattern", "style"): return
         m = re.match(r"url\(#(.+)\)", e.get("clip-path", ""))
+        if m and m.group(1).startswith("m"): return                    # el rayado del metal: no tapa el texto
         if m and m.group(1) in clips: clip = clips[m.group(1)]
         if tag == "text":
             x, y, tam = num(e.get("x")), num(e.get("y")), num(e.get("font-size"), 2.5)
@@ -82,7 +83,7 @@ for ruta in sys.argv[1:]:
         for b in T[i + 1:]:
             if a["p"].intersects(b["p"]):
                 ar = a["p"].intersection(b["p"]).area
-                if ar > 0.12 * min(a["p"].area, b["p"].area):
+                if ar > 0.04 * min(a["p"].area, b["p"].area):
                     hallazgos.append(f"  texto sobre texto: «{a['s'][:38]}» ✕ «{b['s'][:38]}»  @ {a['p'].centroid.x:.0f},{a['p'].centroid.y:.0f}")
     for t in T:
         if t["halo"]: continue

@@ -4,9 +4,8 @@ Uso (desde la raíz del repositorio, después de simular.py):
     python3 tipografia/laminas/imagenes.py
 
 Rehace con la misma semilla de la simulación, y a más resolución, las pocas
-imágenes que las láminas muestran grandes: la palabra «contenida» pasando por
-el agua (portada) y la «a» en el agua quieta, tocada y con voz. El resto son
-recortes de las láminas de simulacion/salida/ y esquemas/.
+imágenes que las láminas muestran grandes: la «a» en el agua quieta, tocada y
+con voz. El resto son recortes de las láminas de simulacion/salida/ y esquemas/.
 """
 
 import json
@@ -55,23 +54,6 @@ def placas(D, signos):
         trazos = calcar(D["gramatica"][s]["geo"], azar("calco", celda), Mano("calcar", "derecha", f["calco"]["minuto"]))
         salida[(s, v)] = repujar_placa(trazos, c["estado"] == "reconstruida", celda, v, minuto=f["pulso"]["minuto"])
     return salida
-
-
-def portada(pl, palabra="contenida", ancho=560, alto=448):
-    """El nombre pasando por el agua quieta: cada letra es otra placa, llega al revés y en trapecio."""
-    fotos, vistas = [], {}
-    for ch in palabra:
-        vistas[ch] = vistas.get(ch, 0) + 1
-        celda = celda_de(ch)["celda"]
-        v = vistas[ch]
-        clave = (celda,) if v == 1 else (celda, v)   # la primera placa, con el azar de simular.py
-        lq, _ = agua(pl[(ch, v)], azar("agua", *clave))
-        fotos.append(foto_agua(lq, azar("foto agua", *clave), ancho=ancho, alto=alto))
-    junta = np.full((alto, 10, 3), 0.02, np.float32)
-    fila = []
-    for f in fotos:
-        fila += [f, junta]
-    guardar("portada_contenida.jpg", np.hstack(fila[:-1]))
 
 
 def la_a_en_el_agua(pl):
@@ -133,7 +115,7 @@ def recortes():
     caja.crop((80, 235, caja.width - 80, caja.height)).save(IMG / "caja_8x7.png")
     cadena = abrir(ESQ / "cadena_de_estados.png")
     cadena.crop((0, 165, cadena.width, cadena.height)).save(IMG / "cadena_de_estados.png")
-    abrir(ESQ / "pauta_azulejo.png").save(IMG / "pauta_azulejo.png")
+    abrir(ESQ / "pauta_de_calco.png").save(IMG / "pauta_de_calco.png")
     ad = abrir(S / "03d_antes_y_despues.png")
     ad.crop((0, 80, ad.width, ad.height)).save(IMG / "03d_antes_y_despues.jpg", quality=90)
 
@@ -152,7 +134,5 @@ if __name__ == "__main__":
     guardar("pie_sustituto.jpg", impreso)
     (IMG / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf8")
     signo_final_grande()
-    pl = placas(D, [("c", 1), ("o", 1), ("n", 1), ("t", 1), ("e", 1), ("n", 2), ("i", 1), ("d", 1), ("a", 1)])
-    portada(pl)
-    la_a_en_el_agua(pl)
+    la_a_en_el_agua(placas(D, [("a", 1)]))
     print("listo:", len(list(IMG.iterdir())), "imágenes en", IMG)

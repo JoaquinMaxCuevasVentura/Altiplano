@@ -40,7 +40,7 @@ SALIDA = TIPO / "simulacion" / "salida"
 TESTIGOS = TIPO / "simulacion" / "testigos"
 PDF = AQUI / "contenida_especimen.pdf"
 TINTA = (29, 28, 26)
-FECHA = datetime.datetime(2026, 11, 8, 12, 0, tzinfo=datetime.timezone.utc)   # la del espécimen: rehacerlo no lo cambia
+FECHA = datetime.datetime(2026, 12, 22, 12, 0, tzinfo=datetime.timezone.utc)   # la del espécimen: rehacerlo no lo cambia
 
 sys.path.insert(0, str(TIPO / "digital"))
 import poliza as pz  # noqa: E402
@@ -48,7 +48,10 @@ import poliza as pz  # noqa: E402
 ESTADOS = ["el pie", "la gramática", "calco", "placa, reverso", "placa", "cinta", "frotado", "agua quieta",
            "agua tocada", "voz"]
 # los versos que se componen en la caja: los que piden una reconstruida, y el que cierra la obra
-VERSOS = ["Quedó el contenedor", "Tocas el agua y la diosa se deforma.", "Termina y empieza,"]
+VERSOS = ["Quedó el contenedor", "Tocas el agua y la diosa se deforma.", "A la boca la taparon, a las manos no,",
+          "Termina y empieza,"]
+ESPACIO = "Termina y empieza,"          # el verso que se compone de dos maneras: una placa por celda, y montadas
+NO_SE_MONTA = set("mw—0123456789")      # ocupan más de tres cuartos de la celda: la placa de al lado les taparía un trazo
 
 
 def fuentes():
@@ -122,6 +125,8 @@ def cuerpos(caja, celda_px):
         ruta.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x1 - x0:.1f} {y1 - y0:.1f}">'
                         f'<path d="{d}" fill="{color}" fill-rule="evenodd"/></svg>\n', encoding="utf8")
         c["cuerpo"] = f"/especimen/.cache/img/{ruta.name}"
+        bx0, _, bx1, _ = todo[c["signo"]]["geo"].bounds
+        c["tinta"] = [(bx0 - x0) / (x1 - x0), (bx1 - x0) / (x1 - x0)]      # dónde empieza y termina, en anchos de celda
 
 
 def paneles(ruta, prefijo):
@@ -152,6 +157,47 @@ def paneles(ruta, prefijo):
         im.crop((x0, y0, x1, y1)).save(destino, quality=92)
         rutas.append(f"/especimen/.cache/img/{destino.name}")
     return rutas
+
+
+def frotadas_de_la_a():
+    """Los cinco recuadros de la «a» frotada, sin el título ni los rótulos de la imagen: esos los pone Typst."""
+    ruta = SALIDA / "08b_frotadas_de_la_a.jpg"
+    im = Image.open(ruta).convert("RGB")
+    a = np.asarray(im, np.float32)
+    con = (np.abs(a - a[5, 5]).sum(axis=2) > 14)
+    col = np.flatnonzero(np.diff(np.r_[False, con[100:330].mean(axis=0) > 0.3, False].astype(int)))
+    tramos = [(int(i), int(j)) for i, j in zip(col[::2], col[1::2]) if j - i > 60]
+    fil = np.flatnonzero(con[50:].mean(axis=1) > 0.6) + 50
+    if len(tramos) != 5:
+        sys.exit(f"{ruta.name}: se esperaban 5 frotadas y se encontraron {len(tramos)}")
+    rutas = []
+    for k, (x0, x1) in enumerate(tramos):
+        destino = CACHE / "img" / f"frotada_{k}.png"
+        im.crop((x0, int(fil.min()), x1, int(fil.max()) + 1)).save(destino)
+        rutas.append(f"/especimen/.cache/img/{destino.name}")
+    return rutas
+
+
+def espaciar(verso, caja):
+    """El mismo verso de dos maneras: una placa por celda, y cada placa montada un cuarto de celda sobre la anterior.
+    Da la posición de cada placa y el blanco medio entre dos letras, en mm."""
+    tinta_ = {c["signo"]: c.get("tinta") for c in caja}
+    celda = json.loads((SALIDA / "gramatica" / "gramatica.json").read_text(encoding="utf8"))["esqueleto"]
+    ancho = (celda["desague"] - celda["afuera"]) * 1.1 * json.loads(
+        (TIPO / "esquemas" / "celda_medida.json").read_text(encoding="utf8"))["celda"] / 4
+    v, maneras = verso.lower(), []
+    for montar in (0.0, 0.25):
+        x, placas, blancos = 0.0, [], []
+        for i, ch in enumerate(v):
+            if i:
+                junto = ch != " " and v[i - 1] != " "
+                x += 1 - (montar if junto and v[i - 1] not in NO_SE_MONTA else 0)
+                if junto:
+                    blancos.append((x + tinta_[ch][0] - placas[-1]["x"] - tinta_[v[i - 1]][1]) * ancho)
+            if ch != " ":
+                placas.append(dict(s=ch, x=x, tinta=tinta_[ch]))
+        maneras.append(dict(placas=placas, largo=x + 1, blanco=float(np.mean(blancos))))
+    return dict(verso=verso, maneras=maneras, celda_mm=ancho)
 
 
 def componer(verso, placas):
@@ -206,10 +252,16 @@ def datos():
             actual += ch
     if actual:
         tramos.append(dict(t=actual))
+    fichas = json.loads((SALIDA / "fichas_simuladas.json").read_text(encoding="utf8"))
+    ultima = [dict(s=c["signo"], hallada=c["estado"] == "hallada", n=fichas[f"{c['celda']:02d}.01"]["frotado"]["legibles"])
+              for c in caja if c["celda"] < 56]
     d = dict(
+        espacio=espaciar(ESPACIO, caja),
+        ojo_de_la_o=round((next(c["tinta"][1] - c["tinta"][0] for c in caja if c["signo"] == "o") * (x1 - x0) - 2 * e["canal"]) / 4, 1),
         pie=tramos,
         medidas=medidas,
-        frotadas=dict(halladas=m.group(1), reconstruidas=m.group(2)),
+        frotadas=dict(halladas=m.group(1), reconstruidas=m.group(2), por_signo=ultima, a=frotadas_de_la_a(),
+                      de_la_a=[1, 5, 10, 20, next(u["n"] for u in ultima if u["s"] == "a")]),
         caja=caja,
         estados=dict(nombres=ESTADOS, a=paneles(SALIDA / "12_cadena_08.jpg", "a"), z=paneles(SALIDA / "12_cadena_32.jpg", "z")),
         poliza=dict(total=sum(p.values()), placas=placas, versos=len(versos),

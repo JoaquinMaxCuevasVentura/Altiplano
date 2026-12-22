@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw
 
 from comun import (AJUSTES, CELDAS, FUENTE_TESTIGO, GLIFOS, POR_SIGNO, SALIDA, T, VERSOS, a8, a_rgb, azar,
                    fila_de_paneles, guardar, lamina, poliza, rotulo)
-from contener import foto_placa, repujar_placa, reverso, signo_final
+from contener import ROTURA, foto_placa, repujar_placa, reverso, roturas_esperables, signo_final
 from desenterrar import calco, celda_notdef, desenterrar, dibujar_trazos, frotado, pared, tramos_de
 from devolver import agua, agua_tocada_en_bucle, foto_agua, frotadas, voz_del_verso, voz_en_bucle
 from gramatica import CELDA, V, celda, encintar, imagen_cuerpo
@@ -144,7 +144,7 @@ def main():
         fichas[f"{celda_:02d}.{v:02d}"] = ficha_base(c, v, D, p)
     lamina(foto_r, "Placa por el reverso · simulación",
            "Papel de aluminio de cocina cortado a tijera. El calco, dado vuelta, se repasa por el reverso con un punzón de bola\n"
-           "de 1 mm sobre una base blanda: la letra queda al revés y hundida, un canal. Las reconstruidas, a puntos.",
+           "de 1 mm sobre una base blanda: la letra queda al revés, entre dos orillas hundidas. Las reconstruidas, a puntos.",
            SALIDA / "04_placa_reverso.jpg")
     lamina(foto_a, "Placa · simulación",
            "La misma placa por el anverso: la letra se lee, en relieve. Foto con luz rasante desde la izquierda (15°).\n"
@@ -520,13 +520,17 @@ def informe(D, fichas, pol, legibles):
     rot_r = sum(f["placa_"]["roturas"] for f in placas if f["estado"] == "reconstruida")
     n_h = sum(1 for f in placas if f["estado"] == "hallada")
     n_r = sum(1 for f in placas if f["estado"] == "reconstruida")
+    esperable = roturas_esperables([(f["estado"] == "reconstruida", f["pulso"]["minuto"]) for f in placas
+                                    if f["estado"] != "manos"])
+    (SALIDA / "roturas_esperables.json").write_text(json.dumps(esperable, ensure_ascii=False, indent=1) + "\n",
+                                                    encoding="utf8")
     est = {c["celda"]: c["estado"] for c in CELDAS}
     ch = np.mean([fichas[f"{c:02d}.01"]["agua"]["contraste_de_la_letra"] for c in est if est[c] == "hallada"])
     cr = np.mean([fichas[f"{c:02d}.01"]["agua"]["contraste_de_la_letra"] for c in est if est[c] == "reconstruida"])
     agua_txt = (f"Contraste de la letra en el agua quieta (cuánto se aparta la luz donde cae la letra, contra el resto de la placa): "
                 f"{coma(ch, 2)} en las halladas y {coma(cr, 2)} en las reconstruidas. "
-                + ("**Lo que la máquina no diseñó y apareció:** las reconstruidas, hechas a puntos, llegan más débiles al agua. "
-                   "El punteado tiene menos relieve que el surco y desvía menos luz: en el agua, las hipótesis se ven menos."
+                + ("No es un hallazgo: es hasta dónde llega un supuesto. La máquina supuso que el punteado tiene menos "
+                   "relieve que el surco; por eso desvía menos luz, y en el agua las hipótesis se ven menos."
                    if cr < ch else "Las reconstruidas no llegan más débiles al agua."))
     sig = {c["celda"]: c["signo"] for c in CELDAS}
     orden = sorted(((c, n) for c, n in legibles.items() if est[c] != "manos"), key=lambda kv: kv[1])
@@ -534,8 +538,8 @@ def informe(D, fichas, pol, legibles):
     fh = np.mean([n for c, n in legibles.items() if est[c] == "hallada"])
     fr = np.mean([n for c, n in legibles.items() if est[c] == "reconstruida"])
     frotado_txt = (f"Las halladas se leen, en promedio, hasta la frotada {coma(fh)}; las reconstruidas, hasta la {coma(fr)}. "
-                   + ("**Lo que la máquina no diseñó y apareció:** las hipótesis, hechas a puntos, tienen menos relieve que "
-                      "tomar el grafito y se borran antes." if fr < fh else "Las reconstruidas no se borran antes que las halladas."))
+                   + ("Es otra vez el supuesto: a puntos hay menos relieve para el grafito, y se borran antes."
+                      if fr < fh else "Las reconstruidas no se borran antes que las halladas."))
     tramos = sum(f.get("cinta", {}).get("tramos", 0) for f in fichas.values())
     pliegues = sum(f.get("cinta", {}).get("pliegues", 0) for f in fichas.values())
     # el pulso
@@ -560,8 +564,8 @@ def informe(D, fichas, pol, legibles):
     fr_l = [f["frotado"]["legibles"] for f in tarde if f["variante"] == 1]
     cansada_txt = ""
     if min(len(fr_t), len(fr_l)) >= 5 and np.mean(fr_l) < np.mean(fr_t) - 1.5:
-        cansada_txt = (f" **Lo que la máquina no diseñó y apareció:** las halladas repujadas en la segunda hora de una "
-                       f"sesión, con la mano cansada, tienen menos relieve y se borran antes: se leen hasta la frotada "
+        cansada_txt = (f" También es consecuencia de un supuesto (cansada, la mano aprieta menos): las halladas repujadas "
+                       f"en la segunda hora de una sesión tienen menos relieve y se leen hasta la frotada "
                        f"{coma(np.mean(fr_l))}, contra {coma(np.mean(fr_t))} las de la primera media hora.")
     toques = sum(1 for f in fichas.values() if f.get("agua", {}).get("dedo", {}).get("dos_toques"))
     silencios = sum(1 for f in fichas.values() if f.get("voz", {}).get("silencio"))
@@ -620,19 +624,20 @@ def informe(D, fichas, pol, legibles):
               "en parte el desenfoque y corta cada palabra en sus letras, como con tijera. Las 336 letras quedan en "
               "`testigos/`, sin la foto. Lo que se puede medir, contra el sustituto:",
               "",
-              "| Medida | La foto | El sustituto |",
-              "|---|---|---|",
-              f"| Altura de x | {coma(foto['alto_x'])} px de foto | — |",
-              f"| Ascendentes, sobre la altura de x | {coma(foto['ascendente'] / foto['alto_x'], 2)} | {coma((e['fondo'] - e['afuera']) / xh, 2)} |",
-              f"| Descendentes, sobre la altura de x | {coma(foto['descendente'] / foto['alto_x'], 2)} | {coma((e['desague'] - e['fondo']) / xh, 2)} |",
-              f"| Trazo, sobre la altura de x | {coma(foto['asta'] / foto['alto_x'], 2)} o más | {coma(e['canal'] / xh, 2)} (el canal) |",
-              f"| Desenfoque de la foto | σ = {coma(foto['sigma'], 2)} px | — |",
+              "| Medida | La foto | El sustituto | La letra |",
+              "|---|---|---|---|",
+              f"| Altura de x | {coma(foto['alto_x'])} px de foto | — | — |",
+              f"| Ascendentes, sobre la altura de x | {coma(foto['ascendente'] / foto['alto_x'], 2)} | {coma(med['asc'] / med['xh_sustituto'], 2)} | {coma(med['razon_x'], 2)}, de la foto |",
+              f"| Descendentes, sobre la altura de x | {coma(foto['descendente'] / foto['alto_x'], 2)} | {coma(med['desc'] / med['xh_sustituto'], 2)} | {coma((e['desague'] - e['fondo']) / xh, 2)}, del sustituto |",
+              f"| Trazo, sobre la altura de x | {coma(foto['asta'] / foto['alto_x'], 2)} o más | {coma(med['grueso'] / med['xh_sustituto'], 2)} el grueso, {coma(med['fino'] / med['xh_sustituto'], 2)} el fino | {coma(e['canal'] / xh, 2)} (el canal) |",
+              f"| Desenfoque de la foto | σ = {coma(foto['sigma'], 2)} px | — | — |",
               "",
               f"El trazo se mide por la tinta que junta, no por su borde: el desenfoque corre la tinta, pero no cambia cuánta "
               f"hay. En {foto['trazos']} trazos aislados, el pico y la tinta total dan el desenfoque; la tinta llena no se puede "
               "despejar, porque todos los trazos son más finos que el desenfoque. Se la toma como negro pleno, y el ancho que "
               "resulta es un mínimo. El pie real tiene ascendentes más largas, descendentes más cortas y un trazo más "
-              "grueso que el sustituto.",
+              "grueso que el sustituto. **De la foto, la letra toma una sola proporción: la de las ascendentes.** Las "
+              "descendentes y el trazo siguen saliendo del sustituto; se cambian una sola vez, cuando se mida el impreso.",
               "",
               "La lámina enderezada, sin la perspectiva de la cámara, da con el mismo método una altura de x de 12,0 px y "
               "ascendentes de 1,74 veces la x. La diferencia con la foto (1,3 %) es menor que el paso de la medida: un tercio "
@@ -678,10 +683,10 @@ def informe(D, fichas, pol, legibles):
             L.append(f"| `{c['signo']}` | {D['receta'][c['signo']]} |")
     L += ["",
           "Una decisión propia de la máquina: **cifras elzevirianas**, de altura de x, con 6 y 8 que suben y 3, 4, 5, 7 y 9 "
-          "que bajan. Cada cifra vive en su celda: un rectángulo dentro de otro, con desagüe.",
+          "que bajan. Cada cifra vive en su celda: un marco con desagüe.",
           "",
-          "**Los dobles opuestos varían.** En la litoescultura de Tiwanaku, las figuras enfrentadas casi nunca son idénticas "
-          "(Agüero, Uribe y Berenguer 2003). Aquí tampoco: la ¿ no es la ? dada vuelta, ni el 9 el 6, porque la gravedad no "
+          "**Los dobles opuestos varían.** En la litoescultura de Tiwanaku, las figuras enfrentadas a veces son idénticas y a veces "
+          "varían (Agüero, Uribe y Berenguer 2003). Aquí se toma la variación: la ¿ no es la ? dada vuelta, ni el 9 el 6, porque la gravedad no "
           "se da vuelta: la gota cae siempre hacia abajo, y el terminal que mira arriba termina en un corte.",
           "",
           "## El pulso",
@@ -745,7 +750,7 @@ def informe(D, fichas, pol, legibles):
           f"| Desagüe (descendentes) | −{coma(med['desc'] / 4)} mm |",
           "",
           f"El trazo grueso de la o del testigo mide {coma(med['grueso'] / 4)} mm y el fino, {coma(med['fino'] / 4)} mm. El "
-          f"canal de la gramática, sin contraste, mide {coma(med['canal'] / 4)} mm: la media entre los dos. "
+          f"canal de la gramática, sin contraste, mide {coma(med['canal'] / 4)} mm: la media geométrica de los dos. "
           + ("Ningún signo desborda la placa." if not D["desbordes"]
              else "Desbordan: " + ", ".join(f"«{k}» {v} mm" for k, v in D["desbordes"].items()) + "."),
           "",
@@ -759,8 +764,8 @@ def informe(D, fichas, pol, legibles):
           "",
           "Papel de aluminio de cocina, cortado a tijera: cada lado en dos o tres cortes, con un escalón donde la tijera se "
           "retoma y, a veces, una esquina cortada en diagonal. El calco se da vuelta y se repasa por el reverso con un punzón "
-          "de bola de 1 mm sobre una base blanda. Por el reverso la letra queda al revés y hundida: una canaleta con dos lomas "
-          "bajas, un canal. Por el anverso se lee, en relieve. El punzón sigue la línea de grafito del calco, no el contorno "
+          "de bola de 1 mm sobre una base blanda. El punzón repasa el contorno: por el reverso quedan dos surcos, "
+          "las orillas del trazo, y el canal es lo que hay entre ellas. Por el anverso se lee, en relieve. El punzón sigue la línea de grafito del calco, no el contorno "
           "de la gramática, con su propio pulso: donde arranca, duda o termina, hunde un poco más; donde retoma, deja un "
           "hoyuelo chico; cerca del surco, las arrugas de la hoja se alisan. Lo reconstruido va a puntos: cada punto, una "
           "presión, a un paso que no es parejo.",
@@ -772,9 +777,14 @@ def informe(D, fichas, pol, legibles):
           "calco, y 1 para retirarlo. La máquina no cuenta fotografiar las dos caras ni anotar la ficha.",
           "- **El orden:** primero una placa por celda; después, el resto de la póliza, cada vuelta en otra sesión, para "
           "que cada «a» sea de otro momento (04, acción 4).",
-          f"- **Roturas:** {rot_h} en {n_h} placas halladas y {rot_r} en {n_r} reconstruidas. La máquina supuso que el "
-          "punteado perfora: una placa punteada se rompe con más probabilidad (16 % por intento contra 6 %), un poco más "
-          "con la mano cansada, y se rompe donde la mano más apretó.",
+          f"- **Roturas:** en esta corrida, {rot_h + rot_r} intentos rotos: {rot_h} de {n_h + rot_h} en las halladas y {rot_r} "
+          f"de {n_r + rot_r} en las reconstruidas. Cada placa se repite hasta que sale. La máquina supuso que el punteado "
+          f"perfora: se rompe con más probabilidad ({100 * ROTURA[True]:.0f} % por intento contra {100 * ROTURA[False]:.0f} %), "
+          "un poco más con la mano cansada, y donde la mano más apretó.",
+          f"- **Lo esperable:** una corrida es un solo tiro de dados. Repetida {esperable['corridas'] // 1000} mil veces con los "
+          f"mismos supuestos, nueve de cada diez dan entre {esperable['total']['de']} y {esperable['total']['a']} intentos rotos, "
+          f"y la media es {coma(esperable['total']['media'])}: {coma(esperable['halladas']['media'])} en las halladas y "
+          f"{coma(esperable['reconstruidas']['media'])} en las reconstruidas. Para comprar aluminio, ese es el número.",
           "",
           "![Rotas](salida/04b_placas_rotas.jpg)",
           "",
@@ -813,7 +823,8 @@ def informe(D, fichas, pol, legibles):
           "",
           "![agua](salida/agua.gif)",
           "",
-          "La placa, por el anverso, en el fondo de una bandeja con un dedo de agua. " + agua_txt + " El dedo que toca el "
+          "La placa, por el anverso, en el fondo de una bandeja con un dedo de agua. La luz rebota en el agua y llega a la "
+          "pared: la letra se ve cabeza abajo, como todo reflejo. " + agua_txt + " El dedo que toca el "
           f"agua nunca toca en el mismo punto ni con la misma fuerza; en {toques} de las 56 fotos tocó dos veces.",
           "",
           "## Voz",
@@ -841,10 +852,11 @@ def informe(D, fichas, pol, legibles):
           "- **La mano:** ahora levanta, duda, cambia de velocidad, tiene direcciones cómodas y se cansa, pero con supuestos "
           "de la motricidad, no con medidas de una mano. No se distrae, no aprende de una placa a la otra y no tiene días "
           "buenos ni malos.",
-          "- **El aluminio:** cómo se rompe de verdad. Aquí se rompe con una probabilidad.",
+          "- **El aluminio:** cómo se rompe de verdad. Aquí se rompe con una probabilidad que no depende de la forma ni del largo "
+          "del trazo: la simulación no puede decir si el alivio de la gramática sirve. Eso lo dicen las placas.",
           "- **El grafito:** cuánto relieve se lleva cada frotada.",
           "- **La cinta:** cómo se despega de verdad; aquí cada tramo deja un residuo supuesto.",
-          "- **El agua:** un solo rebote, un eco desplazado y ninguna polarización.",
+          "- **El agua:** si una voz alcanza a moverla: eso depende de la bandeja, del agua y del parlante. Un solo rebote, un eco desplazado y ninguna polarización.",
           "- **La voz:** no es la tuya.",
           "",
           "## Cómo confrontar",

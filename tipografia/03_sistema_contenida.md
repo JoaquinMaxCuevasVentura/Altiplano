@@ -1,6 +1,6 @@
 # 03. El sistema: *Contenida*
 
-*Contenida* es una familia tipográfica de caja baja, monoespaciada, hecha a mano en papel de aluminio. Sus letras salen del pie de la lámina que Rebeca usó. Su pauta sale de la piscina donde ocurrió la obra, y su caja, de la retícula de la cabeza del ídolo. Sus estilos no son pesos: son los estados por los que pasa la letra, del papel a la placa, al cuerpo, al agua y a la pared.
+*Contenida* es una familia tipográfica de caja baja, monoespaciada, hecha a mano en papel de aluminio. Sus letras salen del pie de la lámina que Rebeca usó. Su pauta y su caja salen de la retícula de la cabeza del ídolo: la pauta es una celda, y la caja, las 56. La piscina donde ocurrió la obra da el papel: se calca sobre el frotado de su pared. Sus estilos no son pesos: son los estados por los que pasa la letra, del papel a la placa, al cuerpo, al agua y a la pared.
 
 Las láminas de `esquemas/` son planos: la caja, la pauta, la ficha, la cadena y los montajes. Las letras las hace la mano (§3.2, regla 9). La única excepción es `simulacion/`, la propuesta de la máquina, hecha para confrontarla con la de la mano; ninguna de sus formas entra en la caja.
 
@@ -20,7 +20,7 @@ Las láminas de `esquemas/` son planos: la caja, la pauta, la ficha, la cadena y
 ## 3.2. Nueve reglas
 
 1. **De la lámina se toma el pie, no la imagen.** Rebeca tomó lo que la lámina muestra; la tipografía toma lo que la lámina dice. Es la misma hoja, en dos mitades.
-   - Del pie se toma el esqueleto de cada letra. Su cuerpo (canal, desagüe, bandeja, remates, gotas, puntos, tildes, cifras) lo dicta la obra: `03b_anatomia.md`.
+   - Del pie se toma el esqueleto de cada letra. Su cuerpo (canal, desagüe, bandeja, remates, gotas, puntos, tildes, cifras) lo dicta la obra: `03c_gramatica.md`.
 2. **Lo hallado y lo reconstruido se distinguen siempre.**
    - Lo hallado va en línea continua; lo reconstruido, en punteado.
    - Vale para el calco, el repujado (punteado con el punzón) y todos los estados que siguen.
@@ -36,8 +36,9 @@ Las láminas de `esquemas/` son planos: la caja, la pauta, la ficha, la cadena y
    - Una mayúscula tecleada se escribe en caja baja.
 5. **Monoespaciada: una letra, una celda.**
    - Las celdas de la cabeza del ídolo y la máquina de escribir de tu poema son retículas de celdas iguales. La celda mide 0,90 de ancho por alto.
-   - La letra no se estira para llenar su contenedor: conserva el ancho que tiene en el pie. En la propuesta de la máquina, la «w» ocupa el 73 % del ancho de su celda; la «m», el 67 %; una letra mediana, el 39 %, y la «i», el 10 %. El resto es piel.
+   - La letra no se estira para llenar su contenedor: conserva el ancho que tiene en el pie. En la propuesta de la máquina, la «w» ocupa el 73 % del ancho de su celda; la «m», el 67 %; una letra mediana, el 40 %, y la «i», el 10 %. El resto es piel.
    - Por eso un verso se lee como placas sueltas sobre un cuerpo (D3), y no como una palabra corrida. Es una letra para componer versos y rótulos, no texto largo (`12_auditoria_de_decisiones.md`, §2).
+   - En la caja, cada placa tiene su celda entera. **Al componer, las placas se pueden montar** un cuarto de celda, como escamas: así el blanco entre dos letras queda parecido al ojo de la «o» y la palabra se sostiene. Sobre la m, la w, la raya y las cifras no se monta nada: la placa de al lado les taparía un trazo. Es una prueba para la mano (`04`, Acción 11); la fuente no lo decide sola.
    - Antes la medida era el azulejo. Ya no: la piscina fue escenario y pantalla, no molde. Su pared da el frotado sobre el que se calca.
 6. **No hay Regular.**
    - La figura de la obra no tiene rostro distinguible: la cinta color piel le tapa los ojos y la boca.
@@ -68,7 +69,7 @@ Cada decisión de la obra (numerada como en `01`) y su traducción. La tercera c
 | D6 | Piscina de azulejo vacía, en un estudio de tatuajes | La piscina es el lugar donde la letra se calca (sobre el frotado de su pared) y se compone. Sus palabras nombran las líneas (fondo, borde, desagüe, afuera). El violeta del esténcil de tatuaje es la tinta del proyecto | Un contenedor vacío recibe a otro. El lugar donde los signos se ponen en la piel da la técnica de transferencia |
 | D7 | Placas en el fondo, que se leen como peces | No se dibujan peces. Las letras sueltas en el fondo de la piscina ya se leen como peces | El signo «pez» de la Kochamama llega sin copiarlo |
 | D8 | Proyección a través de una bandeja con un dedo de agua | Estado *Agua* y *pliego de agua*: un impreso que solo se lee reflejado | La imagen solo llega pasando por el elemento que al lugar le falta |
-| D9 | La piscina es escenario, pantalla y tema | La pauta definitiva es un frotado de la pared. El espécimen final se proyecta sobre esa misma pared | La piscina escribe, sostiene y recibe la letra |
+| D9 | La piscina es escenario, pantalla y tema | La letra se calca sobre un frotado de la pared. El espécimen final se proyecta sobre esa misma pared | La piscina escribe, sostiene y recibe la letra |
 | D10 | Bucle | Componer, registrar y distribuir: la caja es un ciclo. Frotar hasta que la letra no se lea, y repujar otra | «Termina y empieza» |
 | D11 | Moverse como la piedra: apenas | El temblor de la mano que calca y repuja, y los tres planos del fuste (`03c`). El estado *Piel*, que vestía las placas el tiempo de un bucle, quedó en pausa | El cuerpo escribe sobre la letra |
 | D12 | Ojos y boca tapados: sin rostro | No hay Regular. Estado *Cinta*: la letra puesta con la cinta que tapó ojos y boca | Ninguna cara neutra |
@@ -163,13 +164,15 @@ Todo eso, y cualquier otro signo, se ve como el `.notdef`: la celda vacía de la
 > **Actualización.** La pauta era el azulejo: una letra por azulejo y la tesela como unidad. Se cambió por la celda de la cabeza del ídolo, y la anatomía pasó a una gramática paramétrica (`03c_gramatica.md`). Lo que sigue es la pauta vigente.
 
 - **Cuerpo:** una celda de 0,90 de ancho por alto, la proporción de la retícula de la cabeza en la lámina (la misma del `.notdef`). En la foto de cámara la retícula medía 0,86 y la celda usaba 0,84; en la lámina enderezada, sin la perspectiva, mide 0,90 (`esquemas/celda_medida.json`; plano P-11). A confirmar con regla en el impreso.
-- **Líneas:** las da el pie: **afuera** (ascendentes), **borde** (altura de x), **fondo** (base) y **desagüe** (descendentes). Los nombres son de vasija. No se redondean a ninguna retícula. El borde sale de la foto del pie: las ascendentes miden 1,71 veces la altura de x.
+- **Líneas:** **afuera** (ascendentes), **borde** (altura de x), **fondo** (base) y **desagüe** (descendentes). Los nombres son de vasija. No se redondean a ninguna retícula.
+  - **Del pie sale una sola proporción:** las ascendentes miden 1,71 veces la altura de x. Se midió en la foto y se confirmó en la lámina enderezada.
+  - **Las descendentes todavía no son del pie.** Vienen de la letra sustituta: 0,55 de la altura de x. En la foto miden 0,43 (más o menos 0,03): son más cortas. No se cambian ahora, porque cambiarlas mueve la celda entera (de 123,0 × 136,7 mm a unos 116,5 × 129,4). Se cambian una sola vez, cuando se mida el impreso con regla.
 - **Ancho:** todas las letras miden una celda. Nada se estira para llenar.
 - **Espacios:** entre palabras, una celda vacía: la piel.
 - **Placa:** la celda cabe en una placa cuadrada de 150 mm. En cuerpo pequeño (fichas), la caja entera cabe en una hoja A4.
 - **La piscina, como escenario.** El frotado de la pared no es pauta: es el papel sobre el que se calca.
 
-**Plantilla:** `esquemas/pauta_azulejo.svg`, a escala 1:1. Ya dibuja la celda de 0,90 dentro de la placa de 150 mm, con las cuatro líneas que da la gramática; el nombre del archivo quedó de cuando la pauta era el azulejo. Si cambia el lado de la placa, se regenera con `esquemas/generar_esquemas.py --azulejo …`.
+**Plantilla:** `esquemas/pauta_de_calco.svg`, a escala 1:1. Dibuja la celda de 0,90 dentro de la placa de 150 mm, con las cuatro líneas. Si cambia el lado de la placa, se regenera con `esquemas/generar_esquemas.py --azulejo …`.
 
 ## 3.7. La familia: estados, no pesos
 
@@ -178,7 +181,7 @@ Todo eso, y cualquier otro signo, se ve como el `.notdef`: la celda vacía de la
 | Estilo | Acción (`04`) | Cómo se hace | Rima con |
 |---|---|---|---|
 | **Calco** | 3 | Calco sobre la pauta: continuo lo hallado, punteado lo reconstruido | El dibujo reconstructivo de Posnansky, hecho desde fotos viejas |
-| **Placa** | 4 | Repujado por el reverso, en espejo: por el reverso, un canal hundido; por el anverso, relieve | Asperón → aluminio |
+| **Placa** | 4 | Repujado por el reverso, en espejo: el punzón repasa el contorno y deja dos orillas; el canal es lo que hay entre ellas. Por el anverso, relieve | Asperón → aluminio |
 | **Cinta** | 6 | La letra puesta con masking sobre plástico negro: no curva, se pliega | La cinta sobre los ojos y la boca |
 | **Frotado 01 … Frotado *n*** | 8 | Papel y grafito sobre la placa: cada frotada aplasta un poco el relieve y sale más clara que la anterior | La pared frotada de la Acción 1; «otra manera de enterrar» |
 | **Agua** (quieta, tocada) | 9 | La placa en el fondo de una bandeja, reflejada hacia un azulejo | La proyección a través del agua; tocar el agua |
@@ -197,7 +200,7 @@ En la imprenta de tipos móviles, la póliza dice cuántas piezas de cada letra 
 
 **Una consecuencia.** Dentro de un verso ninguna letra se repite igual: cada «a» es una placa distinta, hecha en otro momento por la misma mano. «La misma diosa dos veces / y ninguna igual.» La versión digital hereda esta regla, y ya está escrita y probada: `digital/poliza.py` la pasa a OpenType y la prueba con HarfBuzz en los 42 versos (`05`, §5.3).
 
-**El material.** Con placas de 15 cm, las 119 suman unos 2,7 m² de papel de aluminio en hoja simple: un rollo doméstico de 30 cm × 10 m, más una reserva para roturas.
+**El material.** De un rollo doméstico de 30 cm × 10 m salen 132 placas de 15 cm. Las 119 entran justas, y falta contar las que se rompen (la simulación calcula entre 7 y 19) y las de prueba: hacen falta **dos rollos**.
 
 ## 3.9. Color
 
@@ -206,7 +209,7 @@ En la imprenta de tipos móviles, la póliza dice cuántas piezas de cada letra 
 | Plata | La letra: el material | Las placas de Rebeca |
 | Violeta | La tinta: versos, testigos y lo reconstruido. La del esténcil de tatuaje | El estudio donde ocurrió la obra |
 | Gris grafito | El frotado | La pared frotada de la Acción 1 |
-| Verde | Solo luz, nunca tinta. Aparece en la proyección y en la pantalla, no en el papel | La luz del proyector |
+| Verde | Solo luz, nunca tinta. Aparece en la proyección y en la pantalla. En el papel, solo dentro de una imagen que muestra luz: las fotos del agua y los rayos del esquema de montaje. Nunca en un texto, un filete ni una letra | La luz del proyector |
 | Blanco | El azulejo y el papel | La piscina |
 | Piel | El blanco entre palabras cuando el soporte es un cuerpo | D3 |
 

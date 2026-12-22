@@ -47,7 +47,7 @@ LAMINAS = [
     ("P-00", "Índice y convenciones", "cómo se leen estos planos", "—"),
     ("P-01", "La celda y las cuatro líneas", "la unidad de la letra: la celda de la cabeza", "1:1 · 1:3"),
     ("P-02", "El canal y la chapa", "el trazo, su radio mínimo y su corte", "2:1 · 5:1"),
-    ("P-03", "o · la cuenca", "primer generador", "1:1 · 2:1 · 4:1 · 1:2"),
+    ("P-03", "o · la cuenca", "primer generador", "1:2 a 4:1"),
     ("P-04", "l · el fuste", "segundo generador", "1:1 · 2:1 · 1:2"),
     ("P-05", "n · el hombro", "tercer generador", "1:1 · 2:1 · 1:2"),
     ("P-06", "a · el gancho y la gota", "cuarto generador: la suma", "1:1 · 3:1 · 1:2"),
@@ -60,11 +60,11 @@ LAMINAS = [
 NOMBRES_ARCHIVO = ["indice", "celda", "canal", "o_cuenca", "l_fuste", "n_hombro", "a_gancho_y_gota", "partes",
                    "detalles", "dobles_opuestos", "caja", "proporciones"]
 # P-11 mide en vez de dibujar la gramática: su cajetín dice quién midió y qué no se sube
-EXTRA = {"P-11": dict(fecha="08.11.2026", unidades="px · mm · (UPM)", pie=(
+EXTRA = {"P-11": dict(fecha="08.11.2026", revision=None, unidades="px · mm · (UPM)", pie=(
     ("MIDIÓ", "la máquina, en dos imágenes de la lámina (esquemas/*_medida.json)"),
     ("DIBUJA", "las medidas, redibujadas: las imágenes no se suben"),
     ("NOTA", "proporciones del registro: a confirmar con regla en el impreso")))}
-REVISION = "08.11.2026"             # la celda pasó de 0,84 a 0,90 (P-11): se rehicieron todas las láminas
+REVISION = "22.12.2026"             # la letra: v y w en el fondo, 4 y 9 abiertos, un marco por cifra, uniones limpias
 
 
 def familia(s):
@@ -449,10 +449,10 @@ def p01(h, D, M):
 
 # ---------------------------------------------------------------- P-02
 
-def _eje_codo(r, largo=150.0):
+def _eje_codo(r, largo=150.0, baja=112.0):
     """Un eje en L, de ancho de canal, con el codo redondeado a radio r (px)."""
     from gramatica import filetear
-    pts = np.array([(0.0, 0.0), (largo, 0.0), (largo, largo)])
+    pts = np.array([(0.0, 0.0), (largo, 0.0), (largo, baja)])
     return filetear(pts, r, pasos=40)
 
 
@@ -526,35 +526,45 @@ def p02(h, D, M):
     h.poli([w.p(*p) for p in inn], "rotura", "cuerpo")
     h.poli([w.p(*p) for p in eje2], "eje", "ejes")
     h.poli([w.p(0, -c / 2), w.p(0, c / 2)], "contorno", "cuerpo")
-    h.poli([w.p(150 - c / 2, 150), w.p(150 + c / 2, 150)], "contorno", "cuerpo")
+    h.poli([w.p(150 - c / 2, 112), w.p(150 + c / 2, 112)], "contorno", "cuerpo")
     cen2 = w.p(150 - r_mal, r_mal)
     h.cota_radio(cen2, w.mm(r_mal), 140, f"{Me.mm(r_mal)} < c/2", largo=12)
-    h.nota(w.p(150 - c / 2 + 3, c / 2 - 3), w.p(40, 95), "", lineas=["el contorno interior", "se cruza consigo mismo:",
+    h.nota(w.p(150 - c / 2 + 3, c / 2 - 3), w.p(70, 78), "", lineas=["el contorno interior", "se cruza consigo mismo:",
                                                                     "ahí el aluminio se rasga"], tam=2.2)
 
-    # 3 · corte A–A, 5:1
+    # 3 · corte A–A, 5:1: el canal entre sus dos orillas
     h.llamada(32, 124, 3, titulo="CORTE A–A · EL CANAL EN LA PLACA", escala="5:1 · espesor exagerado")
     k = 5.0
-    x0, y0 = 90, 158
-    cw = c / 4 * k
-    prof = 0.22 * c / 4 * k
+    x0, y0 = 88, 158
+    cw = c / 4 * k                          # de orilla a orilla
+    prof = 0.9 * k                          # la hondura la decide la mano: aquí, 0,9 mm
     hoja_e = 0.7
-    xs = np.linspace(-1.85 * cw / 2, 1.85 * cw / 2, 200)
-    perfil = np.array([(x0 + xx, y0 + (prof * (1 - (abs(xx) / (cw / 2)) ** 2) ** 0.6 if abs(xx) < cw / 2 else 0.0))
-                       for xx in xs])
+    medio = 1.5 * k                         # el surco del punzón con sus lomas: 3 mm
+
+    def orilla(d):
+        """El surco de una bola de 1 mm contra una base blanda: una canaleta redonda entre dos lomas bajas."""
+        s = abs(d) / medio
+        if s >= 1:
+            return 0.0
+        return prof * (0.5 + 0.5 * math.cos(math.pi * min(s / 0.62, 1))) - (0.09 * prof * math.sin(math.pi * (s - 0.62) / 0.38)
+                                                                            if s > 0.62 else 0.0)
+
+    xs = np.linspace(-cw / 2 - 2.4 * medio, cw / 2 + 2.4 * medio, 420)
+    perfil = np.array([(x0 + xx, y0 + orilla(xx - cw / 2) + orilla(xx + cw / 2)) for xx in xs])
     _perfil(h, perfil, hoja_e, y0 + 13)
-    pb = (x0 + cw / 2 - 2.2, y0 + prof * 0.45 - 2.4)
-    h.circulo(pb, 2.4, "contorno", "cuerpo", relleno="#d9d6cf")
-    h.add("cuerpo", f'<path d="M{f(pb[0] + 1.2)},{f(pb[1] - 2.1)} L{f(pb[0] + 9)},{f(pb[1] - 20)} '
-                    f'L{f(pb[0] + 13)},{f(pb[1] - 18.5)} L{f(pb[0] + 2.4)},{f(pb[1] - 0.9)}" fill="#d9d6cf" '
+    pb = (x0 + cw / 2, y0 + prof - 2.5 - 0.1)
+    h.circulo(pb, 2.5, "contorno", "cuerpo", relleno="#d9d6cf")
+    h.add("cuerpo", f'<path d="M{f(pb[0] + 1.2)},{f(pb[1] - 2.2)} L{f(pb[0] + 6)},{f(pb[1] - 17)} '
+                    f'L{f(pb[0] + 10)},{f(pb[1] - 15.5)} L{f(pb[0] + 2.4)},{f(pb[1] - 0.9)}" fill="#d9d6cf" '
                     f'stroke="{TINTA}" stroke-width="0.35"/>')
-    h.cota((x0 - cw / 2, y0), (x0 + cw / 2, y0), 9, f"canal {Me.cota(c)}", tam=2.2)
-    h.texto(x0 - 1.85 * cw / 2 - 2, y0 - 3.0, "reverso: se trabaja", 2.2, "end", color=GRIS)
-    h.texto(x0 - 1.85 * cw / 2, y0 + 23.5, "anverso (abajo): la letra sale en relieve", 2.2, color=GRIS)
-    h.nota((x0 - 8, y0 + prof * 0.75), (x0 - 30, y0 + 16), "h: la decide la mano", ancla="end", tam=2.1)
-    h.nota((x0 + 1.85 * cw / 2 - 5, y0 + 8), (x0 + 1.85 * cw / 2 + 3, y0 + 12), "base blanda", tam=2.1)
-    h.nota((pb[0] + 6, pb[1] - 11), (pb[0] + 18, pb[1] - 15), "punzón de bola", tam=2.1)
-    h.clave((x0, y0 + prof + hoja_e), (x0 + 9, y0 + prof + 9), 5)
+    h.cota((x0 - cw / 2, y0 + prof), (x0 + cw / 2, y0 + prof), 11, f"canal {Me.cota(c)}", tam=2.2)
+    h.cota((x0 - cw / 2 - medio, y0 + 13), (x0 - cw / 2 + medio, y0 + 13), -4, "orilla 3", tam=2.2)
+    h.texto(x0 - cw / 2 - 2.4 * medio, y0 - 3.4, "reverso", 2.2, color=GRIS)
+    h.texto(x0 - cw / 2 - 2.4 * medio, y0 + 24.5, "se trabaja por el reverso; por el anverso (abajo), las orillas salen en relieve",
+            2.2, color=GRIS)
+    h.nota((x0 + 4, y0 + 8), (x0 + 9, y0 + 16.5), "base blanda", tam=2.2)
+    h.nota((pb[0] + 5.4, pb[1] - 11), (pb[0] + 12, pb[1] - 13), "bola de 1 mm", tam=2.2)
+    h.clave((x0 - cw / 2, y0 + prof + hoja_e), (x0 - cw / 2 + 9, y0 + 9.5), 5)
 
     # 4 · corte B–B: el desagüe, 5:1
     h.llamada(162, 124, 4, titulo="CORTE B–B · EL DESAGÜE", escala="5:1 · espesor exagerado")
@@ -574,7 +584,7 @@ def p02(h, D, M):
     perfil = np.array([(xb + xx, yb0 + dz(abs(xx))) for xx in xs])
     _perfil(h, perfil, hoja_e, yb0 + 13)
     h.cota((xb - gap / 2, yb0), (xb + gap / 2, yb0), 9, f"desagüe {Me.cota(Me.v('desague'))}", tam=2.2)
-    h.texto(xb - 52, yb0 + 17.5, "a lo largo del trazo: el punzón se detiene 3 mm antes de cerrar", 2.2, color=GRIS)
+    h.texto(xb - 52, yb0 + 17.5, "a lo largo de la orilla: el punzón se detiene 3 mm antes de cerrar", 2.2, color=GRIS)
     h.clave((xb, yb0), (xb + 14, yb0 - 8), 4)
 
     # 5 · la intemperie, 5:1: el corte de arriba de la l y el remate del testigo
@@ -593,7 +603,7 @@ def p02(h, D, M):
     h.cota_radio(esq, vi.mm(ri), 40, f"{Me.cota(ri)} intemperie", largo=6)
     h.texto(a[0], b[1] + 4.0, "en línea de comparación, el remate del testigo del pie:", 2.1, color=GRIS)
     h.texto(a[0], b[1] + 7.0, "lo que la intemperie se llevó", 2.1, color=GRIS)
-    h.clave(vi.p(xs_ - c / 2 + ri, 55), (a[0] + 4, a[1] - 3.5), 3)
+    h.clave(vi.p(xs_ - c / 2 + ri + 3, 55), (a[0] + 10, a[1] + 9), 3)
 
     # 6 · de dónde sale el canal, 2:1
     h.llamada(162, 196, 6, titulo="DE DÓNDE SALE EL CANAL", escala="2:1")
@@ -760,7 +770,7 @@ def p04(h, D, M):
     v = vista_generador(h, D, "l", OX, OY)
     eje = G["eje"]
     xs = G["xs"]
-    h.cota(v.p(xs - c / 2, F), v.p(xs - c / 2, G["arriba"]), 26, f"alto {Me.cota(F - G['arriba'])}", tam=2.2)
+    h.cota(v.p(xs - c / 2, F), v.p(xs - c / 2, G["arriba"]), 45, f"alto {Me.cota(F - G['arriba'])}", tam=2.2)
     for p, q in zip(eje[:-1], eje[1:]):
         h.cota(v.p(xs + c / 2, q[1]), v.p(xs + c / 2, p[1]), -9, Me.mm(q[1] - p[1]), tam=2.1)
     for p in eje[1:-1]:
@@ -803,17 +813,17 @@ def p04(h, D, M):
     z.signo(S, nodos=False)
     h.linea(z.p(xs - 46, F), z.p(xs + 46, F), "linea", "aux")
     aa, al = G["asiento_ancho"], G["asiento_alto"]
-    P0, P1, P2 = (xs - c / 2, F - al), (xs - c / 2, F), (xs - aa / 2, F)
+    P0, P1, P2 = (xs - c / 2, F - al), (xs - c / 2, F - 0.45 * al), (xs - aa / 2, F - 2 * Me.v("intemperie"))
     h.poli([z.p(*P0), z.p(*P1), z.p(*P2)], "aux", "aux")
     for p in (P0, P1, P2):
         h.add("aux", f'<rect x="{f(z.p(*p)[0] - 0.7)}" y="{f(z.p(*p)[1] - 0.7)}" width="1.4" height="1.4" '
                      f'fill="{PAPEL}" stroke="{GRIS}" stroke-width="0.18"/>')
     h.fin_recorte()
     marco_vista(h, a[0], a[1], b[0], b[1])
-    h.cota(z.p(xs - aa / 2, F), z.p(xs + aa / 2, F), -6, f"2 c = {Me.cota(aa)}", tam=2.1)
+    h.cota(z.p(xs - aa / 2, F), z.p(xs + aa / 2, F), -6, f"1,35 c = {Me.cota(aa)}", tam=2.1)
     h.cota(z.p(xs + aa / 2, F), z.p(xs + aa / 2, F - al), -6, f"0,9 c = {Me.mm(al)}", tam=2.1)
-    h.texto(a[0], b[1] + 13, "una curva cuadrática, cóncava: de un canal a dos", 2.1, color=GRIS)
-    h.texto(a[0], b[1] + 16, "(la apófige, sin remate)", 2.1, color=GRIS)
+    h.texto(a[0], b[1] + 13, "una curva cuadrática, cóncava, y un canto de 2,1 mm", 2.1, color=GRIS)
+    h.texto(a[0], b[1] + 16, "que la intemperie redondea: la apófige, sin remate", 2.1, color=GRIS)
     h.clave(z.p(xs - aa / 2 + 6, F - 3), (a[0] + 5, a[1] + 6), 3)
 
     # 4 · pasos
@@ -856,7 +866,7 @@ def p05(h, D, M):
     h.cota(v.p(G["xd"] + c / 2, G["yh"]), v.p(G["xd"] + c / 2, G["yt"]), -9, Me.cota(G["yh"] - G["yt"]), tam=2.1)
     h.cota(v.p(G["xd"] + c / 2, F), v.p(G["xd"] + c / 2, G["yh"]), -9, Me.cota(F - G["yh"]), tam=2.1)
     h.linea(v.p(G["xi"] - 16, G["yh"]), v.p(G["xd"] + 16, G["yh"]), "aux", "aux")
-    pl = v.p(G["xi"] - 18, G["yh"])
+    pl = v.p(G["xi"] - 26, G["yh"])
     h.texto(pl[0], pl[1] + 0.8, "caída 0,40", 2.1, "end")
     h.nota(v.p(*G["arcos"]["2.0"][88]), v.p(G["xd"] + 40, G["yt"] - 40), "", tam=2.1,
            lineas=["n = 2: elipse,", "no se eligió"])
@@ -941,14 +951,14 @@ def p06(h, D, M):
     libre = Me.libre_gota()
     fin = g["fin"]
     h.cota(v.p(fin[0], fin[1] + libre), v.p(*fin), 0.01, "", ext=False)
-    h.nota(v.p(fin[0], fin[1] + libre / 2), v.p(G["cuenca_izq"] - 50, fin[1] + 14), "", tam=2.1, ancla="end",
+    h.nota(v.p(fin[0], fin[1] + libre / 2), v.p(G["cuenca_izq"] - 10, fin[1] + 14), "", tam=2.1, ancla="end",
            lineas=[f"libre {Me.cota(libre)}", f"(la regla pide {Me.mm(Me.v('gota_aire'))} o más)"])
     h.nota(v.p(G["xs"] + c / 2, G["yh"] + 40), v.p(G["xs"] + 66, G["yh"] + 22), "fuste (l)", tam=2.1)
     h.nota(v.p(G["xs"] - 6, G["yt"] - c / 2 + 2), v.p(G["xs"] + 50, G["yt"] - 30), "gancho (n)", tam=2.1)
     h.nota(v.p(G["cuenca_izq"] + 3, F - 40), v.p(G["cuenca_izq"] - 50, F + 26), "cuenca (o)", tam=2.1, ancla="end")
     h.gravedad(OX + 145, OY + 34)
-    h.clave(v.p(G["cxg"] - 0.5 * G["rx"], G["yt"] - c / 2), v.p(G["cxg"] - 0.5 * G["rx"] - 30, G["yt"] - 42), 1)
-    h.clave(v.p(gc[0] - masa / 2, gc[1]), v.p(gc[0] - 64, gc[1] - 18), 2)
+    h.clave(v.p(G["cxg"] + 0.45 * G["rx"], G["yt"]), v.p(G["cxg"] - 10, G["yt"] - 46), 1)
+    h.clave(v.p(gc[0] - 4, gc[1]), v.p(gc[0] - 62, gc[1] - 18), 2)
     h.clave(v.p(G["cuenca_izq"] + c / 2 + 2, F - 34), v.p(G["cuenca_izq"] + 48, F - 52), 3)
     h.clave(v.p(G["xs"] + c / 2, F - 70), v.p(G["xs"] + 48, F - 52), 4)
 
@@ -969,13 +979,13 @@ def p06(h, D, M):
     marco_vista(h, a[0], a[1], b[0], b[1])
     pa, pb = g["ancho"]
     h.cota(z.p(*pa), z.p(*pb), 0.01, "", ext=False, ticks=True)
-    h.nota(z.p(*pa), (a[0] - 3, z.p(*pa)[1] + 8), f"masa {Me.cota(masa)}", tam=2.1, ancla="end")
+    h.nota(z.p(*pa), (a[0] - 3, z.p(*pa)[1] + 12), f"masa {Me.cota(masa)}", tam=2.1, ancla="end")
     viene = next(q for q in g["contorno"][:24] if q[0] < ventana[2] - 4)             # el borde de abajo, ya en la vista
-    h.nota(z.p(*viene), (a[0] - 3, z.p(*viene)[1] + 2), "", tam=2.1, ancla="end",
+    h.nota(z.p(*viene), (a[0] - 3, z.p(*viene)[1] - 6), "", tam=2.1, ancla="end",
            lineas=["el trazo viene del canal:", f"engorda en {Me.cota(Me.v('gota_largo'))}"])
-    h.texto(a[0], b[1] + 4.2, "en línea de construcción: el trazo engorda del canal a la", 2.1, color=GRIS)
-    h.texto(a[0], b[1] + 7.2, "masa; lo que crece cae del lado de abajo (el peso), y el", 2.1, color=GRIS)
-    h.texto(a[0], b[1] + 10.2, "final se cierra en redondo. No es una pieza colgada", 2.1, color=GRIS)
+    h.texto(a[0], b[1] + 6.4, "en línea de construcción: el trazo engorda del canal", 2.1, color=GRIS)
+    h.texto(a[0], b[1] + 9.4, "a la masa; lo que crece cae del lado de abajo (el", 2.1, color=GRIS)
+    h.texto(a[0], b[1] + 12.4, "peso), y el final se cierra en redondo", 2.1, color=GRIS)
     h.clave(z.p(*pb), (b[0] - 6, z.p(*pb)[1] + 14), 2)
 
     # 3 · pasos
@@ -1008,18 +1018,18 @@ def p06(h, D, M):
 # ---------------------------------------------------------------- P-07 · las partes
 
 PARTES = [
-    ("la cuenca", "o", "desagüe", "la o", "b d p q a e g 0 6 8 9", "trapecio · pared · desagüe", 1),
+    ("la cuenca", "o", "desagüe", "la o", "b d p q a e g 0 4 6 8 9", "trapecio · pared · desagüe", 1),
     ("la cuenca abierta", "u", "cuenca abierta", "la o, sin cerrar", "c e u j t", "trapecio · pared", None),
     ("el fuste", "l", "asiento", "la l", "casi todas", "facetas · quiebre · asiento", None),
     ("el hombro", "n", "hombro", "la n", "h m r f s 2 3 5 6 9 ? ¿", "hombro · caída", None),
-    ("el gancho y la gota", "c", "gota", "la a", "a á c f r s y 2 3 6 ? ,", "gancho_fin · gota", 2),
-    ("la recta y el alivio", "k", "alivio", "nueva", "k v w x y z 1 2 4 7 « »", "radio_chapa · alivio", None),
+    ("el gancho y la gota", "c", "gota", "la a", "a á c f r s y 2 3 6 ? ,", "gancho a 105° · gota", 2),
+    ("la recta y el alivio", "k", "alivio", "nueva", "k v w x y z 1 2 4 5 7 « »", "radio de la chapa · alivio", None),
     ("el punto", "i", "punto", "la cinta (D12)", "i j ü . , ; : … ? ¿", "punto = cinta = canal", 3),
     ("la tilde", "é", "tilde", "la gota", "á é í ó ú", "canal", 5),
     ("la onda", "ñ", "onda", "el agua tocada (D15)", "ñ", "canal", None),
-    ("el sifón", "g", "sifón", "dos cuencas", "g 8", "sifon", None),
-    ("la celda de la cifra", "5", "celda", "la cabeza de la ídolo", "0 1 2 3 4 5 6 7 8 9", "0,35 canal · desagüe", 4),
-    ("el corte que mira arriba", "e", "corte: mira arriba", "la gravedad", "e j s 3 5 9 ¿", "intemperie", 2),
+    ("el sifón", "g", "sifón", "dos cuencas", "g 8", "0,6 canal", None),
+    ("la celda de la cifra", "5", "celda", "la cabeza de la ídolo", "0 1 2 3 4 5 6 7 8 9", "marco de 0,35 canal", 4),
+    ("el corte que mira arriba", "e", "corte: mira arriba", "la gravedad", "c e j s 3 5 9 ¿", "intemperie", 2),
 ]
 
 
@@ -1040,7 +1050,9 @@ def p07(h, D, M):
         w.signo(S, nodos=False, ejes=False)
         for n, mx, my in S["marcas"]:
             if n.startswith(marca):
-                p = w.p(mx, my)
+                c_ = E["canal"]                       # la marca de la tilde está en su punta; la de la onda, en su final
+                dx_, dy_ = {"tilde": (-0.35 * c_, 0.85 * c_), "onda": (-2.1 * c_, 0)}.get(n, (0, 0))
+                p = w.p(mx + dx_, my + dy_)
                 h.circulo(p, 3.0, "cota", "cotas", w=0.3, color=VIOLETA)
                 break
         tx = x + 34
@@ -1100,7 +1112,7 @@ def p08(h, D, M):
     xt, yt = marca("é", "tilde")
     v = detalle(1, "LA TILDE · é", "é", (xt - 0.35 * c, yt + 1.25 * c))
     cen = v.p(xt - 0.7 * c, yt + 1.2 * c + 0.35 * c)
-    h.cota_radio(cen, v.mm(0.5 * c), 215, f"{Me.mm(0.5 * c)} · 0,5 c", largo=7)
+    h.cota_radio(cen, v.mm(0.5 * c), 215, f"{Me.mm(0.5 * c)}", largo=5)
     cerca = [(x_, y_) for r in D["signos"]["é"]["contorno"] for x_, y_ in r if abs(x_ - xt) < c and y_ < yt + 0.8 * c]
     punta = min(cerca, key=lambda q: q[1]) if cerca else (xt, yt)
     h.nota(v.p(*punta), (v.p(*punta)[0] + 7, v.p(*punta)[1] - 3), "la punta, arriba", tam=2.1)
@@ -1133,14 +1145,14 @@ def p08(h, D, M):
         h.cota(q1, q2, 0.01, "", ext=False)
         h.nota(q2, (q2[0] + 12, q2[1] + 4), f"{Me.mm(w_)} · 0,6 c", tam=2.1)
         h.clave(q1, (q1[0] - 12, q1[1] - 6), 4)
-    pie(3, "vasos comunicantes: el único trazo más fino")
+    pie(3, "vasos comunicantes: el trazo más fino de una letra")
 
     # 5 · el alivio (k)
     S = D["signos"]["k"]
     ax, ay, ar = S["alivios"][1]
     v = detalle(4, "EL ALIVIO · k", "k", (ax, ay))
     h.circulo(v.p(ax, ay), v.mm(ar), "aux", "cotas")
-    h.cota_radio(v.p(ax, ay), v.mm(ar), 300, f"{Me.cota(ar)} · 0,28 c", largo=12)
+    h.cota_radio(v.p(ax, ay), v.mm(ar), 300, f"{Me.cota(ar)}", largo=12)
     h.clave(v.p(ax - ar, ay), (v.p(ax - ar, ay)[0] - 12, v.p(ax, ay)[1] - 8), 5)
     pie(4, "en el rincón agudo, sobre la bisectriz")
 
@@ -1151,9 +1163,9 @@ def p08(h, D, M):
     v = Vista(h, x + 9, y + 1, 0.5, px0=cel[0], py0=cel[1])
     v.celda(E)
     v.signo(D["signos"]["5"], nodos=False)
-    h.clave(v.p(cel[0] + 0.3 * c, (cel[1] + cel[3]) / 2), (x + 3, y + 30), 6)
+    h.clave(v.p(cel[0] + c, (cel[1] + cel[3]) / 2), (x + 3, y + 30), 6)
     pie(5, "", "", "", "")
-    h.texto(x, y + 73.5, "dos rectángulos, a 0,3 c y a 1,3 c del borde,", 2.1, color=GRIS)
+    h.texto(x, y + 73.5, "un marco, a un canal del borde de la celda,", 2.1, color=GRIS)
     h.texto(x, y + 76.6, f"con un trazo de 0,35 c ({Me.mm(0.35 * c)} mm) y desagüe abajo", 2.1, color=GRIS)
     h.columna(bloques("P-08", M))
 
@@ -1196,7 +1208,7 @@ def p09(h, D, M):
                 h.add("ejes", f'<path d="{v.d(_transformar(SA["contorno"], modo, ca, cb))}" '
                               f'{estilo("comparar", color=TINTA, w=0.3)}/>')
             rot = s if j < 2 else f"{B}, y encima {A} {como}"
-            h.texto(x, y + 73, rot, 2.4 if j < 2 else 2.2)
+            h.texto(x + (5 if j == 0 else 0), y + 73, rot, 2.4 if j < 2 else 2.2)      # corrido: abajo empieza otra vista
         for j, s in ((0, A), (1, B)):
             S = D["signos"][s]
             x = 34 + j * 76
@@ -1209,9 +1221,9 @@ def p09(h, D, M):
                     if s.isdigit() and not n.startswith("gota"):
                         h.nota(p, (p[0] - 5, p[1] - 9), txt, tam=2.0, ancla="end")
                     else:
-                        h.nota(p, (p[0] + dx_, p[1] + (dy_ if n.startswith("gota") else 7)), txt, tam=2.0)
+                        h.nota(p, (p[0] + (dx_ if n.startswith("gota") else 1.5), p[1] + (dy_ if n.startswith("gota") else 8)), txt, tam=2.0)
                     if j == 1:
-                        h.clave(p, (p[0] - 10, p[1] + 10), i + 1)
+                        h.clave(p, (p[0] - 11, p[1] + (3 if s.isdigit() else 10)), i + 1)
                     break
         if A == "«":
             h.texto(34 + 76, y + 76.5, "armadas con su propio azar", 2.1, color=GRIS)
@@ -1707,7 +1719,7 @@ def main():
     for i, ((cod, tit, sub, esc), fn, nombre) in enumerate(zip(LAMINAS, funciones, NOMBRES_ARCHIVO)):
         if args.solo and cod != args.solo:
             continue
-        h = Hoja(cod, tit, sub, esc, i + 1, len(LAMINAS), **EXTRA.get(cod, dict(revision=REVISION)))
+        h = Hoja(cod, tit, sub, esc, i + 1, len(LAMINAS), **{"revision": REVISION, **EXTRA.get(cod, {}), "revision": REVISION})
         fn(h, D, M)
         h.marco()
         (SVG / f"{cod}_{nombre}.svg").write_text(h.svg("../../laminas/fuentes"), encoding="utf8")
@@ -1715,7 +1727,7 @@ def main():
         print(f"{cod}: {tit}")
     ruta_pdf = AQUI / ("contenida_planos.pdf" if not args.solo else f"_{args.solo}.pdf")
     imprimir(hojas, ruta_pdf)
-    import fitz
+    import pymupdf as fitz
     doc = fitz.open(ruta_pdf)
     nombres = [n for (cod, *_), n in zip(LAMINAS, NOMBRES_ARCHIVO) if not args.solo or cod == args.solo]
     codigos = [cod for cod, *_ in LAMINAS if not args.solo or cod == args.solo]

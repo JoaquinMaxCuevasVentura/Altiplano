@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1424 580" font-family="'Courier New', Courier, 'Liberation Mono', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1424 580" font-family="'Courier Prime', 'Courier New', monospace"><style>@font-face{font-family:'Courier Prime';src:url(../laminas/fuentes/courier-prime-latin-400-normal.woff2) format('woff2');font-weight:400}@font-face{font-family:'Courier Prime';src:url(../laminas/fuentes/courier-prime-latin-700-normal.woff2) format('woff2');font-weight:700}</style>
 <rect width="1424" height="580" fill="#ffffff"/>
-<defs><linearGradient id="ml" x1="0" x2="1"><stop offset="0" stop-color="#4b4b4b"/><stop offset="0.55" stop-color="#b8bcc0"/><stop offset="1" stop-color="#39c97e"/></linearGradient><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d6d6d"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#39c97e"/></marker></defs>
+<defs><linearGradient id="ml" x1="0" x2="1"><stop offset="0" stop-color="#4b4b4b"/><stop offset="0.55" stop-color="#b8bcc0"/><stop offset="1" stop-color="#ffffff"/></linearGradient><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d6d6d"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d6d6d"/></marker></defs>
 <text x="40.00" y="40.00" font-size="24" fill="#1f1f1f" text-anchor="start" font-weight="bold" >La familia es una cadena de estados</text>
 <text x="40.00" y="66.00" font-size="13" fill="#6d6d6d" text-anchor="start" font-weight="normal" >Cada estado sale del anterior por una operación física. No hay Regular: ninguno es la cara neutra.</text>
-<rect x="40" y="92" width="1172" height="12" fill="url(#ml)"/>
+<rect x="40" y="92" width="1172" height="12" fill="url(#ml)" stroke="#a4a39b" stroke-width="0.8"/>
 <text x="40.00" y="124.00" font-size="12" fill="#6d6d6d" text-anchor="start" font-weight="normal" >materia</text>
 <text x="1212.00" y="124.00" font-size="12" fill="#6d6d6d" text-anchor="end" font-weight="normal" >luz</text>
 <rect x="40" y="150" width="140" height="140" fill="#ffffff" stroke="#a4a39b" stroke-width="3"/>
@@ -103,6 +103,6 @@
 <text x="1244.00" y="378.00" font-size="10" fill="#1f1f1f" text-anchor="start" font-weight="normal" >el cuerpo</text>
 <text x="1244.00" y="400.00" font-size="10" fill="#6d6d6d" text-anchor="start" font-weight="normal" >gana:</text>
 <text x="1244.00" y="414.00" font-size="10" fill="#1f1f1f" text-anchor="start" font-weight="normal" >circulación</text>
-<path d="M1314.0,430 C1314.0,540 454.0,540 454.0,430" fill="none" stroke="#39c97e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fv)"/>
+<path d="M1314.0,430 C1314.0,540 454.0,540 454.0,430" fill="none" stroke="#6d6d6d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fv)"/>
 <text x="884.00" y="534.00" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal" >vuelve: se proyecta a través del agua y se imprime como esténcil para placas nuevas</text>
 </svg>

@@ -6,7 +6,7 @@ Cinco textos que enviaste, de dos autores:
   - «Acerca del "lenguaje" de las manos (manuaje). Una conversación con Mauricio Cárcamo», entrevista de Cristian G. Salazar, *Arte, Individuo y Sociedad* 33 (4), 2021, 1481-1487. Fue hecha en La Paz, en 2018, durante un taller en la UMSA y la UCB;
   - «Oralitura/literatura y manuaje/lenguaje: una revisión por reescritura», *Revista Chilena de Literatura* 112, 2025, 233-264 (en las citas, **2025a**);
   - «Madera, herramientas y manuaje. Notas para una ontología evolutiva del diseñar», *Revista Arteoficio* 21, 2025, 5-12 (**2025b**);
-  - un borrador inédito, de tres páginas, sobre formatividad, autoría y método. Todavía tiene marcas de edición. **No se cita en público sin permiso del autor.**
+  - un borrador inédito. No se resume ni se cita aquí: hace falta permiso del autor.
 - **Galen A. Johnson**, «Forest and Philosophy: Toward an Aesthetics of Wood», *Environmental Philosophy* 4 (1-2), 2007, 59-75. Cárcamo lo cita.
 
 Las citas se cotejaron con el texto de cada PDF y llevan página. Las de Johnson son traducción propia. Los PDF no se suben al repositorio.
@@ -37,14 +37,6 @@ Cárcamo le da nombre a eso. Recuerda que Marroquín, un maestro de sordos, prop
 | Siempre lo mismo, nunca igual | Epígrafe de Iommi: «Siempre lo mismo, pero nunca igual» (2025a, 234) | Es «la misma diosa dos veces / y ninguna igual»: la regla de la póliza (`03`, §3.8) | — |
 | El manuaje no se apropia | Reescribiendo a Martin: «El manuaje no puede ser apropiado ni tener derechos de autor» (2025a, 249) | Las placas y los frotados se regalan, no se venden (los frotados ya se reparten en orden de llegada) | Renunciar al acuerdo con Rebeca: cualquier uso comercial de la fuente digital sigue necesitando su acuerdo |
 | La oralitura | La palabra viene de Haití (Mirville), de Uganda (Zirimu) y del pueblo mapuche (Chihuailaf se llama a sí mismo *oralitor*) (2025a, 238-240) | Solo la distinción por órgano. La **Voz** es lo que la boca le hace al agua; las placas son lo que hacen las manos. El verso de la Acción 10 lo dice: «lo que vuelve, vuelve escrito; / pocas veces vuelve hablado» | Usar *oralitura* para hablar de tradiciones orales andinas, aymaras o quechuas: el proyecto no estudia ninguna y no habla por ellas |
-
-**El borrador inédito** trae tres ideas que el proyecto ya practica sin nombrarlas:
-
-- la de Nietzsche: todo concepto nace de igualar lo desigual. Una fuente digital iguala todas las «a»; *Contenida* no quiere hacerlo;
-- la de Szymborska: «nada sucede dos veces»;
-- la crítica al método como receta que otros deben seguir.
-
-Se anotan aquí y no se citan en público sin permiso.
 
 ## 9.2. Johnson: la segunda vida de los árboles
 

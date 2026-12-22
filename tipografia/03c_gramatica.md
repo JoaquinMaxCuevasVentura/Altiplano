@@ -28,7 +28,7 @@ Cada parámetro tiene un valor, controla una sola cosa y viene de una decisión 
 
 | Parámetro | Valor | Qué controla | De dónde sale |
 |---|---|---|---|
-| `canal` | 36 px (9 mm) | El grosor único del trazo: la media entre el grueso y el fino de la o del pie. **Sin contraste** | El punzón y la cinta no modulan: no hay pluma (D2, D12) |
+| `canal` | 36 px (9 mm) | El grosor único del trazo: la media geométrica entre el grueso y el fino de la o, √(11,2 × 7,0) = 8,9 mm. **Sin contraste**. En la placa, es lo que queda entre los dos surcos del punzón: las orillas | El punzón y la cinta no modulan: no hay pluma (D2, D12) |
 | `radio_chapa` | 0,6 canal | El radio mínimo de toda curva. Al ser mayor que medio canal, el contorno interior nunca se cruza | El aluminio se rasga en un ángulo agudo (D2) |
 | `trapecio` | 0,70 | El ancho del fondo plano de cada cuenca, sobre su ancho mayor | La proyección llega en trapecio; la bandeja (D8) |
 | `pared` | 0,55 | Cuánto se abomba la pared de la cuenca al bajar: 0 es recta, 1 es una vasija redonda | El vaso |
@@ -36,13 +36,13 @@ Cada parámetro tiene un valor, controla una sola cosa y viene de una decisión 
 | `hombro` | 3 | El exponente de la superelipse de los arcos altos (2 sería una elipse): el arco se tensa | La chapa curvada sobre un hombro o una clavícula (D3) |
 | `hombro_caida` | 0,40 | Dónde el arco se vuelve vertical, del borde al fondo | El testigo de la n, a ojo. Falta medirlo en el libro |
 | `facetas`, `quiebre` | 3 planos, 1,6° | Cada fuste tiene tres planos; cada uno se aparta 1,6° del eje, apenas visible | La placa cambia de plano al apoyarse en el cuerpo (D3). «Apenas» (D11) |
-| `asiento_ancho`, `asiento_alto` | 2 y 0,9 canales | El pie de cada fuste se ensancha hacia el fondo en una curva cóncava | El peso se asienta en la tierra |
+| `asiento_ancho`, `asiento_alto` | 1,35 y 0,9 canales | El pie de cada fuste se ensancha hacia el fondo en una curva cóncava | El peso se asienta en la tierra |
 | `intemperie` | 0,12 canal | El radio con que se gastan todas las esquinas. Arriba no hay remates: el fuste termina en un corte | «Hoy está muy erosionado y casi no se ven esos detalles» (el pie) |
 | `alivio` | 0,28 canal | El rebaje en cada encuentro interior en ángulo | Para que el aluminio no se desgarre (D2) |
 | `gancho_fin` | 105° | Dónde termina el gancho alto: ya mirando abajo | Solo gotea lo que mira abajo |
 | `gota_masa`, `gota_largo` | 1,4 y 2,4 canales | El terminal en gota: en su último tramo, el trazo engorda del canal a la masa. Lo que crece cae del lado de abajo, y el final se cierra en redondo. Solo gotea el terminal que mira abajo | El líquido que chorrea de la boca (D16). La forma es la del terminal en gota de las letras de máquina de escribir (§4c) |
 | `gota_aire`, `gota_min` | 0,5 canal; 0,5 | El aire que la gota deja hasta el trazo de abajo. Si entera no lo deja, se achica de a un décimo; si ni a la mitad cabe, no se forma y queda el corte | Lo que chorrea necesita por dónde correr. Tapar es cosa de la cinta (D12), no de la gota |
-| `sifon` | 0,6 canal | El cuello que une dos cuencas (g): el único trazo más fino | Vasos comunicantes |
+| `sifon` | 0,6 canal | El cuello que une dos cuencas (g, 8): el trazo más fino de una letra | Vasos comunicantes |
 | `cinta` | 1 canal | El ancho de la cinta, a la escala en que iguala al canal. Masking blanca, tirando a hueso claro | La cinta que tapó ojos y boca (D12) |
 | `punto` | 1 canal | El punto: un trozo cuadrado de cinta, tan ancho como la cinta | Ídem: un parche, no una gota de tinta |
 
@@ -58,7 +58,7 @@ Cada parámetro tiene un valor, controla una sola cosa y viene de una decisión 
 | 4. **El pliegue dermometálico** (n, m, h) | El arco es una superelipse de exponente 3: tenso, achatado | Nada |
 | 5. **La asimetría de la intemperie** | Arriba, corte sin remate. Abajo, asiento | Sin «siglos de viento en Akapana»: no sabemos dónde estuvo el ídolo (el pie supone Pumapuncu). La fuente es el pie: «muy erosionado» |
 | 6. **El sifón** (g) | Se define al derivar la g: dos cuencas unidas por un canal estrangulado, como vasos comunicantes | Sin la *challa* invertida. Las lecturas rituales no se vuelven operaciones del proyecto (`01`, §1.6). Queda la física del sifón |
-| 7. **El alivio de rasgado** (v, w, k, x) | Parámetro `alivio`, para los encuentros en ángulo | En los cuatro generadores no aparece: todo encuentro es tangente (el arco sale del fuste en su misma dirección), y un encuentro tangente no tiene rincón que rasgar |
+| 7. **El alivio de rasgado** (v, w, k, x) | Parámetro `alivio`, para los encuentros en ángulo | En los cuatro generadores no aparece: todo encuentro es tangente (el arco sale del fuste en su misma dirección, siguiendo su quiebre), y un encuentro tangente no tiene rincón que rasgar |
 
 ## 4. Las curvas maestras de los cuatro generadores
 
@@ -74,7 +74,7 @@ Cada generador es una lista de **trazos**: ejes (poligonales densas) que se engr
 1. Del pie: la posición del asta y su altura.
 2. El eje baja en tres planos, con quiebres de `quiebre`.
 3. Arriba termina en un corte plano.
-4. Abajo se ensancha en el asiento: dos curvas cóncavas que van de un canal a dos.
+4. Abajo se ensancha en el asiento: dos curvas cóncavas que van de 1 a 1,35 canales (de 8,9 a 12 mm) y terminan en un canto que la intemperie redondea.
 
 **n: el hombro.**
 1. Del pie: las dos astas y la altura del arco.
@@ -106,31 +106,32 @@ Los otros 51 signos no se dibujan uno por uno: se arman con las partes de los ge
 
 | Parte | Viene de | Está en |
 |---|---|---|
-| La **cuenca**, con su desagüe | la o | b, d, p, q, a, e, g, 0, 6, 8, 9 |
+| La **cuenca**, con su desagüe | la o | b, d, p, q, a, e, g, 0, 4, 6, 8, 9 |
 | La cuenca **abierta** | la o, sin cerrar | c, e, u, j, t |
 | El **fuste**, con asiento si llega al fondo | la l | casi todas |
 | El **hombro** | la n | h, m, r, f, s, 2, 3, 5, 6, 9, ?, ¿ |
 | El **gancho** con su **gota** | la a | a, á, c, f, r, s, y, 2, 3, 6, ?, la coma |
-| La **recta**, con **alivio** en cada rincón agudo | nueva | k, v, w, x, y, z, 1, 2, 4, 7, « » |
+| La **recta**, con **alivio** en cada rincón agudo | nueva | k, v, w, x, y, z, 1, 2, 4, 5, 7, « » |
 | El **punto**: un trozo cuadrado de cinta | la cinta (D12) | i, j, ü, punto, coma, ;, :, …, ?, ¿ |
 | La **tilde** en gota | la gota | á, é, í, ó, ú |
 | La **onda** | el agua tocada (D15) | ñ |
 | El **sifón**: dos cuencas comunicadas | la cuenca, dos veces | g, 8 |
-| La **celda**: un rectángulo dentro de otro, con desagüe | la cabeza del ídolo | las diez cifras |
+| La **celda**: un marco con desagüe, a un canal del borde | la cabeza del ídolo | las diez cifras |
 
 **Las reglas de la derivación:**
 
-1. **Todo lo cerrado es una cuenca y se abre abajo.** El ojo de la e se abre en su barra; el del 8, en el ojo de abajo.
+1. **Todo lo cerrado es una cuenca y se abre abajo.** La e y el 4 se abren en su barra; el 8, en el ojo de abajo; la cola del 9 no llega a cerrar.
 2. **Solo gotea lo que mira abajo, y tiene dónde caer.** Un terminal que mira arriba termina en un corte: la gravedad no se da vuelta. La gota es el trazo mismo, no una pieza colgada. Si no tiene lugar, se achica; si ni así cabe, queda el corte.
-3. **Los dobles opuestos varían.** En la litoescultura de Tiwanaku, las figuras enfrentadas casi nunca son idénticas (Agüero, Uribe y Berenguer 2003).
+3. **Los dobles opuestos varían.** En la litoescultura de Tiwanaku, las figuras enfrentadas a veces son idénticas y a veces varían (Agüero, Uribe y Berenguer 2003). Aquí se toma la variación.
    - La ¿ no es la ? dada vuelta: su gancho está abajo y no gotea.
    - El 9 no es el 6: su trazo baja y termina en un corte.
    - Las » se arman con su propio azar.
 4. **La coma es un punto de cinta del que cae una gota.** Es la única gota suelta, con cuello: la cinta no es un trazo, y lo que cae de ella ya se soltó.
-5. **Las cifras son elzevirianas**, cada una en su celda: el 6 y el 8 suben; el 3, el 4, el 5, el 7 y el 9 bajan del fondo.
-6. **Lo reconstruido usa las mismas partes.** Solo cambia la ejecución: se calca y se repuja a puntos.
+5. **Las cifras son elzevirianas**, cada una en su celda: el 6 y el 8 suben; el 3, el 4, el 5, el 7 y el 9 bajan del fondo. En la lámina, la celda es un rectángulo dentro de otro, vacío; aquí la cifra ocupa el lugar del de adentro.
+6. **Lo que se apoya, se apoya.** La v y la w bajan hasta tocar el fondo: el radio de la chapa les recorta la punta, y sin corregirlo quedaban flotando.
+7. **Lo reconstruido usa las mismas partes.** Solo cambia la ejecución: se calca y se repuja a puntos.
 
-La receta de cada signo está en `simulacion/salida/gramatica/gramatica.json` y en `simulacion/informe.md`. Los 55 cuerpos base están en `simulacion/salida/21_gramatica_caja.png`.
+La receta de cada signo está en `simulacion/salida/gramatica/gramatica.json` y en `simulacion/informe.md`. Los 55 cuerpos base están en `simulacion/salida/21_gramatica_caja.png`. `simulacion/comprobar.py` mide estas reglas sobre el cuerpo dibujado, signo por signo.
 
 ## 4c. El terminal en gota: de dónde sale
 
@@ -149,7 +150,7 @@ La tipografía ya tiene esta parte, y se llama igual: el **terminal en gota** o 
 
 **Lo que pide la obra.** En la acción, el líquido que se vierte en la boca no queda colgando: *chorrea* (D16). Corre por el cuerpo y se junta en el borde de abajo. Y el poema de la obra está compuesto en una letra monoespaciada de máquina de escribir, «con el borde corrido como tinta que se expande» (`01`). Las dos cosas piden lo mismo: una gota que sea el propio trazo, engordado, y no una pieza colgada. La tradición tipográfica solo da la manera de dibujarla.
 
-En las tres fuentes, el terminal es el trazo mismo, que engorda hacia su final. Así es también en las letras «Remington Typewriter» del catálogo de American Type Founders de 1912 (*American Specimen Book of Type Styles*, en Internet Archive, `americanspecimen00amerrich`, hoja 866): trazo único, una letra por celda y gotas en la a, la c, la f, la r y la y. Es la clase de letra en que está compuesto el poema de la obra.
+En las dos que tienen gota, el terminal es el trazo mismo, que engorda hacia su final. Así es también en la letra «New Model Remington» del catálogo de American Type Founders de 1912 (*American Specimen Book of Type Styles*, p. 851; en Internet Archive, `americanspecimen00amerrich`, imagen n866): trazo único, una letra por celda, y los terminales de la c, la f, la r y la y engordados. En la a no se aprecia. Es la clase de letra en que está compuesto el poema de la obra.
 
 **La regla nueva:**
 
@@ -205,7 +206,7 @@ En la simulación, la cinta corre sobre los 55 signos: `simulacion/salida/07_cin
 ## 7. Lo que falta
 
 1. **Medir en el libro** lo que hoy es a ojo: `hombro_caida`, el grueso y el fino, y la proporción de la celda. El artículo de Agüero, Uribe y Berenguer da la pista: Posnansky 1945, vol. 2, figs. 100, 101a, 101b y 102a.
-2. **Regenerar la pauta de calco** de `esquemas/` con la celda en lugar del azulejo.
+2. **Las descendentes del pie.** La letra usa las de la sustituta (0,55 de la altura de x); en la foto miden 0,43. Se cambian con el impreso medido (`03`, §3.6).
 3. **Confrontar con la mano:** la mano puede discutir cada decisión en la aplicación (§8). Lo que cambia viaja en `parametros.json`, y todo el juego se rehace.
 4. **Los terminales del pie.** La sustituta termina en pico, sin gota. Falta ver en el libro cómo terminan la a, la c, la f y la r del pie: si tienen gota, se mide; si no, la gota sigue siendo de la obra (§4c). La discrepancia de la gota de la a que encontraron los planos (2,2 mm libres en lugar de 3,5) se resolvió al rehacer la gota: ahora la gota se adapta y el ojo no se corre.
 
@@ -227,9 +228,26 @@ Cada dibujo usa las fórmulas de la gramática: la obra va en tinta y continua; 
 
 Lo que fija el material (el radio de la chapa, el desagüe del punzón, el alivio, el asiento, el gancho a 105°, el largo y el aire de la gota, el sifón, la cinta) no se mueve: se dice por qué. Los simuladores de los estados se sacaron; los estados los hace la mano.
 
-- **Cómo vuelve a Python:** como `parametros.json`, con solo los ajustes. Se usa con `gramatica.py --parametros` y `simular.py --parametros`. Con los mismos ajustes, los contornos de los 55 signos coinciden con los de Python: la página repite el azar de las recetas. Sin contar el píxel del borde, que cada lenguaje pinta a su modo, la mayor diferencia es de 0,07 % del área de un signo (`aplicacion/comparar.js`).
+- **Cómo vuelve a Python:** como `parametros.json`, con solo los ajustes. Se usa con `gramatica.py --parametros` y `simular.py --parametros`. Con los mismos ajustes, los contornos de los 55 signos coinciden con los de Python: la página repite el azar de las recetas. Sin contar el píxel del borde, que cada lenguaje pinta a su modo, la mayor diferencia no llega al 0,01 % del área de un signo (`aplicacion/comparar.js`).
 
 **Lo que aparece al mover:**
 
 - **Con intemperie, las cifras pierden su celda.** Si la intemperie pasa de 0,175 canales, se borra la celda de las cifras: su trazo mide 0,35 canal, y el desgaste se come todo lo que tenga menos del doble de su radio.
 - **Con otra altura de x cambia el canal.** El canal sale del fino de la o, que se achata con la zona de x.
+
+## 9. Cómo lo hace la mano
+
+Se aplica en el calco (Acción 3), en este orden, sobre la ampliación del pie. Las medidas son para una placa de 15 cm. No hace falta clavarlas: si la mano hace otra cosa, tiene razón la mano, y se anota.
+
+1. **Calcar el esqueleto.** El contorno de la letra hallada, con el fondo de la pauta sobre la base del pie y el borde sobre su altura de x.
+2. **Emparejar el trazo.** El pie tiene gruesos y finos; la letra, un solo grosor: unos 9 mm entre orilla y orilla.
+3. **Gastar los remates.** Arriba, un corte recto. Abajo, el asta se ensancha apenas: de 9 a 12 mm. Todas las esquinas, redondeadas.
+4. **Rehacer la mitad baja de cada ojo.** Desde el punto más ancho, la pared baja y se abomba, y llega a un fondo plano que mide siete décimas de ese ancho.
+5. **Hacer las gotas** en los terminales que miran abajo. En los últimos 2 cm el trazo no se corta: engorda de 9 a 12 mm, del lado de abajo, y cierra en redondo. Si la gota tapa el ojo, se achica.
+6. **Cambiar puntos y tildes.** Los puntos, por cuadrados de 9 mm; las tildes, por gotas con la punta arriba.
+7. **Rebajar los rincones agudos** (k, v, w, x, y, z): un círculo de unos 5 mm en el vértice de adentro. Es para que el aluminio no se rasgue; si en la prueba no se rasga, no hace falta.
+8. **Enmarcar las cifras.** Un marco fino, a unos 9 mm del borde de la celda.
+9. **Abrir el desagüe.** En el punto más bajo de cada contorno, borrar 3 mm de línea.
+10. **Centrar.** La letra va al medio de la celda, sin estirarla.
+
+En el repujado (Acción 4), el punzón repasa ese contorno por el reverso y se detiene 3 mm antes de cerrarlo.

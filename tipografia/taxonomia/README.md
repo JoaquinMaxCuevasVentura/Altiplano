@@ -10,7 +10,7 @@ El método viene de un reel de Jason Murray (Modern Art Direction), «A Taxonomy
 
 - Ninguna forma de las referencias pasa a la caja ni a la fuente (`../06_etica_fuentes_y_pendientes.md`, §6.4).
 - Cada técnica se dibuja como un mecanismo, en corte, en planta o en serie. Las imágenes van solo en el atlas (R-09), si son de dominio público.
-- La máquina armó las fichas sin ver las imágenes. Para el atlas bajó las de dominio público y comprobó que fueran las obras, pero eso no es mirarlas: cada ficha va a puntos, en violeta, hasta que la mires.
+- La máquina armó las fichas desde lo que dice cada archivo. Para el atlas bajó las de dominio público y comprobó que fueran las obras, pero eso no es mirarlas: cada ficha va a puntos, en violeta, hasta que la mires.
 
 **Descarga:** [`contenida_taxonomia.pdf`](contenida_taxonomia.pdf), diez páginas A3 apaisadas. Sus enlaces a los archivos funcionan.
 
@@ -81,21 +81,21 @@ R-09 lleva la imagen de cada referencia, **solo si es de dominio público**, con
 - **También se pueden poner a mano,** con el nombre de su clave: `imagenes/hauy.jpg`, `imagenes/chladni.png`…
 - **`imagenes/` no entra en el repositorio** (`06`, §6.4). La lámina mete cada imagen, reducida a su celda, en su SVG y su PDF.
 - **No se bajan las fotos de hoy:** la del disco de Bell (Smithsonian), las del libro de Haüy (Perkins, el museo de la APH) y la de Bonet (The Paris Review). Haüy y Bonet se toman de la Wellcome Collection.
-- **Por revisar:** la licencia de Scott. Wikimedia Commons da por de dominio público en EE. UU. la tira de su patente de 1859, pero el escaneo es de First Sounds, que publica sus facsímiles con CC BY-ND. La celda lo dice.
+- **La tira de Scott salió del atlas** en diciembre. Wikimedia Commons la da por de dominio público en EE. UU., pero el escaneo es de First Sounds, que publica sus facsímiles con CC BY-ND: no se pueden reducir ni girar. Queda el enlace, y la celda dice por qué.
 
-**El 17 y el 18.10.2026 se bajaron veinticuatro,** cada una de su archivo. Solo la de Bell queda como enlace.
+**Hay veintitrés,** cada una de su archivo. Se bajaron en octubre y otra vez el 22.12.2026, al rehacer la lámina. Las de Bell y Scott quedan como enlace.
 
 | Archivo | Imágenes |
 |---|---|
 | Public Domain Image Archive | 10: Balcomb, Chladni, Bulwer, Anianus, la mano de 1466, Worthington, Feuillet, Page, Publicius y Silvestre |
 | The Public Domain Review | 8: Watts Hughes, Kempelen, Moreda, Cooperrider, Fry, *Punctuation Personified*, *The Human Alphabet* y Bierpfaff y Falck (CC0, del Rijksmuseum) |
 | Wellcome Collection | 2: Haüy (el capítulo I, con sus letras) y Bonet (el *Abecedario demostrativo*) |
-| Wikimedia Commons | 3: Moon (su alfabeto, 1877), la impresión natural (un helecho de Moore y Bradbury, 1857) y Scott (la tira de su patente de 1859) |
+| Wikimedia Commons | 2: Moon (su alfabeto, 1877) y la impresión natural (un helecho de Moore y Bradbury, 1857) |
 | Getty Museum | 1: Hoefnagel (Ms. 20, fol. 144v) |
 
 - **De Wikimedia se baja la miniatura de 960 px,** por `thumb.wikimedia.org`: `upload.wikimedia.org` contestó 429 (demasiados pedidos).
 - **Hoefnagel se baja del Getty,** que guarda el libro y lo da por de dominio público. La página de The Public Domain Review es la de su tienda.
-- **La tira de Scott es vertical:** en la lámina va girada, para que la voz avance de izquierda a derecha, como se lee.
+- **Los pedidos van con un nombre genérico:** `descargar_imagenes.py` no dice quién baja ni para qué proyecto.
 - Si falta una, su celda dice *imagen sin bajar* y el nombre del archivo que espera.
 
 ```bash

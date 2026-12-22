@@ -37,7 +37,7 @@ POEMA = (TIPO / "textos" / "poema.txt").read_text(encoding="utf8")
 
 CAPITULOS = {1: "la obra", 2: "el sistema", 3: "el taller simulado", 4: "lo que queda"}
 CAPITULO_DE = {2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4}
-SIMULADAS = {1, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16}
+SIMULADAS = {6, 7, 8, 10, 11, 12, 13, 14, 15, 16}
 
 
 # ---------------------------------------------------------------- números
@@ -143,17 +143,32 @@ def lamina(numero, cuerpo, oscura=False, rejilla=False):
 
 # ---------------------------------------------------------------- las láminas
 
+def nueve_celdas(palabra):
+    """La palabra en celdas vacías, con su desagüe: con las formas de la máquina no se compone texto."""
+    alto, ancho, junta = 214, 193, 40
+    donde = {c["signo"]: c["celda"] for c in CAJA["celdas"]}
+    o = []
+    for i, ch in enumerate(palabra):
+        x = 2 + i * (ancho + junta)
+        m = x + ancho / 2
+        o.append(f'<path d="M{m - 7},{alto} H{x} V2 H{x + ancho} V{alto} H{m + 7}" fill="none" stroke="var(--lila)" '
+                 f'stroke-width="2.5"/><text x="{x + 12}" y="30">{donde[ch]}</text>')
+    W = len(palabra) * (ancho + junta) - junta + 4
+    return (f'<svg viewBox="0 0 {W} {alto + 4}" width="100%" font-family="Courier Prime" font-size="22" '
+            f'fill="#8f8d86">{"".join(o)}</svg>')
+
+
 def l01():
     return lamina(1, "".join([
         b(1, 1, 10, 1, '<p class="sobre">Un proyecto tipográfico en homenaje a <i>Contener una ruina: acciones para '
                        'desenterrar una voz</i>, de Rebeca Paz Prada, con CreaciónxAcuerpamiento.</p>'),
         b(1, 3, 14, 3, '<h1 class="nombre">contenida</h1>', estilo="align-self:end"),
-        b(1, 6, 14, 2, fig("portada_contenida.jpg")),
-        b(1, 7, 10, 2, '<p class="subtitulo">acciones para componer una voz</p>', estilo="align-self:center"),
-        b(1, 9, 8, 2, '<p class="leyenda">El nombre pasando por el agua de una bandeja: llega al revés, abierto en '
-                      'trapecio y verde. Cada letra es una placa de aluminio repujado. Las dos n son placas distintas. '
-                      'Simulación.</p>', estilo="align-self:end"),
-        b(10, 9, 5, 2, '<p class="firma">Joaquin Max Cuevas Ventura<br>septiembre de 2026</p>', estilo="align-self:end"),
+        b(1, 6, 14, 2, nueve_celdas("contenida")),
+        b(1, 8, 10, 1, '<p class="subtitulo">acciones para componer una voz</p>', estilo="align-self:center"),
+        b(1, 9, 8, 2, '<p class="leyenda">El nombre, en sus celdas: el número dice dónde vive cada letra en la caja. '
+                      'Están vacías, porque la letra la hace la mano y todavía no existe. Las dos n serán dos placas '
+                      'distintas.</p>', estilo="align-self:end"),
+        b(10, 9, 5, 2, '<p class="firma">Joaquin Max Cuevas Ventura<br>septiembre de 2026<br>revisadas en diciembre</p>', estilo="align-self:end"),
     ]), oscura=True)
 
 
@@ -334,8 +349,8 @@ def l05():
         "<h1>56 celdas</h1>"
         '<p class="bajada">La caja de tipos sale de la cabeza del ídolo.</p>'
         "<p>Sobre el rostro de la Kochamama hay una retícula de celdas iguales: un rectángulo dentro de otro, sin "
-        "nada adentro. En la foto de la lámina se cuentan 8 columnas y 7 filas. Es la parte que el pie llama "
-        "calendario, la que nadie ha leído.</p>"
+        "nada adentro. En la foto de la lámina se cuentan 8 columnas y 7 filas. Qué quiere decir no se sabe, y este "
+        "proyecto no lo interpreta: toma los contenedores, no el contenido.</p>"
         f"<p>Medida en la lámina enderezada, la celda no es regular: mide {coma(min(R['ancho_por_alto']), 2)} de ancho "
         f"por alto en los bordes y {coma(max(R['ancho_por_alto']), 2)} al centro. El dibujo curva la cabeza como un "
         f"cilindro. La celda de la tipografía es la retícula entera: {coma(R['celda'], 2)}.</p>"
@@ -362,8 +377,9 @@ def l06():
         "<p>Primero la pauta fue la piscina: una letra por azulejo, la tesela como unidad. Pero la piscina fue "
         "escenario y pantalla, no molde. Ahora la letra vive en la celda de la cabeza del ídolo, un rectángulo dentro "
         "de otro, con la proporción que se mide en la lámina.</p>"
-        "<p>Las cuatro líneas las da el pie. Sus nombres son de vasija: afuera, borde, fondo y desagüe.</p>"
-        "<p>La altura de x, el borde, sale de la foto del pie: es más baja que la de la letra sustituta. La piscina "
+        "<p>Las cuatro líneas tienen nombres de vasija: afuera, borde, fondo y desagüe.</p>"
+        "<p>La altura de x, el borde, sale de la foto del pie: es más baja que la de la letra sustituta. Las otras "
+        "todavía son de la sustituta, hasta medir el impreso. La piscina "
         "queda como escenario: el frotado de su pared es el papel sobre el que se calca.</p>")
     medidas = fichero([("celda", f"{coma(RETICULA['celda'], 2)} de ancho por alto"), ("placa", "150 × 150 mm, hasta medir la pared"),
                        ("canal", f"{coma(NUM['canal'] / 4)} mm, sin contraste"), ("desagüe", "3 mm, el surco del punzón"),
@@ -376,8 +392,8 @@ def l06():
                                             "de otro, sin nada adentro. También tiene desagüe.")),
         b(6, 7, 4, 4, fig("01_frotado_de_la_pared.jpg", "<b>fig. 6.2</b> El frotado de la pared: el papel del "
                                                        "calco, no su medida. Simulación."), estilo="align-self:end"),
-        b(10, 1, 5, 10, fig("pauta_azulejo.png", "<b>fig. 6.3</b> La pauta de calco, en A4: la placa, la celda y las "
-                                                 "cuatro líneas del pie.")),
+        b(10, 1, 5, 10, fig("pauta_de_calco.png", "<b>fig. 6.3</b> La pauta de calco, en A4: la placa, la celda y las "
+                                                  "cuatro líneas.")),
     ]))
 
 
@@ -403,7 +419,7 @@ def l07():
 def l08():
     reglas = (
         '<ol class="sigue">'
-        "<li>Todo lo cerrado es una cuenca y se abre abajo. El ojo de la e se abre en su barra.</li>"
+        "<li>Todo lo cerrado es una cuenca y se abre abajo. La e y el 4 se abren en su barra.</li>"
         "<li>Solo gotea lo que mira abajo. Lo que mira arriba termina en un corte.</li>"
         "<li>Donde dos rectas se juntan en ángulo, un alivio: el aluminio no se rasga.</li>"
         "<li>El punto es un trozo cuadrado de cinta. La coma, un punto del que cae una gota.</li>"
@@ -466,7 +482,7 @@ def l10():
         "una máquina. Es sutil: se ve de cerca.</p>"
         "<p>Ninguna de estas formas entra en la caja.</p>"
         + fichero([("semilla", "20260822, el día de la obra"), ("formas", "Liberation Serif, con plomo simulado"),
-                   ("altura de x", "la de la foto del pie"), ("calco", "el cuerpo de la gramática, en vectores")]))
+                   ("altura", "la de x, medida en la foto del pie"), ("calco", "el cuerpo de la gramática, en vectores")]))
     cifras = (cifra(str(NUM["placas"]), "placas: 94 para el poema, 24 para los signos que no usa y el signo final")
               + cifra("55", "signos calcados; el 56 se hace con los dedos"))
     return lamina(10, "".join([
@@ -487,8 +503,8 @@ def l11():
         "<h1>placa, por las dos caras</h1>"
         '<p class="bajada">Papel de aluminio de cocina, cortado a tijera y repujado por el reverso.</p>'
         "<p>El calco se da vuelta y se repasa por el reverso con un punzón de bola de 1 mm, sobre una base blanda. "
-        "Por el reverso, la letra queda al revés y hundida: una canaleta con dos lomas bajas, un canal que podría "
-        "contener agua. Por el anverso se lee, en relieve.</p>"
+        "El punzón repasa el contorno: por el reverso quedan dos surcos, las orillas del trazo, y el canal es lo que hay "
+        "entre ellas. Por el anverso se lee, en relieve.</p>"
         "<p>La hoja se corta a tijera: cada lado en dos o tres cortes, con un escalón donde la tijera se retoma. A "
         "veces una esquina se va en diagonal. El punzón sigue la línea del calco con el pulso de una mano: levanta, "
         "duda, va más despacio en las curvas y se cansa con la sesión. Donde arranca, duda o termina, hunde un poco "
@@ -497,10 +513,11 @@ def l11():
         "corrigen: se guardan en la caja y se hace otra.</p>")
     return lamina(11, "".join([
         b(1, 1, 4, 10, texto + verso(["Moverse como se mueve la piedra,", "es decir, apenas, es decir, temblor,"])),
-        b(5, 1, 5, 5, fig("04_placa_reverso_reticula.jpg", "<b>fig. 11.1</b> Por el reverso: la letra al revés, "
-                                                           "hundida.")),
-        b(10, 1, 5, 5, fig("04_placa_reticula.jpg", "<b>fig. 11.2</b> Por el anverso: se lee, en relieve. Luz rasante "
-                                                    "desde la izquierda.")),
+        b(5, 1, 10, 5, '<div class="duo">'
+          + fig("04_placa_reverso_reticula.jpg", "<b>fig. 11.1</b> Por el reverso: la letra al revés, entre sus dos "
+                                                 "orillas.")
+          + fig("04_placa_reticula.jpg", "<b>fig. 11.2</b> Por el anverso: se lee, en relieve. Luz rasante desde la "
+                                         "izquierda.") + "</div>"),
         b(5, 6, 10, 4, fig("04b_placas_rotas.jpg", "<b>fig. 11.3</b> Placas que se rompieron. No se corrigen: se "
                                                    "guardan en la caja y se hace otra."), estilo="align-self:center"),
     ]))
@@ -556,7 +573,7 @@ def l14():
                       "poema y aparecen ondas de Faraday. La voz no se graba ni se codifica: solo deforma.</p>",
           estilo="align-self:end"),
         b(1, 4, 14, 5, '<div class="trio">'
-          + fig("a_quieta.jpg", "<b>fig. 14.1</b> La a en el agua quieta.")
+          + fig("a_quieta.jpg", "<b>fig. 14.1</b> La a en el agua quieta: es un reflejo, y se ve cabeza abajo.")
           + fig("a_tocada.jpg", "<b>fig. 14.2</b> Tocada en una esquina.")
           + fig("a_voz.jpg", f"<b>fig. 14.3</b> Con voz: «{voz['verso'].rstrip(',.;')}», "
                              + ("el silencio después de la sílaba " if voz.get("silencio") else "sílaba ")
@@ -607,16 +624,18 @@ def barra(rotulo, valor, maximo, texto, clase=""):
 
 def l16():
     n = NUM
+    E = json.loads((SIM / "salida" / "roturas_esperables.json").read_text(encoding="utf8"))
     tope_agua = 1.15 * max(n["contraste_hallada"], n["contraste_reconstruida"])
-    rot_h = 100 * n["roturas_hallada"] / n["placas_hallada"]
-    rot_r = 100 * n["roturas_reconstruida"] / n["placas_reconstruida"]
-    tope_rot = 1.15 * max(rot_h, rot_r, 1)
+    intentos = {e: n[f"placas_{e}"] + n[f"roturas_{e}"] for e in ("hallada", "reconstruida")}
+    rot = {e: 100 * n[f"roturas_{e}"] / intentos[e] for e in intentos}
+    tope_rot = 1.15 * max(*rot.values(), 1)
+    total = n["roturas_hallada"] + n["roturas_reconstruida"]
     bloques = [
         ("en el agua", "Contraste de la letra en el agua quieta.",
          barra("halladas", n["contraste_hallada"], tope_agua, coma(n["contraste_hallada"], 2))
          + barra("reconstruidas", n["contraste_reconstruida"], tope_agua, coma(n["contraste_reconstruida"], 2),
                  "violeta"),
-         "El punteado tiene menos relieve que el surco y desvía menos luz. En el agua, las hipótesis se ven menos."),
+         "El punteado, con menos relieve, desvía menos luz. En el agua, las hipótesis se ven menos."),
         ("en el frotado", "Frotadas que se leen, en promedio.",
          barra("halladas", n["frotadas_hallada"], n["frotadas_max"], coma(n["frotadas_hallada"]))
          + barra("reconstruidas", n["frotadas_reconstruida"], n["frotadas_max"], coma(n["frotadas_reconstruida"]),
@@ -629,24 +648,23 @@ def l16():
          + ("El plan se quedó corto." if n["horas"] > 40 else
             "El tiempo sale de la mano, que no cuenta fotografiar ni anotar la ficha." if n["horas"] < 30 else
             "Cae dentro del plan.")),
-        ("en el aluminio", "Intentos rotos, por cada cien placas.",
-         barra("halladas", rot_h, tope_rot, f"{n['roturas_hallada']} en {n['placas_hallada']}")
-         + barra("reconstruidas", rot_r, tope_rot, f"{n['roturas_reconstruida']} en {n['placas_reconstruida']}",
-                 "violeta"),
-         "La máquina supuso que el punteado se rompe más: 16\u00a0% por intento, contra 6\u00a0%. "
-         + ("Salió así. Pero esto no apareció: se supuso." if n["roturas_reconstruida"] / n["placas_reconstruida"]
-            > n["roturas_hallada"] / n["placas_hallada"] else
-            "Con tan pocas placas, pesó más el azar que la regla. Esto no apareció: se supuso.")),
+        ("en el aluminio", "Intentos rotos, de cada cien.",
+         barra("halladas", rot["hallada"], tope_rot, f"{n['roturas_hallada']} de {intentos['hallada']}")
+         + barra("reconstruidas", rot["reconstruida"], tope_rot,
+                 f"{n['roturas_reconstruida']} de {intentos['reconstruida']}", "violeta"),
+         f"Se supuso 16\u00a0% a puntos y 6\u00a0% en surco. Esta corrida dio {total} intentos rotos; repetida veinte mil "
+         f"veces, lo normal es entre {E['total']['de']} y {E['total']['a']}."),
     ]
     html_b = "".join(f'<div class="comparacion"><h2>{t}</h2><p class="que">{q}</p>{bs}<p>{e}</p></div>'
                      for t, q, bs, e in bloques)
     return lamina(16, "".join([
-        b(1, 1, 8, 3, '<h1>lo que apareció<br>sin buscarlo</h1><p class="bajada">Nadie le pidió a la simulación que '
-                      'las letras reconstruidas se vieran menos. Se vieron menos.</p>'),
+        b(1, 1, 8, 3, '<h1>lo que se supuso,<br>hasta el final</h1><p class="bajada">La máquina supuso que lo punteado '
+                      'tiene menos relieve y se rompe más. Estos números dicen hasta dónde llega ese supuesto.</p>'),
         b(10, 1, 5, 3, "<p>Las reconstruidas se repujan a puntos, como se dibuja en arqueología lo que no se "
-                       "encontró. Esa sola decisión las hizo más débiles en cada estado que vino después.</p>"
-                       "<p>El pie confiesa que el dibujo es una reconstrucción, pero no dice qué parte. Aquí la parte "
-                       "reconstruida se nota sola, y es la primera en irse.</p>", estilo="align-self:end"),
+                       "encontró. Si las placas de verdad se portan así, la parte reconstruida se va a notar sola, y va "
+                       "a ser la primera en irse.</p>"
+                       "<p>No es un hallazgo: es una pregunta para la mano. La responden tres placas.</p>",
+          estilo="align-self:end"),
         b(1, 4, 14, 7, f'<div class="comparaciones">{html_b}</div>', estilo="align-self:center"),
     ]))
 
@@ -656,10 +674,11 @@ def l17():
         "<h1>lo que sigue</h1>"
         '<ol class="sigue">'
         "<li>Hablar con Rebeca y con CreaciónxAcuerpamiento. Sin su acuerdo, nada de esto se hace.</li>"
-        "<li>Encontrar el libro. Una pista: Posnansky 1945, vol. 2, figs. 100 a 102. Fotografiar el pie de cerca, con "
+        "<li>Encontrar el libro. No es el de Posnansky: su pie lo cita en tercera persona. Fotografiarlo de cerca, con "
         "luz rasante, para que dé formas y no solo medidas.</li>"
         "<li>Medir la pared de la piscina y frotarla. No sacar nada; no dejar nada.</li>"
-        "<li>Repujar a mano las 119 placas, con las dos manos: una hunde por el reverso, la otra lee a ciegas.</li>"
+        "<li>Probar tres placas: la o, la a y el punto y coma. Después, repujar las 119 con las dos manos: una hunde por el "
+        "reverso, la otra lee a ciegas.</li>"
         "<li>Poner la mano frente a la máquina, placa por placa y parámetro por parámetro.</li>"
         "<li>Mirar alrededor sin calcar: registros de la ruina, letras de contraste "
         "y proyectos vecinos.</li>"
@@ -694,7 +713,7 @@ def l17():
 LAMINAS = [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17]
 NOMBRES = ["portada", "una_piscina_vacia", "lo_que_dice_la_lamina", "dos_tesis", "56_celdas", "la_celda",
            "la_gramatica", "cincuenta_y_cinco_signos", "no_hay_regular", "la_propuesta_de_la_maquina", "placa",
-           "cinta", "frotado", "agua_y_voz", "de_punta_a_punta", "lo_que_aparecio", "lo_que_sigue"]
+           "cinta", "frotado", "agua_y_voz", "de_punta_a_punta", "lo_que_se_supuso", "lo_que_sigue"]
 
 
 # ---------------------------------------------------------------- página y salida

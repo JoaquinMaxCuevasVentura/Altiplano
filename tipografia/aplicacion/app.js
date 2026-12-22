@@ -2,7 +2,7 @@
  *
  * Cada decisión se mueve en su propio dibujo de detalle, con las convenciones de los planos (tipografia/planos/):
  * la celda y sus niveles, el corte del canal, la cuenca con su fondo plano y su desagüe, el fuste en tres planos,
- * el hombro en superelipse, la gota que cuelga por su peso y la esquina gastada por la intemperie. Cada dibujo
+ * el hombro en superelipse, la gota en que termina el trazo y la esquina gastada por la intemperie. Cada dibujo
  * usa las mismas fórmulas que la gramática: lo que se mueve en él es lo que cambia en la letra. En tinta y
  * continuo, la obra; en violeta y a puntos, lo que se aparta de ella.
  *
@@ -34,7 +34,7 @@
       por: "Las ascendentes miden 1,71 veces la altura de x: es la única proporción que se toma de la foto del pie real. El testigo sustituto daba 1,52." },
     { clave: "canal", termino: "El contraste: ninguno", min: 20, max: 60, paso: 0.5,
       obra: (b) => b.base.e.canal, ver: (v, b) => `canal ${coma(v / 4)} mm (${Math.round(v * b.U)})`,
-      por: "Un solo grosor en todo el recorrido: el punzón y la cinta no modulan (D2, D12). Sale de la o del pie: la media entre su grueso y su fino.",
+      por: "Un solo grosor en todo el recorrido: el punzón y la cinta no modulan (D2, D12). Sale de la o del pie: la media geométrica entre su grueso y su fino.",
       verso: "Desenterrar una voz / es desenterrar la mano del que la escribió." },
     { clave: "trapecio", termino: "El fondo plano", min: 0.4, max: 1.0, paso: 0.01,
       obra: () => PARAM.trapecio.fijo, ver: (v) => coma(v, 2) + " del ancho mayor",
@@ -56,7 +56,7 @@
       por: "Dónde el arco se vuelve vertical. Se tomó a ojo del testigo de la n: es la medida más débil, y falta medirla en el libro." },
     { clave: "gota_masa", termino: "La masa de la gota", min: 1.0, max: 2.0, paso: 0.05, canales: true,
       obra: () => PARAM.gota_masa.canales, ver: (v, b) => `${coma(v, 2)} c · ${coma(v * b.c / 4)} mm`,
-      por: "Solo gotea lo que mira abajo. La gota es el mismo trazo: engorda hacia su final y hacia abajo, por su peso, como el terminal en gota de las letras de máquina de escribir. El líquido que chorrea de la boca (D16).",
+      por: "Solo gotea lo que mira abajo. La gota es el mismo trazo: engorda hacia su final y hacia abajo, como el terminal en gota de las letras de máquina de escribir. El líquido que chorrea de la boca (D16).",
       verso: "La tierra se dio de beber a sí misma" },
     { clave: "intemperie", termino: "El desgaste", min: 0, max: 0.3, paso: 0.005, canales: true,
       obra: () => PARAM.intemperie.canales, ver: (v, b) => `${coma(v, 3)} c · ${coma(v * b.c / 4)} mm`,
@@ -67,11 +67,11 @@
     ["radio de la chapa · 0,6 c", "Mayor que medio canal: el contorno interior no se cruza y el aluminio no se rasga (P-02 · 2)."],
     ["desagüe · 3 mm", "El surco del punzón, que se detiene 3 mm antes de cerrar cada contorno (P-02 · 4)."],
     ["alivio · 0,28 c", "Un rebaje en cada rincón agudo, para que el metal no se desgarre (P-08 · 5)."],
-    ["asiento · 2 × 0,9 c", "El pie del asta: de un canal a dos, en una curva cóncava (P-04 · 3)."],
+    ["asiento · 1,35 × 0,9 c", "El pie del asta: de 8,9 a 12 mm, en una curva cóncava (P-04 · 3)."],
     ["planos · 3", "Tres planos por asta (P-04 · 1)."],
     ["gancho · 105°", "Termina mirando abajo: ahí se junta la gota (P-06 · 1)."],
     ["gota · largo 2,4 c, aire 0,5 c", "En cuánto trazo se junta, y el aire que deja abajo (P-06 · 2)."],
-    ["sifón · 0,6 c", "El enlace de la g y del 8: el único trazo más fino (P-08 · 4)."],
+    ["sifón · 0,6 c", "El enlace de la g y del 8: el trazo más fino de una letra (P-08 · 4)."],
     ["cinta y punto · 1 c", "El punto es un trozo cuadrado de cinta (P-08 · 1)."],
   ];
 
@@ -230,10 +230,11 @@
     { id: "canal", rombo: "P-02 · 1", nombre: "el canal", origen: "medida del pie", claves: ["canal"],
       dibujo() {
         const s = 1.9, cx = 180, yh = 76, yp = 204, o = [];
-        o.push(texto(16, 22, "corte A–A · el aluminio, de canto"));
+        o.push(texto(16, 22, "corte A–A · dos orillas; el canal, entre ellas"));
         const corte = (v, estilo) => {
-          const w = v.canal * s, h = 0.42 * w;
-          return `<path d="M16,${yh} H${f(cx - w / 2)} C${f(cx - w / 2)},${f(yh + h * 1.33)} ${f(cx + w / 2)},${f(yh + h * 1.33)} ${f(cx + w / 2)},${yh} H384" ${estilo}/>`;
+          const w = v.canal * s, g = 11.4, h = 15;          // cada orilla: el surco del punzón, 3 mm con sus lomas
+          const orilla = (x) => `H${f(x - g)} C${f(x - g * 0.35)},${yh} ${f(x - g * 0.55)},${yh + h} ${f(x)},${yh + h} S${f(x + g * 0.35)},${yh} ${f(x + g)},${yh}`;
+          return `<path d="M16,${yh} ${orilla(cx - w / 2)} ${orilla(cx + w / 2)} H384" ${estilo}/>`;
         };
         o.push(dosVeces(["canal"], corte, 2.2));
         const w = valor("canal") * s;
@@ -435,10 +436,12 @@
     const off = (L / 3) * Math.tan(rad(q)) * X;
     return [[x, y0], [x + off, y0 + L / 3], [x, y0 + 2 * L / 3], [x, fin]];
   }
-  /* El asiento de la gramática: de un canal a dos, en una curva cóncava. */
-  const dAsiento = (x, F, c, ancho, alto) =>
-    `M${f(x - c / 2)},${f(F - alto)} Q${f(x - c / 2)},${f(F)} ${f(x - ancho / 2)},${f(F)} H${f(x + ancho / 2)} ` +
-    `Q${f(x + c / 2)},${f(F)} ${f(x + c / 2)},${f(F - alto)}Z`;
+  /* El asiento de la gramática: una curva cóncava que termina en un canto (asiento() en gramatica.js). */
+  const dAsiento = (x, F, c, ancho, alto) => {
+    const canto = F - 0.27 * alto, medio = F - 0.45 * alto;
+    return `M${f(x - c / 2)},${f(F - alto)} Q${f(x - c / 2)},${f(medio)} ${f(x - ancho / 2)},${f(canto)} V${f(F)} H${f(x + ancho / 2)} V${f(canto)} ` +
+      `Q${f(x + c / 2)},${f(medio)} ${f(x + c / 2)},${f(F - alto)}Z`;
+  };
   /* A 1,15, salvo que con un canal grueso la gota más ancha no quepa: la escala depende del canal, no de la masa. */
   const escalaGota = () => Math.min(GO.S, GO.baja / (base.c * DD.gota_masa.max));
   /* El gancho de la a, en poligonal: termina en (px, py) mirando abajo, 15° pasado de la plomada, como en la gramática. */
